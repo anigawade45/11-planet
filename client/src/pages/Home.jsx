@@ -15,7 +15,7 @@ const Home = () => {
       <Counter/>
       <Expertise/>
       <Projects/>
-       <WhyChooseUs/>
+      <WhyChooseUs/>
       <Testimonials/>
       <InstaUpdates/>
       <Contact/>
