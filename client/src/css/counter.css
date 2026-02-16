@@ -1,0 +1,23 @@
+@reference "../index.css";
+
+@layer utilities {
+    .counter-section {
+        @apply relative w-full py-10 md:py-14 overflow-hidden border-y transition-colors duration-500;
+    }
+
+    .counter-bg-gradient {
+        @apply absolute inset-0 bg-linear-to-br transition-colors duration-500;
+    }
+
+    .stat-card-base {
+        @apply flex flex-col items-center md:items-start transition-all duration-300;
+    }
+
+    .stat-icon-wrapper {
+        @apply p-2 rounded-xl bg-white/5 dark:bg-black/5 transition-all duration-500 group-hover:bg-white/10 dark:group-hover:bg-black/10 group-hover:scale-110;
+    }
+
+    .stat-label {
+        @apply text-[10px] md:text-xs lg:text-sm font-black tracking-[0.2em] md:tracking-[0.3em] uppercase md:ml-16 opacity-80 group-hover:opacity-100 transition-opacity whitespace-nowrap;
+    }
+}

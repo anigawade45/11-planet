@@ -24,8 +24,11 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet"
 import { cn } from "@/lib/utils"
+import { useTheme } from "../../context/ThemeContext"
+import "@/css/navbar.css"
 
 const Navbar = () => {
+  const { theme } = useTheme();
   const isLoggedIn = false;
   const [scrolled, setScrolled] = useState(false);
   const [activeTab, setActiveTab] = useState('#home');
@@ -110,24 +113,32 @@ const Navbar = () => {
 
   return (
     <nav
-      className="fixed top-0 left-0 right-0 z-50 flex flex-col transition-all duration-500"
+      className={cn(
+        "fixed z-50 flex flex-col transition-all duration-700 ease-in-out will-change-transform",
+        scrolled ? "nav-container-scrolled" : "nav-container-hidden"
+      )}
       aria-label="Main navigation"
     >
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_50%,rgba(108,150,162,0.15),transparent_40%)] pointer-events-none hidden dark:block"></div>
 
       <div className={cn(
-        "transition-all duration-500 flex items-center border-b",
+        "transition-all duration-700 flex items-center border",
         scrolled
-          ? "min-h-16 bg-background/95 dark:bg-background/80 shadow-lg border-border/20 backdrop-blur-xl"
+          ? theme === 'dark'
+            ? "min-h-16 rounded-full px-8 nav-blur-dark"
+            : "min-h-16 rounded-full px-8 nav-blur-light"
           : "min-h-20 bg-background/90 dark:bg-background/30 border-border/10 backdrop-blur-2xl"
       )}>
         <div className="w-full px-6 md:px-12 flex items-center justify-between">
 
           <div className="flex items-center gap-2 flex-1 group cursor-pointer" onClick={() => window.location.href = '#'}>
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-bs flex items-center justify-center shadow-lg shadow-primary/20 group-hover:scale-110 transition-all duration-500">
+            <div className="w-10 h-10 rounded-xl bg-linear-to-br from-primary to-bs flex items-center justify-center shadow-lg shadow-primary/20 group-hover:scale-110 transition-all duration-500">
               <span className="text-primary-foreground font-bold font-mono text-xl">11</span>
             </div>
-            <span className="text-foreground font-bold tracking-wide text-xl hidden sm:block italic transition-colors">
+            <span className={cn(
+              "font-bold tracking-wide text-xl hidden sm:block italic transition-colors",
+              scrolled ? (theme === 'dark' ? "text-dsb-1" : "text-white") : "text-foreground"
+            )}>
               <span className="text-afb">planets</span>
             </span>
           </div>
@@ -144,17 +155,19 @@ const Navbar = () => {
                     onMouseLeave={() => handleLeave(i)}
                     onClick={() => setActiveTab(link.href)}
                     className={cn(
-                      "relative overflow-hidden inline-flex items-center justify-center px-8 rounded-full font-bold text-lg uppercase tracking-wider transition-all duration-300 no-underline",
-                      scrolled ? "h-10" : "h-12",
-                      activeTab === link.href ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+                      "nav-link-base",
+                      scrolled ? "h-9" : "h-12",
+                      activeTab === link.href
+                        ? (scrolled ? (theme === 'dark' ? "text-dsb-1" : "text-white") : "text-foreground")
+                        : (scrolled ? (theme === 'dark' ? "text-dsb-1/60 hover:text-dsb-1" : "text-white/60 hover:text-white") : "text-muted-foreground hover:text-foreground")
                     )}
                   >
                     <span
                       ref={el => circleRefs.current[i] = el}
-                      className="absolute left-1/2 bottom-0 rounded-full z-[1] block pointer-events-none bg-primary"
+                      className="absolute left-1/2 bottom-0 rounded-full z-1 block pointer-events-none bg-primary"
                       style={{ willChange: 'transform' }}
                     />
-                    <span className="relative z-[2] block h-full flex items-center">
+                    <span className="relative z-2 block h-full flex items-center">
                       <span className="pill-label block transition-all duration-300">
                         {link.label}
                       </span>
@@ -205,19 +218,27 @@ const Navbar = () => {
               <Button
                 size="lg"
                 className={cn(
-                  "relative overflow-hidden rounded-full font-black bg-transparent transition-all duration-500 hidden sm:flex group active:scale-95 text-xl tracking-widest uppercase items-center justify-center border-2",
-                  scrolled ? "px-8 py-6" : "px-10 py-8",
+                  "relative overflow-hidden rounded-full font-black bg-transparent transition-all duration-500 hidden sm:flex group active:scale-95 tracking-widest uppercase items-center justify-center border-2",
+                  scrolled ? "size-12 p-0 text-xl" : "px-10 py-8 text-xl",
                   "border-primary/70 dark:border-primary/60 shadow-md dark:shadow-none hover:bg-primary"
                 )}
               >
-                <span className="absolute inset-0 bg-gradient-to-br from-primary via-afb to-bs opacity-0 group-hover:opacity-100 transition-opacity duration-500"></span>
-                <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-[200%] group-hover:translate-x-[200%] transition-transform duration-700 ease-in-out z-10"></span>
+                <span className="absolute inset-0 bg-linear-to-br from-primary via-afb to-bs opacity-0 group-hover:opacity-100 transition-opacity duration-500"></span>
+                <span className="absolute inset-0 w-full h-full bg-linear-to-r from-transparent via-white/20 to-transparent -translate-x-[200%] group-hover:translate-x-[200%] transition-transform duration-700 ease-in-out z-10"></span>
                 <div className="relative z-20 flex items-center">
                   <Zap className={cn(
-                    "w-6 h-6 mr-3 text-neon-cyan fill-neon-cyan group-hover:rotate-[30deg] group-hover:scale-125 transition-all duration-500",
+                    "w-6 h-6 text-neon-cyan fill-neon-cyan group-hover:rotate-[30deg] group-hover:scale-125 transition-all duration-500",
+                    !scrolled && "mr-3",
                     "dark:drop-shadow-[0_0_15px_rgba(0,224,255,1)]"
                   )} />
-                  <span className="text-foreground group-hover:text-primary-foreground transition-colors duration-500">Get Started</span>
+                  {!scrolled && (
+                    <span className={cn(
+                      "transition-colors duration-500 group-hover:text-primary-foreground",
+                      scrolled ? (theme === 'dark' ? "text-dsb-1" : "text-white") : "text-foreground"
+                    )}>
+                      Get Started
+                    </span>
+                  )}
                 </div>
               </Button>
             )}
@@ -246,7 +267,7 @@ const Navbar = () => {
           </div>
         </div>
       </div>
-      <div className="bg-gradient-to-r from-transparent via-border/50 to-transparent h-[1px] w-full"></div>
+      {!scrolled && <div className="bg-linear-to-r from-transparent via-border/50 to-transparent h-[1px] w-full"></div>}
     </nav>
   )
 }
