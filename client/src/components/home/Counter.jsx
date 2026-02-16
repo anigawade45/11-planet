@@ -81,7 +81,7 @@ const Counter = () => {
           initial={{ opacity: 0, y: -20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false }}
-          className="text-center text-white dark:text-[#031F30] text-lg md:text-xl lg:text-2xl font-black mb-10 md:mb-12 tracking-wider flex items-center justify-center gap-2 drop-shadow-sm transition-colors duration-500"
+          className="text-center text-white dark:text-[#031F30] text-base sm:text-lg md:text-xl lg:text-2xl font-black mb-10 md:mb-12 tracking-widest flex items-center justify-center gap-2 drop-shadow-sm transition-colors duration-500"
         >
           OUR GLOBAL IMPACT & REACH{" "}
           <span className="text-bs dark:text-afb animate-pulse drop-shadow-[0_0_8px_rgba(57,104,122,0.5)]">
@@ -89,7 +89,7 @@ const Counter = () => {
           </span>
         </motion.h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-4 lg:gap-8 items-center justify-items-center">
+        <div className="grid grid-cols-3 gap-2 sm:gap-4 lg:gap-8 items-start justify-items-center">
           {stats.map((stat, idx) => (
             <motion.div
               key={idx}
@@ -99,13 +99,16 @@ const Counter = () => {
               transition={{ delay: idx * 0.15 }}
               className="stat-card-base group"
             >
-              <div className="flex items-center gap-4 mb-1 md:mb-2">
+              <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 mb-1 md:mb-2">
                 <div className="stat-icon-wrapper">
                   <div className="text-white/90 dark:text-[#031F30]/80">
-                    {stat.icon}
+                    {/* Responsive icon size */}
+                    {React.cloneElement(stat.icon, {
+                      className: "w-5 h-5 min-[375px]:w-6 min-[375px]:h-6 sm:w-7 sm:h-7 md:w-9 md:h-9"
+                    })}
                   </div>
                 </div>
-                <div className="text-3xl lg:text-4xl font-black text-white dark:text-[#031F30] tracking-tight flex items-baseline gap-1 transition-colors duration-500">
+                <div className="text-xl min-[375px]:text-2xl sm:text-3xl lg:text-4xl font-black text-white dark:text-[#031F30] tracking-tighter sm:tracking-tight flex items-baseline gap-0.5 sm:gap-1 transition-colors duration-500">
                   {stat.isStatic ? (
                     stat.displayValue
                   ) : (

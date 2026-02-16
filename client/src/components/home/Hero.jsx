@@ -70,15 +70,15 @@ const Hero = () => {
     ];
 
     return (
-        <main className="relative z-10 pt-12 pb-20 lg:pt-20 lg:pb-32 lg:h-screen lg:min-h-[800px] flex items-center overflow-hidden bg-background">
+        <main className="relative z-10 pt-24 pb-20 lg:pt-20 lg:pb-32 lg:h-screen lg:min-h-[850px] flex items-center overflow-hidden bg-background px-4 md:px-0">
             {/* Ambient Glow Spots */}
-            <div className="absolute top-[-20%] left-[-10%] w-[500px] h-[500px] rounded-full bg-primary/20 blur-[120px] pointer-events-none"></div>
-            <div className="absolute bottom-[-10%] right-[10%] w-[600px] h-[600px] rounded-full bg-afb/10 blur-[120px] pointer-events-none"></div>
+            <div className="absolute top-[-20%] left-[-10%] w-[300px] sm:w-[500px] h-[300px] sm:h-[500px] rounded-full bg-primary/20 blur-[100px] sm:blur-[120px] pointer-events-none"></div>
+            <div className="absolute bottom-[-10%] right-[10%] w-[400px] sm:w-[600px] h-[400px] sm:h-[600px] rounded-full bg-afb/10 blur-[100px] sm:blur-[120px] pointer-events-none"></div>
 
-            <div className="max-w-full mx-auto px-5 md:px-12 lg:pl-32 w-full grid lg:grid-cols-2 gap-12 items-center relative z-20">
+            <div className="max-w-full mx-auto px-4 md:px-12 lg:pl-32 w-full grid lg:grid-cols-2 gap-16 lg:gap-12 items-center relative z-20">
                 {/* Left Side: Content */}
-                <div className="max-w-xl space-y-8 relative z-20 text-left">
-                    <h1 className="text-6xl md:text-8xl lg:text-[100px] font-black leading-[0.85] tracking-tighter dark:text-white text-black">
+                <div className="max-w-xl mx-auto lg:mx-0 space-y-8 relative z-20 text-center lg:text-left flex flex-col items-center lg:items-start">
+                    <h1 className="text-5xl sm:text-7xl md:text-8xl lg:text-[100px] font-black leading-[0.9] sm:leading-[0.85] tracking-tighter dark:text-white text-black">
                         <SplitText
                             text="Transforming"
                             className="block"
@@ -86,7 +86,7 @@ const Hero = () => {
                             from={{ opacity: 0, y: 40 }}
                             to={{ opacity: 1, y: 0 }}
                         />
-                        <div className="flex flex-wrap items-center gap-x-4 md:gap-x-6">
+                        <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-3 md:gap-x-6">
                             <SplitText
                                 text="Ideas Into"
                                 className="inline"
@@ -107,7 +107,7 @@ const Hero = () => {
                         </div>
                     </h1>
 
-                    <p className="text-lg text-foreground/70 dark:text-cs leading-relaxed max-w-lg font-medium">
+                    <p className="text-base sm:text-lg text-foreground/70 dark:text-cs leading-relaxed max-w-lg font-medium text-center lg:text-left">
                         <ShinyText
                             text="Accelerate your breakthrough with the 11P Ecosystem. We provide the infrastructure for enterprise research and student projects across 11 inter-connected technological planets."
                             disabled={false}
@@ -116,34 +116,34 @@ const Hero = () => {
                         />
                     </p>
 
-                    <div className="flex flex-col sm:flex-row gap-5 pt-4">
+                    <div className="flex flex-col sm:flex-row gap-3 sm:gap-5 pt-4 w-full sm:w-auto">
                         <motion.div
-                            whileHover={{ scale: 1.05 }}
+                            whileHover={{ scale: 1.02 }}
                             whileTap={{ scale: 0.98 }}
-                            className="relative group"
+                            className="relative group w-full sm:w-auto"
                         >
                             <Button
                                 size="lg"
-                                className="relative w-full px-8 py-6 h-auto rounded-full! bg-white/5 dark:bg-[#39687a] text-black dark:text-white font-bold transition-all flex items-center justify-center gap-3 border border-white/10 overflow-hidden btn-reveal-fill shadow-2xl"
+                                className="relative w-full px-6 sm:px-8 py-4 sm:py-6 h-auto rounded-full bg-white/5 dark:bg-[#39687a]/40 text-black dark:text-white font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-3 border border-white/10 overflow-hidden btn-reveal-fill shadow-xl"
                             >
                                 <span className="relative z-10 flex items-center gap-2">
                                     Explore Solutions
-                                    <MoveRight className="w-5 h-5 group-hover:translate-x-1.5 transition-transform duration-300" />
+                                    <MoveRight className="w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1.5 transition-transform duration-300" />
                                 </span>
                             </Button>
                         </motion.div>
                         <motion.div
-                            whileHover={{ scale: 1.05 }}
+                            whileHover={{ scale: 1.02 }}
                             whileTap={{ scale: 0.98 }}
-                            className="relative group"
+                            className="relative group w-full sm:w-auto"
                         >
                             <Button
                                 size="lg"
-                                className="relative w-full px-8 py-6 h-auto rounded-full! bg-white/5 dark:bg-[#39687a] text-black dark:text-white font-bold transition-all flex items-center justify-center gap-3 border border-white/10 overflow-hidden btn-reveal-fill shadow-2xl"
+                                className="relative w-full px-6 sm:px-8 py-4 sm:py-6 h-auto rounded-full bg-white/5 dark:bg-[#39687a]/40 text-black dark:text-white font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-3 border border-white/10 overflow-hidden btn-reveal-fill shadow-xl"
                             >
                                 <span className="relative z-10 flex items-center gap-2">
-                                    Get Project Support
-                                    <MoveRight className="w-5 h-5 group-hover:translate-x-1.5 transition-transform duration-300" />
+                                    Get Support
+                                    <MoveRight className="w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1.5 transition-transform duration-300" />
                                 </span>
                             </Button>
                         </motion.div>
@@ -151,35 +151,35 @@ const Hero = () => {
                 </div>
 
                 {/* Right Side: High-Performance Orbital System */}
-                <div className="relative w-full aspect-square max-w-[800px] mx-auto hidden lg:block select-none">
+                <div className="relative w-full aspect-square max-w-[500px] sm:max-w-lg lg:max-w-[800px] mx-auto select-none order-first lg:order-last">
                     <OrbitImages
                         images={planets.map((planet) => (
                             <div
                                 className="relative group/planet w-full h-full"
-                                onClick={() => setActivePlanet(planet.name)}
+                                key={planet.name}
                             >
                                 <div
                                     className={cn(
-                                        "w-full h-full rounded-2xl overflow-hidden border border-white/10 shadow-2xl transition-all duration-500 bg-dsb-1/80 backdrop-blur-md p-1",
+                                        "w-full h-full rounded-xl sm:rounded-2xl overflow-hidden border border-white/10 shadow-2xl transition-all duration-500 bg-dsb-1/80 backdrop-blur-md p-0.5 sm:p-1",
                                         "hover:border-primary/50 hover:shadow-[0_0_30px_rgba(55,128,246,0.3)]",
                                     )}
                                 >
                                     <img
                                         src={planet.url}
                                         alt={planet.name}
-                                        className="w-full h-full object-cover rounded-xl grayscale-[0.5] hover:grayscale-0 transition-all duration-500"
+                                        className="w-full h-full object-cover rounded-lg sm:rounded-xl grayscale-[0.5] hover:grayscale-0 transition-all duration-500"
                                     />
                                 </div>
-                                <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 opacity-0 group-hover/planet:opacity-100 transition-all duration-300 pointer-events-none">
+                                <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 opacity-0 group-hover/planet:opacity-100 transition-all duration-300 pointer-events-none z-50">
                                     <div className="glass-panel px-3 py-1 rounded-full whitespace-nowrap">
-                                        <span className="text-[10px] font-black uppercase tracking-widest text-white">
+                                        <span className="text-[10px] sm:text-xs font-black uppercase tracking-widest text-white">
                                             {planet.name}
                                         </span>
                                     </div>
                                 </div>
                                 <div
                                     className={cn(
-                                        "absolute inset-0 rounded-2xl bg-linear-to-br opacity-0 group-hover/planet:opacity-20 transition-opacity",
+                                        "absolute inset-0 rounded-xl sm:rounded-2xl bg-linear-to-br opacity-0 group-hover/planet:opacity-20 transition-opacity",
                                         planet.color,
                                         "to-transparent",
                                     )}
@@ -194,31 +194,21 @@ const Hero = () => {
                         radiusYInner={190}
                         duration={50}
                         innerDuration={35}
-                        itemSize={100}
-                        innerItemSize={80}
+                        itemSize={80} // Reduced for mobile, scale handles the rest
+                        innerItemSize={60}
                         showPath={true}
                         pathClassName="text-black dark:text-white"
                         pathWidth={2}
                         paused={false}
                         centerContent={
-                            <div className="relative z-50 w-32 h-32 rounded-full bg-linear-to-br from-dsb-1 to-black border border-primary/30 flex items-center justify-center shadow-[0_0_50px_rgba(55,128,246,0.3)]">
-                                <span className="text-4xl font-bold text-white tracking-widest bg-clip-text text-transparent bg-linear-to-r from-white to-slate-400">
+                            <div className="relative z-50 w-24 h-24 sm:w-32 sm:h-32 rounded-full bg-linear-to-br from-dsb-1 to-black border border-primary/30 flex items-center justify-center shadow-[0_0_50px_rgba(55,128,246,0.3)]">
+                                <span className="text-2xl sm:text-4xl font-bold text-white tracking-widest bg-clip-text text-transparent bg-linear-to-r from-white to-slate-400">
                                     11P
                                 </span>
-                                <div className="absolute inset-0 rounded-full bg-primary/5 blur-2xl animate-pulse"></div>
+                                <div className="absolute inset-0 rounded-full bg-primary/5 blur-xl animate-pulse"></div>
                             </div>
                         }
                     />
-                </div>
-
-                {/* Mobile Fallback */}
-                <div className="lg:hidden w-full aspect-square max-w-sm mx-auto relative mt-16">
-                    <div className="w-full h-full rounded-full bg-linear-to-b from-primary/10 to-transparent border border-white/5 flex items-center justify-center relative overflow-hidden">
-                        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(55,128,246,0.2)_0%,_transparent_70%)]"></div>
-                        <span className="text-6xl font-bold text-white/5 tracking-widest">
-                            11P
-                        </span>
-                    </div>
                 </div>
             </div>
         </main>

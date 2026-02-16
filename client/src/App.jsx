@@ -1,22 +1,27 @@
 import { useEffect } from 'react'
 import Lenis from 'lenis'
 import './App.css'
+import { Routes, Route } from 'react-router-dom'
 import Home from './pages/Home'
+import NotFound from './pages/NotFound'
 import Navbar from './components/layout/Navbar'
 import CustomCursor from './components/layout/CustomCursor'
 
 function App() {
   useEffect(() => {
+    window.scrollTo(0, 0);
+
     const lenis = new Lenis({
-      duration: 1.2,
+      duration: 1.5,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: 'vertical',
       gestureOrientation: 'vertical',
       smoothWheel: true,
-      wheelMultiplier: 1,
+      wheelMultiplier: 1.1,
       smoothTouch: false,
       touchMultiplier: 2,
       infinite: false,
+      lerp: 0.08,
     })
 
     function raf(time) {
@@ -25,6 +30,11 @@ function App() {
     }
 
     requestAnimationFrame(raf)
+
+    // Optional: Connect to GSAP ScrollTrigger if used later
+    // lenis.on('scroll', () => {
+    //   if (window.gsap) ScrollTrigger.update()
+    // })
 
     return () => {
       lenis.destroy()
@@ -35,8 +45,11 @@ function App() {
     <div className="min-h-screen bg-background text-foreground transition-colors duration-300">
       <CustomCursor />
       <Navbar />
-      <main className="pt-20">
-        <Home />
+      <main className="">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
       </main>
     </div>
   )

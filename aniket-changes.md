@@ -11,6 +11,9 @@
 - **Modern UI Components**: Added a Shadcn-based mobile drawer (Sheet) and a profile dropdown menu.
 - **Theme Integration**: Fully integrated with the new ThemeProvider for instant Light/Dark mode switching.
 - **Zap Button**: Refined the "Get Started" CTA with a pulsing Zap icon and premium reveal effects.
+- **Advanced Mobile Navigation**: Replaced the basic drawer with a custom `StaggeredMenu` featuring GSAP-powered layer animations and a synchronized toggle button (Menu ↔ X).
+- **Portal Rendering**: Implemented React Portals for the mobile sidebar to bypass floating navbar constraints, ensuring a perfect top-to-bottom edge coverage.
+- **Asymmetric Sidebar**: Tailored mobile menu width to **70%** with a soft glassmorphism overlay and a "click-away" close zone.
 
 **Hero Section (Innovation Hub)**
 - **Dynamic Messaging**: Changed the static headline to a high-impact rotating version: "Transforming Ideas into [Technology / Excellence / Innovation / Solution]".
@@ -37,6 +40,7 @@
 - `client/src/components/ShinyText.jsx` - Animated text shine effects.
 - `client/src/components/SplitText.jsx` - Letter-by-letter entrance animations.
 - `client/src/components/layout/CustomCursor.jsx` - Interactive following cursor.
+- `client/src/components/StaggeredMenu.jsx` - Premium staggered-layer navigation component.
 - `client/src/components/ui/` - Added: `ThemeToggle.jsx`, `avatar.jsx`, `badge.jsx`, `dropdown-menu.jsx`, `sheet.jsx`, `skeleton.jsx`.
 
 ---
@@ -52,7 +56,8 @@
 #### 4. INFRASTRUCTURE & REFACTORING
 - **Modular CSS Architecture**: Successfully migrated styles from a monolithic `index.css` into component-specific files in a new `/src/css/` directory.
 - **Tailwind v4 Compatibility**: Implemented `@reference` directives in CSS files to support the new Tailwind compiler requirements.
-- **Smooth Scrolling**: Lenis integration for refined scroll physics across the entire application.
+- **Premium Smooth Scrolling**: Optimized Lenis integration with a custom `duration (1.5s)`, `lerp (0.08)`, and global CSS states for an ultra-smooth, responsive browsing experience.
+- **Refined Z-Index Stacking**: Re-engineered UI layering (z-index 10000+) to ensure the Navbar controls remain accessible above full-screen animated portals.
 
 ---
 
