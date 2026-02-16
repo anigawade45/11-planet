@@ -1,8 +1,9 @@
 // Component created by Dominik Koch
 // https://x.com/dominikkoch
 
-import { useMemo, useEffect, useRef, useState } from 'react';
+import React, { useMemo, useEffect, useRef, useState } from 'react';
 import { motion, useMotionValue, useTransform, animate } from 'motion/react';
+import { cn } from "@/lib/utils";
 
 function generateEllipsePath(cx, cy, rx, ry) {
   return `M ${cx - rx} ${cy} A ${rx} ${ry} 0 1 0 ${cx + rx} ${cy} A ${rx} ${ry} 0 1 0 ${cx - rx} ${cy}`;
@@ -103,12 +104,19 @@ export default function OrbitImages({
   radiusX = 700,
   radiusY = 170,
   radius = 300,
+  // Inner orbit props
+  radiusXInner = 400,
+  radiusYInner = 100,
+  radiusInner = 200,
   starPoints = 5,
   starInnerRatio = 0.5,
   rotation = -8,
   duration = 40,
+  innerDuration = 30,
   itemSize = 64,
+  innerItemSize = 50,
   direction = 'normal',
+  innerDirection = 'reverse',
   fill = true,
   width = 100,
   height = 100,
@@ -116,6 +124,7 @@ export default function OrbitImages({
   showPath = false,
   pathColor = 'rgba(0,0,0,0.1)',
   pathWidth = 2,
+  pathClassName = '',
   easing = 'linear',
   paused = false,
   centerContent,
@@ -127,32 +136,38 @@ export default function OrbitImages({
   const designCenterX = baseWidth / 2;
   const designCenterY = baseWidth / 2;
 
-  const path = useMemo(() => {
-    switch (shape) {
+  const getPath = (sh, rx, ry, r) => {
+    switch (sh) {
       case 'circle':
-        return generateCirclePath(designCenterX, designCenterY, radius);
+        return generateCirclePath(designCenterX, designCenterY, r);
       case 'ellipse':
-        return generateEllipsePath(designCenterX, designCenterY, radiusX, radiusY);
+        return generateEllipsePath(designCenterX, designCenterY, rx, ry);
       case 'square':
-        return generateSquarePath(designCenterX, designCenterY, radius * 2);
+        return generateSquarePath(designCenterX, designCenterY, r * 2);
       case 'rectangle':
-        return generateRectanglePath(designCenterX, designCenterY, radiusX * 2, radiusY * 2);
+        return generateRectanglePath(designCenterX, designCenterY, rx * 2, ry * 2);
       case 'triangle':
-        return generateTrianglePath(designCenterX, designCenterY, radius * 2);
+        return generateTrianglePath(designCenterX, designCenterY, r * 2);
       case 'star':
-        return generateStarPath(designCenterX, designCenterY, radius, radius * starInnerRatio, starPoints);
+        return generateStarPath(designCenterX, designCenterY, r, r * starInnerRatio, starPoints);
       case 'heart':
-        return generateHeartPath(designCenterX, designCenterY, radius * 2);
+        return generateHeartPath(designCenterX, designCenterY, r * 2);
       case 'infinity':
-        return generateInfinityPath(designCenterX, designCenterY, radiusX * 2, radiusY * 2);
+        return generateInfinityPath(designCenterX, designCenterY, rx * 2, ry * 2);
       case 'wave':
-        return generateWavePath(designCenterX, designCenterY, radiusX * 2, radiusY, 3);
+        return generateWavePath(designCenterX, designCenterY, rx * 2, ry, 3);
       case 'custom':
-        return customPath || generateCirclePath(designCenterX, designCenterY, radius);
+        return customPath || generateCirclePath(designCenterX, designCenterY, r);
       default:
-        return generateEllipsePath(designCenterX, designCenterY, radiusX, radiusY);
+        return generateEllipsePath(designCenterX, designCenterY, rx, ry);
     }
-  }, [shape, customPath, designCenterX, designCenterY, radiusX, radiusY, radius, starPoints, starInnerRatio]);
+  };
+
+  const path = useMemo(() => getPath(shape, radiusX, radiusY, radius),
+    [shape, customPath, designCenterX, designCenterY, radiusX, radiusY, radius, starPoints, starInnerRatio]);
+
+  const pathInner = useMemo(() => getPath(shape, radiusXInner, radiusYInner, radiusInner),
+    [shape, customPath, designCenterX, designCenterY, radiusXInner, radiusYInner, radiusInner, starPoints, starInnerRatio]);
 
   useEffect(() => {
     if (!responsive || !containerRef.current) return;
@@ -167,6 +182,7 @@ export default function OrbitImages({
   }, [responsive, baseWidth]);
 
   const progress = useMotionValue(0);
+  const innerProgress = useMotionValue(0);
 
   useEffect(() => {
     if (paused) return;
@@ -179,17 +195,35 @@ export default function OrbitImages({
     return () => controls.stop();
   }, [progress, duration, easing, direction, paused]);
 
+  useEffect(() => {
+    if (paused) return;
+    const controls = animate(innerProgress, innerDirection === 'reverse' ? -100 : 100, {
+      duration: innerDuration,
+      ease: easing,
+      repeat: Infinity,
+      repeatType: 'loop',
+    });
+    return () => controls.stop();
+  }, [innerProgress, innerDuration, easing, innerDirection, paused]);
+
   const containerWidth = responsive ? '100%' : (typeof width === 'number' ? width : '100%');
   const containerHeight = responsive ? 'auto' : (typeof height === 'number' ? height : (typeof width === 'number' ? width : 'auto'));
 
-  const items = images.map((src, index) => (
-    <img
-      key={src}
-      src={src}
-      alt={`${altPrefix} ${index + 1}`}
-      draggable={false}
-      className="w-full h-full object-contain" />
-  ));
+  const items = useMemo(() => images.map((src, index) => {
+    if (React.isValidElement(src)) return src;
+    return (
+      <img
+        key={typeof src === 'string' ? src : index}
+        src={src}
+        alt={`${altPrefix} ${index + 1}`}
+        draggable={false}
+        className="w-full h-full object-contain" />
+    );
+  }), [images, altPrefix]);
+
+  // Split items: 5 for inner, rest for outer
+  const innerItems = items.slice(0, 5);
+  const outerItems = items.slice(5);
 
   return (
     <div
@@ -220,21 +254,49 @@ export default function OrbitImages({
               width="100%"
               height="100%"
               viewBox={`0 0 ${baseWidth} ${baseWidth}`}
-              className="absolute inset-0 pointer-events-none">
-              <path d={path} fill="none" stroke={pathColor} strokeWidth={pathWidth / scale} />
+              className={cn("absolute inset-0 pointer-events-none transition-colors duration-500", pathClassName)}>
+              <path
+                d={path}
+                fill="none"
+                stroke={pathColor === 'rgba(0,0,0,0.1)' ? 'currentColor' : pathColor}
+                strokeWidth={pathWidth / scale}
+                className="opacity-50 dark:opacity-70"
+                strokeDasharray="6 6"
+              />
+              <path
+                d={pathInner}
+                fill="none"
+                stroke={pathColor === 'rgba(0,0,0,0.1)' ? 'currentColor' : pathColor}
+                strokeWidth={pathWidth / scale}
+                className="opacity-30 dark:opacity-50"
+                strokeDasharray="3 6"
+              />
             </svg>
           )}
 
-          {items.map((item, index) => (
+          {outerItems.map((item, index) => (
             <OrbitItem
-              key={index}
+              key={`outer-${index}`}
               item={item}
               index={index}
-              totalItems={items.length}
+              totalItems={outerItems.length}
               path={path}
               itemSize={itemSize}
               rotation={rotation}
               progress={progress}
+              fill={fill} />
+          ))}
+
+          {innerItems.map((item, index) => (
+            <OrbitItem
+              key={`inner-${index}`}
+              item={item}
+              index={index}
+              totalItems={innerItems.length}
+              path={pathInner}
+              itemSize={innerItemSize || itemSize}
+              rotation={rotation}
+              progress={innerProgress}
               fill={fill} />
           ))}
         </div>

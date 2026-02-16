@@ -1,0 +1,23 @@
+@reference "../index.css";
+
+@layer utilities {
+  .nav-container-hidden {
+    @apply top-0 left-0 right-0 w-full scale-100;
+  }
+
+  .nav-container-scrolled {
+    @apply top-6 left-1/2 -translate-x-1/2 w-[98%] sm:w-[94%] md:w-[85%] lg:w-[75%] scale-[0.98];
+  }
+
+  .nav-blur-light {
+    @apply bg-dsb-1/80 text-white shadow-[0_20px_60px_-15px_rgba(0,0,0,0.5)] border-white/10 backdrop-blur-2xl ring-1 ring-white/10;
+  }
+
+  .nav-blur-dark {
+    @apply bg-white/90 text-dsb-1 shadow-2xl border-black/10 backdrop-blur-2xl ring-1 ring-black/5;
+  }
+
+  .nav-link-base {
+    @apply relative overflow-hidden inline-flex items-center justify-center px-8 rounded-full font-bold text-lg uppercase tracking-wider transition-all duration-300 no-underline;
+  }
+}

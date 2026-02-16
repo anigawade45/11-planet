@@ -7,7 +7,7 @@
 
 :root {
   --radius: 0.625rem;
-  
+
   /* Cosmic Palette Base Colors */
   --dsb-1: #031f30;
   --dsb-2: #03314c;
@@ -40,7 +40,7 @@
   font-optical-sizing: auto;
   font-weight: 400;
   font-style: normal;
-  font-variation-settings:"wdth" 100;
+  font-variation-settings: "wdth" 100;
   line-height: 1.5;
 
   color-scheme: light dark;
@@ -48,6 +48,9 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  /* Shiny Text Tokens */
+  --shiny-base: #1e293b;
+  --shiny-glow: var(--neon-cyan);
 }
 
 .dark {
@@ -66,9 +69,14 @@
   --muted-foreground: var(--cs);
   --accent: var(--bs);
   --accent-foreground: #ffffff;
-  --border: rgba(57, 104, 122, 0.4); /* #39687A/40 */
+  --border: rgba(57, 104, 122, 0.4);
+  /* #39687A/40 */
   --input: var(--dsb-2);
   --ring: var(--afb);
+
+  /* Shiny Text Tokens */
+  --shiny-base: #8e9cab;
+  --shiny-glow: #ffffff;
 }
 
 @theme inline {
@@ -79,7 +87,7 @@
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
-  
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -109,6 +117,7 @@
 }
 
 @layer base {
+
   html,
   body {
     @apply bg-background text-foreground;
@@ -147,14 +156,14 @@ button {
 
 @layer utilities {
   .bg-grid {
-    background-image: 
-        linear-gradient(to right, rgba(108, 150, 162, 0.1) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(108, 150, 162, 0.1) 1px, transparent 1px);
+    background-image:
+      linear-gradient(to right, rgba(108, 150, 162, 0.1) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(108, 150, 162, 0.1) 1px, transparent 1px);
     background-size: 60px 60px;
     mask-image: radial-gradient(circle at center, black 40%, transparent 80%);
     -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 80%);
   }
-  
+
   .glass-panel {
     background: rgba(3, 31, 48, 0.7);
     backdrop-filter: blur(12px);
@@ -169,25 +178,21 @@ button {
     -webkit-text-fill-color: transparent;
   }
 
+
   .animate-float {
     animation: float-anim 6s ease-in-out infinite;
   }
 
-  .animate-orbit-slow {
-    animation: spin-orbit 60s linear infinite;
-  }
-
-  .animate-orbit-medium {
-    animation: spin-orbit 40s linear infinite reverse;
-  }
 }
 
 @keyframes float-anim {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-20px); }
-}
 
-@keyframes spin-orbit {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-20px);
+  }
 }
