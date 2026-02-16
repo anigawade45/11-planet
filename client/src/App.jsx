@@ -1,12 +1,15 @@
-
 import './App.css'
 import Home from './pages/Home'
-function App() {
+import Navbar from './components/layout/Navbar'
 
+function App() {
   return (
-    <>
-      <Home/>
-    </>
+    <div className="min-h-screen bg-background text-foreground transition-colors duration-300">
+      <Navbar />
+      <main className="pt-20">
+        <Home />
+      </main>
+    </div>
   )
 }
 
