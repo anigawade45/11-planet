@@ -10,14 +10,14 @@
     }
 
     .stat-card-base {
-        @apply flex flex-col items-center md:items-start transition-all duration-300;
+        @apply flex flex-col items-center transition-all duration-300;
     }
 
     .stat-icon-wrapper {
-        @apply p-2 rounded-xl bg-white/5 dark:bg-black/5 transition-all duration-500 group-hover:bg-white/10 dark:group-hover:bg-black/10 group-hover:scale-110;
+        @apply p-1.5 sm:p-2 rounded-lg sm:rounded-xl bg-white/5 dark:bg-black/5 transition-all duration-500 group-hover:bg-white/10 dark:group-hover:bg-black/10 group-hover:scale-110;
     }
 
     .stat-label {
-        @apply text-[10px] md:text-xs lg:text-sm font-black tracking-[0.2em] md:tracking-[0.3em] uppercase md:ml-16 opacity-80 group-hover:opacity-100 transition-opacity whitespace-nowrap;
+        @apply text-[7px] min-[375px]:text-[8px] sm:text-[10px] md:text-xs lg:text-sm font-black tracking-widest sm:tracking-[0.3em] uppercase opacity-80 group-hover:opacity-100 transition-opacity whitespace-nowrap text-center;
     }
 }

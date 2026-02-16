@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import ThemeToggle from '../ui/ThemeToggle'
-import { LogIn, Menu, User, Settings, LogOut, ChevronRight, Zap } from 'lucide-react'
+import { LogIn, Menu, X, User, Settings, LogOut, ChevronRight, Zap } from 'lucide-react'
 import { Button } from "@/components/ui/button"
 import { gsap } from 'gsap'
 import {
@@ -26,12 +26,15 @@ import {
 import { cn } from "@/lib/utils"
 import { useTheme } from "../../context/ThemeContext"
 import "@/css/navbar.css"
+import { StaggeredMenu } from "../StaggeredMenu"
 
 const Navbar = () => {
   const { theme } = useTheme();
   const isLoggedIn = false;
   const [scrolled, setScrolled] = useState(false);
   const [activeTab, setActiveTab] = useState('#home');
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuRef = useRef(null);
 
   const circleRefs = useRef([]);
   const tlRefs = useRef([]);
@@ -114,7 +117,7 @@ const Navbar = () => {
   return (
     <nav
       className={cn(
-        "fixed z-50 flex flex-col transition-all duration-700 ease-in-out will-change-transform",
+        "fixed flex flex-col transition-all duration-700 ease-in-out will-change-transform z-[10000]",
         scrolled ? "nav-container-scrolled" : "nav-container-hidden"
       )}
       aria-label="Main navigation"
@@ -125,18 +128,18 @@ const Navbar = () => {
         "transition-all duration-700 flex items-center border",
         scrolled
           ? theme === 'dark'
-            ? "min-h-16 rounded-full px-8 nav-blur-dark"
-            : "min-h-16 rounded-full px-8 nav-blur-light"
-          : "min-h-20 bg-background/90 dark:bg-background/30 border-border/10 backdrop-blur-2xl"
+            ? "min-h-14 sm:min-h-16 rounded-full px-4 sm:px-8 nav-blur-dark"
+            : "min-h-14 sm:min-h-16 rounded-full px-4 sm:px-8 nav-blur-light"
+          : "min-h-16 sm:min-h-20 bg-background/90 dark:bg-background/30 border-border/10 backdrop-blur-2xl"
       )}>
-        <div className="w-full px-6 md:px-12 flex items-center justify-between">
+        <div className="w-full px-4 sm:px-6 md:px-12 flex items-center justify-between">
 
           <div className="flex items-center gap-2 flex-1 group cursor-pointer" onClick={() => window.location.href = '#'}>
-            <div className="w-10 h-10 rounded-xl bg-linear-to-br from-primary to-bs flex items-center justify-center shadow-lg shadow-primary/20 group-hover:scale-110 transition-all duration-500">
-              <span className="text-primary-foreground font-bold font-mono text-xl">11</span>
+            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-linear-to-br from-primary to-bs flex items-center justify-center shadow-lg shadow-primary/20 group-hover:scale-110 transition-all duration-500">
+              <span className="text-primary-foreground font-bold font-mono text-lg sm:text-xl">11</span>
             </div>
             <span className={cn(
-              "font-bold tracking-wide text-xl hidden sm:block italic transition-colors",
+              "font-bold tracking-wide text-lg sm:text-xl hidden xs:block italic transition-colors",
               scrolled ? (theme === 'dark' ? "text-dsb-1" : "text-white") : "text-foreground"
             )}>
               <span className="text-afb">planets</span>
@@ -219,7 +222,7 @@ const Navbar = () => {
                 size="lg"
                 className={cn(
                   "relative overflow-hidden rounded-full font-black bg-transparent transition-all duration-500 hidden sm:flex group active:scale-95 tracking-widest uppercase items-center justify-center border-2",
-                  scrolled ? "size-12 p-0 text-xl" : "px-10 py-8 text-xl",
+                  scrolled ? "size-10 sm:size-12 p-0 text-lg sm:text-xl" : "px-6 sm:px-10 py-6 sm:py-8 text-lg sm:text-xl",
                   "border-primary/70 dark:border-primary/60 shadow-md dark:shadow-none hover:bg-primary"
                 )}
               >
@@ -227,13 +230,13 @@ const Navbar = () => {
                 <span className="absolute inset-0 w-full h-full bg-linear-to-r from-transparent via-white/20 to-transparent -translate-x-[200%] group-hover:translate-x-[200%] transition-transform duration-700 ease-in-out z-10"></span>
                 <div className="relative z-20 flex items-center">
                   <Zap className={cn(
-                    "w-6 h-6 text-neon-cyan fill-neon-cyan group-hover:rotate-[30deg] group-hover:scale-125 transition-all duration-500",
-                    !scrolled && "mr-3",
+                    "w-5 h-5 sm:w-6 sm:h-6 text-neon-cyan fill-neon-cyan group-hover:rotate-[30deg] group-hover:scale-125 transition-all duration-500",
+                    !scrolled && "mr-0 sm:mr-3",
                     "dark:drop-shadow-[0_0_15px_rgba(0,224,255,1)]"
                   )} />
                   {!scrolled && (
                     <span className={cn(
-                      "transition-colors duration-500 group-hover:text-primary-foreground",
+                      "transition-colors duration-500 group-hover:text-primary-foreground hidden sm:inline",
                       scrolled ? (theme === 'dark' ? "text-dsb-1" : "text-white") : "text-foreground"
                     )}>
                       Get Started
@@ -243,27 +246,50 @@ const Navbar = () => {
               </Button>
             )}
 
-            <Sheet>
-              <SheetTrigger asChild>
-                <Button variant="outline" size="icon" className="md:hidden border-border/50 bg-transparent text-foreground hover:bg-muted shrink-0">
-                  <Menu className="h-5 w-5" />
-                </Button>
-              </SheetTrigger>
-              <SheetContent side="right" className="bg-background/95 backdrop-blur-xl border-l border-border w-[300px] p-6 text-foreground">
-                <div className="flex flex-col gap-2 mt-4">
-                  {navLinks.map((link) => (
-                    <a
-                      key={link.title}
-                      href={link.href}
-                      className="flex items-center justify-between group py-4 px-2 text-lg font-bold border-b border-border/10 text-muted-foreground hover:text-foreground transition-all uppercase tracking-wider"
-                    >
-                      {link.title}
-                      <ChevronRight className="h-5 w-5 opacity-50 group-hover:opacity-100 transition-all group-hover:translate-x-1 text-primary" />
-                    </a>
-                  ))}
-                </div>
-              </SheetContent>
-            </Sheet>
+            {/* Mobile Menu via StaggeredMenu */}
+            <div className="md:hidden flex items-center gap-2">
+              <Button
+                variant="outline"
+                size="icon"
+                onClick={() => menuRef.current?.toggle()}
+                className="border-border/50 bg-background/50 backdrop-blur-sm text-foreground hover:bg-muted shrink-0 w-10 h-10 rounded-xl relative z-[10001]"
+              >
+                {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              </Button>
+              <StaggeredMenu
+                ref={menuRef}
+                onMenuOpen={() => setIsMenuOpen(true)}
+                onMenuClose={() => setIsMenuOpen(false)}
+                position="right"
+                items={navLinks.map(link => ({
+                  label: link.title,
+                  link: link.href,
+                  ariaLabel: link.label
+                }))}
+                colors={theme === 'dark'
+                  ? ['#031F30', '#39687A', '#6C96A2']
+                  : ['#FFFFFF', '#F0F9FF', '#6C96A2']}
+                accentColor={theme === 'dark' ? '#6C96A2' : '#03314C'}
+                menuButtonColor={scrolled
+                  ? (theme === 'dark' ? "#39687a" : "#FFFFFF")
+                  : (theme === 'dark' ? "#6C96A2" : "#031F30")}
+                isFixed={true}
+                displaySocials={true}
+                socialItems={[
+                  { label: 'LinkedIn', link: '#' },
+                  { label: 'GitHub', link: '#' },
+                  { label: 'Twitter', link: '#' }
+                ]}
+                showLogo={false}
+                hideInternalToggle={true}
+                openMenuButtonColor="#FFFFFF"
+                footer={
+                  <Button className="w-full rounded-xl py-6 font-bold bg-linear-to-br from-primary to-bs shadow-lg shadow-primary/20 text-white">
+                    Get Started
+                  </Button>
+                }
+              />
+            </div>
           </div>
         </div>
       </div>
