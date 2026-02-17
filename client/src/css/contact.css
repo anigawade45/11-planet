@@ -1,0 +1,116 @@
+/* Contact-specific styles + lightweight Lottie-like micro-animations (CSS-only)
+   Placed in src/css so theme tokens from index.css are used. */
+
+.contact-section {
+  animation: contactSectionEnter 650ms cubic-bezier(.2, .9, .3, 1) both;
+}
+
+@keyframes contactSectionEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* subtle shimmer over the glass panel to emulate Lottie-style subtle motion */
+.contact-form {
+  position: relative;
+  overflow: visible;
+  border-radius: var(--radius-lg);
+}
+
+.contact-form::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.00), rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.00));
+  transform: translateX(-110%);
+  animation: shimmer 2.2s linear infinite;
+  mix-blend-mode: overlay;
+  opacity: 0.65;
+}
+
+@keyframes shimmer {
+  to {
+    transform: translateX(110%);
+  }
+}
+
+/* Inputs - animated focus and gentle lift */
+.contact-input {
+  transition: box-shadow .25s ease, transform .18s ease, border-color .18s ease;
+}
+
+.contact-input:focus {
+  outline: none;
+  transform: translateY(-2px);
+  border-color: var(--color-afb);
+  box-shadow: 0 12px 40px rgba(3, 31, 48, 0.22), 0 0 0 6px rgba(108, 150, 162, 0.06);
+}
+
+.contact-form:focus-within {
+  transform: translateY(0);
+}
+
+/* Send button — animated paper-plane icon + gradient shift */
+.send-btn {
+  position: relative;
+  overflow: hidden;
+  background-size: 200% 100%;
+  background-position: 0% 50%;
+  transition: background-position .8s ease, transform .18s ease, box-shadow .25s ease;
+}
+
+.send-btn:hover {
+  background-position: 100% 50%;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 40px rgba(57, 104, 122, 0.12);
+}
+
+.send-icon {
+  display: inline-block;
+  margin-right: 0.5rem;
+  transition: transform .45s cubic-bezier(.2, .9, .3, 1), opacity .25s;
+  transform-origin: center;
+  animation: planeFloat 3.8s ease-in-out infinite;
+}
+
+@keyframes planeFloat {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-6px) rotate(-6deg);
+  }
+
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+.send-btn:active .send-icon {
+  transform: translateX(18px) rotate(20deg);
+  opacity: 0;
+  transition: transform .35s ease, opacity .35s ease;
+}
+
+/* small accessibility / visual niceties */
+.contact-form .note {
+  opacity: .85;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .contact-form::before,
+  .send-icon {
+    animation: none !important;
+  }
+}

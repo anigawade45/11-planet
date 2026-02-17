@@ -1,0 +1,66 @@
+/* InstaUpdates specific micro-animations and hover glow */
+
+.insta-section {
+  animation: instaEnter .6s cubic-bezier(.2, .9, .3, 1) both;
+}
+
+@keyframes instaEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.insta-card {
+  will-change: transform, box-shadow;
+  transition: transform .45s cubic-bezier(.2, .9, .3, 1), box-shadow .45s ease, border-color .45s ease;
+}
+
+.insta-card:hover {
+  transform: translateY(-12px) scale(1.02);
+  box-shadow: 0 30px 60px rgba(3, 31, 48, 0.45), 0 8px 30px rgba(108, 150, 162, 0.06);
+  border-color: rgba(108, 150, 162, 0.14);
+}
+
+/* subtle pulsing glow used on hover to emulate Lottie-style attention */
+@keyframes pulseGlow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(108, 150, 162, 0.08);
+  }
+
+  70% {
+    box-shadow: 0 0 60px 16px rgba(108, 150, 162, 0.02);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(108, 150, 162, 0);
+  }
+}
+
+.insta-card:hover::after {
+  animation: pulseGlow 1.8s ease-in-out;
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* make the Follow button feel alive */
+.insta-section .fa-instagram {
+  transform-origin: center;
+  animation: float-anim 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .insta-card,
+  .insta-section .fa-instagram {
+    animation: none !important;
+  }
+}
