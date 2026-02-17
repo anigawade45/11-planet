@@ -1,0 +1,50 @@
+@reference "../index.css";
+
+@layer utilities {
+    .btn-reveal-fill {
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+        isolation: isolate;
+    }
+
+    .btn-reveal-fill::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, var(--afb), var(--bs));
+        clip-path: circle(0% at 50% 50%);
+        transition: all 0.8s cubic-bezier(0, 0.96, 0.58, 1.1);
+        z-index: -1;
+    }
+
+    .btn-reveal-fill:hover::after {
+        clip-path: circle(100% at 50% 50%);
+        transition: all 1.5s cubic-bezier(0, 0.96, 0.58, 1.1);
+    }
+
+    .animate-orbit-slow {
+        animation: spin-orbit 60s linear infinite;
+    }
+
+    .animate-orbit-medium {
+        animation: spin-orbit 40s linear infinite reverse;
+    }
+
+    .glass-panel {
+        background: rgba(3, 31, 48, 0.7);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+}
+
+@keyframes spin-orbit {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}

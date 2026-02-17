@@ -11,14 +11,14 @@ import Projects from '@/components/home/Projects'
 const Home = () => {
   return (
     <div>
-      <Hero/>
-      <Counter/>
-      <Expertise/>
-      <Projects/>
-       <WhyChooseUs/>
-      <Testimonials/>
-      <InstaUpdates/>
-      <Contact/>
+      <Hero />
+      <Counter />
+      <Expertise />
+      <Projects />
+      <WhyChooseUs />
+      <Testimonials />
+      <InstaUpdates />
+      <Contact />
     </div>
   )
 }
