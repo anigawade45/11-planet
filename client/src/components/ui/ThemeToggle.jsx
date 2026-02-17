@@ -21,8 +21,8 @@ const ThemeToggle = () => {
             <Sun
                 className={`h-5 w-5 transition-all duration-500 absolute
                 ${theme === 'dark'
-                        ? 'rotate-0 scale-100 text-yellow-400'
-                        : 'rotate-90 scale-0 text-gray-500'
+                        ? 'rotate-0 scale-100 text-orange-500 dark:text-orange-400'
+                        : 'rotate-90 scale-0 text-muted-foreground'
                     }`}
             />
 
@@ -30,8 +30,8 @@ const ThemeToggle = () => {
             <Moon
                 className={`h-5 w-5 transition-all duration-500 absolute
                 ${theme === 'light'
-                        ? 'rotate-0 scale-100 text-blue-500'
-                        : '-rotate-90 scale-0 text-gray-400'
+                        ? 'rotate-0 scale-100 text-sky-600 dark:text-sky-400'
+                        : '-rotate-90 scale-0 text-muted-foreground'
                     }`}
             />
 

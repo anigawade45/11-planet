@@ -2,8 +2,11 @@ import { useEffect } from 'react'
 import Lenis from 'lenis'
 import './App.css'
 import { Routes, Route } from 'react-router-dom'
+import { AuthenticateWithRedirectCallback } from "@clerk/clerk-react"
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
+import SignInPage from './pages/auth/SignInPage'
+import SignUpPage from './pages/auth/SignUpPage'
 import Navbar from './components/layout/Navbar'
 import CustomCursor from './components/layout/CustomCursor'
 
@@ -31,11 +34,6 @@ function App() {
 
     requestAnimationFrame(raf)
 
-    // Optional: Connect to GSAP ScrollTrigger if used later
-    // lenis.on('scroll', () => {
-    //   if (window.gsap) ScrollTrigger.update()
-    // })
-
     return () => {
       lenis.destroy()
     }
@@ -48,6 +46,9 @@ function App() {
       <main className="">
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/sign-in" element={<SignInPage />} />
+          <Route path="/sign-up" element={<SignUpPage />} />
+          <Route path="/sso-callback" element={<AuthenticateWithRedirectCallback />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

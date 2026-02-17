@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import ThemeToggle from '../ui/ThemeToggle'
+import { SignedIn, SignedOut, SignInButton, UserButton, useUser } from "@clerk/clerk-react"
 import { LogIn, Menu, X, User, Settings, LogOut, ChevronRight, Zap } from 'lucide-react'
 import { Button } from "@/components/ui/button"
 import { gsap } from 'gsap'
@@ -30,7 +32,8 @@ import { StaggeredMenu } from "../StaggeredMenu"
 
 const Navbar = () => {
   const { theme } = useTheme();
-  const isLoggedIn = false;
+  const navigate = useNavigate();
+  const { user, isSignedIn } = useUser();
   const [scrolled, setScrolled] = useState(false);
   const [activeTab, setActiveTab] = useState('#home');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -188,41 +191,24 @@ const Navbar = () => {
             <ThemeToggle />
             <div className="h-6 w-[1px] bg-border/30 mx-1 hidden sm:block"></div>
 
-            {isLoggedIn ? (
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" className="relative h-10 w-10 rounded-full p-0 overflow-hidden ring-offset-background transition-all hover:ring-2 hover:ring-primary hover:ring-offset-2">
-                    <Avatar className="h-full w-full">
-                      <AvatarImage src="" />
-                      <AvatarFallback className="bg-primary/10 text-primary font-bold">JD</AvatarFallback>
-                    </Avatar>
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent className="w-56 mt-2 bg-popover border-border text-foreground shadow-2xl" align="end" forceMount>
-                  <DropdownMenuLabel className="font-normal">
-                    <div className="flex flex-col space-y-2 py-1">
-                      <p className="text-sm font-bold leading-none text-foreground">John Doe</p>
-                      <p className="text-xs leading-none text-muted-foreground">john@example.com</p>
-                    </div>
-                  </DropdownMenuLabel>
-                  <DropdownMenuSeparator className="bg-border/50" />
-                  <DropdownMenuItem className="cursor-pointer gap-2 py-3 rounded-md hover:bg-muted hover:text-foreground transition-colors">
-                    <User className="h-4 w-4 text-primary" />
-                    <span className="font-medium">Profile</span>
-                  </DropdownMenuItem>
-                  <DropdownMenuSeparator className="bg-border/50" />
-                  <DropdownMenuItem className="cursor-pointer gap-2 py-3 rounded-md text-red-500 focus:text-red-500 focus:bg-red-500/10">
-                    <LogOut className="h-4 w-4" />
-                    <span className="font-medium">Log out</span>
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-            ) : (
+            <SignedIn>
+              <UserButton
+                appearance={{
+                  elements: {
+                    userButtonAvatarBox: "h-10 w-10 ring-2 ring-primary/20",
+                    userButtonTrigger: "focus:shadow-none hover:ring-2 hover:ring-primary hover:ring-offset-2 transition-all"
+                  }
+                }}
+              />
+            </SignedIn>
+
+            <SignedOut>
               <Button
+                onClick={() => navigate('/sign-in')}
                 size="lg"
                 className={cn(
                   "relative overflow-hidden rounded-full font-black bg-transparent transition-all duration-500 hidden sm:flex group active:scale-95 tracking-widest uppercase items-center justify-center border-2",
-                  scrolled ? "size-10 sm:size-12 p-0 text-lg sm:text-xl" : "px-6 sm:px-10 py-6 sm:py-8 text-lg sm:text-xl",
+                  scrolled ? "px-6 py-3 text-sm sm:text-base mr-3" : "px-6 sm:px-10 py-6 sm:py-8 text-lg sm:text-xl",
                   "border-primary/70 dark:border-primary/60 shadow-md dark:shadow-none hover:bg-primary"
                 )}
               >
@@ -231,20 +217,18 @@ const Navbar = () => {
                 <div className="relative z-20 flex items-center">
                   <Zap className={cn(
                     "w-5 h-5 sm:w-6 sm:h-6 text-neon-cyan fill-neon-cyan group-hover:rotate-[30deg] group-hover:scale-125 transition-all duration-500",
-                    !scrolled && "mr-0 sm:mr-3",
+                    "mr-2 sm:mr-3",
                     "dark:drop-shadow-[0_0_15px_rgba(0,224,255,1)]"
                   )} />
-                  {!scrolled && (
-                    <span className={cn(
-                      "transition-colors duration-500 group-hover:text-primary-foreground hidden sm:inline",
-                      scrolled ? (theme === 'dark' ? "text-dsb-1" : "text-white") : "text-foreground"
-                    )}>
-                      Get Started
-                    </span>
-                  )}
+                  <span className={cn(
+                    "transition-colors duration-500 group-hover:text-primary-foreground hidden sm:inline",
+                    scrolled ? (theme === 'dark' ? "text-dsb-1" : "text-white") : "text-foreground"
+                  )}>
+                    Get Started
+                  </span>
                 </div>
               </Button>
-            )}
+            </SignedOut>
 
             {/* Mobile Menu via StaggeredMenu */}
             <div className="md:hidden flex items-center gap-2">
@@ -284,9 +268,31 @@ const Navbar = () => {
                 hideInternalToggle={true}
                 openMenuButtonColor="#FFFFFF"
                 footer={
-                  <Button className="w-full rounded-xl py-6 font-bold bg-linear-to-br from-primary to-bs shadow-lg shadow-primary/20 text-white">
-                    Get Started
-                  </Button>
+                  <div className="w-full flex flex-col gap-3">
+                    <SignedIn>
+                      <UserButton
+                        showName
+                        appearance={{
+                          elements: {
+                            userButtonAvatarBox: "h-12 w-12 ring-2 ring-primary/20",
+                            userButtonBox: "flex-row-reverse w-full justify-between items-center bg-muted/30 p-4 rounded-2xl border border-border/50",
+                            userButtonOuterIdentifier: "text-foreground font-bold text-lg"
+                          }
+                        }}
+                      />
+                    </SignedIn>
+                    <SignedOut>
+                      <Button
+                        onClick={() => {
+                          setIsMenuOpen(false);
+                          navigate('/sign-in');
+                        }}
+                        className="w-full rounded-xl py-8 text-xl font-bold bg-linear-to-br from-primary to-bs shadow-lg shadow-primary/20 text-white active:scale-95 transition-all"
+                      >
+                        Get Started
+                      </Button>
+                    </SignedOut>
+                  </div>
                 }
               />
             </div>
