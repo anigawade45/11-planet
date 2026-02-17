@@ -6,7 +6,7 @@
 
 #### 1. COMPONENT UPDATES
 **WhyChooseUs Section**
-- **Extreme Desktop Refinement**: Implemented a **3-column grid** (from 2) and drastically reduced card sizes (min-height `260px` -> `220px`, padding `p-8` -> `p-6`). Narrower cards create a much more compact and high-end aesthetic.
+- **Desktop Refinement**: Significantly reduced card sizes (min-height `320px` -> `260px`, padding `p-10` -> `p-8`) for a cleaner, more proportional look on high-res screens.
 - **Ultra-Compact Mobile Layout**: Implemented a **2-column grid** on mobile, significantly reducing font sizes, paddings, and card heights to minimize vertical scrolling.
 - **Static Grid Layout**: Refactored from a scroll-stack to a stable 2nd column response for better usability.
 - **Heading Optimization**: Refined heading colors and animations to match Hero section (All white in dark mode).
