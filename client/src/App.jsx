@@ -9,6 +9,7 @@ import SignInPage from './pages/auth/SignInPage'
 import SignUpPage from './pages/auth/SignUpPage'
 import Navbar from './components/layout/Navbar'
 import CustomCursor from './components/layout/CustomCursor'
+import Footer from './components/layout/Footer'
 
 function App() {
   useEffect(() => {
@@ -52,6 +53,7 @@ function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
+      <Footer />
     </div>
   )
 }
