@@ -1,0 +1,28 @@
+/* Footer.css */
+
+.footer-gradient-text {
+    background: linear-gradient(90deg, #4f46e5, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.footer-icon-hover {
+    transition: all 0.3s ease;
+}
+
+.footer-icon-hover:hover {
+    transform: translateY(-3px);
+    color: #6366f1;
+    /* Indigo-500 */
+}
+
+.footer-link-hover {
+    transition: all 0.2s ease-in-out;
+    display: inline-block;
+    /* Required for transform */
+}
+
+.footer-link-hover:hover {
+    transform: translateX(5px);
+    color: #ffffff;
+}

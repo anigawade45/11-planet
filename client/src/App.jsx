@@ -4,6 +4,7 @@ import './App.css'
 import Home from './pages/Home'
 import Navbar from './components/layout/Navbar'
 import CustomCursor from './components/layout/CustomCursor'
+import Footer from './components/layout/Footer'
 
 function App() {
   useEffect(() => {
@@ -38,6 +39,7 @@ function App() {
       <main className="pt-20">
         <Home />
       </main>
+      <Footer />
     </div>
   )
 }
