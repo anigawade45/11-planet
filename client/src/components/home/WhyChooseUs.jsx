@@ -70,27 +70,27 @@ const features = [
 
 const WhyChooseUs = () => {
     return (
-        <div className="relative w-full bg-background transition-colors duration-300 py-20">
-            <div className="text-center mb-16 relative z-10 px-4">
-                <h1 className="text-5xl md:text-7xl font-black mb-4 dark:text-white text-black leading-tight animate-fade-in">
+        <div className="relative w-full bg-background transition-colors duration-300 py-10 md:py-20">
+            <div className="text-center mb-6 md:mb-16 relative z-10 px-4">
+                <h1 className="text-3xl md:text-7xl font-black mb-2 md:mb-4 dark:text-white text-black leading-tight animate-fade-in">
                     Why Choose 11planets
                 </h1>
-                <p className="text-muted-foreground text-xl md:text-2xl font-medium">
+                <p className="text-muted-foreground text-sm md:text-2xl font-medium">
                     The ultimate partner for your technology journey
                 </p>
             </div>
 
-            <div className="container mx-auto px-4 pb-20">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-7xl mx-auto">
+            <div className="container mx-auto px-2 md:px-4 pb-10 md:pb-16">
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4 max-w-5xl mx-auto">
                     {features.map((feature, index) => (
                         <div key={index}
-                            className="group card-reveal-fill relative overflow-hidden rounded-[40px] border-2 border-primary/60 dark:bg-[var(--dsb-2)]/80 backdrop-blur-xl p-10 flex flex-col items-center text-center justify-center min-h-[320px] transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_20px_50px_rgba(0,0,0,0.1)] dark:hover:shadow-[0_20px_50px_rgba(0,224,255,0.1)]">
-                            <div className="icon-container p-5 rounded-2xl bg-primary/10 border border-primary/20 shadow-[0_0_15px_rgba(0,224,255,0.1)] mb-8 text-primary transition-all duration-500 relative z-10">
-                                {feature.icon}
+                            className="group card-reveal-fill relative overflow-hidden rounded-[16px] md:rounded-[24px] border-2 border-primary/60 dark:bg-[var(--dsb-2)]/80 backdrop-blur-xl p-3 md:p-6 flex flex-col items-center text-center justify-center min-h-[150px] md:min-h-[200px] transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_20px_50px_rgba(0,0,0,0.1)] dark:hover:shadow-[0_20px_50px_rgba(0,224,255,0.1)]">
+                            <div className="icon-container p-2 md:p-4 rounded-xl md:rounded-2xl bg-primary/10 border border-primary/20 shadow-[0_0_10px_rgba(0,224,255,0.1)] mb-2 md:mb-4 text-primary transition-all duration-500 relative z-10">
+                                <div className="scale-75 md:scale-90">{feature.icon}</div>
                             </div>
                             <div className="relative z-10">
-                                <h3 className="text-3xl font-bold mb-4 text-foreground transition-colors duration-300">{feature.title}</h3>
-                                <p className="text-lg text-muted-foreground leading-relaxed transition-colors duration-300">
+                                <h3 className="text-xs md:text-xl font-bold mb-1 md:mb-2 text-foreground transition-colors duration-300 leading-tight">{feature.title}</h3>
+                                <p className="text-[9px] md:text-sm text-muted-foreground leading-tight md:leading-relaxed transition-colors duration-300 line-clamp-2 md:line-clamp-3">
                                     {feature.description}
                                 </p>
                             </div>
