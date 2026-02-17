@@ -55,9 +55,9 @@
   box-shadow: 0 12px 40px rgba(3, 31, 48, 0.22), 0 0 0 6px rgba(108, 150, 162, 0.06);
 }
 
-.contact-form:focus-within {
+/* .contact-form:focus-within {
   transform: translateY(0);
-}
+} */
 
 /* Send button — animated paper-plane icon + gradient shift */
 .send-btn {

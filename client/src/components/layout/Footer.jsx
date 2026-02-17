@@ -1,5 +1,5 @@
 import React from 'react';
-import './Footer.css';
+import '@/css/Footer.css';
 import { FaTwitter, FaLinkedinIn, FaGithub, FaInstagram, FaFacebookF } from 'react-icons/fa';
 import { FiMail, FiPhone, FiMapPin } from 'react-icons/fi';
 import { IoRocketOutline } from "react-icons/io5";

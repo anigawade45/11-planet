@@ -1,6 +1,11 @@
+
 import React from "react";
 import '@/css/contact.css';
 import { FaEnvelope, FaPhoneAlt, FaMapMarkerAlt, FaClock, FaPaperPlane } from 'react-icons/fa';
+import { User, Mail, MessageSquare, FileText, Send } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+import ShinyText from "@/components/ShinyText";
 
 const Contact = () => {
   const contacts = [
@@ -41,11 +46,16 @@ const Contact = () => {
         {/* Header */}
         <div className="text-center mb-14">
           <p className="text-afb uppercase tracking-[4px] text-xs font-bold ">GET IN TOUCH</p>
-          <h2 className="text-4xl md:text-6xl font-bold mt-6 tracking-tight">
+          <h1 className="text-3xl md:text-7xl font-black mb-2 md:mb-4 dark:text-white text-black leading-tight animate-fade-in">
             Let&apos;s Build Together
-          </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto mt-6 leading-relaxed">
-            Ready to start your project? Our team is here to help you succeed
+          </h1>
+          <p className="section-subtitle">
+            <ShinyText
+              text="Ready to start your project? Our team is here to help you succeed"
+              disabled={false}
+              speed={3}
+              className="section-subtitle"
+            />
           </p>
         </div>
 
@@ -54,7 +64,7 @@ const Contact = () => {
           {/* Left - Info Cards */}
           <div className="md:col-span-4 space-y-6">
             {contacts.map((c) => (
-              <div key={c.id} className="flex gap-4 items-start p-6 rounded-2xl bg-card border border-border shadow-sm">
+              <div key={c.id} className="flex gap-4 items-start p-6 unified-card shadow-sm hover:scale-[1.03] hover:shadow-[0_20px_50px_rgba(0,0,0,0.1)] dark:hover:shadow-[0_20px_50px_rgba(0,224,255,0.1)]">
                 <div className="w-12 h-12 rounded-lg flex items-center justify-center bg-dsb-2/20 text-afb">
                   {c.icon}
                 </div>
@@ -67,7 +77,7 @@ const Contact = () => {
             ))}
 
             {/* Trusted by Card */}
-            <div className="p-6 rounded-2xl bg-card border border-border">
+            <div className="p-6 unified-card hover:scale-[1.03] hover:shadow-[0_20px_50px_rgba(0,0,0,0.1)] dark:hover:shadow-[0_20px_50px_rgba(0,224,255,0.1)]">
               <h3 className="text-lg font-semibold mb-2">Trusted by Industry Leaders</h3>
               <p className="text-sm text-muted-foreground mb-4">
                 Join hundreds of satisfied clients who have brought their visions to life with our expertise.
@@ -79,7 +89,7 @@ const Contact = () => {
                     <div
                       key={n}
                       className="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold text-white ring-2 ring-card"
-                      style={{ background: `linear-gradient(135deg,#6c96a2,#39687a)` }}
+                      style={{ background: `linear - gradient(135deg,#6c96a2,#39687a)` }}
                     >
                       {n}
                     </div>
@@ -98,48 +108,61 @@ const Contact = () => {
           <div className="md:col-span-8">
             <form
               onSubmit={(e) => e.preventDefault()}
-              className="contact-form rounded-2xl p-10 md:p-14 bg-card border border-border shadow-2xl glass-panel min-h-[650px] flex flex-col justify-between"
+              className="contact-form rounded-2xl p-10 md:p-14 bg-card border border-border/40 shadow-2xl glass-panel min-h-[650px] flex flex-col justify-between"
             >
 
-              <div>
+              <div className="space-y-6">
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="relative group">
+                    <User className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
+                    <input
+                      aria-label="Full name"
+                      placeholder="Full Name"
+                      className="w-full bg-muted/20 border border-border/40 rounded-xl py-4 pl-11 pr-4 focus:outline-none focus:ring-4 focus:ring-primary/10 focus:border-primary/50 transition-all text-base font-medium placeholder:text-muted-foreground text-foreground"
+                    />
+                  </div>
+
+                  <div className="relative group">
+                    <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
+                    <input
+                      aria-label="Email address"
+                      placeholder="Email Address"
+                      className="w-full bg-muted/20 border border-border/40 rounded-xl py-4 pl-11 pr-4 focus:outline-none focus:ring-4 focus:ring-primary/10 focus:border-primary/50 transition-all text-base font-medium placeholder:text-muted-foreground text-foreground"
+                    />
+                  </div>
+                </div>
+
+                <div className="relative group">
+                  <FileText className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
                   <input
-                    aria-label="Full name"
-                    placeholder="Full Name"
-                    className="w-full bg-input text-foreground rounded-md border border-border px-5 py-5 placeholder:text-muted-foreground transition-colors contact-input"
-                  />
-                  <input
-                    aria-label="Email address"
-                    placeholder="Email Address"
-                    className="w-full bg-input text-foreground rounded-md border border-border px-5 py-5 placeholder:text-muted-foreground transition-colors contact-input"
+                    aria-label="Subject"
+                    placeholder="Subject"
+                    className="w-full bg-muted/20 border border-border/40 rounded-xl py-4 pl-11 pr-4 focus:outline-none focus:ring-4 focus:ring-primary/10 focus:border-primary/50 transition-all text-base font-medium placeholder:text-muted-foreground text-foreground"
                   />
                 </div>
 
-                <input
-                  aria-label="Subject"
-                  placeholder="Subject"
-                  className="w-full bg-input text-foreground rounded-md border border-border px-5 py-5 placeholder:text-muted-foreground mb-8 transition-colors contact-input"
-                />
-
-                <textarea
-                  aria-label="Message"
-                  placeholder="Tell us about your project..."
-                  className="w-full bg-input text-foreground rounded-md border border-border px-5 py-5 placeholder:text-muted-foreground h-56 resize-none mb-10 transition-colors contact-input"
-                />
+                <div className="relative group">
+                  <MessageSquare className="absolute left-4 top-5 w-4 h-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
+                  <textarea
+                    aria-label="Message"
+                    placeholder="Tell us about your project..."
+                    className="w-full bg-muted/20 border border-border/40 rounded-xl py-4 pl-11 pr-4 focus:outline-none focus:ring-4 focus:ring-primary/10 focus:border-primary/50 transition-all text-base font-medium placeholder:text-muted-foreground h-56 resize-none text-foreground"
+                  />
+                </div>
 
               </div>
 
-              <div>
-                <button
-                  type="submit"
-                  className="send-btn w-full inline-flex items-center justify-center gap-3 px-6 py-6 font-semibold text-white rounded-lg bg-gradient-to-r from-dsb-1 via-bs to-afb shadow-xl"
+              <div className="mt-8">
+                <Button
+                  className="w-full py-6 rounded-xl bg-linear-to-br from-primary via-afb to-bs text-white font-black text-base uppercase tracking-widest shadow-[0_15px_30px_-8px_rgba(108,150,162,0.4)] hover:opacity-90 transition-all active:scale-[0.98]"
                 >
-                  <FaPaperPlane className="send-icon" />
-                  Send Message
-                </button>
+                  <span className="flex items-center gap-2">
+                    Send Message <Send className="w-4 h-4" />
+                  </span>
+                </Button>
 
-                <p className="text-xs text-muted-foreground mt-6 text-center">
+                <p className="text-xs text-muted-foreground mt-6 text-center font-medium">
                   We respect your privacy. Your information is secure and will never be shared.
                 </p>
               </div>

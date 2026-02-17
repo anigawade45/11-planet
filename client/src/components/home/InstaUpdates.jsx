@@ -6,6 +6,7 @@ import { FaInstagram } from "react-icons/fa6";
 import Lenis from "@studio-freight/lenis";
 import { useTheme } from "../../context/ThemeContext";
 import CircularGallery from "./CircularGallery";
+import ShinyText from "@/components/ShinyText";
 
 const posts = [
   {
@@ -64,11 +65,11 @@ const InstaUpdates = () => {
   }, []);
 
   return (
-    <section className="insta-section relative transition-colors duration-500 bg-background pt-32 pb-8 px-6 text-foreground overflow-hidden">
+    <section className="relative transition-colors duration-500 bg-background pt-32 pb-8 px-6 text-foreground overflow-hidden">
 
-      {/* 🌌 Background Glow Effects */}
-      <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-afb/10 blur-[150px] rounded-full -translate-x-1/2 -translate-y-1/2"></div>
-      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-bs/10 blur-[150px] rounded-full translate-x-1/2 translate-y-1/2"></div>
+      {/* 🌌 Background Glow Effects - Removed for consistency */}
+      {/* <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-afb/10 blur-[150px] rounded-full -translate-x-1/2 -translate-y-1/2"></div>
+      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-bs/10 blur-[150px] rounded-full translate-x-1/2 translate-y-1/2"></div> */}
 
       <div className="max-w-7xl mx-auto text-center relative z-10">
 
@@ -82,13 +83,20 @@ const InstaUpdates = () => {
           </p>
         </div>
 
-        {/* Main Heading */}
-        <h2 className="text-4xl md:text-7xl font-bold mb-2 tracking-tight leading-tight">
-          Latest Updates
-        </h2>
 
-        <p className="text-muted-foreground text-sm md:text-base max-w-3xl mx-auto mb-0 leading-relaxed font-medium">
-          Stay connected with our latest projects and innovations from the 11 Planets ecosystem.
+
+        {/* Main Heading */}
+        <h1 className="text-3xl md:text-7xl font-black mb-2 md:mb-4 dark:text-white text-black leading-tight animate-fade-in">
+          Latest Updates
+        </h1>
+
+        <p className="section-subtitle">
+          <ShinyText
+            text="Stay connected with our latest projects and innovations from the 11 Planets ecosystem."
+            disabled={false}
+            speed={3}
+            className="section-subtitle"
+          />
         </p>
 
         {/* 🌠 Interactive Circular Gallery */}
