@@ -1,7 +1,7 @@
 
 import React from "react";
 import '@/css/contact.css';
-import { FaEnvelope, FaPhoneAlt, FaMapMarkerAlt, FaClock, FaPaperPlane } from 'react-icons/fa';
+import { FaEnvelope, FaPhoneAlt, FaMapMarkerAlt, FaClock } from 'react-icons/fa';
 import { User, Mail, MessageSquare, FileText, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
