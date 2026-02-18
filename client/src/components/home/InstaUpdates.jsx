@@ -1,11 +1,7 @@
-import React, { useEffect } from "react";
+import { useRef, useState, useEffect } from "react";
 import '@/css/instaupdates.css';
-import { motion } from "framer-motion";
-import { FaHeart, FaComment } from "react-icons/fa";
-import { FaInstagram } from "react-icons/fa6";
-import Lenis from "@studio-freight/lenis";
-import { useTheme } from "../../context/ThemeContext";
-import CircularGallery from "./CircularGallery";
+import { motion, useTransform, useMotionValue, useAnimation } from "framer-motion";
+import { FaInstagram, FaHeart, FaComment } from "react-icons/fa6";
 import ShinyText from "@/components/ShinyText";
 
 const posts = [
@@ -53,87 +49,143 @@ const posts = [
   },
 ];
 
-const InstaUpdates = () => {
-  const { theme } = useTheme();
-  useEffect(() => {
-    const lenis = new Lenis();
-    function raf(time) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
+const PostCard = ({ post, scrollX }) => {
+  const cardRef = useRef(null);
+
+  // 3D Tilt Effect based on horizontal scroll position
+  const rotateY = useTransform(
+    scrollX,
+    (value) => {
+      if (!cardRef.current) return 0;
+      const rect = cardRef.current.getBoundingClientRect();
+      const centerX = window.innerWidth / 2;
+      const cardCenter = rect.left + rect.width / 2;
+      const distanceFromCenter = cardCenter - centerX;
+      return (distanceFromCenter / window.innerWidth) * 45; // Tilt up to 45 degrees
     }
-    requestAnimationFrame(raf);
-  }, []);
+  );
+
+  const scale = useTransform(
+    scrollX,
+    (value) => {
+      if (!cardRef.current) return 1;
+      const rect = cardRef.current.getBoundingClientRect();
+      const centerX = window.innerWidth / 2;
+      const cardCenter = rect.left + rect.width / 2;
+      const distanceFromCenter = Math.abs(cardCenter - centerX);
+      return Math.max(0.8, 1.1 - (distanceFromCenter / window.innerWidth) * 0.4);
+    }
+  );
 
   return (
-    <section className="relative transition-colors duration-500 bg-background pt-32 pb-8 px-6 text-foreground overflow-hidden">
+    <motion.div
+      ref={cardRef}
+      className="insta-card group"
+      style={{ rotateY, scale }}
+    >
+      <div className="insta-card-img-wrapper">
+        <img src={post.image} alt={post.title} loading="lazy" />
 
-      {/* 🌌 Background Glow Effects - Removed for consistency */}
-      {/* <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-afb/10 blur-[150px] rounded-full -translate-x-1/2 -translate-y-1/2"></div>
-      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-bs/10 blur-[150px] rounded-full translate-x-1/2 translate-y-1/2"></div> */}
-
-      <div className="max-w-7xl mx-auto text-center relative z-10">
-
-        {/* Top Small Label */}
-        <div className="flex items-center justify-center gap-2 mb-8 cursor-pointer group">
-          <div className="p-2 rounded-lg bg-afb/10 text-afb group-hover:scale-110 transition-transform duration-300">
-            <FaInstagram size={18} />
+        <div className="insta-card-overlay">
+          <div className="insta-card-info">
+            <h3 className="text-xl font-bold mb-2">{post.title}</h3>
+            <div className="insta-card-stats">
+              <span><FaHeart /> {post.likes}</span>
+              <span><FaComment /> {post.comments}</span>
+            </div>
           </div>
-          <p className="text-afb uppercase tracking-[4px] text-xs font-bold">
-            FOLLOW OUR JOURNEY
-          </p>
         </div>
+      </div>
+    </motion.div>
+  );
+};
 
+const InstaUpdates = () => {
+  const x = useMotionValue(-3500);
+  const controls = useAnimation();
+  const [isDragging, setIsDragging] = useState(false);
 
+  // High-inertia infinite scroll logic
+  const extendedPosts = [...posts, ...posts, ...posts];
 
+  const startAnimation = async (currentX = x.get()) => {
+    // Left to Right movement: move x from negative offset towards 0
+    let startX = currentX;
+    if (startX >= 0) startX = -3500;
+
+    await controls.start({
+      x: [startX, 0],
+      transition: {
+        duration: 25 * (Math.abs(startX) / 3500),
+        ease: "linear",
+      }
+    });
+
+    // Loop reset
+    x.set(-3500);
+    startAnimation(-3500);
+  };
+
+  useEffect(() => {
+    if (!isDragging) {
+      startAnimation();
+    } else {
+      controls.stop();
+    }
+    return () => controls.stop();
+  }, [isDragging]);
+
+  return (
+    <section className="relative bg-background pt-10 md:pt-12 pb-16 px-6 text-foreground overflow-hidden">
+      <div className="max-w-7xl mx-auto text-center relative z-10">
         {/* Main Heading */}
-        <h1 className="text-3xl md:text-7xl font-black mb-2 md:mb-4 dark:text-white text-black leading-tight animate-fade-in">
+        <h1 className="text-4xl md:text-8xl font-black mb-4 dark:text-white text-black leading-tight">
           Latest Updates
         </h1>
 
-        <p className="section-subtitle">
-          <ShinyText
-            text="Stay connected with our latest projects and innovations from the 11 Planets ecosystem."
-            disabled={false}
-            speed={3}
-            className="section-subtitle"
-          />
-        </p>
+        <div className="max-w-xl mx-auto mb-16">
+          <p className="section-subtitle">
+            <ShinyText
+              text="Stay Connected with our latest projects and innovations from the 11 Planets ecosystem."
+              disabled={false}
+              speed={3}
+              className="section-subtitle !text-lg !font-medium"
+            />
+          </p>
+        </div>
 
-        {/* 🌠 Interactive Circular Gallery */}
-        <div className="relative h-[550px] w-full mt-[-40px] mb-[-60px]">
-          <CircularGallery
-            items={posts.map(post => ({
-              image: post.image,
-              text: post.title,
-              likes: post.likes,
-              comments: post.comments
-            }))}
-            bend={0.2}
-            textColor={theme === 'dark' ? '#ffffff' : '#1a1a1a'}
-            borderRadius={0.05}
-            scrollEase={0.05}
-            scrollSpeed={4.5}
-            autoScrollSpeed={0.12}
-          />
+        {/* 🌠 Interactive 3D Gallery */}
+        <div className="insta-scroll-container">
+          <motion.div
+            className="insta-scroll-track"
+            style={{ x }}
+            animate={controls}
+            drag="x"
+            dragConstraints={{ left: -3500, right: 0 }}
+            onDragStart={() => setIsDragging(true)}
+            onDragEnd={() => setIsDragging(false)}
+          >
+            {extendedPosts.map((post, index) => (
+              <PostCard key={`${post.id}-${index}`} post={post} scrollX={x} />
+            ))}
+          </motion.div>
         </div>
 
         {/* 🌌 Instagram Button */}
-        <div className="mt-16 md:mt-20">
-
+        <div className="mt-16 md:mt-3">
           <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.98 }}
-            className="px-10 py-5 rounded-full
-                       bg-gradient-to-tr from-[#f09433] via-[#e6683c] via-[#dc2743] via-[#cc2366] to-[#bc1888]
-                       text-white font-bold text-sm tracking-widest
-                       shadow-xl shadow-afb/20
-                       flex items-center gap-2 mx-auto transition-all duration-300"
+            whileHover={{ scale: 1.05, rotate: [-1, 1, -1] }}
+            whileTap={{ scale: 0.95 }}
+            className="px-12 py-6 rounded-full
+                       bg-[linear-gradient(to_top_right,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)]
+                       text-white font-bold text-lg tracking-widest
+                       shadow-[0_20px_40px_rgba(220,39,67,0.3)]
+                       flex items-center gap-3 mx-auto transition-all duration-300"
           >
-            <FaInstagram className="text-xl" />
-            FOLLOW @11PLANET ON INSTAGRAM
+            <FaInstagram className="text-2xl" />
+            JOIN THE JOURNEY @11PLANET
           </motion.button>
         </div>
-
       </div>
     </section>
   );
