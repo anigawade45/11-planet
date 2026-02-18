@@ -2,6 +2,21 @@
 
 ---
 
+### **Date : 18/02/2026**
+
+#### 1. COMPONENT UPDATES
+**Testimonials Section**
+- **Layout Stabilization**: Fixed an issue where cards moved out of their horizontal track on hover.
+- **Continuous Scroll**: Refined Swiper linear continuous scroll for a smoother, premium feel.
+- **Card Sizing**: Standardized card dimensions (`420px x 300px`) for consistent display across all slides.
+
+**InstaUpdates Section**
+- **Compact Cards**: Reduced card dimensions and gap between items for a denser, more modern look.
+- **Interaction Refinement**: Optimized `framer-motion` loop points and drag constraints to match the new item sizes.
+- **Visual Polish**: Scaled 3D effects and hover glow animations for the smaller card format.
+
+---
+
 ### **Date : 17/02/2026**
 
 #### 1. COMPONENT UPDATES

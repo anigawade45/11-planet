@@ -1,14 +1,20 @@
 /* Swiper linear continuous scroll */
 .swiper-wrapper {
-    transition-timing-function: linear;
+    transition-timing-function: linear !important;
+}
+
+.testimonial-swiper {
+    overflow: visible !important;
 }
 
 /* Ensure slides have correct sizing context */
 .swiper-slide {
     height: auto;
-    /* Match height of tallest if needed, or allow variable */
     display: flex;
-    /* Helps with card stretching */
+    justify-content: center;
+    align-items: center;
+    /* Allow cards to scale outside slide bounds if needed */
+    overflow: visible;
 }
 
 /* Card Styles */
@@ -16,22 +22,25 @@
     /* Visual styles handled by .unified-card */
 
     /* Dynamic Sizing based on content */
-    width: fit-content;
-    min-width: 300px;
-    max-width: 500px;
-    /* Prevent overly wide cards */
-    height: auto;
-    /* Allow height to adjust to content */
+    /* Standardized Card Sizing */
+    width: 420px;
+    height: 300px;
     flex: 0 0 auto;
-    /* Prevent shrinking/growing beyond content needs in scroll */
 
-    margin: 0 1rem;
+    /* Removed margin to use Swiper spaceBetween */
+    /* margin: 0 1rem; */
     position: relative;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 2rem;
-    /* Keeping padding as it might be content specific */
+    padding: 2.5rem;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+    z-index: 1;
+}
+
+.testimonial-card:hover {
+    z-index: 50;
+    transform: scale(1.05);
 }
 
 /* Hover Effects */

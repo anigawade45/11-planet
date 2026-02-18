@@ -95,17 +95,19 @@ const Testimonials = () => {
           onTouchStart={handleInteractionStart}
           onTouchEnd={handleInteractionEnd}
           modules={[Autoplay, FreeMode]}
-          spaceBetween={30}
+          spaceBetween={40}
           slidesPerView="auto"
+          centeredSlides={false}
           loop={true}
-          speed={6000} // Slow continuous scroll
-          freeMode={true} // Allow manual dragging/scrolling
+          speed={8000} // Even slower continuous scroll for better readability
+          freeMode={true}
           autoplay={{
             delay: 0,
             disableOnInteraction: false,
             pauseOnMouseEnter: false,
+            waitForTransition: false,
           }}
-          className="testimonial-swiper py-10"
+          className="testimonial-swiper py-24"
         >
           {testimonials.map((testimonial, index) => (
             <SwiperSlide key={index} className="!w-auto">
