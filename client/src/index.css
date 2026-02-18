@@ -114,6 +114,7 @@
   --color-afb: var(--afb);
   --color-cs: var(--cs);
   --color-neon-cyan: var(--neon-cyan);
+  --flex-3: 3;
 }
 
 @layer base {
@@ -125,6 +126,7 @@
     padding: 0;
     min-height: 100vh;
     min-width: 320px;
+    overflow-x: hidden;
     transition: background-color 0.3s ease, color 0.3s ease;
   }
 
@@ -217,4 +219,59 @@ html.lenis body {
 
 .lenis.lenis-scrolling iframe {
   pointer-events: none;
+}
+
+@layer components {
+
+  /* Unified Card Styles for Light/Dark Mode consistency */
+  .unified-card {
+    @apply relative overflow-hidden rounded-[24px] md:rounded-[40px] border-2 transition-all duration-300;
+  }
+
+  /* Unified Section Subtitle Style */
+  .section-subtitle {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--muted-foreground);
+    font-style: italic;
+    margin-top: 1rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Light Mode: Simple Gradient Background (Matching WhyChooseUs base) */
+  :root:not(.dark) .unified-card {
+    background: linear-gradient(135deg, var(--afb), var(--bs));
+    border-color: rgba(255, 255, 255, 0.6) !important;
+    color: white !important;
+  }
+
+  /* Force text colors to white in Light Mode */
+  :root:not(.dark) .unified-card h3,
+  :root:not(.dark) .unified-card h4,
+  :root:not(.dark) .unified-card p,
+  :root:not(.dark) .unified-card span,
+  :root:not(.dark) .unified-card div,
+  :root:not(.dark) .unified-card svg,
+  :root:not(.dark) .unified-card .text-muted-foreground,
+  :root:not(.dark) .unified-card .text-foreground {
+    color: white !important;
+  }
+
+  :root:not(.dark) .unified-card .border-border,
+  :root:not(.dark) .unified-card .border-t {
+    border-color: rgba(255, 255, 255, 0.2) !important;
+  }
+
+  /* Exception: Keep stars yellow in Light Mode */
+  :root:not(.dark) .unified-card .testimonial-stars,
+  :root:not(.dark) .unified-card .testimonial-stars svg {
+    color: #fbbf24 !important;
+  }
+
+  /* Dark Mode: Dark Glass (Matching WhyChooseUs base) */
+  .dark .unified-card {
+    @apply bg-[var(--dsb-2)]/80 backdrop-blur-xl border-primary/60;
+  }
 }
