@@ -367,7 +367,7 @@ const StaggeredMenu = forwardRef(({
 
   const menuContent = (
     <div
-      className={`sm-scope z-[9999] ${isFixed ? 'fixed top-0 left-0 w-screen h-screen overflow-hidden' : 'w-full h-full'} ${!(open || isAnimating) ? 'pointer-events-none invisible' : ''}`}>
+      className={`sm-scope z-9999 ${isFixed ? 'fixed top-0 left-0 w-screen h-screen overflow-hidden' : 'w-full h-full'} ${!(open || isAnimating) ? 'pointer-events-none invisible' : ''}`}>
       <div
         className={
           (className ? className + ' ' : '') + 'staggered-menu-wrapper pointer-events-none relative w-full h-full'
@@ -378,7 +378,7 @@ const StaggeredMenu = forwardRef(({
         <div className="sm-overlay" onClick={closeMenu}></div>
         <div
           ref={preLayersRef}
-          className="sm-prelayers absolute top-0 right-0 bottom-0 pointer-events-none z-[5]"
+          className="sm-prelayers absolute top-0 right-0 bottom-0 pointer-events-none z-5"
           aria-hidden="true">
           {(() => {
             const raw = colors && colors.length ? colors.slice(0, 4) : ['#1e1e22', '#35353c'];
@@ -429,7 +429,7 @@ const StaggeredMenu = forwardRef(({
               type="button">
               <span
                 ref={textWrapRef}
-                className="sm-toggle-textWrap relative inline-block h-[1em] overflow-hidden whitespace-nowrap w-[var(--sm-toggle-width,auto)] min-w-[var(--sm-toggle-width,auto)]"
+                className="sm-toggle-textWrap relative inline-block h-[1em] overflow-hidden whitespace-nowrap w-var(--sm-toggle-width,auto) min-w-var(--sm-toggle-width,auto)"
                 aria-hidden="true">
                 <span
                   ref={textInnerRef}
@@ -444,14 +444,14 @@ const StaggeredMenu = forwardRef(({
 
               <span
                 ref={iconRef}
-                className="sm-icon relative w-[14px] h-[14px] shrink-0 inline-flex items-center justify-center [will-change:transform]"
+                className="sm-icon relative w-[14px] h-[14px] shrink-0 inline-flex items-center justify-center will-change-transform"
                 aria-hidden="true">
                 <span
                   ref={plusHRef}
-                  className="sm-icon-line absolute left-1/2 top-1/2 w-full h-[2px] bg-current rounded-[2px] -translate-x-1/2 -translate-y-1/2 [will-change:transform]" />
+                  className="sm-icon-line absolute left-1/2 top-1/2 w-full h-[2px] bg-current rounded-[2px] -translate-x-1/2 -translate-y-1/2 will-change-transform" />
                 <span
                   ref={plusVRef}
-                  className="sm-icon-line sm-icon-line-v absolute left-1/2 top-1/2 w-full h-[2px] bg-current rounded-[2px] -translate-x-1/2 -translate-y-1/2 [will-change:transform]" />
+                  className="sm-icon-line sm-icon-line-v absolute left-1/2 top-1/2 w-full h-[2px] bg-current rounded-[2px] -translate-x-1/2 -translate-y-1/2 will-change-transform" />
               </span>
             </button>
           </header>
@@ -479,7 +479,7 @@ const StaggeredMenu = forwardRef(({
                       aria-label={it.ariaLabel}
                       data-index={idx + 1}>
                       <span
-                        className="sm-panel-itemLabel inline-block [transform-origin:50%_100%] will-change-transform">
+                        className="sm-panel-itemLabel inline-block[transform-origin:50%_100% will-change-transform">
                         {it.label}
                       </span>
                     </a>
@@ -492,7 +492,7 @@ const StaggeredMenu = forwardRef(({
                   <span
                     className="sm-panel-item relative text-black font-semibold text-[4rem] cursor-pointer leading-none tracking-[-2px] uppercase transition-[background,color] duration-150 ease-linear inline-block no-underline pr-[1.4em]">
                     <span
-                      className="sm-panel-itemLabel inline-block [transform-origin:50%_100%] will-change-transform">
+                      className="sm-panel-itemLabel inline-block transform-origin:50%_100% will-change-transform">
                       No items
                     </span>
                   </span>
@@ -505,7 +505,7 @@ const StaggeredMenu = forwardRef(({
                 className="sm-socials mt-auto pt-8 flex flex-col gap-3"
                 aria-label="Social links">
                 <h3
-                  className="sm-socials-title m-0 text-base font-medium [color:var(--sm-accent,#ff0000)]">Socials</h3>
+                  className="sm-socials-title m-0 text-base font-medium color-var(--sm-accent,#ff0000)">Socials</h3>
                 <ul
                   className="sm-socials-list list-none m-0 p-0 flex flex-row items-center gap-4 flex-wrap"
                   role="list">

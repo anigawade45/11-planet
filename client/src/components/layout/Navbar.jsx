@@ -1,30 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import ThemeToggle from '../ui/ThemeToggle'
-import { SignedIn, SignedOut, SignInButton, UserButton, useUser } from "@clerk/clerk-react"
-import { LogIn, Menu, X, User, Settings, LogOut, ChevronRight, Zap } from 'lucide-react'
+import { SignedIn, SignedOut, UserButton } from "@clerk/clerk-react"
+import { Menu, X, Zap, Rocket, GraduationCap, Microscope, Cpu, Briefcase, Monitor, HardDrive, BarChart } from 'lucide-react'
 import { Button } from "@/components/ui/button"
 import { gsap } from 'gsap'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-import {
-  Avatar,
-  AvatarFallback,
-  AvatarImage,
-} from "@/components/ui/avatar"
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet"
+import { motion, AnimatePresence } from "framer-motion"
 import { cn } from "@/lib/utils"
 import { useTheme } from "../../context/ThemeContext"
 import "@/css/navbar.css"
@@ -33,10 +14,10 @@ import { StaggeredMenu } from "../StaggeredMenu"
 const Navbar = () => {
   const { theme } = useTheme();
   const navigate = useNavigate();
-  const { user, isSignedIn } = useUser();
   const [scrolled, setScrolled] = useState(false);
   const [activeTab, setActiveTab] = useState('#home');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [hoveredIndex, setHoveredIndex] = useState(null);
   const menuRef = useRef(null);
 
   const circleRefs = useRef([]);
@@ -44,10 +25,98 @@ const Navbar = () => {
   const activeTweenRefs = useRef([]);
 
   const navLinks = [
-    { title: 'Home', href: '#home', label: 'HOME' },
-    { title: 'Services', href: '#services', label: 'SERVICES' },
+    {
+      title: 'For Student',
+      href: '#student',
+      label: 'FOR STUDENT',
+      subItems: [
+        {
+          label: 'Student Projects',
+          href: '#student-projects',
+          icon: GraduationCap,
+          subItems: [
+            {
+              label: 'UG Degree Projects',
+              href: '#ug-degree',
+              subItems: [
+                { label: 'BE / BTech Projects', href: '#be-projects' },
+                { label: 'BA Projects', href: '#ba-projects' },
+                { label: 'BCA Projects', href: '#bca-projects' },
+                { label: 'BBA Projects', href: '#bba-projects' },
+                { label: 'BCom Projects', href: '#bcom-projects' },
+                { label: 'LLB Projects', href: '#llb-projects' },
+                { label: 'BSc Projects', href: '#bsc-projects' },
+              ]
+            },
+            {
+              label: 'PG Degree Projects',
+              href: '#pg-degree',
+              subItems: [
+                { label: 'MA Projects', href: '#ma-projects' },
+                { label: 'MBA Projects', href: '#mba-projects' },
+                { label: 'MCom Projects', href: '#mcom-projects' },
+                { label: 'MCA Projects', href: '#mca-projects' },
+                { label: 'MEd Projects', href: '#med-projects' },
+                { label: 'LLM Projects', href: '#llm-projects' },
+                { label: 'MSc Projects', href: '#msc-projects' },
+              ]
+            }
+          ]
+        },
+        { label: 'Research & PhD', href: '#research-phd', icon: Microscope },
+        { label: 'Mini Projects', href: '#mini-projects', icon: Cpu },
+        { label: 'Custom Projects', href: '#custom-projects', icon: Briefcase }
+      ]
+    },
+    {
+      title: 'Services',
+      href: '#services',
+      label: 'SERVICES',
+      subItems: [
+        {
+          label: 'IT Services',
+          href: '#it-services',
+          icon: Monitor,
+          subItems: [
+            { label: 'Web Development', href: '#web-dev' },
+            { label: 'App Development', href: '#app-dev' },
+            { label: 'UI/UX Design', href: '#ui-ux' },
+            { label: 'Cloud Solutions', href: '#cloud' },
+            { label: 'Cybersecurity', href: '#security' },
+            { label: 'DevOps', href: '#devops' }
+          ]
+        },
+        {
+          label: 'Hardware Services',
+          href: '#hardware-services',
+          icon: HardDrive,
+          subItems: [
+            { label: 'Arduino Projects', href: '#arduino' },
+            { label: 'Robotics Projects', href: '#robotics' },
+            { label: 'IoT Projects', href: '#iot' },
+            { label: 'Raspberry Pi Projects', href: '#raspberry-pi' },
+            { label: 'PCB Design', href: '#pcb-design' },
+            { label: 'Automation Projects', href: '#automation' }
+          ]
+        },
+        {
+          label: 'Business Services',
+          href: '#business-services',
+          icon: BarChart,
+          subItems: [
+            { label: 'Digital Marketing', href: '#digital-marketing' },
+            { label: 'SEO Optimization', href: '#seo' },
+            { label: 'Content Writing', href: '#content' },
+            { label: 'Branding', href: '#branding' },
+            { label: 'Business Analysis', href: '#analysis' },
+            { label: 'Consulting', href: '#consulting' }
+          ]
+        }
+      ]
+    },
     { title: 'About', href: '#about', label: 'ABOUT' },
     { title: 'Contact', href: '#contact', label: 'CONTACT' },
+    { title: 'Internships', href: '#internships', label: 'INTERNSHIPS' },
   ]
 
   useEffect(() => {
@@ -104,6 +173,7 @@ const Navbar = () => {
   }, []);
 
   const handleEnter = (i) => {
+    setHoveredIndex(i);
     const tl = tlRefs.current[i];
     if (!tl) return;
     activeTweenRefs.current[i]?.kill();
@@ -111,6 +181,7 @@ const Navbar = () => {
   };
 
   const handleLeave = (i) => {
+    setHoveredIndex(null);
     const tl = tlRefs.current[i];
     if (!tl) return;
     activeTweenRefs.current[i]?.kill();
@@ -120,7 +191,7 @@ const Navbar = () => {
   return (
     <nav
       className={cn(
-        "fixed flex flex-col transition-all duration-700 ease-in-out will-change-transform z-[10000]",
+        "fixed flex flex-col transition-all duration-700 ease-in-out will-change-transform z-10000",
         scrolled ? "nav-container-scrolled" : "nav-container-hidden"
       )}
       aria-label="Main navigation"
@@ -138,27 +209,39 @@ const Navbar = () => {
         <div className="w-full px-4 sm:px-6 md:px-12 flex items-center justify-between">
 
           <div className="flex items-center gap-2 flex-1 group cursor-pointer" onClick={() => window.location.href = '#'}>
-            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-linear-to-br from-primary to-bs flex items-center justify-center shadow-lg shadow-primary/20 group-hover:scale-110 transition-all duration-500">
-              <span className="text-primary-foreground font-bold font-mono text-lg sm:text-xl">11</span>
+            <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-linear-to-br from-dsb-2 to-bs flex items-center justify-center shadow-lg shadow-neon-cyan/20 group-hover:scale-110 transition-all duration-500">
+              <Rocket className="text-neon-cyan w-5 h-5 sm:w-6 sm:h-6" />
             </div>
-            <span className={cn(
-              "font-bold tracking-wide text-lg sm:text-xl hidden xs:block italic transition-colors",
-              scrolled ? (theme === 'dark' ? "text-dsb-1" : "text-white") : "text-foreground"
-            )}>
-              <span className="text-afb">planets</span>
-            </span>
+            <div className="flex flex-col">
+              <span className={cn(
+                "font-bold tracking-tight text-xl sm:text-2xl leading-none transition-colors",
+                scrolled ? (theme === 'dark' ? "text-dsb-1" : "text-white") : "text-foreground"
+              )}>
+                11planets
+              </span>
+              <span className={cn(
+                "text-[9px] sm:text-[10px] font-bold tracking-widest uppercase leading-none mt-1 transition-colors",
+                scrolled ? "hidden" : "text-muted-foreground"
+              )}>
+                Innovation & Solutions
+              </span>
+            </div>
           </div>
 
           <div className="hidden md:flex items-center justify-center flex-2">
             <ul className="flex items-center gap-2 list-none m-0 p-0 h-full" role="menubar">
               {navLinks.map((link, i) => (
-                <li key={link.title} className="h-full" role="none">
+                <li
+                  key={link.title}
+                  className="h-full relative group"
+                  role="none"
+                  onMouseEnter={() => handleEnter(i)}
+                  onMouseLeave={() => handleLeave(i)}
+                >
                   <a
                     href={link.href}
                     role="menuitem"
                     aria-current={activeTab === link.href ? "page" : undefined}
-                    onMouseEnter={() => handleEnter(i)}
-                    onMouseLeave={() => handleLeave(i)}
                     onClick={() => setActiveTab(link.href)}
                     className={cn(
                       "nav-link-base",
@@ -173,7 +256,7 @@ const Navbar = () => {
                       className="absolute left-1/2 bottom-0 rounded-full z-1 block pointer-events-none bg-primary"
                       style={{ willChange: 'transform' }}
                     />
-                    <span className="relative z-2 block h-full flex items-center">
+                    <span className="relative z-2 h-full flex items-center">
                       <span className="pill-label block transition-all duration-300">
                         {link.label}
                       </span>
@@ -182,14 +265,104 @@ const Navbar = () => {
                       </span>
                     </span>
                   </a>
+
+                  {/* Dropdown Menu */}
+                  <AnimatePresence>
+                    {link.subItems && hoveredIndex === i && (
+                      <div className="absolute top-full left-1/2 -translate-x-1/2 pt-6 z-50">
+                        <motion.div
+                          initial={{ opacity: 0, y: -10, scale: 0.95 }}
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          exit={{ opacity: 0, y: -10, scale: 0.95 }}
+                          transition={{ duration: 0.2, ease: "easeOut" }}
+                          className="bg-white/90 dark:bg-dsb-1/95 backdrop-blur-xl border border-white/20 rounded-xl p-4 shadow-2xl min-w-[300px] overflow-visible"
+                          style={{ minWidth: link.title === 'Services' ? '800px' : (link.title === 'For Student' ? '260px' : 'auto') }}
+                        >
+                          {link.title === 'Services' ? (
+                            <div className="grid grid-cols-3 gap-6 w-full">
+                              {link.subItems.map((sub) => (
+                                <div key={sub.label} className="flex flex-col gap-2">
+                                  <div className="flex items-center gap-2 px-3 py-2 text-sm font-bold bg-muted/50 rounded-lg text-foreground/90 dark:text-gray-100 whitespace-nowrap border border-border/50">
+                                    {sub.icon && <sub.icon className="w-4 h-4" />}
+                                    {sub.label}
+                                  </div>
+                                  <div className="bg-background/20 rounded-lg border border-primary/5 flex-col flex gap-1 p-2">
+                                    {sub.subItems?.map((nested) => (
+                                      <a
+                                        key={nested.label}
+                                        href={nested.href}
+                                        className="block px-3 py-1.5 text-sm rounded-md hover:bg-primary/10 hover:text-primary transition-colors text-foreground/70 dark:text-gray-400 text-left"
+                                      >
+                                        {nested.label}
+                                      </a>
+                                    ))}
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          ) : (
+                            /* Default Dropdown Layout (e.g. For Student) */
+                            <div className="flex flex-col gap-1">
+                              {link.subItems.map((sub, idx) => (
+                                <div key={sub.label} className="relative group/sub">
+                                  <a
+                                    href={sub.href}
+                                    className="flex items-center justify-between px-4 py-2.5 text-sm font-bold rounded-lg hover:bg-primary/10 hover:text-primary transition-colors text-foreground/80 dark:text-gray-200 text-left whitespace-nowrap"
+                                  >
+                                    <span className="flex items-center">
+                                      {sub.icon && <sub.icon className="w-4 h-4 mr-3" />}
+                                      {sub.label}
+                                    </span>
+                                    {sub.subItems && <span className="ml-2">›</span>}
+                                  </a>
+
+                                  {/* Nested Dropdown for Student Projects */}
+                                  {sub.subItems && (
+                                    <div className="absolute left-full top-0 ml-2 hidden group-hover/sub:block z-50">
+                                      <motion.div
+                                        initial={{ opacity: 0, x: -10 }}
+                                        animate={{ opacity: 1, x: 0 }}
+                                        className="bg-white/90 dark:bg-dsb-1/95 backdrop-blur-xl border border-white/20 rounded-xl p-4 shadow-2xl min-w-[500px]"
+                                      >
+                                        <div className="grid grid-cols-2 gap-2 w-full">
+                                          {sub.subItems.map((nested) => (
+                                            <div key={nested.label} className="flex flex-col gap-2">
+                                              <div className="px-3 py-2 text-sm font-bold bg-muted/50 rounded-lg text-foreground/90 dark:text-gray-100 border border-border/50">
+                                                {nested.label}
+                                              </div>
+                                              <div className="bg-background/20 rounded-lg border border-primary/5 p-2 flex flex-col gap-1">
+                                                {nested.subItems?.map((deepNested) => (
+                                                  <a
+                                                    key={deepNested.label}
+                                                    href={deepNested.href}
+                                                    className="block px-3 py-1.5 text-sm rounded-md hover:bg-primary/10 hover:text-primary transition-colors text-foreground/70 dark:text-gray-400"
+                                                  >
+                                                    {deepNested.label}
+                                                  </a>
+                                                ))}
+                                              </div>
+                                            </div>
+                                          ))}
+                                        </div>
+                                      </motion.div>
+                                    </div>
+                                  )}
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                        </motion.div>
+                      </div>
+                    )}
+                  </AnimatePresence>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="flex items-center justify-end gap-5 flex-1">
+          <div className="flex items-center justify-end gap-2 flex-1">
             <ThemeToggle />
-            <div className="h-6 w-[1px] bg-border/30 mx-1 hidden sm:block"></div>
+            <div className="h-6 w-1px bg-border/30 mx-1 hidden sm:block"></div>
 
             <SignedIn>
               <UserButton
@@ -216,7 +389,7 @@ const Navbar = () => {
                 <span className="absolute inset-0 w-full h-full bg-linear-to-r from-transparent via-white/20 to-transparent -translate-x-[200%] group-hover:translate-x-[200%] transition-transform duration-700 ease-in-out z-10"></span>
                 <div className="relative z-20 flex items-center">
                   <Zap className={cn(
-                    "w-5 h-5 sm:w-6 sm:h-6 text-neon-cyan fill-neon-cyan group-hover:rotate-[30deg] group-hover:scale-125 transition-all duration-500",
+                    "w-5 h-5 sm:w-6 sm:h-6 text-neon-cyan fill-neon-cyan group-hover:rotate-30deg group-hover:scale-125 transition-all duration-500",
                     "mr-2 sm:mr-3",
                     "dark:drop-shadow-[0_0_15px_rgba(0,224,255,1)]"
                   )} />
@@ -236,7 +409,7 @@ const Navbar = () => {
                 variant="outline"
                 size="icon"
                 onClick={() => menuRef.current?.toggle()}
-                className="border-border/50 bg-background/50 backdrop-blur-sm text-foreground hover:bg-muted shrink-0 w-10 h-10 rounded-xl relative z-[10001]"
+                className="border-border/50 bg-background/50 backdrop-blur-sm text-foreground hover:bg-muted shrink-0 w-10 h-10 rounded-xl relative z-10001"
               >
                 {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
               </Button>
@@ -299,7 +472,7 @@ const Navbar = () => {
           </div>
         </div>
       </div>
-      {!scrolled && <div className="bg-linear-to-r from-transparent via-border/50 to-transparent h-[1px] w-full"></div>}
+      {!scrolled && <div className="bg-linear-to-r from-transparent via-border/50 to-transparent h-1px w-full"></div>}
     </nav>
   )
 }

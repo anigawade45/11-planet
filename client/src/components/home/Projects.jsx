@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import ShinyText from "@/components/ShinyText";
 
 export default function Projects() {
   const [hovered, setHovered] = useState(null);
@@ -76,42 +77,39 @@ export default function Projects() {
 
       <div className="max-w-[1600px] mx-auto px-6 relative z-10">
         <div className="flex flex-col items-center text-center mb-20">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-4xl md:text-5xl lg:text-6xl font-black text-foreground dark:text-white leading-tight tracking-tight mb-6"
+          <h1
+            className="text-3xl md:text-7xl font-black mb-2 md:mb-4 dark:text-white text-black leading-tight animate-fade-in"
           >
             Our Projects
-          </motion.h2>
+          </h1>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="max-w-xl"
+          <div
+            className="max-w-xl mx-auto"
           >
-            <p className="text-bs dark:text-cs text-xl font-medium leading-relaxed opacity-80 transition-colors">
-              A cosmic collection of our most ambitious endeavors and technological breakthroughs across diverse domains.
+            <p className="section-subtitle">
+              <ShinyText
+                text="A cosmic collection of our most ambitious endeavors and technological breakthroughs across diverse domains."
+                disabled={false}
+                speed={3}
+                className="section-subtitle"
+              />
             </p>
-            <div className="h-0.5 w-24 bg-bs/40 dark:bg-cs/40 mx-auto mt-6 transition-colors" />
-          </motion.div>
+          </div>
         </div>
 
-        <div className="h-[500px] flex overflow-hidden border-2 border-bs/20 dark:border-cs/30 shadow-2xl">
+        <div className="h-[600px] md:h-[500px] flex flex-col md:flex-row overflow-hidden border-2 border-bs/20 dark:border-cs/30 shadow-2xl">
           {projectsArr.map((project, index) => (
             <motion.div
               layout
               key={project.id}
+              onClick={() => setHovered(hovered === index ? null : index)}
               onMouseEnter={() => setHovered(index)}
               onMouseLeave={() => setHovered(null)}
               transition={{
                 layout: { duration: 0.9, ease: [0.16, 1, 0.3, 1] }
               }}
               className={`relative cursor-pointer group overflow-hidden
-                ${hovered === index ? "flex-[3]" : hovered !== null ? "flex-[0.8]" : "flex-1"}`}
+                ${hovered === index ? "flex-3" : hovered !== null ? "flex-[0.8]" : "flex-1"}`}
             >
               <div
                 className={`absolute inset-0 transition-all duration-1000 ease-out overflow-hidden
@@ -135,7 +133,7 @@ export default function Projects() {
               <div className={`absolute inset-0 transition-opacity duration-700 ${hovered === index ? "bg-black/30" : "bg-black/60"}`} />
 
               {/* Content */}
-              <div className="relative z-10 h-full flex flex-col justify-end p-8 md:p-12 text-white">
+              <div className="relative z-10 h-full flex flex-col justify-end p-6 md:p-12 text-white">
                 <div className="overflow-hidden">
                   <AnimatePresence mode="wait">
                     {hovered === index ? (
@@ -150,10 +148,10 @@ export default function Projects() {
                         <span className="text-xs md:text-sm font-black tracking-[0.5em] text-white/70 uppercase">
                           {project.category}
                         </span>
-                        <h2 className="text-4xl md:text-6xl lg:text-7xl font-black tracking-tighter leading-none uppercase">
+                        <h2 className="text-2xl md:text-6xl lg:text-7xl font-black tracking-tighter leading-none uppercase">
                           {project.title}
                         </h2>
-                        <p className="text-base md:text-lg font-medium text-white/80 max-w-md mb-4 bg-black/20 backdrop-blur-sm p-3 border-l-2 border-bs transition-all">
+                        <p className="text-sm md:text-lg font-medium text-white/80 max-w-md mb-4 bg-black/20 backdrop-blur-sm p-3 border-l-2 border-bs transition-all">
                           {project.slogan}
                         </p>
                       </motion.div>
@@ -162,9 +160,9 @@ export default function Projects() {
                         key="collapsed"
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
-                        className="flex flex-col items-center"
+                        className="flex flex-col items-center justify-center h-full"
                       >
-                        <span className="text-sm font-black tracking-[0.2em] text-white/60 uppercase whitespace-nowrap" style={{ writingMode: 'vertical-rl' }}>
+                        <span className="text-xs md:text-sm font-black tracking-[0.2em] text-white/60 uppercase whitespace-nowrap md:[writing-mode:vertical-rl] rotate-0 md:rotate-180">
                           {project.category}
                         </span>
                       </motion.div>
@@ -174,7 +172,7 @@ export default function Projects() {
               </div>
 
               {/* Subtle Border Line */}
-              <div className="absolute right-0 top-0 w-px h-full bg-white/10 z-20" />
+              <div className="absolute right-0 top-0 w-full h-px md:w-px md:h-full bg-white/10 z-20" />
             </motion.div>
           ))}
         </div>

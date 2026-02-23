@@ -92,11 +92,11 @@ const CustomCursor = () => {
         <div className="hidden lg:block">
             <div
                 ref={cursorRef}
-                className="fixed top-0 left-0 w-3 h-3 bg-neon-cyan rounded-full pointer-events-none z-[9999] -translate-x-1/2 -translate-y-1/2"
+                className="fixed top-0 left-0 w-3 h-3 bg-neon-cyan rounded-full pointer-events-none z-9999 -translate-x-1/2 -translate-y-1/2"
             />
             <div
                 ref={cursorFollowerRef}
-                className="fixed top-0 left-0 w-8 h-8 border border-neon-cyan/50 rounded-full pointer-events-none z-[9998] -translate-x-1/2 -translate-y-1/2"
+                className="fixed top-0 left-0 w-8 h-8 border border-neon-cyan/50 rounded-full pointer-events-none z-9998 -translate-x-1/2 -translate-y-1/2"
             />
         </div>
     );

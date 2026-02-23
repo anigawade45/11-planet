@@ -10,7 +10,17 @@
     }
 
     .stat-card-base {
-        @apply flex flex-col items-center transition-all duration-300;
+        @apply flex flex-col items-center transition-all duration-300 relative;
+    }
+
+    .stat-card-base::before {
+        content: "";
+        @apply absolute inset-[-20%] opacity-0 transition-opacity duration-300 pointer-events-none rounded-xl;
+        background-image: radial-gradient(circle at center, rgba(57, 104, 122, 0.15), transparent);
+    }
+
+    .stat-card-base:hover::before {
+        @apply opacity-100;
     }
 
     .stat-icon-wrapper {

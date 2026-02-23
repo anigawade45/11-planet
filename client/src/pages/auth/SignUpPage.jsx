@@ -1,16 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import { useSignUp, useClerk } from "@clerk/clerk-react";
+import { useSignUp } from "@clerk/clerk-react";
 import { useNavigate, Link } from "react-router-dom";
 import AuthLayout from "@/components/layout/AuthLayout";
-import { useTheme } from "@/context/ThemeContext";
 import { motion, AnimatePresence } from "framer-motion";
 import { Mail, Lock, User, ArrowRight, Chrome, Facebook, LayoutGrid, Loader2, CheckCircle2, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const SignUpPage = () => {
-    const { theme } = useTheme();
     const { isLoaded, signUp, setActive } = useSignUp();
-    const clerk = useClerk();
     const navigate = useNavigate();
 
     const [emailAddress, setEmailAddress] = useState("");

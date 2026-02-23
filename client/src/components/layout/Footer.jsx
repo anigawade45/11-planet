@@ -1,118 +1,145 @@
 import React from 'react';
 import '@/css/Footer.css';
-import { FaTwitter, FaLinkedinIn, FaGithub, FaInstagram, FaFacebookF } from 'react-icons/fa';
-import { FiMail, FiPhone, FiMapPin } from 'react-icons/fi';
-import { IoRocketOutline } from "react-icons/io5";
+import { FaTwitter, FaLinkedinIn, FaGithub, FaInstagram } from 'react-icons/fa';
+import { FiMail, FiMapPin, FiArrowRight } from 'react-icons/fi';
+import { Button } from "@/components/ui/button";
+import { Rocket } from 'lucide-react';
 
 const Footer = () => {
   return (
-    <footer className="bg-[#0f172a] text-gray-300 py-12 font-sans">
-      <div className="container mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-        {/* Column 1: Logo & About */}
-        <div className="space-y-4">
-          <div className="flex items-center space-x-2">
-            <div className="p-2 bg-gradient-to-tr from-blue-600 to-purple-600 rounded-lg">
-              <IoRocketOutline className="text-white text-2xl" />
-            </div>
-            <div>
-              <h2 className="text-xl font-bold text-white tracking-wide">11planets</h2>
-              <p className="text-[10px] text-gray-400 uppercase tracking-wider">Innovation & Solutions</p>
-            </div>
-          </div>
-          <p className="text-sm leading-relaxed text-gray-400">
-            Transforming ideas into reality through cutting-edge technology solutions for students, researchers, and enterprises.
-          </p>
-          <div className="flex space-x-3 pt-3">
-            {[
-              { icon: <FaTwitter />, link: "https://twitter.com", color: "text-[#1DA1F2]" },
-              { icon: <FaLinkedinIn />, link: "https://linkedin.com", color: "text-[#0077B5]" },
-              { icon: <FaGithub />, link: "https://github.com", color: "text-white" },
-              { icon: <FaInstagram />, link: "https://instagram.com", color: "text-[#E1306C]" },
-              { icon: <FaFacebookF />, link: "https://facebook.com", color: "text-[#1877F2]" }
-            ].map((social, index) => (
-              <a
-                key={index}
-                href={social.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`p-2 bg-gray-800 rounded-lg hover:bg-gray-700 footer-icon-hover ${social.color}`}
-              >
-                {social.icon}
-              </a>
-            ))}
-          </div>
-        </div>
-
-        {/* Column 2: Quick Links */}
-        <div>
-          <h3 className="text-white font-semibold mb-4 uppercase tracking-wider text-sm">Quick Links</h3>
-          <ul className="space-y-2">
-            {['Home', 'About Us', 'Our Team', 'Careers', 'Blog', 'Privacy Policy'].map((link) => (
-              <li key={link}>
-                <a href="#" className="text-sm text-gray-400 hover:text-white footer-link-hover block w-fit">
-                  {link}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Column 3: Services */}
-        <div>
-          <h3 className="text-white font-semibold mb-4 uppercase tracking-wider text-sm">Services</h3>
-          <ul className="space-y-2">
-            {['IT Solutions', 'Hardware Solutions', 'Student Projects', 'Research & PhD', 'Business Solutions', 'Consulting'].map((service) => (
-              <li key={service}>
-                <a href="#" className="text-sm text-gray-400 hover:text-white footer-link-hover block w-fit">
-                  {service}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Column 4: Contact Us */}
-        <div>
-          <h3 className="text-white font-semibold mb-4 uppercase tracking-wider text-sm">Contact Us</h3>
-          <ul className="space-y-4">
-            <li className="flex items-start space-x-3 group">
-              <FiMail className="mt-1 text-blue-500 group-hover:scale-110 transition-transform" />
-              <div>
-                <p className="text-xs text-gray-500 uppercase">Email</p>
-                <a href="mailto:contact@11planets.tech" className="text-sm text-gray-300 hover:text-white transition-colors">
-                  contact@11planets.tech
-                </a>
-              </div>
-            </li>
-            <li className="flex items-start space-x-3 group">
-              <FiPhone className="mt-1 text-blue-500 group-hover:scale-110 transition-transform" />
-              <div>
-                <p className="text-xs text-gray-500 uppercase">Phone</p>
-                <a href="tel:+15551234567" className="text-sm text-gray-300 hover:text-white transition-colors">
-                  +1 (555) 123-4567
-                </a>
-              </div>
-            </li>
-            <li className="flex items-start space-x-3 group">
-              <FiMapPin className="mt-1 text-blue-500 group-hover:scale-110 transition-transform" />
-              <div>
-                <p className="text-xs text-gray-500 uppercase">Location</p>
-                <p className="text-sm text-gray-300">
-                  Silicon Valley, CA
-                </p>
-              </div>
-            </li>
-          </ul>
-        </div>
+    <footer className="relative bg-[#0B0B0F] border-t border-white/5 pt-16 pb-8 font-sans overflow-hidden">
+      {/* Ambient Background Effects */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute top-0 left-1/4 w-[300px] md:w-[500px] h-[300px] md:h-[500px] bg-primary/5 rounded-full blur-[80px] md:blur-[120px] -translate-y-1/2"></div>
+        <div className="absolute bottom-0 right-1/4 w-[300px] md:w-[500px] h-[300px] md:h-[500px] bg-purple-500/5 rounded-full blur-[80px] md:blur-[120px] translate-y-1/2"></div>
       </div>
 
-      {/* Bottom Bar */}
-      <div className="container mx-auto px-6 mt-12 pt-8 border-t border-gray-800 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500">
-        <p>&copy; 2026 11planets Innovation & Solutions. All rights reserved.</p>
-        <div className="flex space-x-6 mt-4 md:mt-0">
-          <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
-          <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
-          <a href="#" className="hover:text-white transition-colors">Cookie Policy</a>
+      <div className="container mx-auto px-6 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 mb-16">
+
+          {/* Brand Column */}
+          <div className="lg:col-span-4 space-y-6 flex flex-col items-center lg:items-start text-center lg:text-left">
+            <div className="flex items-center gap-3 group cursor-pointer" onClick={() => window.location.href = '#'}>
+              <div className="w-10 h-10 rounded-xl bg-linear-to-br from-dsb-2 to-bs flex items-center justify-center shadow-lg shadow-neon-cyan/20 group-hover:scale-110 transition-all duration-500">
+                <Rocket className="text-neon-cyan w-5 h-5" />
+              </div>
+              <div className="flex flex-col items-start">
+                <span className="font-bold tracking-tight text-xl leading-none text-white">
+                  11-planets
+                </span>
+                <span className="text-[10px] font-bold tracking-widest text-gray-400 uppercase leading-none mt-1">
+                  Innovation & Solutions
+                </span>
+              </div>
+            </div>
+            <p className="text-gray-400 text-sm leading-relaxed max-w-sm">
+              Empowering the next generation of innovators. We provide the infrastructure, mentorship, and resources for students and enterprises to transform ideas into reality.
+            </p>
+            <div className="flex gap-3">
+              {[
+                { icon: <FaTwitter />, link: "#", color: "hover:bg-[#1DA1F2]" },
+                { icon: <FaLinkedinIn />, link: "#", color: "hover:bg-[#0077B5]" },
+                { icon: <FaGithub />, link: "#", color: "hover:bg-gray-700" },
+                { icon: <FaInstagram />, link: "#", color: "hover:bg-[#E1306C]" }
+              ].map((social, index) => (
+                <a
+                  key={index}
+                  href={social.link}
+                  className={`w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center text-gray-400 hover:text-white transition-all duration-300 ${social.color}`}
+                >
+                  {social.icon}
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* Links Wrapper - 2 Columns on Mobile, Span 4 on Desktop */}
+          <div className="lg:col-span-4 lg:col-start-6 grid grid-cols-2 gap-8 w-full">
+            {/* Company Links */}
+            <div>
+              <h3 className="font-bold text-white mb-6">Company</h3>
+              <ul className="space-y-4">
+                {[
+                  { label: 'About Us', href: '#about' },
+                  { label: 'Our Team', href: '#team' },
+                  { label: 'Careers', href: '#careers' },
+                  { label: 'Internships', href: '#internships' },
+                  { label: 'Contact', href: '#contact' }
+                ].map((link) => (
+                  <li key={link.label}>
+                    <a href={link.href} className="text-gray-400 hover:text-primary transition-colors text-sm flex items-center gap-1 group">
+                      <span className="w-0 overflow-hidden group-hover:w-3 transition-all duration-300 opacity-0 group-hover:opacity-100 text-primary">•</span>
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Services Links */}
+            <div>
+              <h3 className="font-bold text-white mb-6">Services</h3>
+              <ul className="space-y-4">
+                {[
+                  { label: 'Student Projects', href: '#student' },
+                  { label: 'IT Solutions', href: '#it-services' },
+                  { label: 'Hardware Support', href: '#hardware-services' },
+                  { label: 'Business Growth', href: '#business-services' }
+                ].map((link) => (
+                  <li key={link.label}>
+                    <a href={link.href} className="text-gray-400 hover:text-primary transition-colors text-sm flex items-center gap-1 group">
+                      <span className="w-0 overflow-hidden group-hover:w-3 transition-all duration-300 opacity-0 group-hover:opacity-100 text-primary">•</span>
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          {/* Newsletter / Contact - Centered on Mobile */}
+          <div className="lg:col-span-3 lg:col-start-10 flex flex-col items-center lg:items-start text-center lg:text-left">
+            <h3 className="font-bold text-white mb-6">Stay Updated</h3>
+            <p className="text-gray-400 text-sm mb-4">
+              Subscribe to news & updates.
+            </p>
+            <div className="flex gap-2 w-full max-w-sm">
+              <input
+                type="email"
+                placeholder="Enter your email"
+                className="bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm text-white focus:outline-none focus:border-primary/50 w-full"
+              />
+              <Button size="icon" className="shrink-0 rounded-lg">
+                <FiArrowRight />
+              </Button>
+            </div>
+
+            <div className="mt-8 space-y-3 w-full flex flex-col items-center lg:items-start">
+              <a href="mailto:contact@11planets.tech" className="flex items-center gap-3 text-gray-400 hover:text-primary transition-colors text-sm group">
+                <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+                  <FiMail size={14} />
+                </div>
+                contact@11planets.tech
+              </a>
+              <a href="#" className="flex items-center gap-3 text-gray-400 hover:text-primary transition-colors text-sm group">
+                <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+                  <FiMapPin size={14} />
+                </div>
+                Silicon Valley, CA
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        {/* Bottom Bar */}
+        <div className="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-500">
+          <p className="text-center md:text-left">&copy; {new Date().getFullYear()} 11planets. All rights reserved.</p>
+          <div className="flex flex-wrap justify-center gap-6">
+            <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
+            <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
+            <a href="#" className="hover:text-white transition-colors">Cookie Policy</a>
+          </div>
         </div>
       </div>
     </footer>
