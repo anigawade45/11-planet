@@ -65,3 +65,13 @@ Contact section + CSS-split — Implementation steps
     - **Balanced Button Sizing**: Adjusted the "Send Message" button to a centered, "normal" width (`w-fit`) with increased vertical padding (`py-9`) for a more premium feel.
     - **Interactive Field Feedback**: Restored the dynamic cyan focus states (`#22D3EE` highlight) for input fields, ensuring the form provides clear visual feedback during typing while keeping the premium tech-branding.
 - **Accessibility**: Ensured animations respect `prefers-reduced-motion`.
+
+
+Updated index.js title and logo to "11 planets" and logo based on 11 Planets theme
+
+### Hero.jsx Updates
+- Updated the `OrbitImages` component in the Hero section to make the square photos perfectly rounded, ensuring they resemble planets.
+
+### Footer.jsx Updates
+- Adjusted the layout of the footer to ensure all sections are perfectly centered horizontally.
+- Updated the ambient background effects and bottom bar alignment for a balanced and professional appearance.h
