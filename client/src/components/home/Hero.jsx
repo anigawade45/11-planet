@@ -175,7 +175,7 @@ const Hero = () => {
                             >
                                 <div
                                     className={cn(
-                                        "w-full h-full rounded-xl sm:rounded-2xl overflow-hidden border border-white/10 shadow-2xl transition-all duration-500 bg-dsb-1/80 backdrop-blur-md p-0.5 sm:p-1",
+                                        "w-full h-full rounded-full overflow-hidden border border-white/10 shadow-2xl transition-all duration-500 bg-dsb-1/80 backdrop-blur-md p-0.5 sm:p-1",
                                         "hover:border-primary/50 hover:shadow-[0_0_30px_rgba(55,128,246,0.3)]",
                                     )}
                                 >
@@ -184,7 +184,7 @@ const Hero = () => {
                                         alt={`Planet representing ${planet.name}`}
                                         loading="lazy"
                                         decoding="async"
-                                        className="w-full h-full object-cover rounded-lg sm:rounded-xl grayscale-[0.5] hover:grayscale-0 transition-all duration-500"
+                                        className="w-full h-full object-cover rounded-full grayscale-[0.5] hover:grayscale-0 transition-all duration-500"
                                     />
                                 </div>
                                 <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 opacity-0 group-hover/planet:opacity-100 transition-all duration-300 pointer-events-none z-50">
@@ -196,7 +196,7 @@ const Hero = () => {
                                 </div>
                                 <div
                                     className={cn(
-                                        "absolute inset-0 rounded-xl sm:rounded-2xl bg-linear-to-br opacity-0 group-hover/planet:opacity-20 transition-opacity",
+                                        "absolute inset-0 rounded-full bg-linear-to-br opacity-0 group-hover/planet:opacity-20 transition-opacity",
                                         planet.color,
                                         "to-transparent",
                                     )}
