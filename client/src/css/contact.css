@@ -3,19 +3,38 @@
 .contact-section {
   position: relative;
   overflow: hidden;
+  --grid-offset: 40px;
   transition: background-color 0.5s ease;
-  background-color: var(--background);
+}
+
+/* Specific Light Mode Contrast Fix */
+:root:not(.dark) .contact-section {
+  background-color: #e9eff2;
+  /* Noticeably darker than standard background to make white cards pop */
+}
+
+/* Structured Background */
+.contact-bg-pattern {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--afb), transparent 90%) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--afb), transparent 90%) 1px, transparent 1px);
+  background-size: var(--grid-offset) var(--grid-offset);
+  mask-image: radial-gradient(circle at 50% 50%, black 20%, transparent 85%);
+  pointer-events: none;
+  z-index: 0;
 }
 
 .contact-corner-glow {
   position: absolute;
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, color-mix(in srgb, var(--afb), transparent 90%) 0%, transparent 75%);
-  filter: blur(120px);
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--afb), transparent 80%) 0%, transparent 75%);
+  filter: blur(100px);
   pointer-events: none;
   z-index: 0;
-  opacity: 0.3;
+  opacity: 0.4;
 }
 
 .glow-top-right {
@@ -153,18 +172,9 @@
   transition: all 0.3s ease;
 }
 
-textarea+.input-icon-left {
-  top: 1.5rem;
-  transform: none;
-}
-
 .premium-input:focus+.input-icon-left {
   color: var(--afb);
   transform: translateY(-50%) scale(1.1);
-}
-
-textarea:focus+.input-icon-left {
-  transform: scale(1.1);
 }
 
 /* Submit Button - High Contrast */
@@ -208,14 +218,11 @@ textarea:focus+.input-icon-left {
   transform: translateY(0) scale(0.98);
 }
 
-.premium-input::placeholder {
-  color: var(--muted-foreground);
-  opacity: 0.8;
-}
-
-.dark .premium-input::placeholder {
-  color: var(--cs);
-  opacity: 0.5;
+.btn-premium-solid.is-success {
+  background: #10b981;
+  /* Success Emerald */
+  box-shadow: 0 15px 30px -10px rgba(16, 185, 129, 0.5);
+  pointer-events: none;
 }
 
 /* Trusted Badge */
@@ -227,4 +234,11 @@ textarea:focus+.input-icon-left {
   background: color-mix(in srgb, var(--afb), transparent 92%);
   border-radius: 1.75rem;
   border: 1px dashed color-mix(in srgb, var(--afb), transparent 60%);
+  transition: all 0.3s ease;
+}
+
+.trusted-badge-container:hover {
+  background: color-mix(in srgb, var(--afb), transparent 85%);
+  border-style: solid;
+  transform: translateY(-5px);
 }
