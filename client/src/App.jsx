@@ -15,6 +15,9 @@ import BackButton from "./components/layout/BackButton";
 import Courses from "./pages/Courses";
 import CourseDetail from "./pages/CourseDetail";
 
+
+
+
 function App() {
   useEffect(() => {
     window.scrollTo(0, 0);
