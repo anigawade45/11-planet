@@ -12,6 +12,8 @@ import CustomCursor from "./components/layout/CustomCursor";
 import Footer from "./components/layout/Footer";
 import PageLoader from "./components/layout/PageLoader";
 import BackButton from "./components/layout/BackButton";
+import Courses from "./pages/Courses";
+import CourseDetail from "./pages/CourseDetail";
 
 function App() {
   useEffect(() => {
@@ -56,6 +58,8 @@ function App() {
             path="/sso-callback"
             element={<AuthenticateWithRedirectCallback />}
           />
+          <Route path="/courses" element={<Courses />} />
+          <Route path="/courses/:id" element={<CourseDetail />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
