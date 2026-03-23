@@ -71,7 +71,7 @@ const features = [
 
 const WhyChooseUs = () => {
     return (
-        <div className="relative w-full bg-background transition-colors duration-300 py-10 md:py-20">
+        <div className="relative w-full bg-background transition-colors duration-300 pt-12 md:pt-20 pb-2 md:pb-4">
             <div className="text-center mb-6 md:mb-16 relative z-10 px-4">
                 <h1 className="text-3xl md:text-7xl font-black mb-2 md:mb-4 dark:text-white text-black leading-tight animate-fade-in">
                     Why Choose 11planets
@@ -86,7 +86,7 @@ const WhyChooseUs = () => {
                 </p>
             </div>
 
-            <div className="container mx-auto px-2 md:px-4 pb-10 md:pb-20">
+            <div className="container mx-auto px-2 md:px-4 pb-0">
                 <div className="grid grid-cols-2 md:grid-cols-2 gap-3 md:gap-8 max-w-7xl mx-auto">
                     {features.map((feature, index) => (
                         <div key={index}

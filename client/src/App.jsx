@@ -1,61 +1,67 @@
-import { useEffect } from 'react'
-import Lenis from 'lenis'
-import './App.css'
-import { Routes, Route } from 'react-router-dom'
-import { AuthenticateWithRedirectCallback } from "@clerk/clerk-react"
-import Home from './pages/Home'
-import NotFound from './pages/NotFound'
-import SignInPage from './pages/auth/SignInPage'
-import SignUpPage from './pages/auth/SignUpPage'
-import Navbar from './components/layout/Navbar'
-import CustomCursor from './components/layout/CustomCursor'
-import Footer from './components/layout/Footer'
+import { useEffect } from "react";
+import Lenis from "lenis";
+import "./App.css";
+import { Routes, Route } from "react-router-dom";
+import { AuthenticateWithRedirectCallback } from "@clerk/clerk-react";
+import Home from "./pages/Home";
+import NotFound from "./pages/NotFound";
+import SignInPage from "./pages/auth/SignInPage";
+import SignUpPage from "./pages/auth/SignUpPage";
+import Navbar from "./components/layout/Navbar";
+import CustomCursor from "./components/layout/CustomCursor";
+import Footer from "./components/layout/Footer";
+import PageLoader from "./components/layout/PageLoader";
+import BackButton from "./components/layout/BackButton";
 
 function App() {
   useEffect(() => {
     window.scrollTo(0, 0);
 
     const lenis = new Lenis({
-      duration: 1.5,
+      duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: 'vertical',
-      gestureOrientation: 'vertical',
+      orientation: "vertical",
+      gestureOrientation: "vertical",
       smoothWheel: true,
-      wheelMultiplier: 1.1,
+      wheelMultiplier: 1,
       smoothTouch: false,
       touchMultiplier: 2,
       infinite: false,
-      lerp: 0.08,
-    })
+    });
 
     function raf(time) {
-      lenis.raf(time)
-      requestAnimationFrame(raf)
+      lenis.raf(time);
+      requestAnimationFrame(raf);
     }
 
-    requestAnimationFrame(raf)
+    requestAnimationFrame(raf);
 
     return () => {
-      lenis.destroy()
-    }
-  }, [])
+      lenis.destroy();
+    };
+  }, []);
 
   return (
     <div className="min-h-screen bg-background text-foreground transition-colors duration-300">
       <CustomCursor />
       <Navbar />
+      <BackButton />
+      <PageLoader />
       <main className="">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/sign-in" element={<SignInPage />} />
           <Route path="/sign-up" element={<SignUpPage />} />
-          <Route path="/sso-callback" element={<AuthenticateWithRedirectCallback />} />
+          <Route
+            path="/sso-callback"
+            element={<AuthenticateWithRedirectCallback />}
+          />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
       <Footer />
     </div>
-  )
+  );
 }
 
-export default App
+export default App;

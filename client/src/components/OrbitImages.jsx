@@ -1,6 +1,3 @@
-// Component created by Dominik Koch
-// https://x.com/dominikkoch
-
 import React, { useMemo, useEffect, useRef, useState } from 'react';
 import { motion, useMotionValue, useTransform, animate } from 'motion/react';
 import { cn } from "@/lib/utils";
