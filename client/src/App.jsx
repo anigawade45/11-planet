@@ -13,6 +13,9 @@ import Footer from "./components/layout/Footer";
 import PageLoader from "./components/layout/PageLoader";
 import BackButton from "./components/layout/BackButton";
 
+
+
+
 function App() {
   useEffect(() => {
     window.scrollTo(0, 0);
