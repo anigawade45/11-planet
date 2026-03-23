@@ -53,11 +53,17 @@
   z-index: 10;
   background: var(--card);
   border: 1px solid color-mix(in srgb, var(--border), transparent 30%);
-  border-radius: 3rem;
+  border-radius: 2rem;
   box-shadow:
     0 50px 100px -20px rgba(0, 0, 0, 0.12),
     0 0 0 1px rgba(0, 0, 0, 0.05);
   transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (min-width: 1024px) {
+  .contact-main-container {
+    border-radius: 3rem;
+  }
 }
 
 .dark .contact-main-container {
@@ -72,24 +78,26 @@
 
 /* Info Side Panel */
 .contact-info-panel {
-  padding: 3.5rem;
   background: color-mix(in srgb, var(--afb), transparent 96%);
-  border-right: 1px solid color-mix(in srgb, var(--border), transparent 40%);
-  border-radius: 3rem 0 0 3rem;
+  border-right: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--border), transparent 40%);
+  border-radius: 2rem 2rem 0 0;
+  padding: 2rem;
+}
+
+@media (min-width: 1024px) {
+  .contact-info-panel {
+    padding: 3.5rem;
+    border-right: 1px solid color-mix(in srgb, var(--border), transparent 40%);
+    border-bottom: none;
+    border-radius: 3rem 0 0 3rem;
+  }
 }
 
 .dark .contact-info-panel {
   background: rgba(0, 0, 0, 0.2);
 }
 
-@media (max-width: 1024px) {
-  .contact-info-panel {
-    border-right: none;
-    border-bottom: 1px solid color-mix(in srgb, var(--border), transparent 40%);
-    border-radius: 3rem 3rem 0 0;
-    padding: 2.5rem;
-  }
-}
 
 /* High Contrast Info Cards */
 .info-item-card {
@@ -181,8 +189,8 @@
 .btn-premium-solid {
   position: relative;
   width: 100%;
-  padding: 1.6rem;
-  font-size: 1.15rem;
+  padding: 1.25rem;
+  font-size: 1rem;
   font-weight: 900;
   text-transform: uppercase;
   letter-spacing: 0.25em;
@@ -193,6 +201,13 @@
   transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
   box-shadow: 0 15px 30px -10px color-mix(in srgb, var(--bs), transparent 50%);
   border: none;
+}
+
+@media (min-width: 768px) {
+  .btn-premium-solid {
+    padding: 1.6rem;
+    font-size: 1.15rem;
+  }
 }
 
 .btn-premium-solid::after {

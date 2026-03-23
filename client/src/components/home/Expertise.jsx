@@ -23,7 +23,7 @@ const Expertise = () => {
 
 
   return (
-    <section className="pt-16 md:pt-24 pb-3 md:pb-6 relative overflow-hidden bg-background dark:bg-dsb-1 transition-colors duration-300" id="expertise">
+    <section className="pt-16 md:pt-24 pb-3 md:pb-6 relative overflow-hidden bg-transparent transition-colors duration-300" id="expertise">
       {/* Background Decorative Elements */}
       <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-afb/5 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/2 pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-primary/5 blur-[120px] rounded-full translate-y-1/2 -translate-x-1/2 pointer-events-none" />
