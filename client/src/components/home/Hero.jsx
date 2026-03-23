@@ -7,6 +7,7 @@ import OrbitImages from "@/components/OrbitImages";
 import SplitText from "@/components/SplitText";
 import ShinyText from "@/components/ShinyText";
 import RotatingText from "@/components/RotatingText";
+import StarField from '@/components/shared/StarField'
 import "@/css/hero.css";
 
 import { planets } from "@/data/planets";
@@ -58,6 +59,7 @@ const Hero = () => {
             className="relative z-10 pt-24 pb-20 lg:pt-20 lg:pb-32 lg:h-screen lg:min-h-[850px] flex items-center overflow-hidden bg-background px-4 md:px-0"
             onMouseMove={isDesktop ? handleMouseMove : undefined}
         >
+             <StarField />
             {/* Ambient Glow Spots */}
             <div className="absolute top-[-20%] left-[-10%] w-[300px] sm:w-[500px] h-[300px] sm:h-[500px] rounded-full bg-primary/20 blur-[100px] sm:blur-[120px] pointer-events-none"></div>
             <div className="absolute bottom-[-10%] right-[10%] w-[400px] sm:w-[600px] h-[400px] sm:h-[600px] rounded-full bg-afb/10 blur-[100px] sm:blur-[120px] pointer-events-none"></div>
