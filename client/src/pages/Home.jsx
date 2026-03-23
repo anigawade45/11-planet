@@ -7,11 +7,13 @@ import Testimonials from '@/components/home/Testimonials'
 import InstaUpdates from '@/components/home/InstaUpdates'
 import Contact from '@/components/home/Contact'
 import Projects from '@/components/home/Projects'
+import OrbitInternships from '@/components/shared/OrbitInternships'
 
 const Home = () => {
   return (
     <div>
       <Hero />
+      <OrbitInternships />
       <Counter />
       <Expertise />
       <Projects />
