@@ -1,0 +1,50 @@
+@layer components {
+  /* Authentication Container & Card */
+  .auth-container {
+    @apply min-h-screen w-full flex items-center justify-center p-4 pt-20 md:p-8 md:pt-24 bg-background overflow-hidden relative;
+  }
+
+  .auth-card {
+    @apply z-10 w-full max-w-6xl grid grid-cols-1 lg:grid-cols-[0.85fr_1.15fr] rounded-[2rem] overflow-hidden border shadow-[0_40px_80px_-15px_rgba(0,0,0,0.5)] backdrop-blur-2xl transition-all duration-500;
+  }
+
+  .auth-card-dark {
+    @apply border-white/10 bg-black/40;
+  }
+
+  .auth-card-light {
+    @apply border-black/5 bg-white/80;
+  }
+
+  /* Structural Sides */
+  .auth-visual-side {
+    @apply hidden lg:flex flex-col items-center justify-center p-12 relative overflow-hidden border-r border-white/5;
+  }
+
+  .auth-form-side {
+    @apply flex items-center justify-center p-8 md:p-10 lg:p-14 relative;
+  }
+
+  /* Content Specifics */
+  .auth-header-title {
+    @apply text-2xl font-black tracking-tighter uppercase leading-tight bg-linear-to-b from-foreground to-foreground/70 bg-clip-text text-transparent;
+  }
+
+  .auth-header-subtitle {
+    @apply text-muted-foreground text-[10px] font-bold uppercase tracking-[0.2em] opacity-60;
+  }
+
+  .auth-form-button {
+    @apply w-full h-10 rounded-lg bg-[#6c96a2] hover:bg-[#6c96a2]/90 text-white font-black text-xs uppercase tracking-[0.2em] shadow-lg transition-all active:scale-[0.98];
+  }
+
+  /* Background Decorations */
+  .auth-noise-bg {
+    @apply absolute inset-0 z-0 opacity-20 pointer-events-none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+
+  .auth-glow-blob {
+    @apply absolute w-[50%] h-[50%] rounded-full blur-[140px] pointer-events-none animate-pulse;
+  }
+}

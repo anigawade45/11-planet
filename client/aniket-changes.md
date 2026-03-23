@@ -3,12 +3,16 @@
 ---
 ### Date : 23/03/2026
 
-#### 1. AUTHENTICATION & ONBOARDING (MULTI-STEP FLOW)
-- **Advanced Sign-Up Architecture**: Re-engineered the `SignUpPage` into a sophisticated 3-step onboarding experience (**Account** → **Verify** → **Profile**).
-- **Social Auth Integration**: Native support for Google, Facebook, and Microsoft social login providers within the first step.
-- **Real-time Verification**: Clean, high-performance UI for 6-digit email verification with instant status feedback.
-- **Deep Profile Collection**: Implemented a comprehensive third step to capture user profession, academic background, and research domains with conditional form fields.
-- **UI/UX Polish**: Used `AnimatePresence` for smooth slide-based step transitions and custom glassmorphic `SelectField` components for better desktop/mobile usability.
+#### 1. AUTHENTICATION & ONBOARDING (SIMPLIFIED FLOW)
+- **Unified Sign-Up Architecture**: Simplified the `SignUpPage` into a streamlined 2-step process (**Information** → **Verify**).
+- **Consolidated Data Entry**: Combined account credentials (Email, Username, Password) and profile details (Contact No, Profession, Background) into a single initial form for better conversion.
+- **Immediate Post-Verification Sync**: Profile data is now automatically synced to the backend immediately after successful OTP verification.
+- **Robust Form Validation**: Integrated **Zod** schemas for both forms, enforcing strict rules including a hardcoded **+91** country code and exactly **10-digit** Indian phone numbers.
+- **Local Lottie Assets**: Fixed **403 Forbidden** errors by migrating fetching logic from external URLs to local `.json` assets in the project's asset directory.
+- **Official Brand Iconography**: Replaced generic icons with official colorful logos for **Google**, **Facebook**, and **Microsoft** using `react-icons`.
+- **Responsive Design**: Optimized the `AuthLayout` for mobile with decreased padding and stacking labels/inputs on small screens.
+- **Modular CSS Separation**: Extracted all auth-related styling from the monolithic `index.css` into a dedicated **`src/css/auth.css`** for cleaner maintenance and better build performance.
+- **UX Parity & Clarity**: Standardized labels across both forms (e.g., "Password" instead of "Security Key") to match the main website's premium and accessible aesthetic.
 
 #### 2. NAVIGATION INFRASTRUCTURE
 - **Page Loader System**: Introduced a space-themed `PageLoader` with an animated star field canvas, orbiting planetary dots, and staggered brand lettering ("11 PLANETS").
