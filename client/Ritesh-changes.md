@@ -74,4 +74,35 @@ Updated index.js title and logo to "11 planets" and logo based on 11 Planets the
 
 ### Footer.jsx Updates
 - Adjusted the layout of the footer to ensure all sections are perfectly centered horizontally.
-- Updated the ambient background effects and bottom bar alignment for a balanced and professional appearance.h
+- Updated the ambient background effects and bottom bar alignment for a balanced and professional appearance.
+
+### Courses & Course Details Implementation
+- **Data & Assets**: Updated `courses.js` with structured data (domains, syllabus, stats). Integrated 6 unique Gemini-generated poster images.
+- **Courses Listing Page (`Courses.jsx`)**:
+  - Built a Client-Side Search feature filtering by Course Title and Tagline.
+  - Added Filters (Domain, Level, Price: Free/Paid) and Sorting logic (Newest, Rating, Duration).
+  - Upgraded Grid Layout: Shifted from 4-column to 3-column (`lg:grid-cols-3`) to emphasize larger, bolder course cards.
+- **Course Card (`CourseCard.jsx`)**:
+  - Encapsulated entire card as a clickable structural link to drastically improve UX.
+  - Re-themed badges, price tags, and footer.
+  - Integrated `framer-motion`: Configured `initial={{opacity:0, y:30}}` alongside `whileInView`, and an explicitly requested interactive hover `whileHover={{ y:-4, boxShadow:'0 12px 40px rgba(91,33,182,0.2)' }}` to establish a premium interaction.
+  - Adjusted "Enroll Now" button to halt default navigation and correctly pipe an `?enroll=true` redirect state directly into CourseDetail.
+- **Course Detail Page (`CourseDetail.jsx`)**:
+  - Conceptually and structurally overhauled the page to mimic **Coursera's** flagship aesthetic and scrollable layout.
+  - **Left-Aligned Hero Banner**: Showcases stats, instructor previews, and a prominent 'Enroll Now' CTA upon a dark, cinematic background.
+  - **Scrollspy Navigation**: Abandoned standard state-tabs for an anchored scrolling header that intelligently tracks sequence pacing as users read through sections linearly.
+  - Highlighted main sectional titles (`<h3>`) using dynamic bottom borders (`border-b-4 border-primary pb-2`).
+  - **Syllabus Accordion**: Leveraged the `shadcn/ui/accordion` utility to render crisp week-by-week curriculum dropdowns.
+  - **Fluid Reviews**: Relocated the `Testimonials.jsx` (which utilized `swiper`) out from the strict grid formatting to a full-screen bleed, unleashing its sweeping carousel animations efficiently. Added a `reviews-gradient-mask` (CSS Mask Image) to the container to create smooth edge-fade transitions identical to the `InstaUpdates` gallery.
+  - **Sticky Sidebar Enrollment**: Integrated a persistent right-aligned pricing and checkout sidebar mirroring high-conversion education platforms.
+- **Authentication Checkouts via Clerk**:
+  - Wired `handleEnrollClick()` functions to actively poll `isSignedIn()` directly from the `@clerk/clerk-react` hook.
+  - Unauthorized access forcefully redirects the user centrally to `/sign-in`.
+  - Authorized users instantiate a Shadcn `Sheet` overlay, simulating pricing checkouts, a 1.2s API loading sequence, and a satisfying "You are enrolled!" success modal.
+- **Isolated CSS Engineering**: 
+  - Offloaded auxiliary class overwriting to purely descriptive modules (`CourseCard.css`, `Courses.css`, `CourseDetail.css`), adding strategic utility classes like `.hide-scrollbar` to streamline UI consistency across mobile boundaries.
+- **Theme Awareness & Consistency**:
+  - Replaced hardcoded Coursera-style dark hero colors with semantic Tailwind classes.
+  - In **Dark Mode**, the hero background now perfectly matches the application's root `bg-background` for a seamless "everywhere same" look.
+  - In **Light Mode**, the section utilizes a subtle `bg-muted/30` tint with high-contrast `text-foreground` typography for maximum readability.
+  - Updated all hero stats and subtext components to use theme-aware `text-muted-foreground` variables.
