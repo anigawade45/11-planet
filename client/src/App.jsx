@@ -12,6 +12,8 @@ import CustomCursor from "./components/layout/CustomCursor";
 import Footer from "./components/layout/Footer";
 import PageLoader from "./components/layout/PageLoader";
 import BackButton from "./components/layout/BackButton";
+import Profile from "./pages/Profile";
+
 
 function App() {
   useEffect(() => {
@@ -56,6 +58,7 @@ function App() {
             path="/sso-callback"
             element={<AuthenticateWithRedirectCallback />}
           />
+          <Route path="/profile" element={<Profile />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

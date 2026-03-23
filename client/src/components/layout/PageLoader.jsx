@@ -89,7 +89,7 @@ function OrbitDot({ r, size, dur, offset, color }) {
 }
 
 // ─── Main loader overlay ───────────────────────────────────────────
-function LoaderOverlay({ isVisible }) {
+export function LoaderOverlay({ isVisible }) {
   const canvasRef = useRef(null);
   useStarField(canvasRef, isVisible);
 
