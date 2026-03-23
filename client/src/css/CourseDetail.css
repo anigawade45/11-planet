@@ -1,0 +1,16 @@
+/* CourseDetail.css */
+/* Custom styles for the Course Detail page */
+
+/* Utility to hide the scrollbar specifically on the Tabs row */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+/* Fade-out mask for horizontal scrolling sections (matching InstaUpdates) */
+.reviews-gradient-mask {
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
