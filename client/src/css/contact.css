@@ -1,116 +1,244 @@
-/* Contact-specific styles + lightweight Lottie-like micro-animations (CSS-only)
-   Placed in src/css so theme tokens from index.css are used. */
+/* Contact Component - High Contrast Premium Redesign */
 
 .contact-section {
-  animation: contactSectionEnter 650ms cubic-bezier(.2, .9, .3, 1) both;
-}
-
-@keyframes contactSectionEnter {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* subtle shimmer over the glass panel to emulate Lottie-style subtle motion */
-.contact-form {
-  position: relative;
-  overflow: visible;
-  border-radius: var(--radius-lg);
-}
-
-.contact-form::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  border-radius: inherit;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.00), rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.00));
-  transform: translateX(-110%);
-  animation: shimmer 2.2s linear infinite;
-  mix-blend-mode: overlay;
-  opacity: 0.65;
-}
-
-@keyframes shimmer {
-  to {
-    transform: translateX(110%);
-  }
-}
-
-/* Inputs - animated focus and gentle lift */
-.contact-input {
-  transition: box-shadow .25s ease, transform .18s ease, border-color .18s ease;
-}
-
-.contact-input:focus {
-  outline: none;
-  transform: translateY(-2px);
-  border-color: var(--color-afb);
-  box-shadow: 0 12px 40px rgba(3, 31, 48, 0.22), 0 0 0 6px rgba(108, 150, 162, 0.06);
-}
-
-/* .contact-form:focus-within {
-  transform: translateY(0);
-} */
-
-/* Send button — animated paper-plane icon + gradient shift */
-.send-btn {
   position: relative;
   overflow: hidden;
-  background-size: 200% 100%;
-  background-position: 0% 50%;
-  transition: background-position .8s ease, transform .18s ease, box-shadow .25s ease;
+  --grid-offset: 40px;
+  transition: background-color 0.5s ease;
 }
 
-.send-btn:hover {
-  background-position: 100% 50%;
-  transform: translateY(-2px);
-  box-shadow: 0 14px 40px rgba(57, 104, 122, 0.12);
+/* Specific Light Mode Contrast Fix */
+:root:not(.dark) .contact-section {
+  background-color: #e9eff2;
+  /* Noticeably darker than standard background to make white cards pop */
 }
 
-.send-icon {
-  display: inline-block;
-  margin-right: 0.5rem;
-  transition: transform .45s cubic-bezier(.2, .9, .3, 1), opacity .25s;
-  transform-origin: center;
-  animation: planeFloat 3.8s ease-in-out infinite;
+/* Structured Background */
+.contact-bg-pattern {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--afb), transparent 90%) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--afb), transparent 90%) 1px, transparent 1px);
+  background-size: var(--grid-offset) var(--grid-offset);
+  mask-image: radial-gradient(circle at 50% 50%, black 20%, transparent 85%);
+  pointer-events: none;
+  z-index: 0;
 }
 
-@keyframes planeFloat {
-  0% {
-    transform: translateY(0) rotate(0deg);
+.contact-corner-glow {
+  position: absolute;
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--afb), transparent 80%) 0%, transparent 75%);
+  filter: blur(100px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+}
+
+.glow-top-right {
+  top: -250px;
+  right: -250px;
+}
+
+.glow-bottom-left {
+  bottom: -250px;
+  left: -250px;
+}
+
+/* Contact Container */
+.contact-main-container {
+  position: relative;
+  z-index: 10;
+  background: var(--card);
+  border: 1px solid color-mix(in srgb, var(--border), transparent 30%);
+  border-radius: 3rem;
+  box-shadow:
+    0 50px 100px -20px rgba(0, 0, 0, 0.12),
+    0 0 0 1px rgba(0, 0, 0, 0.05);
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.dark .contact-main-container {
+  background: color-mix(in srgb, var(--dsb-2), transparent 40%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 40px 100px -20px rgba(0, 0, 0, 0.4),
+    inset 0 1px 1px rgba(255, 255, 255, 0.05);
+}
+
+/* Info Side Panel */
+.contact-info-panel {
+  padding: 3.5rem;
+  background: color-mix(in srgb, var(--afb), transparent 96%);
+  border-right: 1px solid color-mix(in srgb, var(--border), transparent 40%);
+  border-radius: 3rem 0 0 3rem;
+}
+
+.dark .contact-info-panel {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 1024px) {
+  .contact-info-panel {
+    border-right: none;
+    border-bottom: 1px solid color-mix(in srgb, var(--border), transparent 40%);
+    border-radius: 3rem 3rem 0 0;
+    padding: 2.5rem;
   }
-
-  50% {
-    transform: translateY(-6px) rotate(-6deg);
-  }
-
-  100% {
-    transform: translateY(0) rotate(0deg);
-  }
 }
 
-.send-btn:active .send-icon {
-  transform: translateX(18px) rotate(20deg);
-  opacity: 0;
-  transition: transform .35s ease, opacity .35s ease;
+/* High Contrast Info Cards */
+.info-item-card {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1.75rem;
+  border-radius: 1.75rem;
+  background: var(--card);
+  border: 1px solid color-mix(in srgb, var(--border), transparent 40%);
+  box-shadow: 0 4px 20px -5px rgba(0, 0, 0, 0.08);
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-/* small accessibility / visual niceties */
-.contact-form .note {
-  opacity: .85;
+.dark .info-item-card {
+  background: color-mix(in srgb, var(--dsb-1), black 20%);
+  border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-@media (prefers-reduced-motion: reduce) {
+.info-item-card:hover {
+  transform: translateX(8px);
+  border-color: var(--afb);
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.12);
+}
 
-  .contact-form::before,
-  .send-icon {
-    animation: none !important;
-  }
+.icon-wrapper-premium {
+  width: 3.75rem;
+  height: 3.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 1.1rem;
+  background: color-mix(in srgb, var(--afb), transparent 85%);
+  color: var(--afb);
+  border: 1px solid color-mix(in srgb, var(--afb), transparent 70%);
+  transition: all 0.3s ease;
+}
+
+.info-item-card:hover .icon-wrapper-premium {
+  background: var(--afb);
+  color: white;
+  transform: rotate(-5deg) scale(1.1);
+}
+
+/* Input Styling */
+.premium-input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.premium-input {
+  width: 100%;
+  padding: 1.35rem 1.5rem 1.35rem 3.75rem;
+  font-size: 1rem;
+  font-weight: 500;
+  background: color-mix(in srgb, var(--background), transparent 20%);
+  border: 2px solid color-mix(in srgb, var(--border), transparent 50%);
+  border-radius: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.premium-input:focus {
+  outline: none;
+  background: var(--card);
+  border-color: var(--afb);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--afb), transparent 90%);
+}
+
+.dark .premium-input {
+  background: rgba(0, 0, 0, 0.15);
+  border-color: rgba(255, 255, 255, 0.05);
+}
+
+.input-icon-left {
+  position: absolute;
+  left: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted-foreground);
+  transition: all 0.3s ease;
+}
+
+.premium-input:focus+.input-icon-left {
+  color: var(--afb);
+  transform: translateY(-50%) scale(1.1);
+}
+
+/* Submit Button - High Contrast */
+.btn-premium-solid {
+  position: relative;
+  width: 100%;
+  padding: 1.6rem;
+  font-size: 1.15rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: white;
+  background: var(--bs);
+  border-radius: 1.5rem;
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  box-shadow: 0 15px 30px -10px color-mix(in srgb, var(--bs), transparent 50%);
+  border: none;
+}
+
+.btn-premium-solid::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.7s ease;
+}
+
+.btn-premium-solid:hover {
+  background: var(--dsb-1);
+  transform: translateY(-3px) scale(1.01);
+  box-shadow: 0 25px 50px -15px color-mix(in srgb, var(--bs), transparent 40%);
+}
+
+.btn-premium-solid:hover::after {
+  transform: translateX(100%);
+}
+
+.btn-premium-solid:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-premium-solid.is-success {
+  background: #10b981;
+  /* Success Emerald */
+  box-shadow: 0 15px 30px -10px rgba(16, 185, 129, 0.5);
+  pointer-events: none;
+}
+
+/* Trusted Badge */
+.trusted-badge-container {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.75rem;
+  background: color-mix(in srgb, var(--afb), transparent 92%);
+  border-radius: 1.75rem;
+  border: 1px dashed color-mix(in srgb, var(--afb), transparent 60%);
+  transition: all 0.3s ease;
+}
+
+.trusted-badge-container:hover {
+  background: color-mix(in srgb, var(--afb), transparent 85%);
+  border-style: solid;
+  transform: translateY(-5px);
 }
