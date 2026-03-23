@@ -48,21 +48,17 @@ const Contact = () => {
   };
 
   return (
-    <section className="relative transition-colors duration-500 bg-background py-24 px-6 overflow-hidden" id="contact">
+    <section className="relative transition-colors duration-500 bg-transparent py-24 px-4 md:px-6 overflow-hidden" id="contact">
       <div className="contact-corner-glow glow-top-right" />
       <div className="contact-corner-glow glow-bottom-left" />
 
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Header Section */}
         <div className="text-center mb-16">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-5xl md:text-7xl font-black text-foreground mb-6 tracking-tighter"
-          >
-            Let's Start a Conversation.
-          </motion.h2>
+          <h1 className="text-3xl md:text-7xl font-black mb-2 md:mb-4 dark:text-white text-black leading-tight animate-fade-in">
+            Let's Start a Conversation
+          </h1>
+          
           <div className="max-w-2xl mx-auto">
             <ShinyText
               text="Have a vision? We have the expertise to bring it to life. Reach out and let's explore the possibilities together."
@@ -116,7 +112,7 @@ const Contact = () => {
           </div>
 
           {/* Right Side: High-Contrast Form */}
-          <div className="p-8 md:p-14 lg:w-3/5 flex flex-col justify-center bg-card/10">
+          <div className="p-6 md:p-14 lg:w-3/5 flex flex-col justify-center bg-card/10">
             <form onSubmit={(e) => e.preventDefault()} className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="premium-input-wrapper">

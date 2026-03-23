@@ -27,6 +27,22 @@
 #### 4. REFINEMENTS
 - **App Core**: Standardized global layout structure in `App.jsx`.
 - **SignUp UI**: Optimized `AuthLayout` usage and introduced custom dropdown logic for professional data collection.
+- **Profile Page Performance**: Replaced the basic CSS spinner with the premium `LoaderOverlay` (orbital animations) during profile data fetching for a consistent planetary loading experience.
+- **Modern Tailwind Parity**: Replaced legacy `flex-shrink-0` with standard `shrink-0` across the `Profile` page.
+- **Standardized Z-Indices**: Migrated arbitrary `z-[...]` values to standard v4 classes (e.g., `z-1000`, `z-998`) in `PillNav` for better layering predictability.
+
+#### 5. HOMEPAGE OVERHAUL & VISUAL FIDELITY
+- **Global StarField Background**: Migrated the animated `StarField` canvas from the Hero section to a global background layer for the entire `Home` page.
+    - Increased star density from **160** to **450** to maintain visual richness during long scrolls.
+    - Set all sections (`Hero`, `Counter`, `Expertise`, `Projects`, `Testimonials`, `InstaUpdates`, `Contact`) to `bg-transparent` to allow the cosmic backdrop to shine through.
+- **Advanced 3-Tier Orbital System**: Engineered a complex triple-orbit visualization in `OrbitImages.jsx`.
+    - Distributed **11 planetary nodes** across three independent rotation paths (Inner: 3, Middle: 4, Outer: 4).
+    - Implemented unique animation speeds (`midDuration`) and circular pathing for the middle layer (`radius: 255`).
+- **Contact Section Premium Refinement**:
+    - Overhauled mobile responsiveness with tighter container radiuses (**2rem**), responsive padding (**px-4**), and improved stacking order.
+    - Standardized typography with other sections by applying `text-3xl md:text-7xl` to the main heading.
+- **Streamlined Navigation**: Removed redundant `OrbitInternships` and `LatestInternshipsSection` components to focus the user journey on the core 11-planet ecosystem.
+- **Tailwind v4 Optimization**: Optimized important modifiers to modern syntax (e.g., `w-auto!`, `text-lg!`) in `InstaUpdates` and `Testimonials` sections.
 
 ---
 ### Date : 18/02/2026

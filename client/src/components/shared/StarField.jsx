@@ -53,7 +53,7 @@ export default function StarField() {
   );
 
   const initStars = useCallback((W, H) => {
-    starsRef.current = Array.from({ length: 160 }, () => makeStar(W, H));
+    starsRef.current = Array.from({ length: 450 }, () => makeStar(W, H));
   }, []);
 
   useEffect(() => {

@@ -32,7 +32,7 @@ function FieldRow({ icon: Icon, label, value, placeholder = "Not set yet" }) {
   return (
     <div className="flex items-start gap-4 py-4 border-b border-border/20 last:border-0">
       <div
-        className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5"
+        className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5"
         style={{
           background: "rgba(108,150,162,0.12)",
           border: "1px solid rgba(108,150,162,0.2)",
@@ -114,7 +114,7 @@ function Avatar({ avatarUrl, initials, size = 96 }) {
   const [hovered, setHovered] = useState(false);
   return (
     <motion.div
-      className="relative cursor-pointer flex-shrink-0"
+      className="relative cursor-pointer shrink-0"
       style={{ width: size, height: size }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
@@ -458,7 +458,7 @@ export default function ProfilePage() {
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   onClick={() => setEditMode(true)}
-                  className="flex items-center gap-2 px-4 py-2 rounded-xl font-bold text-sm transition-all flex-shrink-0"
+                  className="flex items-center gap-2 px-4 py-2 rounded-xl font-bold text-sm transition-all shrink-0"
                   style={{
                     background: "rgba(108,150,162,0.12)",
                     border: "1px solid rgba(108,150,162,0.25)",
@@ -622,7 +622,7 @@ export default function ProfilePage() {
               )}
             >
               <div
-                className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"
+                className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
                 style={{
                   background: `${accent}12`,
                   border: `1px solid ${accent}25`,
@@ -636,7 +636,7 @@ export default function ProfilePage() {
               </div>
               <ChevronRight
                 size={16}
-                className="text-muted-foreground flex-shrink-0"
+                className="text-muted-foreground shrink-0"
               />
             </motion.button>
           ))}

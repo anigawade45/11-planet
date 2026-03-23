@@ -136,7 +136,7 @@ const InstaUpdates = () => {
   }, [isDragging]);
 
   return (
-    <section className="relative bg-background pt-10 md:pt-12 pb-16 px-6 text-foreground overflow-hidden">
+    <section className="relative bg-transparent pt-10 md:pt-12 pb-16 px-6 text-foreground overflow-hidden">
       <div className="max-w-7xl mx-auto text-center relative z-10">
         {/* Main Heading */}
         <h1 className="text-4xl md:text-8xl font-black mb-4 dark:text-white text-black leading-tight">
@@ -149,7 +149,7 @@ const InstaUpdates = () => {
               text="Stay Connected with our latest projects and innovations from the 11 Planets ecosystem."
               disabled={false}
               speed={3}
-              className="section-subtitle !text-lg !font-medium"
+              className="section-subtitle text-lg! font-medium!"
             />
           </p>
         </div>

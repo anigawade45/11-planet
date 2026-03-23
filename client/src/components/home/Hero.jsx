@@ -56,10 +56,9 @@ const Hero = () => {
 
     return (
         <main
-            className="relative z-10 pt-24 pb-20 lg:pt-20 lg:pb-32 lg:h-screen lg:min-h-[850px] flex items-center overflow-hidden bg-background px-4 md:px-0"
+            className="relative z-10 pt-24 pb-20 lg:pt-20 lg:pb-32 lg:h-screen lg:min-h-[850px] flex items-center overflow-hidden bg-transparent px-4 md:px-0"
             onMouseMove={isDesktop ? handleMouseMove : undefined}
         >
-             <StarField />
             {/* Ambient Glow Spots */}
             <div className="absolute top-[-20%] left-[-10%] w-[300px] sm:w-[500px] h-[300px] sm:h-[500px] rounded-full bg-primary/20 blur-[100px] sm:blur-[120px] pointer-events-none"></div>
             <div className="absolute bottom-[-10%] right-[10%] w-[400px] sm:w-[600px] h-[400px] sm:h-[600px] rounded-full bg-afb/10 blur-[100px] sm:blur-[120px] pointer-events-none"></div>
@@ -211,10 +210,14 @@ const Hero = () => {
                         radiusY={320}
                         radiusXInner={190}
                         radiusYInner={190}
+                        radiusXMid={255}
+                        radiusYMid={255}
                         duration={50}
                         innerDuration={35}
+                        midDuration={42}
                         itemSize={80} // Reduced for mobile, scale handles the rest
                         innerItemSize={60}
+                        midItemSize={70}
                         showPath={true}
                         pathClassName="text-black dark:text-white"
                         pathWidth={2}
