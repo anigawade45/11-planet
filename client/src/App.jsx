@@ -14,9 +14,7 @@ import PageLoader from "./components/layout/PageLoader";
 import BackButton from "./components/layout/BackButton";
 import Courses from "./pages/Courses";
 import CourseDetail from "./pages/CourseDetail";
-
-
-
+import Team from "./pages/Team";
 
 function App() {
   useEffect(() => {
@@ -63,6 +61,7 @@ function App() {
           />
           <Route path="/courses" element={<Courses />} />
           <Route path="/courses/:id" element={<CourseDetail />} />
+          <Route path="/team" element={<Team />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
