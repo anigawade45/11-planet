@@ -1,4 +1,14 @@
-### ANIKET BRANCH - PROJECT ENHANCEMENTS SUMMARY
+### Date : 24/03/2026
+
+#### 1. IDENTITY HUB REDESIGN
+- **Minimalist Dashboard**: Overhauled `ProfilePage` with a clean, two-column SaaS-style layout.
+- **Clerk Integration**: Embedded native `UserProfile` with custom platform tabs (Overview, Internships).
+- **Adaptive Theming**: Optimized for Light & Dark modes with subtle borders and bold typography.
+- **Unified Navigation**: Centralized profile access through Clerk's `UserButton` in the Navbar.
+
+#### 2. CORE UPDATES
+- **`profile.css`**: Isolated minimalist styles for the new dashboard system.
+- **Route Support**: Enabled sub-routing (`/profile/*`) in `App.jsx` for the dashboard hub.
 
 ---
 ### Date : 23/03/2026

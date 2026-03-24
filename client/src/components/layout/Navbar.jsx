@@ -435,13 +435,9 @@ const Navbar = () => {
             <div className="h-6 w-1px bg-border/30 mx-1 hidden sm:block"></div>
 
             <SignedIn>
-              <button
-                onClick={() => navigate("/profile")}
-                className="text-sm font-bold text-muted-foreground hover:text-foreground transition-colors"
-              >
-                Profile
-              </button>
               <UserButton
+                userProfileMode="navigation"
+                userProfileUrl="/profile"
                 appearance={{
                   elements: {
                     userButtonAvatarBox: "h-10 w-10 ring-2 ring-primary/20",
@@ -544,6 +540,8 @@ const Navbar = () => {
                     <SignedIn>
                       <UserButton
                         showName
+                        userProfileMode="navigation"
+                        userProfileUrl="/profile"
                         appearance={{
                           elements: {
                             userButtonAvatarBox:
