@@ -2,7 +2,7 @@ import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Star, Users, Clock } from 'lucide-react';
 import { motion } from 'framer-motion';
-import '../css/CourseCard.css';
+import '../../css/CourseCard.css';
 
 const CourseCard = ({
   id,

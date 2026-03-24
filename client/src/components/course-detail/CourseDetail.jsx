@@ -2,9 +2,9 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '@clerk/clerk-react';
 import { Star, Clock, BarChart, Users, CheckCircle2, Globe, Award, PlayCircle, ShieldCheck, BookOpen } from 'lucide-react';
-import { courses } from '../data/courses';
-import Testimonials from '../components/home/Testimonials';
-import '../css/CourseDetail.css';
+import { courses } from '../../data/courses';
+import Testimonials from '../home/Testimonials';
+import '../../css/CourseDetail.css';
 
 import {
   Accordion,
@@ -141,7 +141,7 @@ const CourseDetail = () => {
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
               <button
                 onClick={handleEnrollClick}
-                className="w-full sm:w-auto px-10 py-4 bg-primary hover:bg-primary/90 text-primary-foreground text-lg font-bold rounded-xl shadow-lg hover:shadow-primary/30 transition-all active:scale-95 text-center"
+                className="w-full sm:w-auto px-10 py-4 bg-primary hover:bg-primary/90 text-primary-foreground text-lg font-bold rounded-xl shadow-lg hover:shadow-primary/30 dark:bg-white dark:hover:bg-gray-100 dark:text-black transition-all active:scale-95 text-center"
               >
                 Enroll Now
               </button>
@@ -172,8 +172,8 @@ const CourseDetail = () => {
                 key={tab.name}
                 onClick={() => scrollToSection(tab.ref, tab.name)}
                 className={`py-4 text-sm md:text-base font-bold transition-all whitespace-nowrap border-b-[3px] ${activeTab === tab.name
-                    ? 'border-primary text-primary'
-                    : 'border-transparent text-muted-foreground hover:text-foreground hover:border-border'
+                  ? 'border-primary text-primary'
+                  : 'border-transparent text-muted-foreground hover:text-foreground hover:border-border'
                   }`}
               >
                 {tab.name}
@@ -323,7 +323,7 @@ const CourseDetail = () => {
 
             <button
               onClick={handleEnrollClick}
-              className="w-full py-4 bg-primary hover:bg-primary/90 text-primary-foreground font-black rounded-2xl shadow-xl hover:shadow-primary/30 active:scale-95 transition-all text-xl"
+              className="w-full py-4 bg-primary hover:bg-primary/90 text-primary-foreground font-bold rounded-2xl shadow-xl hover:shadow-primary/30 dark:bg-white dark:hover:bg-gray-100 dark:text-black active:scale-95 transition-all text-xl"
             >
               Enroll Now
             </button>
@@ -369,7 +369,7 @@ const CourseDetail = () => {
         </div>
         <button
           onClick={handleEnrollClick}
-          className="px-8 py-3.5 bg-primary text-primary-foreground font-bold rounded-xl shadow-lg active:scale-95 transition-transform"
+          className="px-8 py-4 bg-primary hover:bg-primary/90 text-primary-foreground dark:bg-white dark:hover:bg-gray-100 dark:text-black text-lg font-bold rounded-2xl shadow-xl transition-all active:scale-95 flex-grow max-w-sm text-center"
         >
           Enroll Now
         </button>

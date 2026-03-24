@@ -1,3 +1,10 @@
+import fullStackPoster from '../assets/course/full_stack_dev_1774242907777.png';
+import dataSciencePoster from '../assets/course/data_science_1774242954174.png';
+import uiUxPoster from '../assets/course/ui_ux_design_1774242972356.png';
+import cloudComputingPoster from '../assets/course/cloud_computing_1774243015482.png';
+import mobileDevPoster from '../assets/course/mobile_dev_1774243039380.png';
+import cybersecurityPoster from '../assets/course/cybersecurity_1774243235245.png';
+
 export const courses = [
     {
         id: 'c1',
@@ -7,7 +14,7 @@ export const courses = [
         level: 'Intermediate',
         duration: '3 Months',
         price: 0,
-        poster: '/full_stack_dev_1774242907777.png',
+        poster: fullStackPoster,
         description: 'Master full-stack web development by building real-world applications using React, Node.js, Express, and MongoDB.',
         whatYouLearn: ['Build REST APIs', 'Deploy on Vercel', 'State Management with Redux', 'Authentication & Authorization'],
         syllabus: [
@@ -33,7 +40,7 @@ export const courses = [
         level: 'Beginner',
         duration: '4 Months',
         price: 0,
-        poster: '/data_science_1774242954174.png',
+        poster: dataSciencePoster,
         description: 'Understand the entire data science pipeline, from basic statistics and Python programming to advanced machine learning models.',
         whatYouLearn: ['Data manipulation in Pandas', 'Exploratory Data Analysis', 'Machine Learning with Scikit-Learn', 'Data Visualization'],
         syllabus: [
@@ -59,7 +66,7 @@ export const courses = [
         level: 'Beginner',
         duration: '2 Months',
         price: 0,
-        poster: '/ui_ux_design_1774242972356.png',
+        poster: uiUxPoster,
         description: 'Learn the principles of user interface and user experience design, wireframing, prototyping, and user testing using Figma.',
         whatYouLearn: ['Figma Mastery', 'Wireframing', 'Prototyping', 'User Research'],
         syllabus: [
@@ -85,7 +92,7 @@ export const courses = [
         level: 'Advanced',
         duration: '3 Months',
         price: 50,
-        poster: '/cloud_computing_1774243015482.png',
+        poster: cloudComputingPoster,
         description: 'Dive deep into Amazon Web Services architecture to design scalable, reliable, and secure enterprise applications.',
         whatYouLearn: ['EC2 & S3', 'AWS Lambda', 'VPC & Networking', 'IAM Roles'],
         syllabus: [
@@ -111,7 +118,7 @@ export const courses = [
         level: 'Intermediate',
         duration: '2 Months',
         price: 100,
-        poster: '/mobile_dev_1774243039380.png',
+        poster: mobileDevPoster,
         description: 'Create fast, beautiful, natively compiled applications for mobile, web, and desktop from a single codebase.',
         whatYouLearn: ['Dart Programming', 'Flutter Widgets', 'State Management', 'Firebase Integration'],
         syllabus: [
@@ -137,7 +144,7 @@ export const courses = [
         level: 'Beginner',
         duration: '1 Month',
         price: 200,
-        poster: '/cybersecurity_1774243235245.png',
+        poster: cybersecurityPoster,
         description: 'Learn to protect networks, computers, and data from attacks, damage, or unauthorized access.',
         whatYouLearn: ['Network Security', 'Cryptography', 'Ethical Hacking Basics', 'Threat Analysis'],
         syllabus: [
