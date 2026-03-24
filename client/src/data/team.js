@@ -14,7 +14,7 @@ export const team = [
     role: "Full Stack Developer",
     domain: "React · Node.js · System Architecture",
     bio: "Builds scalable web platforms that bridge students with real-world tech opportunities.",
-    photo: "https://api.dicebear.com/7.x/initials/svg?seed=Aniket+Sharma&backgroundColor=1e3a5f&fontFamily=Arial",
+    photo: new URL("../assets/team/male1.png", import.meta.url).href,
     linkedin: "https://linkedin.com/in/aniket-sharma",
   },
   {
@@ -25,7 +25,7 @@ export const team = [
     role: "Frontend Developer",
     domain: "React · Tailwind CSS · Framer Motion",
     bio: "Transforms complex UI designs into seamless, performant, and accessible React experiences.",
-    photo: "https://api.dicebear.com/7.x/initials/svg?seed=Ritesh+Kumar&backgroundColor=1e3a5f&fontFamily=Arial",
+    photo: new URL("../assets/team/male2.png", import.meta.url).href,
     linkedin: "https://linkedin.com/in/ritesh-kumar",
   },
 
@@ -38,7 +38,7 @@ export const team = [
     role: "Embedded Systems Engineer",
     domain: "Arduino · Raspberry Pi · RTOS · IoT",
     bio: "Designs low-level firmware and IoT architectures that power intelligent hardware solutions.",
-    photo: "https://api.dicebear.com/7.x/initials/svg?seed=Vikram+Desai&backgroundColor=0f4c35&fontFamily=Arial",
+    photo: new URL("../assets/team/male3.png", import.meta.url).href,
     linkedin: "https://linkedin.com/in/vikram-desai",
   },
   {
@@ -49,7 +49,7 @@ export const team = [
     role: "PCB & Circuit Design Engineer",
     domain: "KiCad · VLSI · Signal Processing",
     bio: "Crafts precise PCB layouts and analog circuits for robust embedded system deployments.",
-    photo: "https://api.dicebear.com/7.x/initials/svg?seed=Neha+Patil&backgroundColor=0f4c35&fontFamily=Arial",
+    photo: new URL("../assets/team/female1.png", import.meta.url).href,
     linkedin: "https://linkedin.com/in/neha-patil",
   },
 
@@ -62,7 +62,7 @@ export const team = [
     role: "Academic Project Coordinator",
     domain: "Project Management · Mentorship · Agile",
     bio: "Guides student teams from ideation to delivery, turning academic ideas into real products.",
-    photo: "https://api.dicebear.com/7.x/initials/svg?seed=Priya+Iyer&backgroundColor=5b2d8e&fontFamily=Arial",
+    photo: new URL("../assets/team/female2.png", import.meta.url).href,
     linkedin: "https://linkedin.com/in/priya-iyer",
   },
   {
@@ -73,7 +73,7 @@ export const team = [
     role: "Intern Project Lead",
     domain: "Python · Data Science · Flask",
     bio: "Champions hands-on learning by leading cross-functional student project cohorts every semester.",
-    photo: "https://api.dicebear.com/7.x/initials/svg?seed=Arjun+Mehta&backgroundColor=5b2d8e&fontFamily=Arial",
+    photo: new URL("../assets/team/male4.png", import.meta.url).href,
     linkedin: "https://linkedin.com/in/arjun-mehta",
   },
 
@@ -86,7 +86,7 @@ export const team = [
     role: "Research Head",
     domain: "Machine Learning · NLP · Academic Publishing",
     bio: "Leads the research division, supporting PhD scholars in publishing impactful papers worldwide.",
-    photo: "https://api.dicebear.com/7.x/initials/svg?seed=Meera+Joshi&backgroundColor=7a3b00&fontFamily=Arial",
+    photo: new URL("../assets/team/female3.png", import.meta.url).href,
     linkedin: "https://linkedin.com/in/dr-meera-joshi",
   },
   {
@@ -97,7 +97,7 @@ export const team = [
     role: "Research Analyst",
     domain: "Data Analytics · R · Scientific Writing",
     bio: "Synthesises complex research datasets into actionable insights and publication-ready reports.",
-    photo: "https://api.dicebear.com/7.x/initials/svg?seed=Sahil+Nair&backgroundColor=7a3b00&fontFamily=Arial",
+    photo: new URL("../assets/team/male5.png", import.meta.url).href,
     linkedin: "https://linkedin.com/in/sahil-nair",
   },
 
@@ -110,7 +110,7 @@ export const team = [
     role: "Business Development Manager",
     domain: "B2B Strategy · CRM · Enterprise Sales",
     bio: "Drives enterprise partnerships and crafts scalable business models for 11-Planet's growth.",
-    photo: "https://api.dicebear.com/7.x/initials/svg?seed=Kavya+Reddy&backgroundColor=003d5b&fontFamily=Arial",
+    photo: new URL("../assets/team/female4.png", import.meta.url).href,
     linkedin: "https://linkedin.com/in/kavya-reddy",
   },
   {
@@ -121,7 +121,7 @@ export const team = [
     role: "Operations & Strategy Lead",
     domain: "Operations · Process Optimisation · OKRs",
     bio: "Aligns cross-team operations with strategic goals to ensure efficient and scalable execution.",
-    photo: "https://api.dicebear.com/7.x/initials/svg?seed=Vivek+Gupta&backgroundColor=003d5b&fontFamily=Arial",
+    photo: new URL("../assets/team/male6.png", import.meta.url).href,
     linkedin: "https://linkedin.com/in/vivek-gupta",
   },
 
@@ -134,7 +134,7 @@ export const team = [
     role: "Security Engineer",
     domain: "Penetration Testing · OWASP · Threat Modelling",
     bio: "Protects 11-Planet's platform with rigorous security audits and zero-trust architecture.",
-    photo: "https://api.dicebear.com/7.x/initials/svg?seed=Raj+Patel&backgroundColor=3b0a0a&fontFamily=Arial",
+    photo: new URL("../assets/team/male7.png", import.meta.url).href,
     linkedin: "https://linkedin.com/in/raj-patel",
   },
   {
@@ -145,7 +145,7 @@ export const team = [
     role: "DevSecOps Engineer",
     domain: "CI/CD Security · Docker · Cloud Security",
     bio: "Embeds security into every stage of the development pipeline for a resilient, compliant platform.",
-    photo: "https://api.dicebear.com/7.x/initials/svg?seed=Parvej+Khan&backgroundColor=3b0a0a&fontFamily=Arial",
+    photo: new URL("../assets/team/male8.png", import.meta.url).href,
     linkedin: "https://linkedin.com/in/parvej-khan",
   },
 ];

@@ -7,6 +7,13 @@ import {
 import { team, teamSections, sectionMeta, getTeamBySection } from "../data/team";
 import "../css/team.css";
 
+// Floating Avatars
+import male1 from "../assets/team/male1.png";
+import female2 from "../assets/team/female2.png";
+import male3 from "../assets/team/male3.png";
+import female4 from "../assets/team/female4.png";
+import male5 from "../assets/team/male5.png";
+
 // ── Shared Animation Variants ────────────────────────────────────────────────
 const stagger = {
   hidden: {},
@@ -78,35 +85,35 @@ export default function Team() {
             animate={{ y: [0, -10, 0] }}
             transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
           >
-            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=A" alt="" />
+            <img src={male1} alt="" />
           </motion.div>
           <motion.div 
             className="floating-avatar a2"
             animate={{ y: [0, 15, 0] }}
             transition={{ repeat: Infinity, duration: 5, ease: "easeInOut", delay: 1 }}
           >
-            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=B" alt="" />
+            <img src={female2} alt="" />
           </motion.div>
           <motion.div 
             className="floating-avatar a3"
             animate={{ y: [0, -8, 0] }}
             transition={{ repeat: Infinity, duration: 3.5, ease: "easeInOut", delay: 0.5 }}
           >
-            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=C" alt="" />
+            <img src={male3} alt="" />
           </motion.div>
           <motion.div 
             className="floating-avatar a4"
             animate={{ y: [0, 12, 0] }}
             transition={{ repeat: Infinity, duration: 4.5, ease: "easeInOut", delay: 1.5 }}
           >
-            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=D" alt="" />
+            <img src={female4} alt="" />
           </motion.div>
           <motion.div 
             className="floating-avatar a5"
             animate={{ y: [0, -15, 0] }}
             transition={{ repeat: Infinity, duration: 5.5, ease: "easeInOut", delay: 0.2 }}
           >
-            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=E" alt="" />
+            <img src={male5} alt="" />
           </motion.div>
         </motion.div>
       </section>

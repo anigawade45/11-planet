@@ -1,14 +1,21 @@
 ### Date : 24/03/2026
 
-#### 1. IDENTITY HUB REDESIGN
+#### 1. TEAM PAGE OVERHAUL
+- **Professional Portraits**: Generated 13 AI-powered professional headshots to replace all cartoonish "avataaars" and generic initials placeholders.
+- **Mobile Filter Redesign**: Simplified the category filter on mobile from a bulky scrollable bar to a **compact pill cloud** layout, significantly reducing vertical footprint while maintaining high touch-accessibility.
+- **Dynamic Hero Adjustments**: Optimized the floating avatars in the hero section for mobile by reducing the count (from 5 to 3) and applying a **staggered triangular layout** to eliminate overlap on narrow screens.
+- **Asset Migration**: Migrated all team profile assets from the public directory to `client/src/assets/team/`. Implemented Vite's `new URL()` pattern and ESM imports to ensure high-performance bundling and reliable asset mapping.
+
+#### 2. IDENTITY HUB REDESIGN
 - **Minimalist Dashboard**: Overhauled `ProfilePage` with a clean, two-column SaaS-style layout.
 - **Clerk Integration**: Embedded native `UserProfile` with custom platform tabs (Overview, Internships).
 - **Adaptive Theming**: Optimized for Light & Dark modes with subtle borders and bold typography.
 - **Unified Navigation**: Centralized profile access through Clerk's `UserButton` in the Navbar.
 
-#### 2. CORE UPDATES
+#### 3. CORE UPDATES
 - **`profile.css`**: Isolated minimalist styles for the new dashboard system.
 - **Route Support**: Enabled sub-routing (`/profile/*`) in `App.jsx` for the dashboard hub.
+- **Data Integrity**: Cleaned up `client/src/data/team.js` with consistent photo paths and role metadata.
 
 ---
 ### Date : 23/03/2026

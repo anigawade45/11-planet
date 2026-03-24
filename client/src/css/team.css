@@ -582,27 +582,52 @@
     width: 100%;
   }
   .team-hero-avatars {
+    width: 100%;
     height: 240px;
+    margin-top: -20px;
+    margin-bottom: 20px;
   }
   .floating-avatar {
-    width: 60px;
-    height: 60px;
+    width: 65px;
+    height: 65px;
     padding: 2px;
   }
+  .floating-avatar.a3, .floating-avatar.a4 { display: none; }
+  .floating-avatar.a1 { top: 5%; left: 15%; transform: scale(0.9); }
+  .floating-avatar.a2 { top: 15%; right: 15%; transform: scale(1.1); }
+  .floating-avatar.a5 { top: 40%; left: 50%; transform: translate(-50%, -50%) scale(1.2); }
   .grid-cards {
     grid-template-columns: 1fr;
     gap: 20px;
   }
   .team-tabs {
+    display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    border-radius: 20px;
-    padding: 10px;
     gap: 8px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    width: 100%;
+    margin-bottom: 20px;
   }
   .team-tab-btn {
-    padding: 8px 16px;
-    font-size: 0.7rem;
+    padding: 8px 14px;
+    font-size: 0.65rem;
+    white-space: nowrap;
+    border-radius: 16px;
+    background: var(--team-tab-bg);
+    border: 1px solid var(--team-tab-border);
+    transition: all 0.2s ease;
+    min-height: auto;
+  }
+  .team-tab-btn.active {
+    background: var(--team-tab-active-bg);
+    border-color: var(--team-tab-active-text);
+  }
+  .team-tabs-container {
+    padding: 0 10px;
+    margin-bottom: 30px;
   }
   .cta-container {
     padding: 40px 20px;
@@ -630,10 +655,13 @@
     height: 200px;
   }
   .floating-avatar {
-    width: 50px;
-    height: 50px;
+    width: 60px;
+    height: 60px;
     border-width: 1.5px;
   }
+  .floating-avatar.a1 { top: 5%; left: 8%; }
+  .floating-avatar.a2 { top: 15%; right: 8%; }
+  .floating-avatar.a5 { top: 40%; left: 50%; }
   .card-image-avatar {
     width: 100px;
     height: 100px;
@@ -643,9 +671,5 @@
   }
   .cta-title {
     font-size: 1.8rem;
-  }
-  .team-tab-btn {
-    padding: 6px 12px;
-    font-size: 0.65rem;
   }
 }
