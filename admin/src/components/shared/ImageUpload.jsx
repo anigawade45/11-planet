@@ -1,4 +1,6 @@
 import React, { useState, useRef } from 'react';
+import '@/styles/shared/ImageUpload.css';
+
 import { Upload, X, FileImage, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';

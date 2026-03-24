@@ -1,40 +1,52 @@
 import React from 'react';
+import '@/styles/shared/StatCard.css';
 import { motion } from 'framer-motion';
 import { TrendingUp, TrendingDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-const StatCard = ({ icon: Icon, label, value, change, positive, colorClass = "text-primary" }) => {
+const StatCard = ({ title, value, icon: Icon, trend, trendValue, iconColor = "text-primary" }) => {
+  const isPositive = trend === 'up';
+
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.95 }}
-      whileInView={{ opacity: 1, scale: 1 }}
-      viewport={{ once: true }}
-      className="bg-card border border-border rounded-3xl p-6 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group"
+      whileHover={{ y: -5, scale: 1.02 }}
+      transition={{ type: "spring", stiffness: 300, damping: 20 }}
+      className="unified-card group cursor-pointer relative overflow-hidden"
     >
-      <div className="flex items-start justify-between">
-        <div className="space-y-4">
-          <div className={cn("p-3 rounded-2xl bg-muted/50 w-fit group-hover:scale-110 transition-transform duration-500", colorClass)}>
-            <Icon className="w-6 h-6" />
+      <div className="p-6 md:p-8 flex flex-col h-full gap-8 relative z-10">
+        <div className="flex items-center justify-between">
+          <div className={cn(
+            "w-14 h-14 rounded-2xl flex items-center justify-center border-2 transition-all duration-500",
+            "bg-white/50 dark:bg-white/5 border-border/50 dark:border-white/10 group-hover:border-primary/50 dark:group-hover:border-neon-cyan/50 group-hover:shadow-[0_0_25px_rgba(0,224,255,0.25)]"
+          )}>
+            <Icon className={cn("w-7 h-7", iconColor)} />
           </div>
-          <div>
-            <p className="text-sm font-medium text-muted-foreground">{label}</p>
-            <h3 className="text-3xl font-bold tracking-tight mt-1">{value}</h3>
+          <div className={cn(
+            "flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest",
+            isPositive 
+              ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20" 
+              : "bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20"
+          )}>
+            {isPositive ? <TrendingUp className="w-3.5 h-3.5" /> : <TrendingDown className="w-3.5 h-3.5" />}
+            {trendValue}%
           </div>
         </div>
-        
-        {change && (
-          <div className={cn(
-            "flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold",
-            positive ? "bg-emerald-500/10 text-emerald-600" : "bg-rose-500/10 text-rose-600"
-          )}>
-            {positive ? <TrendingUp className="w-3 h-3" /> : <TrendingDown className="w-3 h-3" />}
-            {change}%
-          </div>
-        )}
+
+        <div className="space-y-2">
+          <h3 className="text-xs font-black uppercase tracking-[0.3em] text-muted-foreground transition-colors group-hover:text-primary dark:group-hover:text-neon-cyan leading-none">
+            {title}
+          </h3>
+          <p className="text-4xl md:text-5xl font-black text-foreground dark:text-white tracking-tighter leading-none transition-all group-hover:tracking-normal">
+            {value}
+          </p>
+        </div>
+
+        {/* Floating Background Glow */}
+        <div className={cn(
+          "absolute -bottom-12 -right-12 w-32 h-32 blur-3xl rounded-full opacity-10 group-hover:opacity-20 transition-all duration-700",
+          iconColor.replace('text-', 'bg-')
+        )} />
       </div>
-      
-      {/* Decorative gradient */}
-      <div className="absolute -right-4 -bottom-4 w-24 h-24 bg-linear-to-br from-primary/5 to-transparent rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700" />
     </motion.div>
   );
 };
