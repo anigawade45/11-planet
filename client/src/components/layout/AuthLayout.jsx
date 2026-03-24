@@ -8,14 +8,12 @@ const AuthLayout = ({ children, animationData, title, subtitle }) => {
     const { theme } = useTheme();
 
     return (
-        <div className="min-h-screen w-full flex items-center justify-center p-4 pt-20 md:p-8 md:pt-24 bg-background overflow-hidden relative">
+        <div className="auth-container">
             {/* Background Decorative Elements */}
-            <div className="absolute inset-0 z-0 opacity-20 pointer-events-none"
-                style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")` }}>
-            </div>
+            <div className="auth-noise-bg" />
 
-            <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-primary/20 rounded-full blur-[140px] pointer-events-none animate-pulse" />
-            <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-bs/20 rounded-full blur-[140px] pointer-events-none animate-pulse" />
+            <div className={cn("auth-glow-blob top-[-10%] left-[-10%] bg-primary/20")} />
+            <div className={cn("auth-glow-blob bottom-[-10%] right-[-10%] bg-bs/20")} />
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[radial-gradient(circle_at_center,transparent_0%,var(--background)_70%)] pointer-events-none" />
 
             <motion.div
@@ -23,18 +21,16 @@ const AuthLayout = ({ children, animationData, title, subtitle }) => {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                 className={cn(
-                    "z-10 w-full max-w-5xl grid grid-cols-1 lg:grid-cols-2 rounded-[2rem] overflow-hidden border shadow-[0_40px_80px_-15px_rgba(0,0,0,0.5)] backdrop-blur-2xl transition-all duration-500",
-                    theme === 'dark'
-                        ? "border-white/10 bg-black/40"
-                        : "border-black/5 bg-white/80"
+                    "auth-card",
+                    theme === 'dark' ? "auth-card-dark" : "auth-card-light"
                 )}
             >
                 {/* Visual Side */}
                 <div className={cn(
-                    "hidden lg:flex flex-col items-center justify-center p-12 relative overflow-hidden",
+                    "hidden lg:flex flex-col items-center justify-center p-12 relative overflow-hidden border-r border-white/5",
                     theme === 'dark' ? "bg-muted/20" : "bg-primary/5"
                 )}>
-                    <div className="relative z-10 text-center space-y-8 max-w-md">
+                    <div className="relative z-10 text-center space-y-8 max-w-sm">
                         <motion.div
                             animate={{
                                 y: [0, -10, 0],
@@ -45,7 +41,7 @@ const AuthLayout = ({ children, animationData, title, subtitle }) => {
                                 repeat: Infinity,
                                 ease: "easeInOut"
                             }}
-                            className="w-full aspect-square max-w-[320px] mx-auto filter drop-shadow-[0_0_30px_rgba(108,150,162,0.4)]"
+                            className="w-full aspect-square max-w-[280px] mx-auto filter drop-shadow-[0_0_30px_rgba(108,150,162,0.4)]"
                         >
                             {animationData && (
                                 <Lottie
@@ -56,10 +52,10 @@ const AuthLayout = ({ children, animationData, title, subtitle }) => {
                             )}
                         </motion.div>
                         <div className="space-y-3">
-                            <h2 className="text-3xl font-black tracking-tighter bg-linear-to-b from-foreground to-foreground/50 bg-clip-text text-transparent">
+                            <h2 className="text-3xl font-black tracking-tighter bg-linear-to-b from-foreground to-foreground/50 bg-clip-text text-transparent uppercase">
                                 {title}
                             </h2>
-                            <p className="text-muted-foreground/80 text-lg font-medium leading-normal tracking-tight">
+                            <p className="text-muted-foreground/80 text-sm font-medium leading-relaxed tracking-tight opacity-70">
                                 {subtitle}
                             </p>
                         </div>
@@ -71,8 +67,8 @@ const AuthLayout = ({ children, animationData, title, subtitle }) => {
                 </div>
 
                 {/* Form Side */}
-                <div className="flex items-center justify-center p-6 md:p-8 lg:p-10 relative">
-                    <div className="w-full max-w-[380px]">
+                <div className="flex items-center justify-center p-5 md:p-10 lg:p-14 relative">
+                    <div className="w-full max-w-[480px]">
                         {children}
                     </div>
                 </div>

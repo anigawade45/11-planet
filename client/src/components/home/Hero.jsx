@@ -7,6 +7,7 @@ import OrbitImages from "@/components/OrbitImages";
 import SplitText from "@/components/SplitText";
 import ShinyText from "@/components/ShinyText";
 import RotatingText from "@/components/RotatingText";
+import StarField from '@/components/shared/StarField'
 import "@/css/hero.css";
 
 import { planets } from "@/data/planets";
@@ -55,7 +56,7 @@ const Hero = () => {
 
     return (
         <main
-            className="relative z-10 pt-24 pb-20 lg:pt-20 lg:pb-32 lg:h-screen lg:min-h-[850px] flex items-center overflow-hidden bg-background px-4 md:px-0"
+            className="relative z-10 pt-24 pb-20 lg:pt-20 lg:pb-32 lg:h-screen lg:min-h-[850px] flex items-center overflow-hidden bg-transparent px-4 md:px-0"
             onMouseMove={isDesktop ? handleMouseMove : undefined}
         >
             {/* Ambient Glow Spots */}
@@ -209,10 +210,14 @@ const Hero = () => {
                         radiusY={320}
                         radiusXInner={190}
                         radiusYInner={190}
+                        radiusXMid={255}
+                        radiusYMid={255}
                         duration={50}
                         innerDuration={35}
+                        midDuration={42}
                         itemSize={80} // Reduced for mobile, scale handles the rest
                         innerItemSize={60}
+                        midItemSize={70}
                         showPath={true}
                         pathClassName="text-black dark:text-white"
                         pathWidth={2}

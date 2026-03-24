@@ -51,7 +51,7 @@ export default function Projects() {
   ];
 
   return (
-    <section className="py-24 relative overflow-hidden bg-background dark:bg-dsb-1 transition-colors duration-300" id="projects">
+    <section className="py-24 relative overflow-hidden bg-transparent transition-colors duration-300" id="projects">
       {/* Dynamic Background Image */}
       <AnimatePresence>
         {hovered !== null && (

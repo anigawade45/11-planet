@@ -1,21 +1,33 @@
-import React, { useEffect, useRef, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import ThemeToggle from '../ui/ThemeToggle'
-import { SignedIn, SignedOut, UserButton } from "@clerk/clerk-react"
-import { Menu, X, Zap, Rocket, GraduationCap, Microscope, Cpu, Briefcase, Monitor, HardDrive, BarChart } from 'lucide-react'
-import { Button } from "@/components/ui/button"
-import { gsap } from 'gsap'
-import { motion, AnimatePresence } from "framer-motion"
-import { cn } from "@/lib/utils"
-import { useTheme } from "../../context/ThemeContext"
-import "@/css/navbar.css"
-import { StaggeredMenu } from "../StaggeredMenu"
+import React, { useEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import ThemeToggle from "../ui/ThemeToggle";
+import { SignedIn, SignedOut, UserButton } from "@clerk/clerk-react";
+import {
+  Menu,
+  X,
+  Zap,
+  Rocket,
+  GraduationCap,
+  Microscope,
+  Cpu,
+  Briefcase,
+  Monitor,
+  HardDrive,
+  BarChart,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { gsap } from "gsap";
+import { motion, AnimatePresence } from "framer-motion";
+import { cn } from "@/lib/utils";
+import { useTheme } from "../../context/ThemeContext";
+import "@/css/navbar.css";
+import { StaggeredMenu } from "../StaggeredMenu";
 
 const Navbar = () => {
   const { theme } = useTheme();
   const navigate = useNavigate();
   const [scrolled, setScrolled] = useState(false);
-  const [activeTab, setActiveTab] = useState('#home');
+  const [activeTab, setActiveTab] = useState("#home");
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [hoveredIndex, setHoveredIndex] = useState(null);
   const menuRef = useRef(null);
@@ -26,102 +38,102 @@ const Navbar = () => {
 
   const navLinks = [
     {
-      title: 'For Student',
-      href: '#student',
-      label: 'FOR STUDENT',
+      title: "For Student",
+      href: "#student",
+      label: "FOR STUDENT",
       subItems: [
         {
-          label: 'Student Projects',
-          href: '#student-projects',
+          label: "Student Projects",
+          href: "#student-projects",
           icon: GraduationCap,
           subItems: [
             {
-              label: 'UG Degree Projects',
-              href: '#ug-degree',
+              label: "UG Degree Projects",
+              href: "#ug-degree",
               subItems: [
-                { label: 'BE / BTech Projects', href: '#be-projects' },
-                { label: 'BA Projects', href: '#ba-projects' },
-                { label: 'BCA Projects', href: '#bca-projects' },
-                { label: 'BBA Projects', href: '#bba-projects' },
-                { label: 'BCom Projects', href: '#bcom-projects' },
-                { label: 'LLB Projects', href: '#llb-projects' },
-                { label: 'BSc Projects', href: '#bsc-projects' },
-              ]
+                { label: "BE / BTech Projects", href: "#be-projects" },
+                { label: "BA Projects", href: "#ba-projects" },
+                { label: "BCA Projects", href: "#bca-projects" },
+                { label: "BBA Projects", href: "#bba-projects" },
+                { label: "BCom Projects", href: "#bcom-projects" },
+                { label: "LLB Projects", href: "#llb-projects" },
+                { label: "BSc Projects", href: "#bsc-projects" },
+              ],
             },
             {
-              label: 'PG Degree Projects',
-              href: '#pg-degree',
+              label: "PG Degree Projects",
+              href: "#pg-degree",
               subItems: [
-                { label: 'MA Projects', href: '#ma-projects' },
-                { label: 'MBA Projects', href: '#mba-projects' },
-                { label: 'MCom Projects', href: '#mcom-projects' },
-                { label: 'MCA Projects', href: '#mca-projects' },
-                { label: 'MEd Projects', href: '#med-projects' },
-                { label: 'LLM Projects', href: '#llm-projects' },
-                { label: 'MSc Projects', href: '#msc-projects' },
-              ]
-            }
-          ]
+                { label: "MA Projects", href: "#ma-projects" },
+                { label: "MBA Projects", href: "#mba-projects" },
+                { label: "MCom Projects", href: "#mcom-projects" },
+                { label: "MCA Projects", href: "#mca-projects" },
+                { label: "MEd Projects", href: "#med-projects" },
+                { label: "LLM Projects", href: "#llm-projects" },
+                { label: "MSc Projects", href: "#msc-projects" },
+              ],
+            },
+          ],
         },
-        { label: 'Research & PhD', href: '#research-phd', icon: Microscope },
-        { label: 'Mini Projects', href: '#mini-projects', icon: Cpu },
-        { label: 'Custom Projects', href: '#custom-projects', icon: Briefcase }
-      ]
+        { label: "Research & PhD", href: "#research-phd", icon: Microscope },
+        { label: "Mini Projects", href: "#mini-projects", icon: Cpu },
+        { label: "Custom Projects", href: "#custom-projects", icon: Briefcase },
+      ],
     },
     {
-      title: 'Services',
-      href: '#services',
-      label: 'SERVICES',
+      title: "Services",
+      href: "#services",
+      label: "SERVICES",
       subItems: [
         {
-          label: 'IT Services',
-          href: '#it-services',
+          label: "IT Services",
+          href: "#it-services",
           icon: Monitor,
           subItems: [
-            { label: 'Web Development', href: '#web-dev' },
-            { label: 'App Development', href: '#app-dev' },
-            { label: 'UI/UX Design', href: '#ui-ux' },
-            { label: 'Cloud Solutions', href: '#cloud' },
-            { label: 'Cybersecurity', href: '#security' },
-            { label: 'DevOps', href: '#devops' }
-          ]
+            { label: "Web Development", href: "#web-dev" },
+            { label: "App Development", href: "#app-dev" },
+            { label: "UI/UX Design", href: "#ui-ux" },
+            { label: "Cloud Solutions", href: "#cloud" },
+            { label: "Cybersecurity", href: "#security" },
+            { label: "DevOps", href: "#devops" },
+          ],
         },
         {
-          label: 'Hardware Services',
-          href: '#hardware-services',
+          label: "Hardware Services",
+          href: "#hardware-services",
           icon: HardDrive,
           subItems: [
-            { label: 'Arduino Projects', href: '#arduino' },
-            { label: 'Robotics Projects', href: '#robotics' },
-            { label: 'IoT Projects', href: '#iot' },
-            { label: 'Raspberry Pi Projects', href: '#raspberry-pi' },
-            { label: 'PCB Design', href: '#pcb-design' },
-            { label: 'Automation Projects', href: '#automation' }
-          ]
+            { label: "Arduino Projects", href: "#arduino" },
+            { label: "Robotics Projects", href: "#robotics" },
+            { label: "IoT Projects", href: "#iot" },
+            { label: "Raspberry Pi Projects", href: "#raspberry-pi" },
+            { label: "PCB Design", href: "#pcb-design" },
+            { label: "Automation Projects", href: "#automation" },
+          ],
         },
         {
-          label: 'Business Services',
-          href: '#business-services',
+          label: "Business Services",
+          href: "#business-services",
           icon: BarChart,
           subItems: [
-            { label: 'Digital Marketing', href: '#digital-marketing' },
-            { label: 'SEO Optimization', href: '#seo' },
-            { label: 'Content Writing', href: '#content' },
-            { label: 'Branding', href: '#branding' },
-            { label: 'Business Analysis', href: '#analysis' },
-            { label: 'Consulting', href: '#consulting' }
-          ]
-        }
-      ]
+            { label: "Digital Marketing", href: "#digital-marketing" },
+            { label: "SEO Optimization", href: "#seo" },
+            { label: "Content Writing", href: "#content" },
+            { label: "Branding", href: "#branding" },
+            { label: "Business Analysis", href: "#analysis" },
+            { label: "Consulting", href: "#consulting" },
+          ],
+        },
+      ],
     },
-    { title: 'About', href: '#about', label: 'ABOUT' },
-    { title: 'Contact', href: '#contact', label: 'CONTACT' },
-    { title: 'Internships', href: '#internships', label: 'INTERNSHIPS' },
-  ]
+    { title: "About", href: "#about", label: "ABOUT" },
+    { title: "Contact", href: "#contact", label: "CONTACT" },
+    { title: "Internships", href: "#internships", label: "INTERNSHIPS" },
+  ];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', onScroll);
+    window.addEventListener("scroll", onScroll);
 
     const layout = () => {
       circleRefs.current.forEach((circle, i) => {
@@ -132,7 +144,8 @@ const Navbar = () => {
         const { width: w, height: h } = rect;
         const R = ((w * w) / 4 + h * h) / (2 * h);
         const D = Math.ceil(2 * R) + 2;
-        const delta = Math.ceil(R - Math.sqrt(Math.max(0, R * R - (w * w) / 4))) + 1;
+        const delta =
+          Math.ceil(R - Math.sqrt(Math.max(0, R * R - (w * w) / 4))) + 1;
         const originY = D - delta;
 
         circle.style.width = `${D}px`;
@@ -142,11 +155,11 @@ const Navbar = () => {
         gsap.set(circle, {
           xPercent: -50,
           scale: 0,
-          transformOrigin: `50% ${originY}px`
+          transformOrigin: `50% ${originY}px`,
         });
 
-        const label = pill.querySelector('.pill-label');
-        const hoverLabel = pill.querySelector('.pill-label-hover');
+        const label = pill.querySelector(".pill-label");
+        const hoverLabel = pill.querySelector(".pill-label-hover");
 
         if (label) gsap.set(label, { y: 0 });
         if (hoverLabel) gsap.set(hoverLabel, { y: h + 12, opacity: 0 });
@@ -154,21 +167,31 @@ const Navbar = () => {
         tlRefs.current[i]?.kill();
         const tl = gsap.timeline({ paused: true });
 
-        tl.to(circle, { scale: 1.2, xPercent: -50, duration: 0.4, ease: 'power2.out' }, 0);
-        if (label) tl.to(label, { y: -(h + 8), duration: 0.4, ease: 'power2.out' }, 0);
-        if (hoverLabel) tl.to(hoverLabel, { y: 0, opacity: 1, duration: 0.4, ease: 'power2.out' }, 0);
+        tl.to(
+          circle,
+          { scale: 1.2, xPercent: -50, duration: 0.4, ease: "power2.out" },
+          0,
+        );
+        if (label)
+          tl.to(label, { y: -(h + 8), duration: 0.4, ease: "power2.out" }, 0);
+        if (hoverLabel)
+          tl.to(
+            hoverLabel,
+            { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" },
+            0,
+          );
 
         tlRefs.current[i] = tl;
       });
     };
 
     layout();
-    window.addEventListener('resize', layout);
+    window.addEventListener("resize", layout);
 
     return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', layout);
-      tlRefs.current.forEach(tl => tl?.kill());
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", layout);
+      tlRefs.current.forEach((tl) => tl?.kill());
     };
   }, []);
 
@@ -192,44 +215,59 @@ const Navbar = () => {
     <nav
       className={cn(
         "fixed flex flex-col transition-all duration-700 ease-in-out will-change-transform z-10000",
-        scrolled ? "nav-container-scrolled" : "nav-container-hidden"
+        scrolled ? "nav-container-scrolled" : "nav-container-hidden",
       )}
       aria-label="Main navigation"
     >
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_50%,rgba(108,150,162,0.15),transparent_40%)] pointer-events-none hidden dark:block"></div>
 
-      <div className={cn(
-        "transition-all duration-700 flex items-center border",
-        scrolled
-          ? theme === 'dark'
-            ? "min-h-14 sm:min-h-16 rounded-full px-4 sm:px-8 nav-blur-dark"
-            : "min-h-14 sm:min-h-16 rounded-full px-4 sm:px-8 nav-blur-light"
-          : "min-h-16 sm:min-h-20 bg-background/90 dark:bg-background/30 border-border/10 backdrop-blur-2xl"
-      )}>
+      <div
+        className={cn(
+          "transition-all duration-700 flex items-center border",
+          scrolled
+            ? theme === "dark"
+              ? "min-h-14 sm:min-h-16 rounded-full px-4 sm:px-8 nav-blur-dark"
+              : "min-h-14 sm:min-h-16 rounded-full px-4 sm:px-8 nav-blur-light"
+            : "min-h-16 sm:min-h-20 bg-background/90 dark:bg-background/30 border-border/10 backdrop-blur-2xl",
+        )}
+      >
         <div className="w-full px-4 sm:px-6 md:px-12 flex items-center justify-between">
-
-          <div className="flex items-center gap-2 flex-1 group cursor-pointer" onClick={() => window.location.href = '#'}>
+          <div
+            className="flex items-center gap-2 flex-1 group cursor-pointer"
+            onClick={() => (window.location.href = "#")}
+          >
             <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-linear-to-br from-dsb-2 to-bs flex items-center justify-center shadow-lg shadow-neon-cyan/20 group-hover:scale-110 transition-all duration-500">
               <Rocket className="text-neon-cyan w-5 h-5 sm:w-6 sm:h-6" />
             </div>
             <div className="flex flex-col">
-              <span className={cn(
-                "font-bold tracking-tight text-xl sm:text-2xl leading-none transition-colors",
-                scrolled ? (theme === 'dark' ? "text-dsb-1" : "text-white") : "text-foreground"
-              )}>
+              <span
+                className={cn(
+                  "font-bold tracking-tight text-xl sm:text-2xl leading-none transition-colors",
+                  scrolled
+                    ? theme === "dark"
+                      ? "text-dsb-1"
+                      : "text-white"
+                    : "text-foreground",
+                )}
+              >
                 11planets
               </span>
-              <span className={cn(
-                "text-[9px] sm:text-[10px] font-bold tracking-widest uppercase leading-none mt-1 transition-colors",
-                scrolled ? "hidden" : "text-muted-foreground"
-              )}>
+              <span
+                className={cn(
+                  "text-[9px] sm:text-[10px] font-bold tracking-widest uppercase leading-none mt-1 transition-colors",
+                  scrolled ? "hidden" : "text-muted-foreground",
+                )}
+              >
                 Innovation & Solutions
               </span>
             </div>
           </div>
 
           <div className="hidden md:flex items-center justify-center flex-2">
-            <ul className="flex items-center gap-2 list-none m-0 p-0 h-full" role="menubar">
+            <ul
+              className="flex items-center gap-2 list-none m-0 p-0 h-full"
+              role="menubar"
+            >
               {navLinks.map((link, i) => (
                 <li
                   key={link.title}
@@ -247,14 +285,22 @@ const Navbar = () => {
                       "nav-link-base",
                       scrolled ? "h-9" : "h-12",
                       activeTab === link.href
-                        ? (scrolled ? (theme === 'dark' ? "text-dsb-1" : "text-white") : "text-foreground")
-                        : (scrolled ? (theme === 'dark' ? "text-dsb-1/60 hover:text-dsb-1" : "text-white/60 hover:text-white") : "text-muted-foreground hover:text-foreground")
+                        ? scrolled
+                          ? theme === "dark"
+                            ? "text-dsb-1"
+                            : "text-white"
+                          : "text-foreground"
+                        : scrolled
+                          ? theme === "dark"
+                            ? "text-dsb-1/60 hover:text-dsb-1"
+                            : "text-white/60 hover:text-white"
+                          : "text-muted-foreground hover:text-foreground",
                     )}
                   >
                     <span
-                      ref={el => circleRefs.current[i] = el}
+                      ref={(el) => (circleRefs.current[i] = el)}
                       className="absolute left-1/2 bottom-0 rounded-full z-1 block pointer-events-none bg-primary"
-                      style={{ willChange: 'transform' }}
+                      style={{ willChange: "transform" }}
                     />
                     <span className="relative z-2 h-full flex items-center">
                       <span className="pill-label block transition-all duration-300">
@@ -276,14 +322,26 @@ const Navbar = () => {
                           exit={{ opacity: 0, y: -10, scale: 0.95 }}
                           transition={{ duration: 0.2, ease: "easeOut" }}
                           className="bg-white/90 dark:bg-dsb-1/95 backdrop-blur-xl border border-white/20 rounded-xl p-4 shadow-2xl min-w-[300px] overflow-visible"
-                          style={{ minWidth: link.title === 'Services' ? '800px' : (link.title === 'For Student' ? '260px' : 'auto') }}
+                          style={{
+                            minWidth:
+                              link.title === "Services"
+                                ? "800px"
+                                : link.title === "For Student"
+                                  ? "260px"
+                                  : "auto",
+                          }}
                         >
-                          {link.title === 'Services' ? (
+                          {link.title === "Services" ? (
                             <div className="grid grid-cols-3 gap-6 w-full">
                               {link.subItems.map((sub) => (
-                                <div key={sub.label} className="flex flex-col gap-2">
+                                <div
+                                  key={sub.label}
+                                  className="flex flex-col gap-2"
+                                >
                                   <div className="flex items-center gap-2 px-3 py-2 text-sm font-bold bg-muted/50 rounded-lg text-foreground/90 dark:text-gray-100 whitespace-nowrap border border-border/50">
-                                    {sub.icon && <sub.icon className="w-4 h-4" />}
+                                    {sub.icon && (
+                                      <sub.icon className="w-4 h-4" />
+                                    )}
                                     {sub.label}
                                   </div>
                                   <div className="bg-background/20 rounded-lg border border-primary/5 flex-col flex gap-1 p-2">
@@ -304,16 +362,23 @@ const Navbar = () => {
                             /* Default Dropdown Layout (e.g. For Student) */
                             <div className="flex flex-col gap-1">
                               {link.subItems.map((sub, idx) => (
-                                <div key={sub.label} className="relative group/sub">
+                                <div
+                                  key={sub.label}
+                                  className="relative group/sub"
+                                >
                                   <a
                                     href={sub.href}
                                     className="flex items-center justify-between px-4 py-2.5 text-sm font-bold rounded-lg hover:bg-primary/10 hover:text-primary transition-colors text-foreground/80 dark:text-gray-200 text-left whitespace-nowrap"
                                   >
                                     <span className="flex items-center">
-                                      {sub.icon && <sub.icon className="w-4 h-4 mr-3" />}
+                                      {sub.icon && (
+                                        <sub.icon className="w-4 h-4 mr-3" />
+                                      )}
                                       {sub.label}
                                     </span>
-                                    {sub.subItems && <span className="ml-2">›</span>}
+                                    {sub.subItems && (
+                                      <span className="ml-2">›</span>
+                                    )}
                                   </a>
 
                                   {/* Nested Dropdown for Student Projects */}
@@ -326,20 +391,25 @@ const Navbar = () => {
                                       >
                                         <div className="grid grid-cols-2 gap-2 w-full">
                                           {sub.subItems.map((nested) => (
-                                            <div key={nested.label} className="flex flex-col gap-2">
+                                            <div
+                                              key={nested.label}
+                                              className="flex flex-col gap-2"
+                                            >
                                               <div className="px-3 py-2 text-sm font-bold bg-muted/50 rounded-lg text-foreground/90 dark:text-gray-100 border border-border/50">
                                                 {nested.label}
                                               </div>
                                               <div className="bg-background/20 rounded-lg border border-primary/5 p-2 flex flex-col gap-1">
-                                                {nested.subItems?.map((deepNested) => (
-                                                  <a
-                                                    key={deepNested.label}
-                                                    href={deepNested.href}
-                                                    className="block px-3 py-1.5 text-sm rounded-md hover:bg-primary/10 hover:text-primary transition-colors text-foreground/70 dark:text-gray-400"
-                                                  >
-                                                    {deepNested.label}
-                                                  </a>
-                                                ))}
+                                                {nested.subItems?.map(
+                                                  (deepNested) => (
+                                                    <a
+                                                      key={deepNested.label}
+                                                      href={deepNested.href}
+                                                      className="block px-3 py-1.5 text-sm rounded-md hover:bg-primary/10 hover:text-primary transition-colors text-foreground/70 dark:text-gray-400"
+                                                    >
+                                                      {deepNested.label}
+                                                    </a>
+                                                  ),
+                                                )}
                                               </div>
                                             </div>
                                           ))}
@@ -366,37 +436,50 @@ const Navbar = () => {
 
             <SignedIn>
               <UserButton
+                userProfileMode="navigation"
+                userProfileUrl="/profile"
                 appearance={{
                   elements: {
                     userButtonAvatarBox: "h-10 w-10 ring-2 ring-primary/20",
-                    userButtonTrigger: "focus:shadow-none hover:ring-2 hover:ring-primary hover:ring-offset-2 transition-all"
-                  }
+                    userButtonTrigger:
+                      "focus:shadow-none hover:ring-2 hover:ring-primary hover:ring-offset-2 transition-all",
+                  },
                 }}
               />
             </SignedIn>
 
             <SignedOut>
               <Button
-                onClick={() => navigate('/sign-in')}
+                onClick={() => navigate("/sign-in")}
                 size="lg"
                 className={cn(
                   "relative overflow-hidden rounded-full font-black bg-transparent transition-all duration-500 hidden sm:flex group active:scale-95 tracking-widest uppercase items-center justify-center border-2",
-                  scrolled ? "px-6 py-3 text-sm sm:text-base mr-3" : "px-6 sm:px-10 py-6 sm:py-8 text-lg sm:text-xl",
-                  "border-primary/70 dark:border-primary/60 shadow-md dark:shadow-none hover:bg-primary"
+                  scrolled
+                    ? "px-6 py-3 text-sm sm:text-base mr-3"
+                    : "px-6 sm:px-10 py-6 sm:py-8 text-lg sm:text-xl",
+                  "border-primary/70 dark:border-primary/60 shadow-md dark:shadow-none hover:bg-primary",
                 )}
               >
                 <span className="absolute inset-0 bg-linear-to-br from-primary via-afb to-bs opacity-0 group-hover:opacity-100 transition-opacity duration-500"></span>
                 <span className="absolute inset-0 w-full h-full bg-linear-to-r from-transparent via-white/20 to-transparent -translate-x-[200%] group-hover:translate-x-[200%] transition-transform duration-700 ease-in-out z-10"></span>
                 <div className="relative z-20 flex items-center">
-                  <Zap className={cn(
-                    "w-5 h-5 sm:w-6 sm:h-6 text-neon-cyan fill-neon-cyan group-hover:rotate-30deg group-hover:scale-125 transition-all duration-500",
-                    "mr-2 sm:mr-3",
-                    "dark:drop-shadow-[0_0_15px_rgba(0,224,255,1)]"
-                  )} />
-                  <span className={cn(
-                    "transition-colors duration-500 group-hover:text-primary-foreground hidden sm:inline",
-                    scrolled ? (theme === 'dark' ? "text-dsb-1" : "text-white") : "text-foreground"
-                  )}>
+                  <Zap
+                    className={cn(
+                      "w-5 h-5 sm:w-6 sm:h-6 text-neon-cyan fill-neon-cyan group-hover:rotate-30deg group-hover:scale-125 transition-all duration-500",
+                      "mr-2 sm:mr-3",
+                      "dark:drop-shadow-[0_0_15px_rgba(0,224,255,1)]",
+                    )}
+                  />
+                  <span
+                    className={cn(
+                      "transition-colors duration-500 group-hover:text-primary-foreground hidden sm:inline",
+                      scrolled
+                        ? theme === "dark"
+                          ? "text-dsb-1"
+                          : "text-white"
+                        : "text-foreground",
+                    )}
+                  >
                     Get Started
                   </span>
                 </div>
@@ -411,31 +494,43 @@ const Navbar = () => {
                 onClick={() => menuRef.current?.toggle()}
                 className="border-border/50 bg-background/50 backdrop-blur-sm text-foreground hover:bg-muted shrink-0 w-10 h-10 rounded-xl relative z-10001"
               >
-                {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+                {isMenuOpen ? (
+                  <X className="h-5 w-5" />
+                ) : (
+                  <Menu className="h-5 w-5" />
+                )}
               </Button>
               <StaggeredMenu
                 ref={menuRef}
                 onMenuOpen={() => setIsMenuOpen(true)}
                 onMenuClose={() => setIsMenuOpen(false)}
                 position="right"
-                items={navLinks.map(link => ({
+                items={navLinks.map((link) => ({
                   label: link.title,
                   link: link.href,
-                  ariaLabel: link.label
+                  ariaLabel: link.label,
                 }))}
-                colors={theme === 'dark'
-                  ? ['#031F30', '#39687A', '#6C96A2']
-                  : ['#FFFFFF', '#F0F9FF', '#6C96A2']}
-                accentColor={theme === 'dark' ? '#6C96A2' : '#03314C'}
-                menuButtonColor={scrolled
-                  ? (theme === 'dark' ? "#39687a" : "#FFFFFF")
-                  : (theme === 'dark' ? "#6C96A2" : "#031F30")}
+                colors={
+                  theme === "dark"
+                    ? ["#031F30", "#39687A", "#6C96A2"]
+                    : ["#FFFFFF", "#F0F9FF", "#6C96A2"]
+                }
+                accentColor={theme === "dark" ? "#6C96A2" : "#03314C"}
+                menuButtonColor={
+                  scrolled
+                    ? theme === "dark"
+                      ? "#39687a"
+                      : "#FFFFFF"
+                    : theme === "dark"
+                      ? "#6C96A2"
+                      : "#031F30"
+                }
                 isFixed={true}
                 displaySocials={true}
                 socialItems={[
-                  { label: 'LinkedIn', link: '#' },
-                  { label: 'GitHub', link: '#' },
-                  { label: 'Twitter', link: '#' }
+                  { label: "LinkedIn", link: "#" },
+                  { label: "GitHub", link: "#" },
+                  { label: "Twitter", link: "#" },
                 ]}
                 showLogo={false}
                 hideInternalToggle={true}
@@ -445,12 +540,17 @@ const Navbar = () => {
                     <SignedIn>
                       <UserButton
                         showName
+                        userProfileMode="navigation"
+                        userProfileUrl="/profile"
                         appearance={{
                           elements: {
-                            userButtonAvatarBox: "h-12 w-12 ring-2 ring-primary/20",
-                            userButtonBox: "flex-row-reverse w-full justify-between items-center bg-muted/30 p-4 rounded-2xl border border-border/50",
-                            userButtonOuterIdentifier: "text-foreground font-bold text-lg"
-                          }
+                            userButtonAvatarBox:
+                              "h-12 w-12 ring-2 ring-primary/20",
+                            userButtonBox:
+                              "flex-row-reverse w-full justify-between items-center bg-muted/30 p-4 rounded-2xl border border-border/50",
+                            userButtonOuterIdentifier:
+                              "text-foreground font-bold text-lg",
+                          },
                         }}
                       />
                     </SignedIn>
@@ -458,7 +558,7 @@ const Navbar = () => {
                       <Button
                         onClick={() => {
                           setIsMenuOpen(false);
-                          navigate('/sign-in');
+                          navigate("/sign-in");
                         }}
                         className="w-full rounded-xl py-8 text-xl font-bold bg-linear-to-br from-primary to-bs shadow-lg shadow-primary/20 text-white active:scale-95 transition-all"
                       >
@@ -472,9 +572,11 @@ const Navbar = () => {
           </div>
         </div>
       </div>
-      {!scrolled && <div className="bg-linear-to-r from-transparent via-border/50 to-transparent h-1px w-full"></div>}
+      {!scrolled && (
+        <div className="bg-linear-to-r from-transparent via-border/50 to-transparent h-1px w-full"></div>
+      )}
     </nav>
-  )
-}
+  );
+};
 
-export default Navbar
+export default Navbar;

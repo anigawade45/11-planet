@@ -4,8 +4,7 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, FreeMode } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/free-mode';
-import '@/css/Testimonials.css';
-
+import '@/css/testimonials.css';
 import ShinyText from "@/components/ShinyText";
 
 // Updated data structure as requested: Name, Quote, Stars only.
@@ -69,9 +68,9 @@ const Testimonials = () => {
   };
 
   return (
-    <section className="py-20 overflow-hidden bg-background relative">
-      <div className="container mx-auto px-4 mb-16 text-center">
-        <h1 className="text-3xl md:text-7xl font-black mb-2 md:mb-4 dark:text-white text-black leading-tight animate-fade-in">
+    <section className="py-12 md:py-20 overflow-hidden bg-transparent relative">
+      <div className="container mx-auto px-4 mb-10 md:mb-16 text-center">
+        <h1 className="text-4xl md:text-7xl font-black mb-2 md:mb-4 dark:text-white text-black leading-tight animate-fade-in">
           What Our Users Say
         </h1>
         <p className="section-subtitle">
@@ -95,11 +94,11 @@ const Testimonials = () => {
           onTouchStart={handleInteractionStart}
           onTouchEnd={handleInteractionEnd}
           modules={[Autoplay, FreeMode]}
-          spaceBetween={40}
+          spaceBetween={20}
           slidesPerView="auto"
-          centeredSlides={false}
+          centeredSlides={true}
           loop={true}
-          speed={8000} // Even slower continuous scroll for better readability
+          speed={8000}
           freeMode={true}
           autoplay={{
             delay: 0,
@@ -107,10 +106,16 @@ const Testimonials = () => {
             pauseOnMouseEnter: false,
             waitForTransition: false,
           }}
-          className="testimonial-swiper py-24"
+          breakpoints={{
+            768: {
+              spaceBetween: 40,
+              centeredSlides: false
+            }
+          }}
+          className="testimonial-swiper py-12 md:py-24"
         >
           {testimonials.map((testimonial, index) => (
-            <SwiperSlide key={index} className="!w-auto">
+            <SwiperSlide key={index} className="w-auto!">
               <div className="testimonial-card unified-card shadow-lg hover:shadow-[0_20px_50px_rgba(0,0,0,0.1)] dark:hover:shadow-[0_20px_50px_rgba(0,224,255,0.1)] hover:scale-[1.03] cursor-grab active:cursor-grabbing">
                 <div className="flex flex-col h-full justify-between">
 

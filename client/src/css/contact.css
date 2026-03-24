@@ -3,19 +3,38 @@
 .contact-section {
   position: relative;
   overflow: hidden;
+  --grid-offset: 40px;
   transition: background-color 0.5s ease;
-  background-color: var(--background);
+}
+
+/* Specific Light Mode Contrast Fix */
+:root:not(.dark) .contact-section {
+  background-color: #e9eff2;
+  /* Noticeably darker than standard background to make white cards pop */
+}
+
+/* Structured Background */
+.contact-bg-pattern {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--afb), transparent 90%) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--afb), transparent 90%) 1px, transparent 1px);
+  background-size: var(--grid-offset) var(--grid-offset);
+  mask-image: radial-gradient(circle at 50% 50%, black 20%, transparent 85%);
+  pointer-events: none;
+  z-index: 0;
 }
 
 .contact-corner-glow {
   position: absolute;
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, color-mix(in srgb, var(--afb), transparent 90%) 0%, transparent 75%);
-  filter: blur(120px);
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--afb), transparent 80%) 0%, transparent 75%);
+  filter: blur(100px);
   pointer-events: none;
   z-index: 0;
-  opacity: 0.3;
+  opacity: 0.4;
 }
 
 .glow-top-right {
@@ -34,11 +53,17 @@
   z-index: 10;
   background: var(--card);
   border: 1px solid color-mix(in srgb, var(--border), transparent 30%);
-  border-radius: 3rem;
+  border-radius: 2rem;
   box-shadow:
     0 50px 100px -20px rgba(0, 0, 0, 0.12),
     0 0 0 1px rgba(0, 0, 0, 0.05);
   transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (min-width: 1024px) {
+  .contact-main-container {
+    border-radius: 3rem;
+  }
 }
 
 .dark .contact-main-container {
@@ -53,24 +78,26 @@
 
 /* Info Side Panel */
 .contact-info-panel {
-  padding: 3.5rem;
   background: color-mix(in srgb, var(--afb), transparent 96%);
-  border-right: 1px solid color-mix(in srgb, var(--border), transparent 40%);
-  border-radius: 3rem 0 0 3rem;
+  border-right: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--border), transparent 40%);
+  border-radius: 2rem 2rem 0 0;
+  padding: 2rem;
+}
+
+@media (min-width: 1024px) {
+  .contact-info-panel {
+    padding: 3.5rem;
+    border-right: 1px solid color-mix(in srgb, var(--border), transparent 40%);
+    border-bottom: none;
+    border-radius: 3rem 0 0 3rem;
+  }
 }
 
 .dark .contact-info-panel {
   background: rgba(0, 0, 0, 0.2);
 }
 
-@media (max-width: 1024px) {
-  .contact-info-panel {
-    border-right: none;
-    border-bottom: 1px solid color-mix(in srgb, var(--border), transparent 40%);
-    border-radius: 3rem 3rem 0 0;
-    padding: 2.5rem;
-  }
-}
 
 /* High Contrast Info Cards */
 .info-item-card {
@@ -153,26 +180,17 @@
   transition: all 0.3s ease;
 }
 
-textarea+.input-icon-left {
-  top: 1.5rem;
-  transform: none;
-}
-
 .premium-input:focus+.input-icon-left {
   color: var(--afb);
   transform: translateY(-50%) scale(1.1);
-}
-
-textarea:focus+.input-icon-left {
-  transform: scale(1.1);
 }
 
 /* Submit Button - High Contrast */
 .btn-premium-solid {
   position: relative;
   width: 100%;
-  padding: 1.6rem;
-  font-size: 1.15rem;
+  padding: 1.25rem;
+  font-size: 1rem;
   font-weight: 900;
   text-transform: uppercase;
   letter-spacing: 0.25em;
@@ -183,6 +201,13 @@ textarea:focus+.input-icon-left {
   transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
   box-shadow: 0 15px 30px -10px color-mix(in srgb, var(--bs), transparent 50%);
   border: none;
+}
+
+@media (min-width: 768px) {
+  .btn-premium-solid {
+    padding: 1.6rem;
+    font-size: 1.15rem;
+  }
 }
 
 .btn-premium-solid::after {
@@ -208,14 +233,11 @@ textarea:focus+.input-icon-left {
   transform: translateY(0) scale(0.98);
 }
 
-.premium-input::placeholder {
-  color: var(--muted-foreground);
-  opacity: 0.8;
-}
-
-.dark .premium-input::placeholder {
-  color: var(--cs);
-  opacity: 0.5;
+.btn-premium-solid.is-success {
+  background: #10b981;
+  /* Success Emerald */
+  box-shadow: 0 15px 30px -10px rgba(16, 185, 129, 0.5);
+  pointer-events: none;
 }
 
 /* Trusted Badge */
@@ -227,4 +249,11 @@ textarea:focus+.input-icon-left {
   background: color-mix(in srgb, var(--afb), transparent 92%);
   border-radius: 1.75rem;
   border: 1px dashed color-mix(in srgb, var(--afb), transparent 60%);
+  transition: all 0.3s ease;
+}
+
+.trusted-badge-container:hover {
+  background: color-mix(in srgb, var(--afb), transparent 85%);
+  border-style: solid;
+  transform: translateY(-5px);
 }

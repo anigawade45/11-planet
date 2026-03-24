@@ -42,3 +42,26 @@
 - **Spatial Optimization**: Conducted a site-wide proportional spacing audit, adjusting internal padding (`p-10 → p-8`) and margins to support the more compact UI design language.
 - **Animation Orchestration**: Utilized `motion/react` (Framer Motion) for hardware-accelerated transitions and layout-stable scaling.
 - **Asset Procurement**: Sourced premium, high-resolution imagery tailored to the "Cosmic/Premium" theme of the 11-Planet brand.
+
+---
+### Date : 24/03/2026
+
+#### 4. TEAM PAGE OVERHAUL & ENHANCEMENTS
+
+**Team Data Architecture (`client/src/data/team.js`)**
+- **Dynamic Data Structure**: Restructured team data to logically group 12 members into 6 domain-specific categories matching "Our Expertise."
+- **Robust Meta-mapping**: Centralized category accents, tags, and icon metadata (`sectionMeta`) for seamless styling orchestration across UI components.
+
+**Team Layout & Interactivity (`client/src/pages/Team.jsx`)**
+- **Dynamic Category Filtering**: Implemented smooth Framer Motion-driven tabs for dynamic rendering of team domains (ALL, LEADERSHIP, etc.).
+- **Immersive Staggered Animations**: Applied `AnimatePresence` and staggered layout transitions (`fadeUp`, `fadeScale`) across the Hero section, avatar cards, core values, and CTA.
+- **Glassmorphic Hero Decor**: Positioned floating, continuously animating decorative avatars that hover smoothly in the hero background.
+- **Premium Glowing Accents**: Bound inline styles securely to dynamically generate glowing masks, shadows, and pill colors based on `meta.accent` values for each card domain.
+
+**CSS Styling Refinements (`client/src/css/team.css`)**
+- **Compact & Focused Grid Cards**: Redesigned individual member cards reducing bounding height while dramatically increasing the photo avatar dimension to `124px` for prominent visual focus.
+- **Unified Button Interaction Engine**: Synchronized `.btn-primary` and `.btn-secondary` base transparent states to perfectly match. Unified hover effects to universally trigger a stunning deep cyan fill, upwards slide (`-2px`), and an energetic drop shadow logic.
+- **Enhanced Readability Tags**: Converted tech stack tags into solid bordered block elements with dark thematic background fills for maximum legibility.
+- **Bottom CTA Container Upgrade**: Revamped the footer CTA text into a high-end Deep Space Glass container (`.cta-container`), featuring an upper neon line gradient, extreme box shadows, and smooth hover depth effects.
+- **Immersive Theme Architecture**: Fully refactored `.team-page` to natively support dynamic global CSS variables (`--team-bg`, `--team-card-bg`, etc.), allowing immediate and flawless visual toggling between Light Mode (crisp white/navy structural logic) and Dark Mode (deep space blue) while preserving all vivid category accent layer transparencies safely.
+- **Mobile Responsive Engine**: Extensively optimized layout rendering for `< 768px` and `< 480px` viewports. The hero element intelligently scales internal avatars and fonts, the dynamic tab-filters horizontally wrap smoothly without clipping, action buttons auto vertically stack (covering `100%` screen width), and the expertise domains correctly compress into a single-column grid safely preserving UI fidelity.

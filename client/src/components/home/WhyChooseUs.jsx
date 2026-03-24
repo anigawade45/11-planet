@@ -71,7 +71,7 @@ const features = [
 
 const WhyChooseUs = () => {
     return (
-        <div className="relative w-full bg-background transition-colors duration-300 pt-12 md:pt-20 pb-2 md:pb-4">
+        <div className="relative w-full bg-transparent transition-colors duration-300 pt-12 md:pt-20 pb-2 md:pb-4">
             <div className="text-center mb-6 md:mb-16 relative z-10 px-4">
                 <h1 className="text-3xl md:text-7xl font-black mb-2 md:mb-4 dark:text-white text-black leading-tight animate-fade-in">
                     Why Choose 11planets

@@ -1,14 +1,35 @@
-### ANIKET BRANCH - PROJECT ENHANCEMENTS SUMMARY
+### Date : 24/03/2026
+
+#### 1. TEAM PAGE OVERHAUL
+- **Professional Portraits**: Generated 13 AI-powered professional headshots to replace all cartoonish "avataaars" and generic initials placeholders.
+- **Mobile Filter Redesign**: Simplified the category filter on mobile from a bulky scrollable bar to a **compact pill cloud** layout, significantly reducing vertical footprint while maintaining high touch-accessibility.
+- **Dynamic Hero Adjustments**: Optimized the floating avatars in the hero section for mobile by reducing the count (from 5 to 3) and applying a **staggered triangular layout** to eliminate overlap on narrow screens.
+- **Asset Migration**: Migrated all team profile assets from the public directory to `client/src/assets/team/`. Implemented Vite's `new URL()` pattern and ESM imports to ensure high-performance bundling and reliable asset mapping.
+
+#### 2. IDENTITY HUB REDESIGN
+- **Minimalist Dashboard**: Overhauled `ProfilePage` with a clean, two-column SaaS-style layout.
+- **Clerk Integration**: Embedded native `UserProfile` with custom platform tabs (Overview, Internships).
+- **Adaptive Theming**: Optimized for Light & Dark modes with subtle borders and bold typography.
+- **Unified Navigation**: Centralized profile access through Clerk's `UserButton` in the Navbar.
+
+#### 3. CORE UPDATES
+- **`profile.css`**: Isolated minimalist styles for the new dashboard system.
+- **Route Support**: Enabled sub-routing (`/profile/*`) in `App.jsx` for the dashboard hub.
+- **Data Integrity**: Cleaned up `client/src/data/team.js` with consistent photo paths and role metadata.
 
 ---
 ### Date : 23/03/2026
 
-#### 1. AUTHENTICATION & ONBOARDING (MULTI-STEP FLOW)
-- **Advanced Sign-Up Architecture**: Re-engineered the `SignUpPage` into a sophisticated 3-step onboarding experience (**Account** → **Verify** → **Profile**).
-- **Social Auth Integration**: Native support for Google, Facebook, and Microsoft social login providers within the first step.
-- **Real-time Verification**: Clean, high-performance UI for 6-digit email verification with instant status feedback.
-- **Deep Profile Collection**: Implemented a comprehensive third step to capture user profession, academic background, and research domains with conditional form fields.
-- **UI/UX Polish**: Used `AnimatePresence` for smooth slide-based step transitions and custom glassmorphic `SelectField` components for better desktop/mobile usability.
+#### 1. AUTHENTICATION & ONBOARDING (SIMPLIFIED FLOW)
+- **Unified Sign-Up Architecture**: Simplified the `SignUpPage` into a streamlined 2-step process (**Information** → **Verify**).
+- **Consolidated Data Entry**: Combined account credentials (Email, Username, Password) and profile details (Contact No, Profession, Background) into a single initial form for better conversion.
+- **Immediate Post-Verification Sync**: Profile data is now automatically synced to the backend immediately after successful OTP verification.
+- **Robust Form Validation**: Integrated **Zod** schemas for both forms, enforcing strict rules including a hardcoded **+91** country code and exactly **10-digit** Indian phone numbers.
+- **Local Lottie Assets**: Fixed **403 Forbidden** errors by migrating fetching logic from external URLs to local `.json` assets in the project's asset directory.
+- **Official Brand Iconography**: Replaced generic icons with official colorful logos for **Google**, **Facebook**, and **Microsoft** using `react-icons`.
+- **Responsive Design**: Optimized the `AuthLayout` for mobile with decreased padding and stacking labels/inputs on small screens.
+- **Modular CSS Separation**: Extracted all auth-related styling from the monolithic `index.css` into a dedicated **`src/css/auth.css`** for cleaner maintenance and better build performance.
+- **UX Parity & Clarity**: Standardized labels across both forms (e.g., "Password" instead of "Security Key") to match the main website's premium and accessible aesthetic.
 
 #### 2. NAVIGATION INFRASTRUCTURE
 - **Page Loader System**: Introduced a space-themed `PageLoader` with an animated star field canvas, orbiting planetary dots, and staggered brand lettering ("11 PLANETS").
@@ -23,6 +44,22 @@
 #### 4. REFINEMENTS
 - **App Core**: Standardized global layout structure in `App.jsx`.
 - **SignUp UI**: Optimized `AuthLayout` usage and introduced custom dropdown logic for professional data collection.
+- **Profile Page Performance**: Replaced the basic CSS spinner with the premium `LoaderOverlay` (orbital animations) during profile data fetching for a consistent planetary loading experience.
+- **Modern Tailwind Parity**: Replaced legacy `flex-shrink-0` with standard `shrink-0` across the `Profile` page.
+- **Standardized Z-Indices**: Migrated arbitrary `z-[...]` values to standard v4 classes (e.g., `z-1000`, `z-998`) in `PillNav` for better layering predictability.
+
+#### 5. HOMEPAGE OVERHAUL & VISUAL FIDELITY
+- **Global StarField Background**: Migrated the animated `StarField` canvas from the Hero section to a global background layer for the entire `Home` page.
+    - Increased star density from **160** to **450** to maintain visual richness during long scrolls.
+    - Set all sections (`Hero`, `Counter`, `Expertise`, `Projects`, `Testimonials`, `InstaUpdates`, `Contact`) to `bg-transparent` to allow the cosmic backdrop to shine through.
+- **Advanced 3-Tier Orbital System**: Engineered a complex triple-orbit visualization in `OrbitImages.jsx`.
+    - Distributed **11 planetary nodes** across three independent rotation paths (Inner: 3, Middle: 4, Outer: 4).
+    - Implemented unique animation speeds (`midDuration`) and circular pathing for the middle layer (`radius: 255`).
+- **Contact Section Premium Refinement**:
+    - Overhauled mobile responsiveness with tighter container radiuses (**2rem**), responsive padding (**px-4**), and improved stacking order.
+    - Standardized typography with other sections by applying `text-3xl md:text-7xl` to the main heading.
+- **Streamlined Navigation**: Removed redundant `OrbitInternships` and `LatestInternshipsSection` components to focus the user journey on the core 11-planet ecosystem.
+- **Tailwind v4 Optimization**: Optimized important modifiers to modern syntax (e.g., `w-auto!`, `text-lg!`) in `InstaUpdates` and `Testimonials` sections.
 
 ---
 ### Date : 18/02/2026

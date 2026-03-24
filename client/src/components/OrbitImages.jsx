@@ -105,15 +105,22 @@ export default function OrbitImages({
   radiusXInner = 400,
   radiusYInner = 100,
   radiusInner = 200,
+  // Middle orbit props
+  radiusXMid = 550,
+  radiusYMid = 135,
+  radiusMid = 250,
   starPoints = 5,
   starInnerRatio = 0.5,
   rotation = -8,
   duration = 40,
   innerDuration = 30,
+  midDuration = 35,
   itemSize = 64,
   innerItemSize = 50,
+  midItemSize = 55,
   direction = 'normal',
   innerDirection = 'reverse',
+  midDirection = 'normal',
   fill = true,
   width = 100,
   height = 100,
@@ -166,6 +173,9 @@ export default function OrbitImages({
   const pathInner = useMemo(() => getPath(shape, radiusXInner, radiusYInner, radiusInner),
     [shape, customPath, designCenterX, designCenterY, radiusXInner, radiusYInner, radiusInner, starPoints, starInnerRatio]);
 
+  const pathMid = useMemo(() => getPath(shape, radiusXMid, radiusYMid, radiusMid),
+    [shape, customPath, designCenterX, designCenterY, radiusXMid, radiusYMid, radiusMid, starPoints, starInnerRatio]);
+
   useEffect(() => {
     if (!responsive || !containerRef.current) return;
     const updateScale = () => {
@@ -180,6 +190,7 @@ export default function OrbitImages({
 
   const progress = useMotionValue(0);
   const innerProgress = useMotionValue(0);
+  const midProgress = useMotionValue(0);
 
   useEffect(() => {
     if (paused) return;
@@ -203,6 +214,17 @@ export default function OrbitImages({
     return () => controls.stop();
   }, [innerProgress, innerDuration, easing, innerDirection, paused]);
 
+  useEffect(() => {
+    if (paused) return;
+    const controls = animate(midProgress, midDirection === 'reverse' ? -100 : 100, {
+      duration: midDuration,
+      ease: easing,
+      repeat: Infinity,
+      repeatType: 'loop',
+    });
+    return () => controls.stop();
+  }, [midProgress, midDuration, easing, midDirection, paused]);
+
   const containerWidth = responsive ? '100%' : (typeof width === 'number' ? width : '100%');
   const containerHeight = responsive ? 'auto' : (typeof height === 'number' ? height : (typeof width === 'number' ? width : 'auto'));
 
@@ -218,9 +240,10 @@ export default function OrbitImages({
     );
   }), [images, altPrefix]);
 
-  // Split items: 5 for inner, rest for outer
-  const innerItems = items.slice(0, 5);
-  const outerItems = items.slice(5);
+  // Split items: 3 for inner, 4 for middle, rest for outer
+  const innerItems = items.slice(0, 3);
+  const midItems = items.slice(3, 7);
+  const outerItems = items.slice(7);
 
   return (
     <div
@@ -268,6 +291,14 @@ export default function OrbitImages({
                 className="opacity-30 dark:opacity-50"
                 strokeDasharray="3 6"
               />
+              <path
+                d={pathMid}
+                fill="none"
+                stroke={pathColor === 'rgba(0,0,0,0.1)' ? 'currentColor' : pathColor}
+                strokeWidth={pathWidth / scale}
+                className="opacity-20 dark:opacity-40"
+                strokeDasharray="4 8"
+              />
             </svg>
           )}
 
@@ -294,6 +325,19 @@ export default function OrbitImages({
               itemSize={innerItemSize || itemSize}
               rotation={rotation}
               progress={innerProgress}
+              fill={fill} />
+          ))}
+
+          {midItems.map((item, index) => (
+            <OrbitItem
+              key={`mid-${index}`}
+              item={item}
+              index={index}
+              totalItems={midItems.length}
+              path={pathMid}
+              itemSize={midItemSize || itemSize}
+              rotation={rotation}
+              progress={midProgress}
               fill={fill} />
           ))}
         </div>
