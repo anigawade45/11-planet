@@ -1,0 +1,230 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.625rem;
+
+  /* Cosmic Palette Base Colors */
+  --dsb-1: #031f30;
+  --dsb-2: #03314c;
+  --bs: #39687a;
+  --afb: #6c96a2;
+  --cs: #8e9cab;
+  --neon-cyan: #00E0FF;
+
+  /* Light Mode Theme */
+  --background: #F4F9FB;
+  --foreground: var(--dsb-1);
+  --card: #ffffff;
+  --card-foreground: var(--dsb-1);
+  --popover: #ffffff;
+  --popover-foreground: var(--dsb-1);
+  --primary: var(--bs);
+  --primary-foreground: #ffffff;
+  --secondary: #e2e8f0;
+  --secondary-foreground: var(--dsb-1);
+  --muted: #e2e8f0;
+  --muted-foreground: var(--bs);
+  --accent: var(--afb);
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444;
+  --border: #e2e8f0;
+  --input: #e2e8f0;
+  --ring: var(--bs);
+
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-optical-sizing: auto;
+  line-height: 1.5;
+  color-scheme: light dark;
+}
+
+.dark {
+  /* Dark Mode Theme */
+  --background: var(--dsb-1);
+  --foreground: #ffffff;
+  --card: var(--dsb-2);
+  --card-foreground: #ffffff;
+  --popover: var(--dsb-2);
+  --popover-foreground: #ffffff;
+  --primary: var(--afb);
+  --primary-foreground: var(--dsb-1);
+  --secondary: var(--dsb-2);
+  --secondary-foreground: var(--cs);
+  --muted: var(--dsb-2);
+  --muted-foreground: var(--cs);
+  --accent: var(--bs);
+  --accent-foreground: #ffffff;
+  --border: rgba(57, 104, 122, 0.4);
+  --input: var(--dsb-2);
+  --ring: var(--afb);
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Custom Palette Access */
+  --color-dsb-1: var(--dsb-1);
+  --color-dsb-2: var(--dsb-2);
+  --color-bs: var(--bs);
+  --color-afb: var(--afb);
+  --color-cs: var(--cs);
+  --color-neon-cyan: var(--neon-cyan);
+}
+
+@layer base {
+  html, body, #root {
+    margin: 0 !important;
+    padding: 0 !important;
+    height: 100vh !important;
+    width: 100vw !important;
+    min-height: 100vh !important;
+    overflow: hidden !important;
+    background-color: var(--background) !important;
+  }
+
+  * {
+    @apply border-border outline-ring/50;
+  }
+}
+
+@layer utilities {
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(108, 150, 162, 0.1) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(108, 150, 162, 0.1) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(circle at center, black 40%, transparent 80%);
+    -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 80%);
+  }
+
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+  }
+
+  .dark .glass-panel {
+    background: rgba(3, 31, 48, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  /* Light mode: dark-on-light gradient text */
+  .text-gradient-white {
+    background: linear-gradient(135deg, var(--dsb-1) 30%, var(--bs) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Dark mode: white-on-dark gradient text */
+  .dark .text-gradient-white {
+    background: linear-gradient(135deg, #ffffff 30%, var(--afb) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Sidebar cosmic glow effect (dark mode only) */
+  .sidebar-cosmic-light {
+    position: relative;
+    background: linear-gradient(180deg, #ffffff 0%, #f0f7ff 100%);
+  }
+
+  .dark .sidebar-cosmic-light {
+    background: var(--dsb-1);
+  }
+
+  .sidebar-cosmic-light::after {
+    content: '';
+    position: absolute;
+    bottom: -10%;
+    right: -10%;
+    width: 50%;
+    height: 30%;
+    background: radial-gradient(circle, var(--bs) 0%, transparent 70%);
+    opacity: 0.05;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .dark .sidebar-cosmic-light::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    left: -20%;
+    width: 60%;
+    height: 40%;
+    background: radial-gradient(circle, var(--neon-cyan) 0%, transparent 70%);
+    opacity: 0.08;
+    pointer-events: none;
+    z-index: 0;
+  }
+}
+
+@layer components {
+  /* Unified Card Styles */
+  .unified-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    border: 1px solid;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  @media (min-width: 768px) {
+    .unified-card {
+      border-radius: 28px;
+    }
+  }
+
+  /* Light mode: Neo-Glass (White with subtle colorful border/glow) */
+  :root:not(.dark) .unified-card {
+    background: rgba(255, 255, 255, 0.8) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-color: rgba(108, 150, 162, 0.15) !important;
+    box-shadow: 
+      0 4px 20px -1px rgba(0, 0, 0, 0.03),
+      0 0 1px 0 rgba(0, 0, 0, 0.1);
+    color: var(--dsb-1) !important;
+  }
+
+  /* Dark mode card */
+  .dark .unified-card {
+    background: rgba(3, 31, 48, 0.6);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-color: rgba(108, 150, 162, 0.3) !important;
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+  }
+}

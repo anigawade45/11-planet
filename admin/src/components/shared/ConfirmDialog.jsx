@@ -1,4 +1,6 @@
 import React from 'react';
+import '@/styles/shared/ConfirmDialog.css';
+
 import {
   Dialog,
   DialogContent,
