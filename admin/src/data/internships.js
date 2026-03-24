@@ -1,0 +1,72 @@
+export const dummyInternships = [
+  {
+    _id: "651abc123456",
+    title: "MERN Stack Developer Intern",
+    type: "Online",
+    domain: "IT",
+    duration: "3 Months",
+    stipend: "10000",
+    maxStudents: 5,
+    description: "We are looking for a passionate MERN stack developer to join our dynamic team and help build scalable web applications. You will learn everything required about React, Node.js, Express, and MongoDB. This is an excellent opportunity to grow your skills in a fast-paced environment while working on real-world projects that impact users globally. Join us and shape the future of tech. Let's make learning an amazing experience together.",
+    requirements: ["React", "Node.js", "MongoDB"],
+    learnings: ["Full Stack Development", "API Design", "Agile Methodologies"],
+    status: "Active",
+    createdAt: "2026-03-20T10:00:00Z"
+  },
+  {
+    _id: "651abc789012",
+    title: "UI/UX Design Intern",
+    type: "Hybrid",
+    domain: "Design",
+    duration: "6 Months",
+    stipend: "Unpaid",
+    maxStudents: 2,
+    description: "Join our design team to create stunning and user-friendly interfaces for our core products. You will be closely working with product managers and engineers to understand the requirements and convert them into beautiful wireframes and final designs. You will also learn about user research, user journey mapping, and the latest design trends. Join our vibrant team and make a real difference in the world.",
+    requirements: ["Figma", "Adobe XD", "Wireframing"],
+    learnings: ["User Journey Mapping", "Prototyping", "Design Systems"],
+    status: "Active",
+    createdAt: "2026-03-18T10:00:00Z"
+  },
+  {
+    _id: "651def345678",
+    title: "Hardware Engineering Intern",
+    type: "Offline",
+    domain: "Hardware",
+    duration: "2 Months",
+    stipend: "15000",
+    maxStudents: 1,
+    description: "Looking for an enthusiastic hardware engineer to help us design and test our new line of IoT devices from the ground up. You will get hands on experience with PCB design, soldering, circuit debugging, and embedded programming. Our lab is fully equipped with everything you need to succeed. Don't miss this opportunity to work with senior hardware engineers and build something physical that people will actually use.",
+    requirements: ["Embedded C", "PCB Design", "Soldering"],
+    learnings: ["IoT Protocols", "Hardware Debugging", "Circuit Prototyping"],
+    status: "Closed",
+    createdAt: "2026-03-15T10:00:00Z"
+  },
+  {
+    _id: "651def345679",
+    title: "Social Media Manager Intern",
+    type: "Online",
+    domain: "Business",
+    duration: "3 Months",
+    stipend: "12000",
+    maxStudents: 3,
+    description: "Join us as a Social Media Manager Intern to shape the online presence of our brand. You will be responsible for creating, scheduling, and analyzing content across major social platforms like Instagram, Twitter, and LinkedIn. This role involves keeping up with current internet trends and adapting them to our marketing campaigns. You must be highly creative, organized, and have excellent communication skills to thrive in this role.",
+    requirements: ["Content Creation", "Copywriting", "Trends Analysis"],
+    learnings: ["Account Growth Strategies", "Analytics Tools", "Brand Identity"],
+    status: "Active",
+    createdAt: "2026-03-22T10:00:00Z"
+  },
+  {
+    _id: "651def345680",
+    title: "3D Modeler & Printing Intern",
+    type: "Offline",
+    domain: "Hardware",
+    duration: "4 Months",
+    stipend: "18000",
+    maxStudents: 2,
+    description: "We are actively recruiting a 3D modeling and printing intern to assist our hardware prototyping division. Your daily activities will revolve around translating 2D concepts into precise CAD models and operating our fleet of 3D printers. You will learn the intricacies of filament selection, slicing software, and post-processing techniques. This is an incredible opportunity to bring virtual designs into the physical world.",
+    requirements: ["Blender / AutoCAD", "Spatial Awareness", "Attention to Detail"],
+    learnings: ["Slicing Software", "Rapid Prototyping", "Mechanical Constraints"],
+    status: "Active",
+    createdAt: "2026-03-24T10:00:00Z"
+  }
+];
