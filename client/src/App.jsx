@@ -16,6 +16,7 @@ import Courses from "./pages/Courses";
 import CourseDetail from "./pages/CourseDetail";
 import Team from "./pages/Team";
 
+
 function App() {
   useEffect(() => {
     window.scrollTo(0, 0);
