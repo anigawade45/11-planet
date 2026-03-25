@@ -43,10 +43,7 @@ const Internships = () => {
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
   const [deletingId, setDeletingId] = useState(null);
 
-  // Initialize data once
   useEffect(() => {
-    // In a real app we would call adminApi.get('/api/internships')
-    // We simulate API delay then use dummy data
     const fetchInitialData = async () => {
       setLoading(true);
       await new Promise(r => setTimeout(r, 600));
@@ -56,7 +53,6 @@ const Internships = () => {
     fetchInitialData();
   }, []);
 
-  // Compute filtered internships
   const getFilteredData = () => {
     let data = [...internships];
     if (filters.status !== 'All') {
@@ -68,7 +64,8 @@ const Internships = () => {
     if (filters.search) {
       const query = filters.search.toLowerCase();
       data = data.filter(item =>
-        item.title?.toLowerCase().includes(query) ||
+        item.role?.toLowerCase().includes(query) ||
+        item.company?.toLowerCase().includes(query) ||
         item.domain?.toLowerCase().includes(query)
       );
     }
@@ -77,10 +74,27 @@ const Internships = () => {
 
   const columns = [
     {
-      key: 'title',
-      label: 'Title',
+      key: 'poster',
+      label: 'Poster',
+      render: (row) => (
+        <img
+          src={row.poster || "https://via.placeholder.com/150"}
+          alt={row.role}
+          className="w-10 h-10 rounded-lg object-cover bg-muted border border-border"
+        />
+      )
+    },
+    {
+      key: 'role',
+      label: 'Role & Company',
       sortable: true,
-      render: (row) => <span className="font-semibold">{row.title}</span>
+      render: (row) => (
+        <div>
+          <span className="font-semibold text-slate-900 dark:text-slate-50 break-words">{row.role}</span>
+          <br />
+          <span className="text-xs text-muted-foreground">{row.company}</span>
+        </div>
+      )
     },
     {
       key: 'type',
@@ -91,16 +105,23 @@ const Internships = () => {
           Offline: "bg-violet-500/10 text-violet-600 border-none",
           Hybrid: "bg-amber-500/10 text-amber-600 border-none"
         };
-        return <Badge variant="outline" className={cn("rounded-full", typeClasses[row.type] || "bg-muted text-muted-foreground")}>{row.type}</Badge>;
+        const rType = typeof row.type === 'string' ? row.type.charAt(0).toUpperCase() + row.type.slice(1).toLowerCase() : row.type;
+        return <Badge variant="outline" className={cn("rounded-full", typeClasses[rType] || "bg-muted text-muted-foreground")}>{rType}</Badge>;
       }
     },
     { key: 'domain', label: 'Domain', sortable: true },
-    { key: 'duration', label: 'Duration' },
     {
-      key: 'createdAt',
+      key: 'mentor',
+      label: 'Mentor',
+      render: (row) => (
+        <span className="text-sm font-medium text-slate-900 dark:text-slate-50">{row.mentor?.name || 'N/A'}</span>
+      )
+    },
+    {
+      key: 'postedAt',
       label: 'Posted Date',
       sortable: true,
-      render: (row) => <span>{row.createdAt ? new Date(row.createdAt).toLocaleDateString() : 'N/A'}</span>
+      render: (row) => <span>{row.postedAt ? new Date(row.postedAt).toLocaleDateString() : 'N/A'}</span>
     },
     {
       key: 'status',
@@ -115,7 +136,7 @@ const Internships = () => {
           <Button
             variant="ghost"
             size="icon"
-            className="h-8 w-8 rounded-lg hover:bg-primary/10 hover:text-primary transition-all"
+            className="h-8 w-8 rounded-lg hover:bg-primary/10 hover:text-primary transition-all text-slate-900 dark:text-slate-50"
             onClick={() => {
               setSelectedInternship(row);
               setDrawerOpen(true);
@@ -128,7 +149,7 @@ const Internships = () => {
             size="icon"
             className="h-8 w-8 rounded-lg hover:bg-rose-500/10 hover:text-rose-500 transition-all text-muted-foreground"
             onClick={() => {
-              setDeletingId(row._id);
+              setDeletingId(row.id);
               setDeleteModalOpen(true);
             }}
           >
@@ -141,9 +162,9 @@ const Internships = () => {
 
   const handleDelete = async () => {
     try {
-      // simulate API: adminApi.delete(`/api/internships/${deletingId}`);
+      // simulate API
       await new Promise(r => setTimeout(r, 600));
-      setInternships(internships.filter(i => i._id !== deletingId));
+      setInternships(internships.filter(i => i.id !== deletingId));
       toast.success('Internship deleted successfully');
     } catch (error) {
       toast.error('Failed to delete internship');
@@ -155,10 +176,8 @@ const Internships = () => {
 
   const handleFormSuccess = (newData) => {
     if (selectedInternship) {
-      // Edit Mode
-      setInternships(internships.map(i => i._id === newData._id ? newData : i));
+      setInternships(internships.map(i => i.id === newData.id ? newData : i));
     } else {
-      // Create Mode
       setInternships([newData, ...internships]);
     }
   };
@@ -167,7 +186,7 @@ const Internships = () => {
     <div className="space-y-6 internships-page">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Manage Internships</h1>
+          <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50">Manage Internships</h1>
           <p className="text-muted-foreground italic mt-1">Create, edit, and keep track of all internship postings.</p>
         </div>
 
@@ -184,7 +203,6 @@ const Internships = () => {
       </div>
 
       <div className="bg-card p-4 rounded-2xl border border-border flex items-center gap-4">
-        {/* Filter Bar */}
         <div className="flex flex-col sm:flex-row items-center gap-3 w-full">
           <span className="text-sm font-semibold text-muted-foreground hidden sm:block whitespace-nowrap">Filters:</span>
 
@@ -192,7 +210,7 @@ const Internships = () => {
             value={filters.status}
             onValueChange={(val) => setFilters({ ...filters, status: val })}
           >
-            <SelectTrigger className="w-full sm:w-[160px] h-10 rounded-xl bg-background border-border">
+            <SelectTrigger className="w-full sm:w-[160px] h-10 rounded-xl bg-background border-border text-slate-900 dark:text-slate-50">
               <SelectValue placeholder="Status" />
             </SelectTrigger>
             <SelectContent>
@@ -206,7 +224,7 @@ const Internships = () => {
             value={filters.type}
             onValueChange={(val) => setFilters({ ...filters, type: val })}
           >
-            <SelectTrigger className="w-full sm:w-[160px] h-10 rounded-xl bg-background border-border">
+            <SelectTrigger className="w-full sm:w-[160px] h-10 rounded-xl bg-background border-border text-slate-900 dark:text-slate-50">
               <SelectValue placeholder="Type" />
             </SelectTrigger>
             <SelectContent>

@@ -1,72 +1,79 @@
 export const dummyInternships = [
   {
-    _id: "651abc123456",
-    title: "MERN Stack Developer Intern",
-    type: "Online",
+    id: "int-001",
+    role: "MERN Stack Developer Intern",
+    company: "11-Planet Core",
     domain: "IT",
+    type: "Online",
     duration: "3 Months",
-    stipend: "10000",
+    stipend: "₹10,000/mo",
+    poster: "https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=600&h=400&fit=crop",
+    skills: ["React", "Node.js", "MongoDB", "Express"],
+    postedAt: "2026-03-20",
     maxStudents: 5,
-    description: "We are looking for a passionate MERN stack developer to join our dynamic team and help build scalable web applications. You will learn everything required about React, Node.js, Express, and MongoDB. This is an excellent opportunity to grow your skills in a fast-paced environment while working on real-world projects that impact users globally. Join us and shape the future of tech. Let's make learning an amazing experience together.",
+    description: "We are looking for a passionate MERN stack developer to join our dynamic team and help build scalable web applications. You will learn everything required about React, Node.js, Express, and MongoDB. This is an excellent opportunity to grow your skills in a fast-paced environment while working on real-world projects that impact users globally. Join us and shape the future of tech.",
     requirements: ["React", "Node.js", "MongoDB"],
-    learnings: ["Full Stack Development", "API Design", "Agile Methodologies"],
-    status: "Active",
-    createdAt: "2026-03-20T10:00:00Z"
+    whatYouLearn: ["Full Stack Development", "API Design", "Agile Methodologies"],
+    mentor: {
+      name: "Atharva Patil",
+      title: "Senior Full Stack Engineer",
+      photo: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop"
+    },
+    status: "Active"
   },
   {
-    _id: "651abc789012",
-    title: "UI/UX Design Intern",
+    id: "int-002",
+    role: "Machine Learning Research Intern",
+    company: "11-Planet AI Lab",
+    domain: "Research",
     type: "Hybrid",
-    domain: "Design",
     duration: "6 Months",
-    stipend: "Unpaid",
-    maxStudents: 2,
-    description: "Join our design team to create stunning and user-friendly interfaces for our core products. You will be closely working with product managers and engineers to understand the requirements and convert them into beautiful wireframes and final designs. You will also learn about user research, user journey mapping, and the latest design trends. Join our vibrant team and make a real difference in the world.",
-    requirements: ["Figma", "Adobe XD", "Wireframing"],
-    learnings: ["User Journey Mapping", "Prototyping", "Design Systems"],
-    status: "Active",
-    createdAt: "2026-03-18T10:00:00Z"
+    stipend: "₹8,000/mo",
+    poster: "https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=600&h=400&fit=crop",
+    skills: ["Python", "TensorFlow", "PyTorch", "NumPy", "Scikit-learn"],
+    postedAt: "2026-03-08",
+    maxStudents: 10,
+    description: "Work directly with our AI research team on published and in-progress machine learning projects. You will implement, test, and benchmark state-of-the-art models while contributing to research papers and internal tooling. This is a research-first internship — perfect for students pursuing a Masters or PhD in AI.",
+    requirements: [
+      "Strong Python programming skills",
+      "Solid understanding of linear algebra and probability",
+      "Experience with at least one deep learning framework",
+      "Ability to read and understand academic research papers"
+    ],
+    whatYouLearn: [
+      "Implement research papers from scratch in PyTorch",
+      "Design and run controlled ML experiments with MLflow tracking",
+      "Contribute to an open-source AI project",
+      "Write and co-author an internal technical report",
+      "Optimise model inference for production deployment"
+    ],
+    mentor: {
+      name: "Dr. Priya Menon",
+      title: "Research Lead, 11-Planet AI Lab",
+      photo: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop"
+    },
+    status: "Active"
   },
   {
-    _id: "651def345678",
-    title: "Hardware Engineering Intern",
-    type: "Offline",
+    id: "int-003",
+    role: "Hardware Engineering Intern",
+    company: "Planet Devices",
     domain: "Hardware",
+    type: "Offline",
     duration: "2 Months",
-    stipend: "15000",
+    stipend: "₹15,000/mo",
+    poster: "https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=600&h=400&fit=crop",
+    skills: ["C++", "PCB Design", "Soldering", "IoT"],
+    postedAt: "2026-03-15",
     maxStudents: 1,
     description: "Looking for an enthusiastic hardware engineer to help us design and test our new line of IoT devices from the ground up. You will get hands on experience with PCB design, soldering, circuit debugging, and embedded programming. Our lab is fully equipped with everything you need to succeed. Don't miss this opportunity to work with senior hardware engineers and build something physical that people will actually use.",
     requirements: ["Embedded C", "PCB Design", "Soldering"],
-    learnings: ["IoT Protocols", "Hardware Debugging", "Circuit Prototyping"],
-    status: "Closed",
-    createdAt: "2026-03-15T10:00:00Z"
-  },
-  {
-    _id: "651def345679",
-    title: "Social Media Manager Intern",
-    type: "Online",
-    domain: "Business",
-    duration: "3 Months",
-    stipend: "12000",
-    maxStudents: 3,
-    description: "Join us as a Social Media Manager Intern to shape the online presence of our brand. You will be responsible for creating, scheduling, and analyzing content across major social platforms like Instagram, Twitter, and LinkedIn. This role involves keeping up with current internet trends and adapting them to our marketing campaigns. You must be highly creative, organized, and have excellent communication skills to thrive in this role.",
-    requirements: ["Content Creation", "Copywriting", "Trends Analysis"],
-    learnings: ["Account Growth Strategies", "Analytics Tools", "Brand Identity"],
-    status: "Active",
-    createdAt: "2026-03-22T10:00:00Z"
-  },
-  {
-    _id: "651def345680",
-    title: "3D Modeler & Printing Intern",
-    type: "Offline",
-    domain: "Hardware",
-    duration: "4 Months",
-    stipend: "18000",
-    maxStudents: 2,
-    description: "We are actively recruiting a 3D modeling and printing intern to assist our hardware prototyping division. Your daily activities will revolve around translating 2D concepts into precise CAD models and operating our fleet of 3D printers. You will learn the intricacies of filament selection, slicing software, and post-processing techniques. This is an incredible opportunity to bring virtual designs into the physical world.",
-    requirements: ["Blender / AutoCAD", "Spatial Awareness", "Attention to Detail"],
-    learnings: ["Slicing Software", "Rapid Prototyping", "Mechanical Constraints"],
-    status: "Active",
-    createdAt: "2026-03-24T10:00:00Z"
+    whatYouLearn: ["IoT Protocols", "Hardware Debugging", "Circuit Prototyping"],
+    mentor: {
+      name: "Raj Kumar",
+      title: "Hardware Architect",
+      photo: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop"
+    },
+    status: "Closed"
   }
 ];
