@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { stagger, panelAnim } from "./TeamAnimations";
+import { stagger, panelAnim } from "../../animations/teamAnimations";
 import TeamMemberCard from "./TeamMemberCard";
 
 export default function TeamGrid({ activeTab, gridMembers }) {

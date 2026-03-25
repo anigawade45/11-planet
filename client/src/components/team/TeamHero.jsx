@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { UserPlus, Users } from "lucide-react";
-import { stagger, fadeUp, fadeScale } from "./TeamAnimations";
+import { stagger, fadeUp, fadeScale } from "../../animations/teamAnimations";
 
 // Floating Avatars
 import male1 from "../../assets/team/male1.png";

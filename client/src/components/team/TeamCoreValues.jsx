@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Rocket, MapPin, Gem } from "lucide-react";
-import { stagger, fadeUp } from "./TeamAnimations";
+import { stagger, fadeUp } from "../../animations/teamAnimations";
 
 export default function TeamCoreValues() {
   return (

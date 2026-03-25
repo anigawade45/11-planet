@@ -1,4 +1,4 @@
-// client/src/components/team/TeamAnimations.js
+// client/src/animations/teamAnimations.js
 
 export const stagger = {
   hidden: {},

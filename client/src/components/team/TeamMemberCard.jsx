@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Linkedin } from "lucide-react";
 import { sectionMeta } from "../../data/team";
-import { fadeUp } from "./TeamAnimations";
+import { fadeUp } from "../../animations/teamAnimations";
 
 export default function TeamMemberCard({ member }) {
   const meta = sectionMeta[member.section];

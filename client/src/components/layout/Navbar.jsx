@@ -126,7 +126,7 @@ const Navbar = () => {
         },
       ],
     },
-    { title: "About", href: "#about", label: "ABOUT" },
+    { title: "About", href: "/about", label: "ABOUT" },
     { title: "Team", href: "/team", label: "TEAM" },
     { title: "Internships", href: "/internships", label: "INTERNSHIPS" },
   ];

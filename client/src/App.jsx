@@ -18,6 +18,7 @@ import Team from "./pages/Team";
 import Profile from "./pages/Profile";
 import Internships from "./pages/Internships";
 import InternshipDetail from "./pages/InternshipDetail";
+import About from "./pages/About";
 
 
 function App() {
@@ -64,6 +65,7 @@ function App() {
             element={<AuthenticateWithRedirectCallback />}
           />
           <Route path="/profile/*" element={<Profile />} />
+          <Route path="/about" element={<About />} />
           <Route path="/courses" element={<Courses />} />
           <Route path="/courses/:id" element={<CourseDetail />} />
           <Route path="/internships" element={<Internships />} />
