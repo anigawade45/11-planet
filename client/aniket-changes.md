@@ -39,7 +39,15 @@
     - **Pill Scrolling**: Converted stacking filters into a sleek, horizontal scrolling container for better one-handed usability.
     - **Responsive Typography**: Adjusted hero and CTA headings to adapt fluidly to smaller viewports.
     - **Avatar Optimization**: Refined floating avatar positioning and count for mobile to eliminate text overlap.
-
+#### 6. EXPERTISE & TEAM INTEGRATION
+- **Connected Expertise to Team**: Updated the "Our Expertise" section on the Home page to link directly to the Team page.
+- **Dynamic Filtering**:
+    - Changed "Learn more" button to **"Meet Our Team"**.
+    - Clicking an expertise card or the button now navigates to `/team?filter=CategoryName`.
+- **Deep-Link Filter Handling**:
+    - Updated `Team.jsx` to parse the `filter` query parameter on mount.
+    - Automated category selection based on the incoming URL, ensuring users see relevant team members immediately.
+- **Improved Interaction**: Enabled whole-card click navigation on desktop for the expertise section while maintaining touch-device toggle behavior.
 #### 5. FILE OPERATIONS
 - **Created**: 
     - `client/src/components/courses/CoursesHeader.jsx`
@@ -67,6 +75,7 @@
     - `client/src/pages/Courses.jsx`
     - `client/src/pages/CourseDetail.jsx`
     - `client/src/pages/Team.jsx`
+    - `client/src/components/home/Expertise.jsx`
     - `client/src/hooks/useCoursesFilter.js`
 - **Deleted**:
     - `client/src/components/course/CourseCard.jsx` (Redundant after migration)
