@@ -1,10 +1,43 @@
 # Parvej's Changes - Admin Panel
 
-Here are the key changes made for the Internships module:
+### Date: 2026-03-24
 
-- **Created `Internships.jsx`**: Added a new page with a DataTable to manage internships.
-- **Added Filters & Actions**: Built filter dropdowns (Status, Type) and row actions (Edit, Delete).
-- **Simulated API**: Mocked the data fetching and API calls (create, edit, delete) using simulated timeouts.
-- **Created `InternshipForm.jsx`**: Built a slide-over Drawer form to handle adding and updating internships.
-- **Added CSS Styling**: Created `Internships.css` and `InternshipForm.css` for page animations and specific form layouts.
-- **UI Enhancements**: Implemented dynamic `StatusBadge` styling, color-coded Type badges, and integrated `ConfirmDialog` for deletions.
+**Features Added:**
+- **Internships Page Module**: A complete admin dashboard page (`/internships`) listing all opportunities.
+- **Advanced Filtering**: Added dynamic `Status` and `Type` dropdown filters with client-side processing.
+- **Mock Data Layer**: Implemented centralized dummy dataset (`data/internships.js`) linked natively for reliable UI testing.
+- **Advanced Create/Edit Drawer**: Built the `InternshipForm` for internship operations. 
+  - *Included specialized inputs*: Multi-tag fields (Requirements, Learnings) and an image Dropzone mechanism for posters.
+- **Form Validations**: Built inline validation tracking minimum characters (100) and locked Submit buttons.
+- **Architectural Cleanup**: Segmented CSS assets into respective feature scopes (`styles/pages` & `styles/components`).
+
+**Components Used:**
+- `DataTable` (Shared structure)
+- `ConfirmDialog` (Shared structure for Delete)
+- `Sheet` (Drawer UI for Forms)
+- `Badge`, `Button`, `Input`, `Select`, `RadioGroup`, `Label` (UI Primitives)
+- `useDropzone` (React-dropzone for image uploading)
+
+**created a new data folder**:we can store the .json dummy data their only.
+
+### Date: 2026-03-24 (Courses Module Update)
+
+**Features Added:**
+- **Courses Page Module**: Designed `/courses` page supporting complex course structures.
+- **Advanced Stepper Form**: Developed a 5-step interactive stepper inside `CourseForm` to seamlessly manage large data inputs.
+- **Syllabus Builder**: Highly dynamic UI allowing creation, removal, and reordering of course syllabus weeks, featuring inner array TagInputs.
+- **Data Integrity**: Enforced stringent validations per stepper stage (e.g. desc >= 150 chars).
+- **Dual Dropzone**: Configured robust Drag & Drop endpoints for both Course Poster Images and Instructor Profile Pictures.
+- **Live Theme Compliance**: Ensured entire stepper structure perfectly adapts across both Light & Dark modes, maintaining high contrast text (`text-slate-900 dark:text-slate-50`).
+
+**Components Used:**
+- `DataTable` (Extended usage)
+- Custom `TagInput`
+- Shadcn `Sheet` with Multi-Pane rendering
+
+### Date: 2026-03-25 (Internship Data Model Expansion)
+
+**Features Added:**
+- **Richer Internship Schema**: Modified `admin/src/data/internships.js` to mirror complex industry structures combining `role`, `company`, `skills`, and detailed `mentor` objects.
+- **Enhanced Internship Form**: Overhauled `InternshipForm.jsx` to process the rich data shape, adding custom `Skills` multi-tag inputs and a dedicated dual Dropzone process to collect `Mentor Profiles`.
+- **Dynamic Table Upgrade**: Extended `Internships.jsx` columns to distinctly portray poster images mapped directly alongside mentor assignments to better reflect standard job-boards.

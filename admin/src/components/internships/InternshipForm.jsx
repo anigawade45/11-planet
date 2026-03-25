@@ -1,192 +1,412 @@
-import React, { useState, useEffect } from 'react';
-import {
-    Sheet,
-    SheetContent,
-    SheetHeader,
-    SheetTitle,
-    SheetDescription,
-    SheetFooter
+import React, { useState, useEffect, useCallback } from 'react';
+import { 
+  Sheet, 
+  SheetContent, 
+  SheetHeader, 
+  SheetTitle,
+  SheetDescription,
+  SheetFooter
 } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import {
-    Select,
-    SelectContent,
-    SelectItem,
-    SelectTrigger,
-    SelectValue
+import { 
+  Select, 
+  SelectContent, 
+  SelectItem, 
+  SelectTrigger, 
+  SelectValue 
 } from '@/components/ui/select';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Label } from '@/components/ui/label';
+import { useDropzone } from 'react-dropzone';
 import { toast } from 'sonner';
-import adminApi from '@/lib/adminApi';
-import { Loader2 } from 'lucide-react';
-import './InternshipForm.css';
+import { Loader2, Image as ImageIcon, X } from 'lucide-react';
+import '../../styles/components/InternshipForm.css';
 
-const InternshipForm = ({ open, onOpenChange, mode = 'create', initialData = null, onSuccess }) => {
-    const [loading, setLoading] = useState(false);
-    const [formData, setFormData] = useState({
-        title: '',
-        type: 'Online',
-        domain: '',
-        duration: '',
-        status: 'Active',
-        description: ''
-    });
+// Simple tag input component
+function TagInput({ tags, setTags, placeholder }) {
+  const [input, setInput] = useState('');
+  const handleKey = (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault(); 
+      if (input.trim() && !tags.includes(input.trim())) {
+        setTags([...tags, input.trim()]);
+        setInput('');
+      } else if (tags.includes(input.trim())) {
+        toast.error("Tag already exists");
+      }
+    }
+  };
+  return (
+    <div className='flex flex-wrap gap-2 border border-input rounded-xl p-3 bg-background focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 transition-all min-h-[50px]'>
+      {tags.map((t, i) => (
+        <span key={i} className='chip'>
+          {t} 
+          <button type="button" onClick={() => setTags(tags.filter((_, j) => j !== i))}>×</button>
+        </span>
+      ))}
+      <input 
+        className="flex-1 min-w-[120px] bg-transparent outline-none text-slate-900 dark:text-slate-50 text-sm placeholder:text-muted-foreground"
+        value={input} 
+        onChange={e => setInput(e.target.value)} 
+        onKeyDown={handleKey} 
+        placeholder={placeholder}
+      />
+    </div>
+  );
+}
 
-    useEffect(() => {
-        if (open) {
-            if (mode === 'edit' && initialData) {
-                setFormData({ ...initialData });
-            } else {
-                setFormData({
-                    title: '',
-                    type: 'Online',
-                    domain: '',
-                    duration: '',
-                    status: 'Active',
-                    description: ''
-                });
-            }
+const InternshipForm = ({ open, onClose, internship = null, onSuccess }) => {
+  const [loading, setLoading] = useState(false);
+  
+  const [formData, setFormData] = useState({
+    role: '',
+    company: '',
+    type: 'Online',
+    domain: '',
+    duration: '',
+    stipend: '',
+    maxStudents: '',
+    description: '',
+    skills: [],
+    requirements: [],
+    whatYouLearn: [],
+    posterUrl: null,
+    posterFile: null,
+    mentor: {
+      name: '',
+      title: '',
+      photoUrl: null,
+      photoFile: null
+    },
+    status: 'Active'
+  });
+
+  useEffect(() => {
+    if (open) {
+      if (internship) {
+        setFormData({
+          role: internship.role || '',
+          company: internship.company || '',
+          type: internship.type || 'Online',
+          domain: internship.domain || '',
+          duration: internship.duration || '',
+          stipend: internship.stipend || '',
+          maxStudents: internship.maxStudents || '',
+          description: internship.description || '',
+          skills: internship.skills || [],
+          requirements: internship.requirements || [],
+          whatYouLearn: internship.whatYouLearn || [],
+          posterUrl: internship.poster || null,
+          posterFile: null,
+          mentor: {
+            name: internship.mentor?.name || '',
+            title: internship.mentor?.title || '',
+            photoUrl: internship.mentor?.photo || null,
+            photoFile: null
+          },
+          status: internship.status || 'Active'
+        });
+      } else {
+        setFormData({
+          role: '', company: '', type: 'Online', domain: '', duration: '', stipend: '',
+          maxStudents: '', description: '', skills: [], requirements: [], whatYouLearn: [],
+          posterUrl: null, posterFile: null,
+          mentor: { name: '', title: '', photoUrl: null, photoFile: null },
+          status: 'Active'
+        });
+      }
+    }
+  }, [open, internship]);
+
+  // Dropzone setup for Poster
+  const onPosterDrop = useCallback(acceptedFiles => {
+    if (acceptedFiles?.length > 0) {
+      setFormData(prev => ({ 
+        ...prev, 
+        posterFile: acceptedFiles[0],
+        posterUrl: URL.createObjectURL(acceptedFiles[0])
+      }));
+    }
+  }, []);
+  const { getRootProps: getPosterProps, getInputProps: getPosterInputProps, isDragActive: isPosterDragActive } = useDropzone({ 
+    onDrop: onPosterDrop, accept: { 'image/*': [] }, maxSize: 2 * 1024 * 1024, multiple: false 
+  });
+
+  // Dropzone setup for Mentor Photo
+  const onMentorPhotoDrop = useCallback(acceptedFiles => {
+    if (acceptedFiles?.length > 0) {
+      setFormData(prev => ({ 
+        ...prev, 
+        mentor: {
+          ...prev.mentor,
+          photoFile: acceptedFiles[0],
+          photoUrl: URL.createObjectURL(acceptedFiles[0])
         }
-    }, [open, mode, initialData]);
+      }));
+    }
+  }, []);
+  const { getRootProps: getMentorProps, getInputProps: getMentorInputProps, isDragActive: isMentorDragActive } = useDropzone({ 
+    onDrop: onMentorPhotoDrop, accept: { 'image/*': [] }, maxSize: 2 * 1024 * 1024, multiple: false 
+  });
 
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-        setLoading(true);
-        try {
-            if (mode === 'create') {
-                // simulate API: adminApi.post('/api/internships', formData);
-                await new Promise(r => setTimeout(r, 1000));
-                const res = { data: { internship: { ...formData, _id: Date.now().toString(), createdAt: new Date().toISOString() } } };
-                toast.success('Internship created successfully!');
-                if (res.data?.internship) {
-                    onSuccess(res.data.internship, 'create');
-                } else {
-                    onSuccess(res.data, 'create');
-                }
-            } else {
-                // simulate API: adminApi.put(`/api/internships/${initialData._id}`, formData);
-                await new Promise(r => setTimeout(r, 1000));
-                const res = { data: { internship: { ...formData, _id: initialData._id, createdAt: initialData.createdAt } } };
-                toast.success('Internship updated successfully!');
-                if (res.data?.internship) {
-                    onSuccess(res.data.internship, 'edit');
-                } else {
-                    onSuccess(res.data, 'edit');
-                }
-            }
-            onOpenChange(false);
-        } catch (error) {
-            console.error("Error submitting form: ", error);
-            toast.error(error.response?.data?.message || 'Failed to save internship');
-        } finally {
-            setLoading(false);
-        }
-    };
+  // Validations
+  const isValid = () => {
+    if (!formData.role || !formData.company || !formData.type || !formData.domain || !formData.duration || !formData.maxStudents) return false;
+    if (formData.description.length < 100) return false;
+    if (!formData.mentor.name || !formData.mentor.title) return false;
+    return true;
+  };
 
-    return (
-        <Sheet open={open} onOpenChange={onOpenChange}>
-            <SheetContent className="sm:max-w-md border-l border-border bg-background overflow-y-auto">
-                <SheetHeader className="mb-6">
-                    <SheetTitle className="text-2xl font-bold tracking-tight">
-                        {mode === 'create' ? 'Create Internship' : 'Edit Internship'}
-                    </SheetTitle>
-                    <SheetDescription className="text-muted-foreground">
-                        {mode === 'create' ? 'Fill in the details to post a new internship.' : 'Update the details for this internship.'}
-                    </SheetDescription>
-                </SheetHeader>
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!isValid()) return;
 
-                <form onSubmit={handleSubmit} className="internship-form-container">
-                    <div className="form-group">
-                        <label className="form-label">Title</label>
-                        <Input
-                            required
-                            value={formData.title}
-                            onChange={e => setFormData({ ...formData, title: e.target.value })}
-                            placeholder="e.g. Frontend Developer Intern"
-                            className="h-11 rounded-xl"
-                        />
-                    </div>
+    setLoading(true);
+    try {
+      // simulate API processing
+      await new Promise(r => setTimeout(r, 1200));
 
-                    <div className="form-group">
-                        <label className="form-label">Type</label>
-                        <Select
-                            value={formData.type}
-                            onValueChange={val => setFormData({ ...formData, type: val })}
-                        >
-                            <SelectTrigger className="w-full h-11 rounded-xl">
-                                <SelectValue placeholder="Select Type" />
-                            </SelectTrigger>
-                            <SelectContent>
-                                <SelectItem value="Online">Online</SelectItem>
-                                <SelectItem value="Offline">Offline</SelectItem>
-                                <SelectItem value="Hybrid">Hybrid</SelectItem>
-                            </SelectContent>
-                        </Select>
-                    </div>
+      const mockSavedInternship = {
+        id: internship ? internship.id : `int-${Math.floor(Math.random()*1000)}`,
+        ...formData,
+        poster: formData.posterUrl,
+        mentor: {
+          ...formData.mentor,
+          photo: formData.mentor.photoUrl
+        },
+        status: formData.status,
+        postedAt: internship ? internship.postedAt : new Date().toISOString()
+      };
 
-                    <div className="form-group">
-                        <label className="form-label">Domain</label>
-                        <Input
-                            required
-                            value={formData.domain}
-                            onChange={e => setFormData({ ...formData, domain: e.target.value })}
-                            placeholder="e.g. Web Development"
-                            className="h-11 rounded-xl"
-                        />
-                    </div>
+      toast.success(internship ? 'Internship updated successfully!' : 'Internship created successfully!');
+      onSuccess(mockSavedInternship);
+      onClose();
+    } catch (error) {
+      toast.error('Failed to save internship');
+    } finally {
+      setLoading(false);
+    }
+  };
 
-                    <div className="form-group">
-                        <label className="form-label">Duration</label>
-                        <Input
-                            required
-                            value={formData.duration}
-                            onChange={e => setFormData({ ...formData, duration: e.target.value })}
-                            placeholder="e.g. 3 Months"
-                            className="h-11 rounded-xl"
-                        />
-                    </div>
+  return (
+    <Sheet open={open} onOpenChange={(isOpen) => !isOpen && onClose()}>
+      <SheetContent className="sm:max-w-2xl border-l border-border bg-background text-slate-900 dark:text-slate-50 overflow-y-auto">
+        <SheetHeader className="mb-6 mt-2">
+          <SheetTitle className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
+            {internship ? 'Edit Internship' : 'Create Internship'}
+          </SheetTitle>
+          <SheetDescription className="text-muted-foreground">
+            {internship ? 'Update the details for this internship.' : 'Fill in the structured data down below to post a new internship.'}
+          </SheetDescription>
+        </SheetHeader>
 
-                    <div className="form-group">
-                        <label className="form-label">Description <span className="text-muted-foreground font-normal">(optional)</span></label>
-                        <textarea
-                            className="flex min-h-[100px] w-full rounded-xl border border-input bg-transparent px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                            value={formData.description}
-                            onChange={e => setFormData({ ...formData, description: e.target.value })}
-                            placeholder="Details about the role..."
-                        />
-                    </div>
+        <form onSubmit={handleSubmit} className="internship-form-container">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            
+            <div className="form-group md:col-span-2">
+              <label className="form-label text-slate-900 dark:text-slate-50">Role Title <span className="text-destructive">*</span></label>
+              <Input 
+                value={formData.role} onChange={e => setFormData({...formData, role: e.target.value})} 
+                placeholder="e.g. Machine Learning Research Intern" className="h-11 rounded-xl bg-transparent text-slate-900 dark:text-slate-50 placeholder:text-muted-foreground"
+              />
+            </div>
 
-                    {mode === 'edit' && (
-                        <div className="form-group">
-                            <label className="form-label">Status</label>
-                            <Select
-                                value={formData.status}
-                                onValueChange={val => setFormData({ ...formData, status: val })}
-                            >
-                                <SelectTrigger className="w-full h-11 rounded-xl">
-                                    <SelectValue />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    <SelectItem value="Active">Active</SelectItem>
-                                    <SelectItem value="Closed">Closed</SelectItem>
-                                </SelectContent>
-                            </Select>
-                        </div>
-                    )}
+            <div className="form-group md:col-span-2">
+              <label className="form-label text-slate-900 dark:text-slate-50">Company / Organization <span className="text-destructive">*</span></label>
+              <Input 
+                value={formData.company} onChange={e => setFormData({...formData, company: e.target.value})} 
+                placeholder="e.g. 11-Planet AI Lab" className="h-11 rounded-xl bg-transparent text-slate-900 dark:text-slate-50 placeholder:text-muted-foreground"
+              />
+            </div>
 
-                    <SheetFooter className="mt-8 flex gap-3 sm:justify-end">
-                        <Button type="button" variant="outline" onClick={() => onOpenChange(false)} disabled={loading} className="w-full sm:w-auto h-11 rounded-xl">
-                            Cancel
-                        </Button>
-                        <Button type="submit" disabled={loading} className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-primary-foreground h-11 rounded-xl min-w-[100px] shadow-primary/20 shadow-lg">
-                            {loading ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : null}
-                            {mode === 'create' ? 'Create' : 'Save Changes'}
-                        </Button>
-                    </SheetFooter>
-                </form>
-            </SheetContent>
-        </Sheet>
-    );
+            <div className="form-group md:col-span-2">
+              <label className="form-label text-slate-900 dark:text-slate-50">Type <span className="text-destructive">*</span></label>
+              <RadioGroup 
+                value={formData.type} onValueChange={(val) => setFormData({...formData, type: val})}
+                className="flex items-center gap-6 mt-2"
+              >
+                <div className="flex items-center space-x-2"><RadioGroupItem value="Online" id="r1" /><Label htmlFor="r1">Online</Label></div>
+                <div className="flex items-center space-x-2"><RadioGroupItem value="Offline" id="r2" /><Label htmlFor="r2">Offline</Label></div>
+                <div className="flex items-center space-x-2"><RadioGroupItem value="Hybrid" id="r3" /><Label htmlFor="r3">Hybrid</Label></div>
+              </RadioGroup>
+            </div>
+
+            <div className="form-group">
+              <label className="form-label text-slate-900 dark:text-slate-50">Domain <span className="text-destructive">*</span></label>
+              <Select value={formData.domain} onValueChange={val => setFormData({...formData, domain: val})}>
+                <SelectTrigger className="w-full h-11 rounded-xl text-slate-900 dark:text-slate-50"><SelectValue placeholder="Select Domain" /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="IT">IT</SelectItem>
+                  <SelectItem value="Hardware">Hardware</SelectItem>
+                  <SelectItem value="Research">Research</SelectItem>
+                  <SelectItem value="Design">Design</SelectItem>
+                  <SelectItem value="Business">Business</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            {internship && (
+              <div className="form-group">
+                <label className="form-label text-slate-900 dark:text-slate-50">Status</label>
+                <Select value={formData.status} onValueChange={val => setFormData({...formData, status: val})}>
+                  <SelectTrigger className="w-full h-11 rounded-xl text-slate-900 dark:text-slate-50"><SelectValue placeholder="Select Status" /></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="Active">Active</SelectItem>
+                    <SelectItem value="Closed">Closed</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            )}
+
+            <div className="form-group">
+              <label className="form-label text-slate-900 dark:text-slate-50">Duration <span className="text-destructive">*</span></label>
+              <Input 
+                value={formData.duration} onChange={e => setFormData({...formData, duration: e.target.value})} 
+                placeholder="e.g. 6 Months" className="h-11 rounded-xl bg-transparent text-slate-900 dark:text-slate-50 placeholder:text-muted-foreground"
+              />
+            </div>
+
+            <div className="form-group">
+              <label className="form-label text-slate-900 dark:text-slate-50">Stipend <span className="text-muted-foreground font-normal">(optional)</span></label>
+              <Input 
+                value={formData.stipend} onChange={e => setFormData({...formData, stipend: e.target.value})} 
+                placeholder="e.g. ₹8,000/mo" className="h-11 rounded-xl bg-transparent text-slate-900 dark:text-slate-50 placeholder:text-muted-foreground"
+              />
+            </div>
+
+            <div className="form-group">
+              <label className="form-label text-slate-900 dark:text-slate-50">Max Students (Intake) <span className="text-destructive">*</span></label>
+              <Input 
+                type="number" min="1" value={formData.maxStudents} onChange={e => setFormData({...formData, maxStudents: e.target.value})} 
+                placeholder="e.g. 10" className="h-11 rounded-xl bg-transparent text-slate-900 dark:text-slate-50 placeholder:text-muted-foreground"
+              />
+            </div>
+
+            <div className="form-group md:col-span-2">
+              <label className="form-label text-slate-900 dark:text-slate-50">Description <span className="text-destructive">*</span></label>
+              <textarea 
+                className={`flex min-h-[120px] w-full rounded-xl border border-input bg-transparent text-slate-900 dark:text-slate-50 px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${formData.description.length > 0 && formData.description.length < 100 ? 'border-rose-500 focus-visible:ring-rose-500' : ''}`}
+                value={formData.description} 
+                onChange={e => setFormData({...formData, description: e.target.value})} 
+                placeholder="Details about the role (minimum 100 characters)..."
+              />
+              <div className="flex justify-between items-center mt-1">
+                {formData.description.length < 100 ? (
+                  <span className="error-text mt-0">Must be at least 100 characters. Currently: {formData.description.length}</span>
+                ) : (
+                  <span className="text-xs text-muted-foreground">Valid length ({formData.description.length})</span>
+                )}
+              </div>
+            </div>
+
+            {/* Poster Tag Arrays */}
+            <div className="form-group md:col-span-2">
+              <label className="form-label text-slate-900 dark:text-slate-50">Skills Required</label>
+              <TagInput tags={formData.skills} setTags={(tags) => setFormData({...formData, skills: tags})} placeholder="e.g. Python, TensorFlow..." />
+            </div>
+
+            <div className="form-group md:col-span-2">
+              <label className="form-label text-slate-900 dark:text-slate-50">Requirements</label>
+              <TagInput tags={formData.requirements} setTags={(tags) => setFormData({...formData, requirements: tags})} placeholder="Type bullet points and press Enter..." />
+            </div>
+
+            <div className="form-group md:col-span-2">
+              <label className="form-label text-slate-900 dark:text-slate-50">What You'll Learn</label>
+              <TagInput tags={formData.whatYouLearn} setTags={(tags) => setFormData({...formData, whatYouLearn: tags})} placeholder="Type bullet points and press Enter..." />
+            </div>
+
+            {/* Poster Image Drop */}
+            <div className="form-group md:col-span-2">
+              <label className="form-label text-slate-900 dark:text-slate-50">Internship Poster Image <span className="text-muted-foreground font-normal">(optional, Max 2MB)</span></label>
+              <div {...getPosterProps()} className={`dropzone-container ${isPosterDragActive ? 'is-drag-active' : ''}`}>
+                <input {...getPosterInputProps()} />
+                {formData.posterUrl ? (
+                  <div className="relative inline-block mt-2">
+                    <img src={formData.posterUrl} alt="Preview" className="preview-image" />
+                    <button 
+                      type="button"
+                      className="absolute -top-2 -right-2 bg-rose-500 text-white rounded-full p-1"
+                      onClick={(e) => { e.stopPropagation(); setFormData({...formData, posterUrl: null, posterFile: null}); }}
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  </div>
+                ) : (
+                  <div className="flex flex-col items-center justify-center gap-2 py-4">
+                    <ImageIcon className="w-10 h-10 text-muted-foreground opacity-50" />
+                    <p className="text-sm font-medium text-slate-900 dark:text-slate-50">Drag & drop a poster image here</p>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Mentor Details Section */}
+            <div className="form-group md:col-span-2 mt-4 pt-4 border-t border-border">
+              <h3 className="text-lg font-bold text-slate-900 dark:text-slate-50 mb-2">Mentor Information</h3>
+            </div>
+
+            <div className="form-group md:col-span-2">
+              <label className="form-label text-slate-900 dark:text-slate-50">Mentor Name <span className="text-destructive">*</span></label>
+              <Input 
+                value={formData.mentor.name} onChange={e => setFormData({...formData, mentor: {...formData.mentor, name: e.target.value}})} 
+                placeholder="e.g. Dr. Priya Menon" className="h-11 rounded-xl bg-transparent text-slate-900 dark:text-slate-50 placeholder:text-muted-foreground"
+              />
+            </div>
+            
+            <div className="form-group md:col-span-2">
+              <label className="form-label text-slate-900 dark:text-slate-50">Mentor Title / Designation <span className="text-destructive">*</span></label>
+              <Input 
+                value={formData.mentor.title} onChange={e => setFormData({...formData, mentor: {...formData.mentor, title: e.target.value}})} 
+                placeholder="e.g. Research Lead, 11-Planet AI Lab" className="h-11 rounded-xl bg-transparent text-slate-900 dark:text-slate-50 placeholder:text-muted-foreground"
+              />
+            </div>
+
+            <div className="form-group md:col-span-2">
+              <label className="form-label text-slate-900 dark:text-slate-50">Mentor Photo <span className="text-muted-foreground font-normal">(optional, Max 2MB)</span></label>
+              <div {...getMentorProps()} className={`dropzone-container ${isMentorDragActive ? 'is-drag-active' : ''}`}>
+                <input {...getMentorInputProps()} />
+                {formData.mentor.photoUrl ? (
+                  <div className="relative inline-block mt-2">
+                    <img src={formData.mentor.photoUrl} alt="Preview" className="w-24 h-24 rounded-full object-cover border-4 border-background shadow-lg mx-auto" />
+                    <button 
+                      type="button"
+                      className="absolute top-0 right-0 bg-rose-500 text-white rounded-full p-1"
+                      onClick={(e) => { e.stopPropagation(); setFormData({...formData, mentor: {...formData.mentor, photoUrl: null, photoFile: null}}); }}
+                    >
+                      <X className="w-3 h-3" />
+                    </button>
+                  </div>
+                ) : (
+                  <div className="flex flex-col items-center justify-center gap-2 py-4">
+                    <ImageIcon className="w-8 h-8 text-muted-foreground opacity-50" />
+                    <p className="text-sm font-medium text-slate-900 dark:text-slate-50">Drop mentor photo here</p>
+                  </div>
+                )}
+              </div>
+            </div>
+
+          </div>
+
+          <SheetFooter className="mt-8 pt-6 border-t border-border flex justify-end gap-3 sm:space-x-0">
+            <Button type="button" variant="outline" onClick={onClose} disabled={loading} className="h-11 px-6 rounded-xl text-slate-900 dark:text-slate-50">
+              Cancel
+            </Button>
+            <Button 
+              type="submit" 
+              disabled={loading || !isValid()} 
+              className={`h-11 px-8 rounded-xl min-w-[120px] transition-all ${
+                isValid() ? 'bg-primary hover:bg-primary/90 text-primary-foreground shadow-primary/20 shadow-lg' : 'bg-muted text-muted-foreground cursor-not-allowed'
+              }`}
+            >
+              {loading ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : null}
+              {internship ? 'Save Changes' : 'Create Internship'}
+            </Button>
+          </SheetFooter>
+        </form>
+      </SheetContent>
+    </Sheet>
+  );
 };
 
 export default InternshipForm;

@@ -12,10 +12,10 @@ import {
 } from '@/components/ui/select';
 import { Plus, Edit, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
-import adminApi from '@/lib/adminApi';
 import InternshipForm from '@/components/internships/InternshipForm';
 import ConfirmDialog from '@/components/shared/ConfirmDialog';
-import './Internships.css';
+import { dummyInternships } from '../data/internships.js';
+import '../styles/pages/Internships.css';
 
 const StatusBadge = ({ status }) => {
   return (
@@ -37,74 +37,64 @@ const Internships = () => {
   const [loading, setLoading] = useState(true);
   const [filters, setFilters] = useState({ status: 'All', type: 'All', search: '' });
 
-  // Drawer & Modal States
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [drawerMode, setDrawerMode] = useState('create');
   const [selectedInternship, setSelectedInternship] = useState(null);
+
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
   const [deletingId, setDeletingId] = useState(null);
 
-  // Mock data fetching
-  const fetchInternships = async () => {
-    setLoading(true);
-    try {
-      // simulate API: adminApi.get('/api/internships');
-      await new Promise(r => setTimeout(r, 1000));
-      let data = [
-        { _id: '1', title: 'Frontend Developer Intern', type: 'Online', domain: 'Web Development', duration: '3 Months', status: 'Active', createdAt: '2026-03-20', description: 'Work on React and Tailwind.' },
-        { _id: '2', title: 'UI/UX Design Intern', type: 'Hybrid', domain: 'Design', duration: '6 Months', status: 'Active', createdAt: '2026-03-18', description: 'Figma and wireframes.' },
-        { _id: '3', title: 'Backend Engineer', type: 'Offline', domain: 'Software Engineering', duration: '2 Months', status: 'Closed', createdAt: '2026-03-15', description: 'Node.js APIs.' },
-        { _id: '4', title: 'Data Science Intern', type: 'Online', domain: 'Data Science', duration: '3 Months', status: 'Active', createdAt: '2026-03-12', description: 'Python and Pandas.' },
-      ];
-
-      // Client-side filtering
-      if (filters.status !== 'All') {
-        data = data.filter(item => item.status === filters.status);
-      }
-      if (filters.type !== 'All') {
-        data = data.filter(item => item.type === filters.type);
-      }
-      if (filters.search) {
-        const query = filters.search.toLowerCase();
-        data = data.filter(item =>
-          item.title?.toLowerCase().includes(query) ||
-          item.domain?.toLowerCase().includes(query)
-        );
-      }
-
-      setInternships(data);
-    } catch (error) {
-      console.error("Failed to fetch internships", error);
-      toast.error("Failed to load internships");
-    } finally {
+  useEffect(() => {
+    const fetchInitialData = async () => {
+      setLoading(true);
+      await new Promise(r => setTimeout(r, 600));
+      setInternships(dummyInternships);
       setLoading(false);
+    };
+    fetchInitialData();
+  }, []);
+
+  const getFilteredData = () => {
+    let data = [...internships];
+    if (filters.status !== 'All') {
+      data = data.filter(item => item.status === filters.status);
     }
+    if (filters.type !== 'All') {
+      data = data.filter(item => item.type === filters.type);
+    }
+    if (filters.search) {
+      const query = filters.search.toLowerCase();
+      data = data.filter(item =>
+        item.role?.toLowerCase().includes(query) ||
+        item.company?.toLowerCase().includes(query) ||
+        item.domain?.toLowerCase().includes(query)
+      );
+    }
+    return data;
   };
-
-  useEffect(() => {
-    fetchInternships();
-  }, [filters.status, filters.type]); // re-fetch on status/type change or handle via search callback
-
-  const handleSearch = (val) => {
-    setFilters(prev => ({ ...prev, search: val }));
-    // Assuming DataTable triggers this, let's just trigger a re-filter natively or re-fetch.
-    // If we rely on client-side state for search, we should implement a derived state or useEffect.
-    // Since fetch internally filters, let's call fetchInternships passing the search:
-  };
-
-  useEffect(() => {
-    const delayDebounceFn = setTimeout(() => {
-      fetchInternships();
-    }, 300);
-    return () => clearTimeout(delayDebounceFn);
-  }, [filters.search]);
 
   const columns = [
     {
-      key: 'title',
-      label: 'Title',
+      key: 'poster',
+      label: 'Poster',
+      render: (row) => (
+        <img
+          src={row.poster || "https://via.placeholder.com/150"}
+          alt={row.role}
+          className="w-10 h-10 rounded-lg object-cover bg-muted border border-border"
+        />
+      )
+    },
+    {
+      key: 'role',
+      label: 'Role & Company',
       sortable: true,
-      render: (row) => <span className="font-semibold">{row.title}</span>
+      render: (row) => (
+        <div>
+          <span className="font-semibold text-slate-900 dark:text-slate-50 break-words">{row.role}</span>
+          <br />
+          <span className="text-xs text-muted-foreground">{row.company}</span>
+        </div>
+      )
     },
     {
       key: 'type',
@@ -115,16 +105,23 @@ const Internships = () => {
           Offline: "bg-violet-500/10 text-violet-600 border-none",
           Hybrid: "bg-amber-500/10 text-amber-600 border-none"
         };
-        return <Badge variant="outline" className={cn("rounded-full", typeClasses[row.type] || "bg-muted text-muted-foreground")}>{row.type}</Badge>;
+        const rType = typeof row.type === 'string' ? row.type.charAt(0).toUpperCase() + row.type.slice(1).toLowerCase() : row.type;
+        return <Badge variant="outline" className={cn("rounded-full", typeClasses[rType] || "bg-muted text-muted-foreground")}>{rType}</Badge>;
       }
     },
     { key: 'domain', label: 'Domain', sortable: true },
-    { key: 'duration', label: 'Duration' },
     {
-      key: 'createdAt',
+      key: 'mentor',
+      label: 'Mentor',
+      render: (row) => (
+        <span className="text-sm font-medium text-slate-900 dark:text-slate-50">{row.mentor?.name || 'N/A'}</span>
+      )
+    },
+    {
+      key: 'postedAt',
       label: 'Posted Date',
       sortable: true,
-      render: (row) => <span>{row.createdAt ? new Date(row.createdAt).toLocaleDateString() : 'N/A'}</span>
+      render: (row) => <span>{row.postedAt ? new Date(row.postedAt).toLocaleDateString() : 'N/A'}</span>
     },
     {
       key: 'status',
@@ -139,9 +136,8 @@ const Internships = () => {
           <Button
             variant="ghost"
             size="icon"
-            className="h-8 w-8 rounded-lg hover:bg-primary/10 hover:text-primary transition-all"
+            className="h-8 w-8 rounded-lg hover:bg-primary/10 hover:text-primary transition-all text-slate-900 dark:text-slate-50"
             onClick={() => {
-              setDrawerMode('edit');
               setSelectedInternship(row);
               setDrawerOpen(true);
             }}
@@ -153,7 +149,7 @@ const Internships = () => {
             size="icon"
             className="h-8 w-8 rounded-lg hover:bg-rose-500/10 hover:text-rose-500 transition-all text-muted-foreground"
             onClick={() => {
-              setDeletingId(row._id);
+              setDeletingId(row.id);
               setDeleteModalOpen(true);
             }}
           >
@@ -166,23 +162,23 @@ const Internships = () => {
 
   const handleDelete = async () => {
     try {
-      // await adminApi.delete(`/api/internships/${deletingId}`);
-      await new Promise(r => setTimeout(r, 800)); // Simulate API delay
+      // simulate API
+      await new Promise(r => setTimeout(r, 600));
+      setInternships(internships.filter(i => i.id !== deletingId));
       toast.success('Internship deleted successfully');
-      setInternships(internships.filter(i => i._id !== deletingId));
     } catch (error) {
-      toast.error(error.response?.data?.message || 'Failed to delete internship');
+      toast.error('Failed to delete internship');
     } finally {
       setDeleteModalOpen(false);
       setDeletingId(null);
     }
   };
 
-  const handleFormSuccess = (newData, mode) => {
-    if (mode === 'create') {
-      fetchInternships(); // Refresh list to get accurate sorting and fields
+  const handleFormSuccess = (newData) => {
+    if (selectedInternship) {
+      setInternships(internships.map(i => i.id === newData.id ? newData : i));
     } else {
-      setInternships(internships.map(i => i._id === newData._id ? newData : i));
+      setInternships([newData, ...internships]);
     }
   };
 
@@ -190,15 +186,14 @@ const Internships = () => {
     <div className="space-y-6 internships-page">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Manage Internships</h1>
+          <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50">Manage Internships</h1>
           <p className="text-muted-foreground italic mt-1">Create, edit, and keep track of all internship postings.</p>
         </div>
 
         <Button
           className="bg-violet-600 hover:bg-violet-700 text-white shadow-lg shadow-violet-600/20 h-11 px-6 rounded-xl font-medium transition-all"
           onClick={() => {
-            setDrawerMode('create');
-            setSelectedInternship(null);
+            setSelectedInternship(null); // create mode
             setDrawerOpen(true);
           }}
         >
@@ -208,7 +203,6 @@ const Internships = () => {
       </div>
 
       <div className="bg-card p-4 rounded-2xl border border-border flex items-center gap-4">
-        {/* Filter Bar */}
         <div className="flex flex-col sm:flex-row items-center gap-3 w-full">
           <span className="text-sm font-semibold text-muted-foreground hidden sm:block whitespace-nowrap">Filters:</span>
 
@@ -216,7 +210,7 @@ const Internships = () => {
             value={filters.status}
             onValueChange={(val) => setFilters({ ...filters, status: val })}
           >
-            <SelectTrigger className="w-full sm:w-[160px] h-10 rounded-xl bg-background border-border">
+            <SelectTrigger className="w-full sm:w-[160px] h-10 rounded-xl bg-background border-border text-slate-900 dark:text-slate-50">
               <SelectValue placeholder="Status" />
             </SelectTrigger>
             <SelectContent>
@@ -230,7 +224,7 @@ const Internships = () => {
             value={filters.type}
             onValueChange={(val) => setFilters({ ...filters, type: val })}
           >
-            <SelectTrigger className="w-full sm:w-[160px] h-10 rounded-xl bg-background border-border">
+            <SelectTrigger className="w-full sm:w-[160px] h-10 rounded-xl bg-background border-border text-slate-900 dark:text-slate-50">
               <SelectValue placeholder="Type" />
             </SelectTrigger>
             <SelectContent>
@@ -246,17 +240,16 @@ const Internships = () => {
       <div className="bg-card rounded-2xl border border-border overflow-hidden">
         <DataTable
           columns={columns}
-          data={internships}
+          data={getFilteredData()}
           loading={loading}
-          onSearch={(val) => handleSearch(val)}
+          onSearch={(val) => setFilters({ ...filters, search: val })}
         />
       </div>
 
       <InternshipForm
         open={drawerOpen}
-        onOpenChange={setDrawerOpen}
-        mode={drawerMode}
-        initialData={selectedInternship}
+        onClose={() => setDrawerOpen(false)}
+        internship={selectedInternship}
         onSuccess={handleFormSuccess}
       />
 
