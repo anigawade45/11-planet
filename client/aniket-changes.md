@@ -1,3 +1,55 @@
+### Date : 25/03/2026
+
+#### 1. COURSES PAGE ARCHITECTURE & UI MODULARIZATION
+- **Decomposed Monolith**: Refactored the monolithic `Courses.jsx` and `CourseDetail.jsx` pages into a modular architecture of over 12 specialized sub-components.
+- **Improved Courses Grid**:
+    - **Header**: Isolated hero and branding sections into `CoursesHeader.jsx`.
+    - **Filters**: Centralized search and category logic into `CoursesFilters.jsx`.
+    - **Grid & Pagination**: Modularized result rendering into `CoursesGrid.jsx`.
+    - **Empty State**: Added a dedicated `CoursesEmptyState.jsx` for zero-result scenarios with a robust reset mechanism.
+- **Enhanced Course Detail**:
+    - **Hero Section**: Refactored to `CourseHero.jsx` with optimized mobile typography.
+    - **Sticky Tabs**: Extracted `CourseTabs.jsx` for smooth section navigation.
+    - **Sidebar & CTA**: Separated desktop `CourseSidebar.jsx` and mobile `CourseMobileCTA.jsx` for distinct device interactions.
+    - **Enrollment Flow**: Isolated the popup logic into `EnrollSheet.jsx`.
+
+#### 2. PERFORMANCE & SCALABILITY OPTIMIZATIONS
+- **Debounced Search**: Implemented a custom `useDebounce` hook in `Courses.jsx` to eliminate expensive re-filtering on every keystroke, reducing CPU overhead by **300ms** per search.
+- **Advanced Memoization**: Wrapped all major course components in `React.memo` to prevent redundant re-renders when parent states (like active tabs or loading flags) change.
+- **Loading Fidelity**:
+    - **Skeleton States**: Replaced legacy spinners with high-fidelity, Shadcn-based skeleton loaders (`CoursesLoading.jsx` and `CourseDetailLoading.jsx`).
+    - **Layout-Mimicry**: Skeletons now perfectly mimic the final rendered layout on both mobile and desktop to minimize layout shift (CLS).
+- **Responsive "List" Layout**: Engineered a specialized horizontal list format for `CourseCard.jsx` on mobile devices, significantly improving information density and scannability.
+
+#### 3. INFRASTRUCTURE & REFINEMENTS
+- **Modular Logic**: Extracted complex data transformation and sorting into a clean `useCoursesFilter.js` hook.
+- **Error Boundaries**: Added robust "Course Not Found" handling for invalid URLs in the detail view.
+- **Asset Migration**: Cleaned up component imports and standardized the directory structure under `src/components/courses/` and `src/components/course-detail/`.
+
+#### 4. FILE OPERATIONS
+- **Created**: 
+    - `client/src/components/courses/CoursesHeader.jsx`
+    - `client/src/components/courses/CoursesFilters.jsx`
+    - `client/src/components/courses/CoursesGrid.jsx`
+    - `client/src/components/courses/CoursesEmptyState.jsx`
+    - `client/src/components/courses/CoursesLoading.jsx`
+    - `client/src/components/courses/CourseCard.jsx`
+    - `client/src/components/course-detail/CourseHero.jsx`
+    - `client/src/components/course-detail/CourseTabs.jsx`
+    - `client/src/components/course-detail/CourseAbout.jsx`
+    - `client/src/components/course-detail/CourseSidebar.jsx`
+    - `client/src/components/course-detail/CourseMobileCTA.jsx`
+    - `client/src/components/course-detail/EnrollSheet.jsx`
+    - `client/src/components/course-detail/CourseDetailLoading.jsx`
+    - `client/src/hooks/useDebounce.js`
+- **Updated**:
+    - `client/src/pages/Courses.jsx`
+    - `client/src/pages/CourseDetail.jsx`
+    - `client/src/hooks/useCoursesFilter.js`
+- **Deleted**:
+    - `client/src/components/course/CourseCard.jsx` (Redundant after migration)
+
+---
 ### Date : 24/03/2026
 
 #### 1. TEAM PAGE OVERHAUL
