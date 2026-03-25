@@ -7,7 +7,7 @@
   --team-text: #031f30;
   --team-text-muted: #39687a;
   --team-title: #03314c;
-  
+
   --team-bg-glow-top: rgba(20, 150, 200, 0.05);
   --team-bg-glow-bot: rgba(20, 150, 200, 0.03);
 
@@ -16,20 +16,20 @@
   --team-btn-hover-border: #1a7a96;
   --team-btn-hover-text: #ffffff;
   --team-btn-shadow: rgba(23, 101, 123, 0.4);
-  
+
   --team-avatar-bg: #ffffff;
   --team-avatar-border: #e2e8f0;
-  
+
   --team-tab-bg: #ffffff;
   --team-tab-border: #e2e8f0;
   --team-tab-text: #6c96a2;
   --team-tab-active-bg: #f1f5f9;
   --team-tab-active-text: #031f30;
-  
+
   --team-card-bg: #ffffff;
   --team-card-border: #e2e8f0;
   --team-card-shadow: rgba(3, 49, 76, 0.05);
-  
+
   --team-icon-color: #39687a;
   --team-icon-bg: rgba(57, 104, 122, 0.1);
   --team-icon-hover-bg: rgba(57, 104, 122, 0.2);
@@ -50,11 +50,11 @@
 
 .dark .team-page {
   /* DARK MODE VARIABLES */
-  --team-bg: #0b1424; 
+  --team-bg: #0b1424;
   --team-text: #ffffff;
   --team-text-muted: #a0aec0;
   --team-title: #ffffff;
-  
+
   --team-bg-glow-top: rgba(20, 150, 200, 0.1);
   --team-bg-glow-bot: rgba(20, 150, 200, 0.05);
 
@@ -66,17 +66,17 @@
 
   --team-avatar-bg: #1a2f4c;
   --team-avatar-border: rgba(255, 255, 255, 0.08);
-  
+
   --team-tab-bg: #0f1c2d;
   --team-tab-border: #1a2c42;
   --team-tab-text: #8c9baf;
   --team-tab-active-bg: #1e3a53;
   --team-tab-active-text: #ffffff;
-  
+
   --team-card-bg: linear-gradient(145deg, #0d1e33, #081321);
   --team-card-border: #1a2c42;
   --team-card-shadow: rgba(0, 0, 0, 0.25);
-  
+
   --team-icon-color: #00e5ff;
   --team-icon-bg: rgba(0, 229, 255, 0.05);
   --team-icon-hover-bg: rgba(0, 229, 255, 0.1);
@@ -155,7 +155,8 @@
   gap: 16px;
 }
 
-.btn-primary, .btn-secondary {
+.btn-primary,
+.btn-secondary {
   background-color: transparent;
   color: var(--team-text-muted);
   border: 1px solid var(--team-btn-sec-border);
@@ -171,7 +172,8 @@
   transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
-.btn-primary:hover, .btn-secondary:hover {
+.btn-primary:hover,
+.btn-secondary:hover {
   background-color: var(--team-btn-hover-bg);
   border-color: var(--team-btn-hover-border);
   color: var(--team-btn-hover-text);
@@ -207,11 +209,35 @@
   object-fit: cover;
 }
 
-.floating-avatar.a1 { top: 10%; left: 30%; transform: scale(0.9); }
-.floating-avatar.a2 { top: 20%; right: 20%; transform: scale(1.1); }
-.floating-avatar.a3 { bottom: 20%; left: 25%; transform: scale(1); }
-.floating-avatar.a4 { bottom: 10%; right: 30%; transform: scale(0.85); }
-.floating-avatar.a5 { top: 50%; left: 50%; transform: translate(-50%, -50%) scale(1.2); }
+.floating-avatar.a1 {
+  top: 10%;
+  left: 30%;
+  transform: scale(0.9);
+}
+
+.floating-avatar.a2 {
+  top: 20%;
+  right: 20%;
+  transform: scale(1.1);
+}
+
+.floating-avatar.a3 {
+  bottom: 20%;
+  left: 25%;
+  transform: scale(1);
+}
+
+.floating-avatar.a4 {
+  bottom: 10%;
+  right: 30%;
+  transform: scale(0.85);
+}
+
+.floating-avatar.a5 {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(1.2);
+}
 
 /* ─────────────────────────────────────────────────────────────────
    TABS
@@ -252,6 +278,7 @@
   background-color: var(--team-tab-active-bg);
   color: var(--team-tab-active-text);
 }
+
 .team-tab-btn:hover:not(.active) {
   color: var(--team-text);
 }
@@ -276,7 +303,8 @@
 }
 
 .grid-card {
-  --hover-color: var(--team-icon-color); /* fallback */
+  --hover-color: var(--team-icon-color);
+  /* fallback */
   background: var(--team-card-bg);
   border: 1px solid var(--team-card-border);
   border-radius: 20px;
@@ -307,8 +335,8 @@
 }
 
 .card-image-avatar {
-  width: 124px;  
-  height: 124px; 
+  width: 124px;
+  height: 124px;
   border-radius: 50%;
   margin-bottom: 12px;
   border: 3px solid var(--team-avatar-border);
@@ -383,14 +411,16 @@
   border-width: 1px;
   border-style: solid;
   padding: 6px 12px;
-  border-radius: 8px; /* Blocky/Clearer design */
+  border-radius: 8px;
+  /* Blocky/Clearer design */
   font-size: 0.68rem;
   font-weight: 600;
   transition: all 0.3s ease;
 }
 
 .grid-card:hover .tag-small {
-  color: var(--team-bg); /* Inverse text on hover if dark, or keep it matching hover context */
+  color: var(--team-bg);
+  /* Inverse text on hover if dark, or keep it matching hover context */
   border-color: inherit;
   background-color: var(--hover-color) !important;
 }
@@ -405,6 +435,7 @@
   color: var(--team-text-muted);
   transition: color 0.2s ease, transform 0.2s ease;
 }
+
 .social-icon:hover {
   color: var(--team-text);
   transform: translateY(-2px);
@@ -435,13 +466,14 @@
   background-color: var(--team-icon-bg);
   width: 60px;
   height: 60px;
-  border-radius: 16px; 
+  border-radius: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
   box-shadow: 0 4px 12px var(--team-icon-bg);
   transition: transform 0.3s ease;
 }
+
 .value-item:hover .value-icon {
   transform: translateY(-4px);
   background-color: var(--team-icon-hover-bg);
@@ -495,7 +527,9 @@
 .cta-container::before {
   content: '';
   position: absolute;
-  top: 0; left: 0; right: 0;
+  top: 0;
+  left: 0;
+  right: 0;
   height: 4px;
   background: linear-gradient(90deg, transparent, var(--team-icon-color), var(--team-tab-active-bg), transparent);
   opacity: 0.6;
@@ -536,26 +570,33 @@
     flex-direction: column;
     text-align: center;
   }
+
   .team-hero-content {
     margin-bottom: 60px;
   }
+
   .team-hero-title {
     font-size: 3.5rem;
   }
+
   .team-hero-buttons {
     justify-content: center;
   }
+
   .team-hero-avatars {
     width: 100%;
     height: 300px;
   }
+
   .grid-cards {
     grid-template-columns: repeat(2, 1fr);
   }
+
   .core-values-section {
     grid-template-columns: 1fr;
     gap: 40px;
   }
+
   .cta-title {
     font-size: 2.2rem;
   }
@@ -565,79 +606,113 @@
   .team-hero {
     padding: 70px 20px 40px;
   }
+
   .team-hero-title {
     font-size: 2.5rem;
   }
+
   .team-hero-stats {
     font-size: 0.95rem;
   }
+
   .team-hero-buttons {
     flex-direction: column;
     max-width: 250px;
     margin: 0 auto;
   }
-  .team-hero-buttons .btn-primary, 
+
+  .team-hero-buttons .btn-primary,
   .team-hero-buttons .btn-secondary {
     justify-content: center;
     width: 100%;
   }
+
   .team-hero-avatars {
     width: 100%;
     height: 240px;
     margin-top: -20px;
     margin-bottom: 20px;
   }
+
   .floating-avatar {
     width: 65px;
     height: 65px;
     padding: 2px;
   }
-  .floating-avatar.a3, .floating-avatar.a4 { display: none; }
-  .floating-avatar.a1 { top: 5%; left: 15%; transform: scale(0.9); }
-  .floating-avatar.a2 { top: 15%; right: 15%; transform: scale(1.1); }
-  .floating-avatar.a5 { top: 40%; left: 50%; transform: translate(-50%, -50%) scale(1.2); }
+
+  .floating-avatar.a3,
+  .floating-avatar.a4 {
+    display: none;
+  }
+
+  .floating-avatar.a1 {
+    top: 5%;
+    left: 15%;
+    transform: scale(0.9);
+  }
+
+  .floating-avatar.a2 {
+    top: 15%;
+    right: 15%;
+    transform: scale(1.1);
+  }
+
+  .floating-avatar.a5 {
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(1.2);
+  }
+
   .grid-cards {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 16px;
+    padding-bottom: 40px;
   }
+
+  .team-tabs-container {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 10px 20px;
+    margin-bottom: 24px;
+    -webkit-overflow-scrolling: touch;
+    justify-content: flex-start;
+  }
+
+  .team-tabs-container::-webkit-scrollbar {
+    display: none;
+  }
+
   .team-tabs {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    flex-wrap: nowrap;
     gap: 8px;
-    padding: 0;
     background: transparent;
     border: none;
-    width: 100%;
-    margin-bottom: 20px;
+    padding: 0;
   }
+
   .team-tab-btn {
-    padding: 8px 14px;
-    font-size: 0.65rem;
+    padding: 10px 20px;
+    font-size: 0.7rem;
     white-space: nowrap;
-    border-radius: 16px;
+    border-radius: 20px;
     background: var(--team-tab-bg);
     border: 1px solid var(--team-tab-border);
-    transition: all 0.2s ease;
-    min-height: auto;
+    flex-shrink: 0;
   }
-  .team-tab-btn.active {
-    background: var(--team-tab-active-bg);
-    border-color: var(--team-tab-active-text);
-  }
-  .team-tabs-container {
-    padding: 0 10px;
-    margin-bottom: 30px;
-  }
+
   .cta-container {
     padding: 40px 20px;
   }
+
   .cta-buttons {
     flex-direction: column;
     max-width: 250px;
     margin: 0 auto;
   }
-  .cta-buttons .btn-primary, 
+
+  .cta-buttons .btn-primary,
   .cta-buttons .btn-secondary {
     justify-content: center;
     width: 100%;
@@ -646,30 +721,46 @@
 
 @media (max-width: 480px) {
   .team-hero-title {
-    font-size: 2rem;
+    font-size: 2.25rem;
   }
+
   .team-hero-stats {
-    font-size: 0.85rem;
+    font-size: 0.8rem;
+    margin-bottom: 24px;
   }
+
   .team-hero-avatars {
-    height: 200px;
+    height: 180px;
   }
+
   .floating-avatar {
-    width: 60px;
-    height: 60px;
-    border-width: 1.5px;
+    width: 55px;
+    height: 55px;
   }
-  .floating-avatar.a1 { top: 5%; left: 8%; }
-  .floating-avatar.a2 { top: 15%; right: 8%; }
-  .floating-avatar.a5 { top: 40%; left: 50%; }
+
   .card-image-avatar {
-    width: 100px;
-    height: 100px;
+    width: 90px;
+    height: 90px;
   }
+
   .grid-card {
-    padding: 24px 16px;
+    padding: 20px 14px;
   }
+
   .cta-title {
-    font-size: 1.8rem;
+    font-size: 1.75rem;
+  }
+
+  .cta-subtitle {
+    font-size: 0.9rem;
+    margin-bottom: 28px;
+  }
+
+  .value-title {
+    font-size: 1rem;
+  }
+
+  .value-desc {
+    font-size: 0.85rem;
   }
 }

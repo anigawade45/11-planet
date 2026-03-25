@@ -26,7 +26,21 @@
 - **Error Boundaries**: Added robust "Course Not Found" handling for invalid URLs in the detail view.
 - **Asset Migration**: Cleaned up component imports and standardized the directory structure under `src/components/courses/` and `src/components/course-detail/`.
 
-#### 4. FILE OPERATIONS
+#### 4. TEAM PAGE ARCHITECTURE & PERFORMANCE OPTIMIZATION
+- **Decomposed Team Monolith**: Refactored `Team.jsx` into a modular suite of 7 specialized components.
+- **Memoization & Logic Extraction**:
+    - Wrapped results computation and tab lists in `useMemo` to prevent redundant calculations.
+    - Isolated tag parsing logic into a reusable helper.
+- **Performance & A11y**:
+    - Implemented native `lazy loading` for all profile images.
+    - Standardized all interactive elements with `type="button"`.
+    - Improved React key stability for tags using a composite `${id}-${tag}` pattern.
+- **Mobile UX Refinement**:
+    - **Pill Scrolling**: Converted stacking filters into a sleek, horizontal scrolling container for better one-handed usability.
+    - **Responsive Typography**: Adjusted hero and CTA headings to adapt fluidly to smaller viewports.
+    - **Avatar Optimization**: Refined floating avatar positioning and count for mobile to eliminate text overlap.
+
+#### 5. FILE OPERATIONS
 - **Created**: 
     - `client/src/components/courses/CoursesHeader.jsx`
     - `client/src/components/courses/CoursesFilters.jsx`
@@ -41,10 +55,18 @@
     - `client/src/components/course-detail/CourseMobileCTA.jsx`
     - `client/src/components/course-detail/EnrollSheet.jsx`
     - `client/src/components/course-detail/CourseDetailLoading.jsx`
+    - `client/src/components/team/TeamHero.jsx`
+    - `client/src/components/team/TeamTabs.jsx`
+    - `client/src/components/team/TeamGrid.jsx`
+    - `client/src/components/team/TeamMemberCard.jsx`
+    - `client/src/components/team/TeamCoreValues.jsx`
+    - `client/src/components/team/TeamCTA.jsx`
+    - `client/src/components/team/TeamAnimations.js`
     - `client/src/hooks/useDebounce.js`
 - **Updated**:
     - `client/src/pages/Courses.jsx`
     - `client/src/pages/CourseDetail.jsx`
+    - `client/src/pages/Team.jsx`
     - `client/src/hooks/useCoursesFilter.js`
 - **Deleted**:
     - `client/src/components/course/CourseCard.jsx` (Redundant after migration)
