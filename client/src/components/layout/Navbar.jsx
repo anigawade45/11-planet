@@ -127,8 +127,8 @@ const Navbar = () => {
       ],
     },
     { title: "About", href: "#about", label: "ABOUT" },
-    { title: "Contact", href: "#contact", label: "CONTACT" },
-    { title: "Internships", href: "#internships", label: "INTERNSHIPS" },
+    { title: "Team", href: "/team", label: "TEAM" },
+    { title: "Internships", href: "/internships", label: "INTERNSHIPS" },
   ];
 
   useEffect(() => {
@@ -234,7 +234,7 @@ const Navbar = () => {
         <div className="w-full px-4 sm:px-6 md:px-12 flex items-center justify-between">
           <div
             className="flex items-center gap-2 flex-1 group cursor-pointer"
-            onClick={() => (window.location.href = "#")}
+            onClick={() => navigate("/")}
           >
             <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-linear-to-br from-dsb-2 to-bs flex items-center justify-center shadow-lg shadow-neon-cyan/20 group-hover:scale-110 transition-all duration-500">
               <Rocket className="text-neon-cyan w-5 h-5 sm:w-6 sm:h-6" />

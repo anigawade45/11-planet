@@ -16,6 +16,8 @@ import Courses from "./pages/Courses";
 import CourseDetail from "./pages/CourseDetail";
 import Team from "./pages/Team";
 import Profile from "./pages/Profile";
+import Internships from "./pages/Internships";
+import InternshipDetail from "./pages/InternshipDetail";
 
 function App() {
   useEffect(() => {
@@ -63,6 +65,8 @@ function App() {
           <Route path="/profile/*" element={<Profile />} />
           <Route path="/courses" element={<Courses />} />
           <Route path="/courses/:id" element={<CourseDetail />} />
+          <Route path="/internships" element={<Internships />} />
+          <Route path="/internships/:id" element={<InternshipDetail />} />
           <Route path="/team" element={<Team />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
