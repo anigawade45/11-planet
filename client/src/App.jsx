@@ -19,6 +19,7 @@ import Profile from "./pages/Profile";
 import Internships from "./pages/Internships";
 import InternshipDetail from "./pages/InternshipDetail";
 
+
 function App() {
   useEffect(() => {
     window.scrollTo(0, 0);
