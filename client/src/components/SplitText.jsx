@@ -55,8 +55,8 @@ const SplitText = ({
       initial="hidden"
       animate={controls}
       variants={containerVariants}
-      className={`inline-block whitespace-normal ${className}`}
-      style={{ textAlign, display: 'inline-block' }}
+      className={`${textAlign === 'center' ? 'block' : 'inline-block'} whitespace-normal ${className}`}
+      style={{ textAlign, display: textAlign === 'center' ? 'block' : 'inline-block' }}
     >
       {words.map((word, wordIndex) => (
         <span key={wordIndex} className="inline-block whitespace-nowrap">

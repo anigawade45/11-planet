@@ -2,7 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { Search, Filter, SlidersHorizontal, BookOpen } from 'lucide-react';
 import { courses as initialCourses } from '../data/courses';
 import CourseCard from '../components/course/CourseCard';
-import '../css/Courses.css';
+import '../css/courses/Courses.css';
 
 const Courses = () => {
   // Main data state

@@ -17,7 +17,7 @@ export default function InternshipDetailContent({ internship }) {
       </section>
 
       {/* What You'll Learn Grid */}
-      <section className="space-y-8 p-8 md:p-12 bg-secondary/30 border border-border rounded-[2rem]">
+      <section className="space-y-8 p-6 md:p-12 bg-secondary/30 border border-border rounded-[2rem]">
         <h3 className="text-2xl font-bold text-foreground">What You'll Gain</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {internship.whatYouLearn.map((item, idx) => (
@@ -51,7 +51,7 @@ export default function InternshipDetailContent({ internship }) {
       {internship.mentor && (
         <section className="pt-12 border-t border-border">
           <h3 className="text-2xl font-bold text-foreground mb-8">Guided By</h3>
-          <div className="flex flex-col md:flex-row items-center md:items-start gap-8 p-8 bg-card border border-border rounded-[2rem] shadow-sm relative overflow-hidden group">
+          <div className="flex flex-col md:flex-row items-center md:items-start gap-8 p-6 md:p-8 bg-card border border-border rounded-[2rem] shadow-sm relative overflow-hidden group">
             <div className="absolute top-0 right-0 p-8 opacity-5 text-blue-500 transform translate-x-4 -translate-y-4">
               <span className="text-8xl font-black italic">MENTOR</span>
             </div>

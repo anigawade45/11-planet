@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import '../../css/internships/InternshipCard.css';
 import { Link } from 'react-router-dom';
 import { Monitor, Microscope, Cpu, Palette, Briefcase, Clock } from 'lucide-react';
 
@@ -25,7 +26,7 @@ const typeStyles = {
   hybrid: "bg-amber-500/10 text-amber-400 border-amber-500/20"
 };
 
-export default function InternshipCard({ id, title, domain, type, duration, stipend, skills, poster, accentColor = "#7c3aed", variant = "horizontal", description }) {
+export default function InternshipCard({ id, title, domain, type, duration, stipend, skills, poster, accentColor = "#7c3aed", variant = "horizontal", description, showFullDescription }) {
   const Icon = domainIcons[domain] || Briefcase;
 
   const isVertical = variant === "vertical";
@@ -47,7 +48,7 @@ export default function InternshipCard({ id, title, domain, type, duration, stip
       className={`group relative flex ${isVertical ? 'flex-col min-h-[460px]' : 'flex-col md:flex-row'} bg-card border border-border/50 rounded-3xl overflow-hidden transition-all shadow-sm`}
     >
       {/* Thumbnail / Gradient */}
-      <div className={`${isVertical ? 'w-full h-72' : 'md:w-96 self-stretch'} relative overflow-hidden shrink-0 bg-gradient-to-br ${domainGradients[domain] || "from-slate-800 to-slate-900"}`}>
+      <div className={`${isVertical ? 'w-full h-52 md:h-72' : 'h-48 md:h-64 md:w-96 md:self-stretch'} relative overflow-hidden shrink-0 bg-gradient-to-br ${domainGradients[domain] || "from-slate-800 to-slate-900"}`}>
         {poster ? (
           <img src={poster} alt={title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
         ) : (
@@ -69,7 +70,7 @@ export default function InternshipCard({ id, title, domain, type, duration, stip
       </div>
 
       {/* Content */}
-      <div className={`flex flex-col flex-grow ${isVertical ? 'p-8' : 'p-6 md:p-10 lg:p-10'}`}>
+      <div className={`flex flex-col flex-grow ${isVertical ? 'p-5 md:p-8' : 'p-5 md:p-10 lg:p-10'}`}>
         {!isVertical && (
           <div className="flex flex-wrap items-center gap-2 mb-3">
             <div className="flex items-center space-x-2 px-3 py-1 bg-secondary rounded-full border border-border">
@@ -82,7 +83,7 @@ export default function InternshipCard({ id, title, domain, type, duration, stip
           </div>
         )}
 
-        <h3 className={`${isVertical ? 'text-2xl' : 'text-xl md:text-3xl'} font-bold text-foreground mb-4 leading-tight group-hover:text-blue-500 transition-colors line-clamp-2`}>
+        <h3 className={`${isVertical ? 'text-lg md:text-2xl' : 'text-lg md:text-3xl'} font-bold text-foreground mb-4 leading-tight group-hover:text-blue-500 transition-colors line-clamp-2`}>
           {title}
         </h3>
 
@@ -104,7 +105,7 @@ export default function InternshipCard({ id, title, domain, type, duration, stip
         </div>
 
         {!isVertical && description && (
-          <p className="text-muted-foreground text-sm leading-relaxed line-clamp-2 mb-6 max-w-2xl">
+          <p className={`text-muted-foreground text-sm leading-relaxed mb-6 max-w-4xl transition-all duration-500 ${showFullDescription ? 'line-clamp-none' : 'line-clamp-2'}`}>
             {description}
           </p>
         )}

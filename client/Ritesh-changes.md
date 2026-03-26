@@ -1,3 +1,58 @@
+### **Date : 26/03/2026**
+
+#### 1. MOBILE EXPERIENCE REFINEMENT
+- **Hamburger Filter Drawer**: Replaced the desktop-style filter sidebar with a sleek "Three-dash" (hamburger) menu in mobile view. Clicking this opens a smooth, half-screen slide-over drawer for intuitive filtering on small screens.
+- **Centering & Balance**: 
+    - **Discovery Page**: Perfectly centered the "Find Your Internship" heading for mobile.
+    - **Detail Page**: Centered all hero metadata (Role, Company, Stats) to ensure a premium, balanced look on vertical viewports.
+- **Back Navigation**: Added a minimalist, high-contrast `<` back button to the top left of the **Internship Detail Hero**, providing a clear path back to discovery without cluttering the UI.
+- **Heading Optimization**: Reduced hero heading font sizes on mobile to ensure long role titles fit elegantly within 2 lines.
+
+#### 2. STABILITY & PERFORMANCE
+- **Search Focus Stabilizer**: Fixed a critical mobile bug where searching would cause the page to "jump" to the footer. Implemented a forced minimum layout height (`min-h-[70vh]`) and optimized search input properties (`type="search"`, `autoComplete="off"`) to anchor the viewport during typing.
+- **Filter Fixes**: Resolved a `ReferenceError` occurring during empty filter states in the `resetFilters` function.
+
+#### 3. ARCHITECTURE & CSS CLEANUP
+- **Modular Style System**: Reorganized the `src/css/` directory into feature-specific folders:
+    - `src/css/courses/`: Centralized all course-related style sheets.
+    - `src/css/internships/`: Created dedicated `Internships.css` and `InternshipCard.css` for clean internship styling.
+- **Import Refactoring**: Updated all JSX component imports to follow the new modular CSS directory structure, improving codebase maintainability.
+
+---
+
+### **Date : 25/03/2026**
+ 
+#### 1. INTERNSHIP MODULE OVERHAUL
+- **Discovery Page (`Internships.jsx`)**: 
+    - Expanded the layout to a premium **1500px maximum width**.
+    - Widened the **FilterBar sidebar** to 360px with increased padding (`p-10`) and rounded corners (`3rem`).
+    - Scaled up **Internship Cards**: Increased thumbnail width to `w-96`, title sizes, and internal spacing for a high-impact discovery experience.
+    - Added **Role Descriptions** directly below keywords for better immediate context.
+    - Removed all legacy **purple/violet accents**, replaced with a professional **blue/indigo** palette.
+    - Optimized **Mobile Responsiveness**: Scaled down images, padding, and headings for seamless vertical reading on phones.
+
+- **Detail Page (`InternshipDetail.jsx`)**: 
+    - Implemented a responsive **Split-Hero layout** (Image on top/side depending on breakpoint).
+    - **Sticky Apply Card**: Added a prominent sidebar for stipend info and quick action buttons on desktop.
+    - **Mobile-Fixed Bar**: Created a persistent bottom CTA bar for "Apply Now" accessibility on mobile devices.
+    - **Explore Similar Roles**: Refined the related internships section into a clean vertical card grid.
+
+#### 2. PREMIUM APPLICATION FLOW
+- **Application Drawer (`ApplyModal.jsx`)**:
+    - Created a sleek, slide-in **Sheet** (drawer) instead of a standard modal.
+    - **Clerk Integration**: Automatically pre-fills the applicant's Name and Email for a zero-friction experience.
+    - **Motivation Letter**: Added a `Textarea` with a live **200-character minimum** validator (with success/warning coloring).
+    - **Auth Guard**: Users are automatically redirected to `/sign-in` (with a return redirect) if they try to apply while signed out.
+
+#### 3. NEW PACKAGE INSTALLATIONS
+- **`react-dropzone`**: Powering the resume upload field with strict PDF-only validation and a **2MB file size limit**.
+- **`sonner`**: Integrated modern, animated **Toast Notifications** globally to provide instant feedback on application success or errors.
+
+#### 4. TYPOGRAPHIC POLISH
+- **Visual Weight Balancing**: Lowered major role headings and section titles from `font-black` (900) to **`font-bold` (700)** to achieve a more elegant and readable typographic hierarchy.
+
+---
+
 ### **Date : 24/03/2026**
 
 #### 1. FOLDER REORGANIZATION
