@@ -1,35 +1,80 @@
-import React from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom';
-import AdminLayout from './components/layout/AdminLayout';
-import AdminProtectedRoute from './components/layout/AdminProtectedRoute';
-import Internships from './pages/Internships';
-import Courses from './pages/Courses';
-import Research from './pages/Research';
-import Dashboard from './pages/Dashboard';
-import Login from './pages/Login';
-import Users from './pages/Users';
-import Applications from './pages/Applications';
-import Settings from './pages/Settings';
-import Reports from './pages/Reports';
+import { useEffect } from "react";
+import Lenis from "lenis";
+import "./App.css";
+import { Routes, Route } from "react-router-dom";
+import { AuthenticateWithRedirectCallback } from "@clerk/clerk-react";
+import { Toaster } from "sonner";
+import Home from "./pages/Home";
+import NotFound from "./pages/NotFound";
+import SignInPage from "./pages/auth/SignInPage";
+import SignUpPage from "./pages/auth/SignUpPage";
+import Navbar from "./components/layout/Navbar";
+import CustomCursor from "./components/layout/CustomCursor";
+import Footer from "./components/layout/Footer";
+import PageLoader from "./components/layout/PageLoader";
+import BackButton from "./components/layout/BackButton";
+import Courses from "./pages/Courses";
+import CourseDetail from "./pages/CourseDetail";
+import Team from "./pages/Team";
+import Profile from "./pages/Profile";
+import Internships from "./pages/Internships";
+import InternshipDetail from "./pages/InternshipDetail";
 
 function App() {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      orientation: "vertical",
+      gestureOrientation: "vertical",
+      smoothWheel: true,
+      wheelMultiplier: 1,
+      smoothTouch: false,
+      touchMultiplier: 2,
+      infinite: false,
+    });
+
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+
+    requestAnimationFrame(raf);
+
+    return () => {
+      lenis.destroy();
+    };
+  }, []);
+
   return (
-    <Routes>
-      <Route path="/login" element={<Login />} />
-      <Route element={<AdminProtectedRoute />}>
-        <Route element={<AdminLayout />}>
-          <Route path="/" element={<Dashboard />} />
-          <Route path="/users" element={<Users />} />
-          <Route path="/applications" element={<Applications />} />
-          <Route path="/internships" element={<Internships />} />
+    <div className="min-h-screen bg-background text-foreground transition-colors duration-300">
+      <CustomCursor />
+      <Navbar />
+      <BackButton />
+      <PageLoader />
+      <Toaster position="top-center" expand={true} richColors />
+      <main className="">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/sign-in" element={<SignInPage />} />
+          <Route path="/sign-up" element={<SignUpPage />} />
+          <Route
+            path="/sso-callback"
+            element={<AuthenticateWithRedirectCallback />}
+          />
+          <Route path="/profile/*" element={<Profile />} />
           <Route path="/courses" element={<Courses />} />
-          <Route path="/research" element={<Research />} />
-          <Route path="/settings" element={<Settings />} />
-          <Route path="/reports" element={<Reports />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Route>
-      </Route>
-    </Routes>
+          <Route path="/courses/:id" element={<CourseDetail />} />
+          <Route path="/internships" element={<Internships />} />
+          <Route path="/internships/:id" element={<InternshipDetail />} />
+          <Route path="/team" element={<Team />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+      <Footer />
+    </div>
   );
 }
 

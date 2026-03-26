@@ -65,6 +65,7 @@ function App() {
             element={<AuthenticateWithRedirectCallback />}
           />
           <Route path="/profile/*" element={<Profile />} />
+          <Route path="/about" element={<About />} />
           <Route path="/courses" element={<Courses />} />
           <Route path="/courses/:id" element={<CourseDetail />} />
           <Route path="/internships" element={<Internships />} />

@@ -1,20 +1,25 @@
-import React, { useState } from 'react';
+import React from 'react';
+import '@/styles/layout/AdminSidebar.css';
+
 import { NavLink } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  LayoutDashboard, 
-  Users, 
-  Briefcase, 
-  FileText, 
-  BookOpen, 
-  FlaskConical, 
-  BarChart3, 
-  Settings, 
-  ChevronLeft, 
+import {
+  LayoutDashboard,
+  Users,
+  Briefcase,
+  FileText,
+  BookOpen,
+  FlaskConical,
+  BarChart3,
+  Settings,
+  ChevronLeft,
   ChevronRight,
-  Rocket
+  Rocket,
+  LogOut
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useAdminAuth } from '@/context/AdminAuthContext';
+import { useLayout } from '@/context/LayoutContext';
 
 const navItems = [
   { label: 'Dashboard', href: '/', icon: LayoutDashboard },
@@ -28,72 +33,99 @@ const navItems = [
 ];
 
 const AdminSidebar = () => {
-  const [isCollapsed, setIsCollapsed] = useState(false);
+  const { isSidebarCollapsed, toggleSidebar } = useLayout();
+  const { logout } = useAdminAuth();
 
   return (
     <motion.aside
       initial={false}
-      animate={{ width: isCollapsed ? 80 : 256 }}
-      className="h-screen bg-dsb-1 text-white fixed left-0 top-0 z-50 flex flex-col border-r border-white/10 overflow-hidden shadow-2xl"
+      animate={{ width: isSidebarCollapsed ? 80 : 280 }}
+      transition={{ type: 'spring', stiffness: 300, damping: 35, restDelta: 0.001 }}
+      className="fixed top-0 bottom-0 left-0 z-50 flex flex-col bg-white/95 dark:bg-dsb-1/95 backdrop-blur-2xl text-foreground dark:text-white border-r border-border dark:border-white/10 overflow-hidden rounded-none shadow-[4px_0_24px_rgba(0,0,0,0.05)] dark:shadow-[4px_0_24px_rgba(0,0,0,0.3)] sidebar-cosmic-light h-full"
     >
       {/* Logo Section */}
-      <div className="p-6 flex items-center gap-3 border-b border-white/5 h-16 shrink-0">
-        <div className="w-8 h-8 rounded-lg bg-linear-to-br from-dsb-2 to-bs flex items-center justify-center shrink-0 shadow-lg shadow-neon-cyan/10">
-          <Rocket className="text-neon-cyan w-5 h-5" />
+      <div className="p-6 flex items-center gap-4 border-b border-border dark:border-white/5 h-20 shrink-0 bg-muted/30 dark:bg-white/5">
+        <div className="w-10 h-10 rounded-xl bg-linear-to-br from-dsb-2 to-bs flex items-center justify-center shrink-0 shadow-[0_0_20px_rgba(0,224,255,0.2)] border border-neon-cyan/30">
+          <Rocket className="text-neon-cyan w-6 h-6 animate-pulse" />
         </div>
         <AnimatePresence>
-          {!isCollapsed && (
+          {!isSidebarCollapsed && (
             <motion.span
               initial={{ opacity: 0, x: -10 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -10 }}
-              className="font-bold text-lg tracking-tight whitespace-nowrap"
+              className="font-black text-xl tracking-tighter whitespace-nowrap text-gradient-white uppercase"
             >
-              11-Planet Admin
+              11-Planet
             </motion.span>
           )}
         </AnimatePresence>
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto custom-scrollbar">
+      <nav className="flex-1 px-4 py-8 space-y-2 overflow-y-auto custom-scrollbar">
         {navItems.map((item) => (
           <NavLink
             key={item.href}
             to={item.href}
+            end={item.href === '/'}
             className={({ isActive }) =>
               cn(
-                "flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-300 group",
-                isActive 
-                  ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20" 
-                  : "text-gray-400 hover:bg-white/5 hover:text-white"
+                "flex items-center gap-4 px-4 py-3 rounded-2xl transition-all duration-300 group relative overflow-hidden",
+                isActive
+                  ? "bg-primary/10 dark:bg-white/10 text-primary dark:text-neon-cyan border border-primary/20 dark:border-neon-cyan/20 shadow-[0_0_15px_rgba(0,224,255,0.08)]"
+                  : "text-muted-foreground hover:bg-muted/50 dark:hover:bg-white/5 hover:text-foreground dark:hover:text-white"
               )
             }
           >
-            <item.icon className="w-5 h-5 shrink-0 transition-transform group-hover:scale-110" />
-            <AnimatePresence>
-              {!isCollapsed && (
-                <motion.span
-                  initial={{ opacity: 0, width: 0 }}
-                  animate={{ opacity: 1, width: 'auto' }}
-                  exit={{ opacity: 0, width: 0 }}
-                  className="text-sm font-medium whitespace-nowrap"
-                >
-                  {item.label}
-                </motion.span>
-              )}
-            </AnimatePresence>
+            {({ isActive }) => (
+              <>
+                <item.icon className={cn(
+                  "w-5 h-5 shrink-0 transition-all duration-300",
+                  isActive ? "text-primary dark:text-neon-cyan" : "group-hover:text-primary dark:group-hover:text-neon-cyan"
+                )} />
+                <AnimatePresence>
+                  {!isSidebarCollapsed && (
+                    <motion.span
+                      initial={{ opacity: 0, width: 0 }}
+                      animate={{ opacity: 1, width: 'auto' }}
+                      exit={{ opacity: 0, width: 0 }}
+                      className="text-sm font-bold tracking-wide whitespace-nowrap uppercase"
+                    >
+                      {item.label}
+                    </motion.span>
+                  )}
+                </AnimatePresence>
+
+                {/* Active Indicator Pillar */}
+                <div
+                  className={cn(
+                    "absolute left-0 top-1/2 -translate-y-1/2 h-8 w-1.5 rounded-r-full bg-linear-to-b from-primary to-bs shadow-[0_0_15px_rgba(0,224,255,0.4)] transition-all duration-500",
+                    isActive ? "opacity-100 scale-100" : "opacity-0 scale-y-0"
+                  )}
+                />
+              </>
+            )}
           </NavLink>
         ))}
       </nav>
 
-      {/* Collapse Toggle */}
-      <div className="p-4 border-t border-white/5">
+      {/* Bottom Section */}
+      <div className="p-4 border-t border-border dark:border-white/5 space-y-3 bg-muted/20 dark:bg-black/20 shrink-0">
+        {/* Collapse Toggle */}
         <button
-          onClick={() => setIsCollapsed(!isCollapsed)}
-          className="w-full flex items-center justify-center p-2 rounded-xl bg-white/5 hover:bg-white/10 transition-colors"
+          onClick={toggleSidebar}
+          className="w-full flex items-center justify-center py-3 rounded-2xl bg-muted dark:bg-white/5 hover:bg-primary/10 dark:hover:bg-white/10 transition-all border border-transparent hover:border-primary/20 dark:hover:border-white/10 group"
+          title={isSidebarCollapsed ? "Expand Sidebar" : "Collapse Sidebar"}
         >
-          {isCollapsed ? <ChevronRight className="w-5 h-5" /> : <ChevronLeft className="w-5 h-5" />}
+          {isSidebarCollapsed ? (
+            <ChevronRight className="w-5 h-5 text-muted-foreground group-hover:text-primary dark:group-hover:text-neon-cyan transition-colors" />
+          ) : (
+            <div className="flex items-center gap-2 text-muted-foreground group-hover:text-primary dark:group-hover:text-neon-cyan transition-colors">
+              <ChevronLeft className="w-5 h-5" />
+              <span className="text-[10px] font-black uppercase tracking-[0.2em]">Minimize</span>
+            </div>
+          )}
         </button>
       </div>
     </motion.aside>

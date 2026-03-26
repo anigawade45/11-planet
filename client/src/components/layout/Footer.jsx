@@ -8,7 +8,7 @@ import { Rocket } from 'lucide-react';
 const Footer = () => {
   return (
     <footer className="relative bg-[#0B0B0F] border-t border-white/5 pt-16 pb-8 font-sans overflow-hidden">
-      
+
       {/* Ambient Background Effects */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-[300px] md:w-[500px] h-[300px] md:h-[500px] bg-primary/5 rounded-full blur-[100px] -translate-y-1/2"></div>
@@ -16,7 +16,7 @@ const Footer = () => {
       </div>
 
       <div className="container mx-auto px-6 relative z-10 text-center">
-        
+
         {/* Main Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-16">
 
@@ -68,9 +68,9 @@ const Footer = () => {
                 <ul className="space-y-4">
                   {[
                     { label: 'About Us', href: '#about' },
-                    { label: 'Our Team', href: '#team' },
+                    { label: 'Our Team', href: '/team' },
                     { label: 'Careers', href: '#careers' },
-                    { label: 'Internships', href: '#internships' },
+                    { label: 'Internships', href: '/internships' },
                     { label: 'Contact', href: '#contact' }
                   ].map((link) => (
                     <li key={link.label}>

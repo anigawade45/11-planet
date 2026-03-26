@@ -1,13 +1,13 @@
 import React, { useState } from 'react'
 import { motion } from 'motion/react'
-import {
-  ArrowUpRight,
-} from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
+import { ArrowUpRight } from 'lucide-react'
 
 import ShinyText from "@/components/ShinyText";
 import { expertises } from "@/data/expertise";
 
 const Expertise = () => {
+  const navigate = useNavigate();
   const [activeIndex, setActiveIndex] = useState(null);
   const [isTouchDevice, setIsTouchDevice] = useState(false);
 
@@ -15,8 +15,11 @@ const Expertise = () => {
     setIsTouchDevice(typeof window !== "undefined" && window.matchMedia("(hover: none)").matches);
   }, []);
 
-  const handleCardClick = (index) => {
-    if (!isTouchDevice) return;
+  const handleCardClick = (index, title) => {
+    if (!isTouchDevice) {
+      navigate(`/team?filter=${encodeURIComponent(title)}`);
+      return;
+    }
     setActiveIndex(activeIndex === index ? null : index);
   };
 
@@ -63,7 +66,7 @@ const Expertise = () => {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 className="group relative h-[250px] md:h-[420px] cursor-pointer"
-                onClick={() => handleCardClick(index)}
+                onClick={() => handleCardClick(index, item.title)}
               >
                 {/* Card Container */}
                 <motion.div
@@ -154,8 +157,14 @@ const Expertise = () => {
                       </div>
 
                       <div className="mt-2 md:mt-6 pt-2 md:pt-4 border-t border-white/20 dark:border-white/10 flex items-center justify-between">
-                        <button className="flex items-center gap-1 md:gap-2 text-[10px] md:text-sm font-black uppercase tracking-widest text-white dark:text-white group/btn">
-                          <span>Learn more</span>
+                        <button 
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            navigate(`/team?filter=${encodeURIComponent(item.title)}`);
+                          }}
+                          className="flex items-center gap-1 md:gap-2 text-[10px] md:text-sm font-black uppercase tracking-widest text-white dark:text-white group/btn"
+                        >
+                          <span>Meet Our Team</span>
                           <ArrowUpRight className="w-3 h-3 md:w-4 md:h-4 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
                         </button>
                       </div>

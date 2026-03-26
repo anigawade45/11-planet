@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from 'react';
+import '@/styles/pages/Dashboard.css';
+
 import { motion } from 'framer-motion';
 import { 
   Users, 
@@ -7,11 +9,15 @@ import {
   IndianRupee, 
   ArrowRight,
   UserPlus,
-  Clock
+  Clock,
+  Rocket
 } from 'lucide-react';
+import { cn } from '@/lib/utils';
 import { 
   LineChart, 
   Line, 
+  AreaChart,
+  Area,
   XAxis, 
   YAxis, 
   CartesianGrid, 
@@ -44,197 +50,187 @@ const pieData = [
 const COLORS = ['#6C96A2', '#39687A', '#03314C'];
 
 const Dashboard = () => {
-  const [stats, setStats] = useState({
-    totalUsers: '8,432',
-    activeInternships: '142',
-    pendingApps: '56',
-    totalRevenue: '₹4.2L'
-  });
+  const [isLoading, setIsLoading] = useState(true);
 
-  // Mock fetch logic
   useEffect(() => {
-    const fetchStats = async () => {
-      // simulate API call: const { data } = await adminApi.get('/admin/stats');
-      console.log("Refreshing dashboard stats...");
-    };
-    fetchStats();
-    const interval = setInterval(fetchStats, 60000);
-    return () => clearInterval(interval);
+    // Simulate loading
+    const timer = setTimeout(() => setIsLoading(false), 800);
+    return () => clearTimeout(timer);
   }, []);
 
+  const stats = [
+    { title: 'Total Users', value: '8,432', icon: Users, trend: 'up', trendValue: 12, iconColor: "text-neon-cyan" },
+    { title: 'Active Internships', value: '142', icon: Briefcase, trend: 'up', trendValue: 8, iconColor: "text-emerald-400" },
+    { title: 'Pending Apps', value: '56', icon: FileText, trend: 'down', trendValue: 3, iconColor: "text-rose-400" },
+    { title: 'Total Revenue', value: '₹4.2L', icon: IndianRupee, trend: 'up', trendValue: 15, iconColor: "text-amber-400" },
+  ];
+
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1
+      }
+    }
+  };
+
+  const itemVariants = {
+    hidden: { y: 20, opacity: 0 },
+    visible: {
+      y: 0,
+      opacity: 1,
+      transition: { duration: 0.5, ease: "easeOut" }
+    }
+  };
+
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center h-full min-h-[60vh]">
+        <div className="relative w-20 h-20">
+          <div className="absolute inset-0 border-4 border-primary/20 rounded-full animate-pulse" />
+          <div className="absolute inset-0 border-4 border-t-neon-cyan rounded-full animate-spin" />
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div className="space-y-8 animate-in fade-in slide-in-from-bottom-6 duration-1000">
-      {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">Admin Dashboard</h1>
-          <p className="text-muted-foreground italic">Welcome to 11-Planet's central command.</p>
+    <motion.div
+      variants={containerVariants}
+      initial="hidden"
+      animate="visible"
+      className="space-y-12 pb-20"
+    >
+      {/* Header Section */}
+      <motion.div variants={itemVariants} className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div className="space-y-4">
+          <div className="flex items-center gap-2 px-3 py-1 bg-neon-cyan/10 border border-neon-cyan/20 w-fit rounded-full">
+            <div className="w-1.5 h-1.5 rounded-full bg-neon-cyan animate-pulse" />
+            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-neon-cyan">System Live</span>
+          </div>
+          <h1 className="text-4xl md:text-7xl font-black tracking-tighter text-foreground dark:text-white uppercase leading-none">
+            Admin <span className="text-gradient-white">Insights</span>
+          </h1>
+          <p className="text-cs/60 font-black uppercase tracking-[0.3em] text-[10px] md:text-xs italic">
+            Navigating the 11-Planet digital ecosystem
+          </p>
         </div>
-        <div className="flex items-center gap-2">
-          <Button variant="outline" className="rounded-xl">Export Report</Button>
-          <Button className="rounded-xl shadow-lg shadow-primary/20">Global View</Button>
+        <div className="flex gap-3">
+          <Button variant="outline" className="rounded-2xl h-14 px-8 border-border/50 font-black uppercase tracking-widest text-xs hover:bg-muted/50 transition-all shadow-xl">
+            Analytics Report
+          </Button>
+          <Button className="rounded-2xl h-14 px-8 bg-linear-to-br from-bs to-afb text-white font-black uppercase tracking-widest text-xs shadow-[0_0_30px_rgba(108,150,162,0.3)] border-none hover:scale-105 transition-all">
+            Refresh Data
+          </Button>
         </div>
-      </div>
+      </motion.div>
 
-      {/* Top Row - Stats */}
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-        <StatCard 
-          icon={Users} 
-          label="Total Users" 
-          value={stats.totalUsers} 
-          change={12} 
-          positive={true} 
-          colorClass="text-blue-500"
-        />
-        <StatCard 
-          icon={Briefcase} 
-          label="Active Internships" 
-          value={stats.activeInternships} 
-          change={8} 
-          positive={true} 
-          colorClass="text-violet-500"
-        />
-        <StatCard 
-          icon={FileText} 
-          label="Pending Applications" 
-          value={stats.pendingApps} 
-          change={3} 
-          positive={false} 
-          colorClass="text-amber-500"
-        />
-        <StatCard 
-          icon={IndianRupee} 
-          label="Total Revenue" 
-          value={stats.totalRevenue} 
-          change={15} 
-          positive={true} 
-          colorClass="text-emerald-500"
-        />
-      </div>
+      {/* Stats Grid */}
+      <motion.div variants={itemVariants} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+        {stats.map((stat) => (
+          <StatCard key={stat.title} {...stat} />
+        ))}
+      </motion.div>
 
-      {/* Middle Row - Charts */}
-      <div className="grid gap-6 lg:grid-cols-7">
-        <div className="lg:col-span-4 bg-card border border-border rounded-[32px] p-6 shadow-sm">
-          <h3 className="text-lg font-bold mb-6">User Growth (Last 6 Months)</h3>
-          <div className="h-[300px] w-full">
+      {/* Charts & Activity */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+        {/* Growth Chart */}
+        <motion.div variants={itemVariants} className="lg:col-span-2 unified-card bg-white/40 dark:bg-card/40 backdrop-blur-3xl p-8 border-border/50 dark:border-white/5 group">
+          <div className="flex items-center justify-between mb-10">
+            <div className="space-y-1">
+              <h2 className="text-2xl font-black tracking-tighter text-foreground dark:text-white uppercase leading-none">
+                Engagement Matrix
+              </h2>
+              <p className="text-[10px] uppercase tracking-[0.4em] text-muted-foreground/60 font-black italic">User growth velocity</p>
+            </div>
+            <div className="px-4 py-2 rounded-2xl bg-primary/10 border border-primary/20 text-[10px] font-black uppercase tracking-widest text-primary">
+              Real-time Sync
+            </div>
+          </div>
+          <div className="w-full h-[350px]">
             <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={lineData}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--muted))" />
-                <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: 'hsl(var(--muted-foreground))' }} dy={10} />
-                <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: 'hsl(var(--muted-foreground))' }} />
-                <Tooltip 
-                  contentStyle={{ backgroundColor: 'hsl(var(--card))', borderRadius: '12px', border: '1px solid hsl(var(--border))' }}
-                  itemStyle={{ color: 'hsl(var(--primary))', fontWeight: 'bold' }}
+              <AreaChart data={lineData}>
+                <defs>
+                  <linearGradient id="areaGradient" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#00E0FF" stopOpacity={0.3}/>
+                    <stop offset="95%" stopColor="#00E0FF" stopOpacity={0}/>
+                  </linearGradient>
+                  <linearGradient id="lineStroke" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stopColor="#00E0FF" />
+                    <stop offset="100%" stopColor="#6C96A2" />
+                  </linearGradient>
+                </defs>
+                <XAxis 
+                  dataKey="name" 
+                  axisLine={false} 
+                  tickLine={false} 
+                  tick={{ fontSize: 10, fill: 'var(--foreground)', opacity: 0.4, fontWeight: 900, textTransform: 'uppercase' }} 
+                  dy={20} 
                 />
-                <Line 
+                <YAxis 
+                  hide
+                />
+                <Tooltip 
+                  cursor={{ stroke: 'rgba(0, 224, 255, 0.2)', strokeWidth: 2 }}
+                  contentStyle={{ 
+                    backgroundColor: 'rgba(255, 255, 255, 0.8)', 
+                    borderRadius: '20px', 
+                    border: '1px solid rgba(0, 224, 255, 0.2)',
+                    backdropFilter: 'blur(20px)',
+                    padding: '16px',
+                    boxShadow: '0 20px 50px -12px rgba(0, 0, 0, 0.1)'
+                  }}
+                  itemStyle={{ color: 'var(--dsb-1)', fontWeight: 900, fontSize: '14px' }}
+                  labelStyle={{ display: 'none' }}
+                />
+                <Area 
                   type="monotone" 
                   dataKey="users" 
-                  stroke="hsl(var(--primary))" 
+                  stroke="url(#lineStroke)" 
                   strokeWidth={4} 
-                  dot={{ r: 6, fill: 'hsl(var(--primary))', strokeWidth: 2, stroke: '#fff' }}
-                  activeDot={{ r: 8 }}
+                  fillOpacity={1} 
+                  fill="url(#areaGradient)" 
+                  animationDuration={2000}
                 />
-              </LineChart>
+              </AreaChart>
             </ResponsiveContainer>
           </div>
-        </div>
+        </motion.div>
 
-        <div className="lg:col-span-3 bg-card border border-border rounded-[32px] p-6 shadow-sm">
-          <h3 className="text-lg font-bold mb-6">Internship Type Distribution</h3>
-          <div className="h-[300px] w-full">
-            <ResponsiveContainer width="100%" height="100%">
-              <PieChart>
-                <Pie
-                  data={pieData}
-                  cx="50%"
-                  cy="50%"
-                  innerRadius={60}
-                  outerRadius={80}
-                  paddingAngle={8}
-                  dataKey="value"
-                >
-                  {pieData.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                  ))}
-                </Pie>
-                <Tooltip />
-                <Legend verticalAlign="bottom" iconType="circle" />
-              </PieChart>
-            </ResponsiveContainer>
+        {/* Activity Feed */}
+        <motion.div variants={itemVariants} className="space-y-6">
+          <div className="flex items-center justify-between px-2">
+            <h2 className="text-2xl font-black tracking-tighter text-foreground dark:text-white uppercase">
+              Signals
+            </h2>
+            <Badge className="bg-white/5 text-cs border-white/10 uppercase tracking-widest p-2 px-3">Live Feed</Badge>
           </div>
-        </div>
-      </div>
-
-      {/* Bottom Row - Activity */}
-      <div className="grid gap-6 lg:grid-cols-2">
-        {/* Recent Applications */}
-        <div className="bg-card border border-border rounded-[32px] p-6 shadow-sm flex flex-col">
-          <div className="flex items-center justify-between mb-6">
-            <h3 className="text-lg font-bold">Recent Applications</h3>
-            <Link to="/applications" className="text-sm font-bold text-primary hover:underline flex items-center gap-1">
-              View All <ArrowRight className="w-3 h-3" />
-            </Link>
-          </div>
-          <div className="space-y-4 flex-1">
+          
+          <div className="space-y-4">
             {[
-              { name: 'Atharva Patil', role: 'Full Stack Dev', status: 'Pending', time: '2h ago' },
-              { name: 'Sonal Verma', role: 'UI/UX Design', status: 'Approved', time: '5h ago' },
-              { name: 'Rahul K.', role: 'Data Analysis', status: 'Pending', time: '1d ago' },
-            ].map((app, i) => (
-              <div key={i} className="flex items-center justify-between p-4 rounded-2xl bg-muted/30 border border-transparent hover:border-border transition-all">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-linear-to-br from-afb/20 to-bs/20 flex items-center justify-center font-bold text-xs text-primary">
-                    {app.name.split(' ').map(n => n[0]).join('')}
-                  </div>
-                  <div>
-                    <p className="text-sm font-bold">{app.name}</p>
-                    <p className="text-xs text-muted-foreground">{app.role}</p>
-                  </div>
+              { text: 'New application from Atharva P.', time: '2 mins ago', icon: UserPlus, color: 'text-primary dark:text-neon-cyan', bg: 'bg-primary/5 dark:bg-white/5' },
+              { text: 'Internship budget updated', time: '1 hour ago', icon: Briefcase, color: 'text-bs', bg: 'bg-bs/5 dark:bg-white/5' },
+              { text: 'System backup complete', time: '5 hours ago', icon: Rocket, color: 'text-afb', bg: 'bg-afb/5 dark:bg-white/5' },
+            ].map((activity, i) => (
+              <div key={i} className="unified-card group hover:bg-muted/50 dark:hover:bg-white/5 transition-all p-5 flex gap-4 items-center bg-card/60 dark:bg-card/20 backdrop-blur-xl border-border/50 dark:border-white/5">
+                <div className={cn("w-12 h-12 rounded-xl flex items-center justify-center shrink-0 border border-transparent group-hover:border-primary/30 dark:group-hover:border-neon-cyan/30 transition-all", activity.bg, activity.color)}>
+                  <activity.icon className="w-5 h-5" />
                 </div>
-                <div className="flex items-center gap-3">
-                  <Badge variant={app.status === 'Approved' ? 'success' : 'outline'} className="rounded-full">
-                    {app.status}
-                  </Badge>
-                  <span className="text-[10px] text-muted-foreground uppercase font-bold tracking-tighter">{app.time}</span>
+                <div className="flex flex-col gap-1">
+                  <span className="text-sm font-bold tracking-tight text-foreground dark:text-cs group-hover:text-white transition-colors">{activity.text}</span>
+                  <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">{activity.time}</span>
                 </div>
               </div>
             ))}
           </div>
-        </div>
 
-        {/* Recent Sign-ups */}
-        <div className="bg-card border border-border rounded-[32px] p-6 shadow-sm flex flex-col">
-          <div className="flex items-center justify-between mb-6">
-            <h3 className="text-lg font-bold">New Sign-ups</h3>
-            <Link to="/users" className="text-sm font-bold text-primary hover:underline flex items-center gap-1">
-              View All <ArrowRight className="w-3 h-3" />
-            </Link>
-          </div>
-          <div className="space-y-4 flex-1">
-            {[
-              { name: 'Priya S.', email: 'priya@example.com', joined: 'Mar 23, 2026' },
-              { name: 'Karan J.', email: 'karan@example.com', joined: 'Mar 22, 2026' },
-              { name: 'Mehzabin K.', email: 'meh@example.com', joined: 'Mar 21, 2026' },
-            ].map((user, i) => (
-              <div key={i} className="flex items-center gap-4 p-4 rounded-2xl bg-muted/30 border border-transparent hover:border-border transition-all">
-                <div className="w-12 h-12 rounded-full bg-linear-to-br from-dsb-1 to-dsb-2 flex items-center justify-center border border-white/5">
-                  <UserPlus className="w-5 h-5 text-neon-cyan" />
-                </div>
-                <div className="flex-1">
-                  <p className="text-sm font-bold">{user.name}</p>
-                  <p className="text-xs text-muted-foreground">{user.email}</p>
-                </div>
-                <div className="text-right">
-                  <div className="flex items-center gap-1 text-[10px] text-muted-foreground uppercase font-black">
-                    <Clock className="w-3 h-3" /> {user.joined}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+          <Button variant="ghost" className="w-full h-14 rounded-2xl border border-dashed border-white/10 text-cs/50 hover:text-neon-cyan hover:border-neon-cyan/30 hover:bg-neon-cyan/5 transition-all uppercase tracking-widest font-black text-[10px]">
+            Explore Command Logs
+          </Button>
+        </motion.div>
       </div>
-    </div>
+    </motion.div>
   );
 };
 

@@ -1,0 +1,82 @@
+import React, { memo } from 'react';
+import { Star, Clock, Users, ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+
+const CourseCard = memo(({ course }) => {
+  if (!course) return null;
+
+  const {
+    id,
+    title,
+    tagline,
+    poster,
+    rating,
+    duration,
+    studentsEnrolled,
+    price,
+    domain,
+    level,
+  } = course;
+
+  const formattedPrice = price === 0 ? "Free" : `₹${price}`;
+  const formattedStudents = studentsEnrolled?.toLocaleString() || '0';
+
+  return (
+    <Link to={`/courses/${id}`} className="block h-full">
+      <div className="group h-full bg-card hover:bg-muted/30 border border-border rounded-2xl md:rounded-3xl overflow-hidden transition-all duration-500 hover:shadow-[0_20px_40px_rgba(0,0,0,0.1)] md:hover:-translate-y-2 flex flex-row md:flex-col">
+        {/* Banner Image */}
+        <div className="relative w-[35%] md:w-full aspect-square md:aspect-16/9 overflow-hidden shrink-0">
+          <img
+            src={poster}
+            alt={title}
+            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+          />
+          <div className="absolute top-2 left-2 md:top-4 md:left-4">
+            <span className="bg-background/90 backdrop-blur-md text-foreground text-[8px] md:text-[10px] font-black px-2 md:px-2.5 py-0.5 md:py-1 rounded-full uppercase tracking-tighter shadow-sm border border-border whitespace-nowrap">
+              {domain}
+            </span>
+          </div>
+        </div>
+
+        {/* Content */}
+        <div className="p-4 md:p-6 flex flex-col justify-center md:justify-start grow min-w-0">
+          <div className="flex items-center justify-between mb-1.5 md:mb-3">
+            <span className="text-[10px] md:text-xs font-bold text-primary px-1.5 md:px-2 py-0.5 md:py-1 bg-primary/10 rounded-md md:rounded-lg">
+              {level}
+            </span>
+            <div className="flex items-center gap-1 text-[11px] md:text-sm font-bold text-amber-500 bg-amber-500/10 px-1.5 md:px-2 py-0.5 md:py-1 rounded-md md:rounded-lg">
+              <Star className="w-3 md:w-4 h-3 md:h-4 fill-current" />
+              {rating}
+            </div>
+          </div>
+
+          <h3 className="text-base md:text-xl font-bold text-foreground mb-1 md:mb-2 group-hover:text-primary transition-colors line-clamp-2 leading-tight">
+            {title}
+          </h3>
+
+          <p className="hidden sm:block text-muted-foreground text-sm line-clamp-1 md:line-clamp-2 mb-4 md:mb-6">
+            {tagline}
+          </p>
+
+          <div className="mt-auto md:pt-6 md:border-t md:border-border flex items-center justify-between">
+            <div className="flex items-center gap-3 md:gap-4 text-[10px] md:text-xs font-semibold text-muted-foreground overflow-hidden">
+              <div className="flex items-center gap-1 md:gap-1.5 shrink-0">
+                <Clock className="w-3 md:w-3.5 h-3 md:h-3.5" />
+                {duration}
+              </div>
+              <div className="hidden sm:flex items-center gap-1.5 shrink-0">
+                <Users className="w-3 md:w-3.5 h-3 md:h-3.5" />
+                {formattedStudents}
+              </div>
+            </div>
+            <div className="text-sm md:text-lg font-black text-foreground ml-2">
+              {formattedPrice}
+            </div>
+          </div>
+        </div>
+      </div>
+    </Link>
+  );
+});
+
+export default CourseCard;

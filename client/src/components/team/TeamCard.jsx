@@ -32,7 +32,7 @@ export default function TeamCard({
   sectionTag,
 }) {
   const hasLinkedin = linkedin && linkedin !== "#";
-  const meta   = sectionMeta[section] ?? { accent: "#7c3aed" };
+  const meta = sectionMeta[section] ?? { accent: "#7c3aed" };
   const accent = meta.accent;
 
   return (
