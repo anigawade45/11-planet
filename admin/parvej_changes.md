@@ -41,3 +41,8 @@
 - **Richer Internship Schema**: Modified `admin/src/data/internships.js` to mirror complex industry structures combining `role`, `company`, `skills`, and detailed `mentor` objects.
 - **Enhanced Internship Form**: Overhauled `InternshipForm.jsx` to process the rich data shape, adding custom `Skills` multi-tag inputs and a dedicated dual Dropzone process to collect `Mentor Profiles`.
 - **Dynamic Table Upgrade**: Extended `Internships.jsx` columns to distinctly portray poster images mapped directly alongside mentor assignments to better reflect standard job-boards.
+
+### Date: 2026-03-26 (Form Modals Refactor)
+
+**Visual & Layout Changes:**
+- **Centered Wide Modals**: Migrated both `InternshipForm` and `CourseForm` from sidebar Sheets to extensively widened, centered `Dialog` modals (`max-h-[90vh]`, `max-w-4xl` & `max-w-5xl`) providing significantly more breathing room for the multi-step form data.
