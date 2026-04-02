@@ -12,7 +12,7 @@ import Navbar from "./components/layout/Navbar";
 import CustomCursor from "./components/layout/CustomCursor";
 import Footer from "./components/layout/Footer";
 import PageLoader from "./components/layout/PageLoader";
-
+import About from "./pages/About";
 import Courses from "./pages/Courses";
 import CourseDetail from "./pages/CourseDetail";
 import Team from "./pages/Team";
