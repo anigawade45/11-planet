@@ -3,6 +3,7 @@ import Lenis from "lenis";
 import "./App.css";
 import { Routes, Route } from "react-router-dom";
 import { AuthenticateWithRedirectCallback } from "@clerk/clerk-react";
+import { Toaster } from "sonner";
 import Home from "./pages/Home";
 import NotFound from "./pages/NotFound";
 import SignInPage from "./pages/auth/SignInPage";
@@ -11,15 +12,13 @@ import Navbar from "./components/layout/Navbar";
 import CustomCursor from "./components/layout/CustomCursor";
 import Footer from "./components/layout/Footer";
 import PageLoader from "./components/layout/PageLoader";
-import BackButton from "./components/layout/BackButton";
+import About from "./pages/About";
 import Courses from "./pages/Courses";
 import CourseDetail from "./pages/CourseDetail";
 import Team from "./pages/Team";
 import Profile from "./pages/Profile";
 import Internships from "./pages/Internships";
 import InternshipDetail from "./pages/InternshipDetail";
-import About from "./pages/About";
-
 
 function App() {
   useEffect(() => {
@@ -53,8 +52,9 @@ function App() {
     <div className="min-h-screen bg-background text-foreground transition-colors duration-300">
       <CustomCursor />
       <Navbar />
-      <BackButton />
+
       <PageLoader />
+      <Toaster position="top-center" expand={true} richColors />
       <main className="">
         <Routes>
           <Route path="/" element={<Home />} />

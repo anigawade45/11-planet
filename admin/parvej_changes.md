@@ -46,3 +46,12 @@
 
 **Visual & Layout Changes:**
 - **Centered Wide Modals**: Migrated both `InternshipForm` and `CourseForm` from sidebar Sheets to extensively widened, centered `Dialog` modals (`max-h-[90vh]`, `max-w-4xl` & `max-w-5xl`) providing significantly more breathing room for the multi-step form data.
+
+### Date: 2026-04-04 (Research Module)
+
+**Features Added:**
+- **Research Listing Page**: Built `/research` page (`Research.jsx`) incorporating a full Shadcn `DataTable` allowing users to scroll and interact with student research submissions.
+- **Advanced Filtering**: Implemented multi-select filters mapped directly to 'Type' (Journals, Publications, DP Reports, etc.) and 'Status'.
+- **Detail Drawer Viewer**: Implemented the `ResearchDetailDrawer` right-aligned `Sheet` component to inspect submission metadata.
+- **Embedded Document PDF UI**: Bundled an `<iframe>` container directly inside the Drawer to preview documents alongside a manual "Download PDF" fallback button.
+- **Feedback & Status Hooks**: Engineered form controls for updating the specific submission's condition in realtime, alongside text feedback blocks for mentors.

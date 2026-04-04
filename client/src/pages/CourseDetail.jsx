@@ -5,7 +5,7 @@ import { courses } from '../data/courses';
 import Testimonials from '../components/home/Testimonials';
 import CourseSyllabus from '../components/course-detail/CourseSyllabus';
 import CourseInstructor from '../components/course-detail/CourseInstructor';
-import '../css/CourseDetail.css';
+import '../css/courses/CourseDetail.css';
 
 import CourseHero from '../components/course-detail/CourseHero';
 import CourseTabs from '../components/course-detail/CourseTabs';

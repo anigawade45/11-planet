@@ -113,19 +113,19 @@ export default function ApplyModal({ isOpen, onClose, internshipId }) {
       <SheetContent side="right" className="w-full sm:max-w-[540px] overflow-y-auto bg-background p-0 border-l border-border/50 shadow-2xl">
         <div className="h-full flex flex-col">
           {/* Custom Header Area */}
-          <div className="p-8 pb-4 bg-gradient-to-br from-blue-600/5 to-transparent border-b border-border/50">
+          <div className="p-6 md:p-8 pb-4 bg-gradient-to-br from-blue-600/5 to-transparent border-b border-border/50">
             <SheetHeader className="text-left">
                <div className="w-12 h-12 bg-blue-600/10 rounded-2xl flex items-center justify-center mb-4 transition-transform hover:scale-110">
                   <FileText className="text-blue-500" size={24} />
                </div>
-               <SheetTitle className="text-3xl font-bold text-foreground tracking-tight">Apply for Internship</SheetTitle>
+               <SheetTitle className="text-2xl md:text-3xl font-bold text-foreground tracking-tight">Apply for Internship</SheetTitle>
                <SheetDescription className="text-muted-foreground font-medium text-lg leading-snug">
                  Kickstart your career with 11-Planet. Fill in the details below to submit your application.
                </SheetDescription>
             </SheetHeader>
           </div>
 
-          <form onSubmit={handleSubmit} className="flex-1 p-8 space-y-8">
+          <form onSubmit={handleSubmit} className="flex-1 p-6 md:p-8 space-y-6 md:space-y-8">
             {/* Identity Group */}
             <div className="space-y-6">
               <div className="space-y-3">
@@ -218,7 +218,7 @@ export default function ApplyModal({ isOpen, onClose, internshipId }) {
             </div>
           </form>
 
-          <footer className="p-8 border-t border-border/50 bg-secondary/10 flex flex-col gap-4">
+          <footer className="p-6 md:p-8 border-t border-border/50 bg-secondary/10 flex flex-col gap-4">
             <Button 
               type="submit"
               onClick={handleSubmit}

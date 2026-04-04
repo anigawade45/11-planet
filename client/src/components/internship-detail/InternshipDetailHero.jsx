@@ -12,18 +12,19 @@ const domainGradients = {
 
 export default function InternshipDetailHero({ internship, Icon }) {
   return (
-    <div className="w-full bg-muted/30 dark:bg-background pt-28 pb-16 md:pt-36 md:pb-24 border-b border-border">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 flex flex-col-reverse lg:flex-row gap-12 items-center lg:items-start text-center lg:text-left">
+    <div className="w-full bg-muted/30 dark:bg-background pt-28 pb-16 md:pt-36 md:pb-24 border-b border-border relative">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 relative flex flex-col-reverse lg:flex-row gap-12 items-center lg:items-start text-center lg:text-left">
+        <Link 
+          to="/internships" 
+          className="absolute -top-12 left-6 md:left-12 p-2 bg-card border border-border rounded-xl text-muted-foreground hover:text-blue-500 hover:border-blue-500/50 transition-all shadow-sm active:scale-95 group z-30"
+          title="Back to Internships"
+        >
+          <ChevronLeft size={24} className="group-hover:-translate-x-1 transition-transform" />
+        </Link>
 
         {/* Left Side: Content */}
         <div className="flex-1 space-y-6">
-          <Link
-            to="/internships"
-            className="inline-flex items-center text-sm font-bold text-muted-foreground hover:text-blue-500 transition-colors uppercase tracking-widest group"
-          >
-            <ChevronLeft size={16} className="mr-1 group-hover:-translate-x-1 transition-transform" />
-            Explore Internships
-          </Link>
+
 
           <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3">
@@ -36,7 +37,7 @@ export default function InternshipDetailHero({ internship, Icon }) {
               </span>
             </div>
 
-            <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold text-foreground leading-[1.1] tracking-tight">
+            <h1 className="text-2xl md:text-5xl lg:text-7xl font-bold text-foreground leading-[1.1] tracking-tight">
               {internship.role}
             </h1>
             <p className="text-xl md:text-2xl font-bold text-blue-500 italic">
@@ -50,7 +51,7 @@ export default function InternshipDetailHero({ internship, Icon }) {
               <div className="p-2 rounded-lg bg-blue-500/10 text-blue-500 group-hover:scale-110 transition-transform">
                 <Clock size={20} />
               </div>
-              <div className="text-left">
+              <div className="text-center lg:text-left">
                 <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest leading-none mb-1">Duration</p>
                 <p className="text-sm font-bold text-foreground">{internship.duration}</p>
               </div>
@@ -59,7 +60,7 @@ export default function InternshipDetailHero({ internship, Icon }) {
               <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-500 group-hover:scale-110 transition-transform">
                 <Wallet size={20} />
               </div>
-              <div className="text-left">
+              <div className="text-center lg:text-left">
                 <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest leading-none mb-1">Stipend</p>
                 <p className="text-sm font-bold text-foreground">{internship.stipend}</p>
               </div>
@@ -68,7 +69,7 @@ export default function InternshipDetailHero({ internship, Icon }) {
               <div className="p-2 rounded-lg bg-blue-500/10 text-blue-500 group-hover:scale-110 transition-transform">
                 <Users size={20} />
               </div>
-              <div className="text-left">
+              <div className="text-center lg:text-left">
                 <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest leading-none mb-1">Openings</p>
                 <p className="text-sm font-bold text-foreground">{internship.maxStudents} Slots</p>
               </div>

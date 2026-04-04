@@ -72,8 +72,8 @@ export default function InternshipDetail() {
       <InternshipDetailHero internship={internship} Icon={Icon} />
 
       {/* Main Content Layout */}
-      <div className="max-w-7xl mx-auto px-6 md:px-12 mt-16 md:mt-24">
-        <div className="flex flex-col lg:flex-row gap-16 items-start relative overflow-visible">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 mt-10 md:mt-24">
+        <div className="flex flex-col lg:flex-row gap-10 lg:gap-16 items-start relative overflow-visible">
 
           {/* Left: Scrollable Content */}
           <InternshipDetailContent internship={internship} />
@@ -88,7 +88,7 @@ export default function InternshipDetail() {
 
         {/* Related Internships Section */}
         {relatedInternships.length > 0 && (
-          <div className="mt-32 pt-20 border-t border-border">
+          <div className="mt-20 md:mt-32 pt-16 md:pt-20 border-t border-border">
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
               <div className="space-y-2 text-center md:text-left">
                 <h2 className="text-4xl font-black text-foreground">Explore Similar Roles</h2>

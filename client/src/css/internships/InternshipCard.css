@@ -1,0 +1,8 @@
+/* Internship Card Styles */
+.internship-card-image {
+    transition: transform 0.7s ease;
+}
+
+.internship-card-image:hover {
+    transform: scale(1.05);
+}
