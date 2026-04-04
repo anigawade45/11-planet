@@ -2,6 +2,12 @@ import React, { useState, useMemo, useCallback, useEffect } from 'react';
 import { courses as initialCourses } from '../data/courses';
 import CourseCard from '../components/course/CourseCard';
 import '../css/courses/Courses.css';
+import useCoursesFilter from '../hooks/useCoursesFilter';
+import CoursesHeader from '../components/courses/CoursesHeader';
+import CoursesFilters from '../components/courses/CoursesFilters';
+import CoursesGrid from '../components/courses/CoursesGrid';
+import CoursesEmptyState from '../components/courses/CoursesEmptyState';
+import CoursesLoading from '../components/courses/CoursesLoading';
 
 import useDebounce from '../hooks/useDebounce';
 

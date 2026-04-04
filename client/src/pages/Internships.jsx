@@ -69,8 +69,8 @@ export default function Internships() {
   };
 
   return (
-    <div className="min-h-screen bg-background pt-20 sm:pt-32 pb-20 px-4 sm:px-12 lg:px-16 overflow-visible font-sans">
-      <div className="max-w-[1500px] mx-auto flex flex-col overflow-visible">
+    <div className="min-h-screen bg-background pt-20 sm:pt-16 pb-20 px-4 sm:px-12 lg:px-16 overflow-visible font-sans">
+      <div className="max-w-[1530px] mx-auto flex flex-col overflow-visible">
         {/* Page Hero */}
         <div className="text-center mb-10">
           <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6">
@@ -85,13 +85,14 @@ export default function Internships() {
           </p>
         </div>
 
-        {/* Top Search Bar & Mobile Filter Trigger */}
+        {/* Unified Search & Filter Bar */}
         <div className="flex items-center gap-4 w-full max-w-3xl mx-auto mb-16 px-2 sm:px-0">
           <button
             onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-            className="lg:hidden p-4 bg-card border border-border rounded-2xl shadow-sm hover:bg-secondary transition-all active:scale-95 text-blue-500"
+            className="p-4 bg-card border border-border rounded-2xl shadow-sm hover:bg-secondary transition-all active:scale-95 text-blue-500 group"
+            title={isSidebarOpen ? "Close Filters" : "Open Filters"}
           >
-            {isSidebarOpen ? <X size={24} /> : <Menu size={24} />}
+            <Menu size={24} className="group-hover:scale-110 transition-transform" />
           </button>
           <div className="relative flex-1">
             <div className="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none">
@@ -109,53 +110,35 @@ export default function Internships() {
           </div>
         </div>
 
-        {/* Desktop Toggle Button & Results Count */}
-        <div className="hidden lg:flex items-center justify-between mb-8 max-w-[1400px] mx-auto w-full">
-          <div className="flex items-center gap-4">
-            <button
-              onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-              className="flex items-center gap-2 px-4 py-2 bg-card border border-border rounded-xl hover:bg-secondary transition-all group shadow-sm active:scale-95"
-            >
-              {isSidebarOpen ? (
-                <PanelLeftClose size={20} className="text-blue-500" />
-              ) : (
-                <PanelLeftOpen size={20} className="text-blue-500" />
-              )}
-              <span className="font-bold text-sm text-foreground">
-                {isSidebarOpen ? "Hide Filters" : "Show Filters"}
-              </span>
-            </button>
-            <div className="h-4 w-px bg-border hidden sm:block"></div>
-            <p className="text-muted-foreground text-sm font-medium">
-              Showing <span className="text-foreground font-bold">{filtered.length}</span> opportunities
-            </p>
-          </div>
+        {/* Results Count */}
+        <div className="flex items-center justify-center mb-8 w-full">
+          <p className="text-muted-foreground text-sm font-medium bg-secondary/50 px-4 py-2 rounded-full border border-border/50">
+            Showing <span className="text-foreground font-bold">{filtered.length}</span> opportunities
+          </p>
         </div>
 
-        {/* Main Content: Sidebar + Cards Area */}
+        {/* Main Content Area */}
         <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-start relative min-h-[600px]">
           
-          {/* Mobile Overlay & Drawer */}
+          {/* Mobile Overlay Filter Drawer (lg:hidden) */}
           <AnimatePresence>
-             {isSidebarOpen && (
+             {(isSidebarOpen && window.innerWidth < 1024) && (
                <>
-                 {/* Backdrop */}
                  <motion.div 
                    initial={{ opacity: 0 }}
                    animate={{ opacity: 1 }}
                    exit={{ opacity: 0 }}
                    onClick={() => setIsSidebarOpen(false)}
-                   className="lg:hidden fixed inset-0 bg-black/60 backdrop-blur-md z-[60]"
+                   className="lg:hidden fixed inset-0 bg-black/40 z-[60]"
                  />
-                 {/* Half-screen Drawer */}
                  <motion.div
                    initial={{ x: "-100%" }}
                    animate={{ x: 0 }}
                    exit={{ x: "-100%" }}
-                   transition={{ type: "spring", damping: 25, stiffness: 200 }}
-                   className="lg:hidden fixed left-0 top-0 bottom-0 w-[85%] max-w-[320px] bg-background z-[70] p-6 shadow-2xl overflow-y-auto"
+                   transition={{ type: "spring", damping: 30, stiffness: 300 }}
+                   className="lg:hidden fixed left-0 top-0 bottom-0 w-[75%] max-w-[300px] bg-background z-[70] p-6 shadow-2xl overflow-y-auto border-r border-border"
                  >
-                   <div className="flex items-center justify-between mb-8">
+                   <div className="flex items-center justify-between mb-8 sticky top-0 bg-background/95 py-2 z-10">
                       <h2 className="text-2xl font-bold flex items-center gap-2 text-foreground uppercase tracking-tight">
                         <Filter className="text-blue-500" size={24} /> Filters
                       </h2>
@@ -166,18 +149,20 @@ export default function Internships() {
                         <X size={20} />
                       </button>
                    </div>
-                   <FilterBar
-                     filter={filter}
-                     onFilterChange={setFilter}
-                     onReset={() => setFilter({ domain: null, type: null, duration: null })}
-                   />
+                   <div className="pb-10">
+                    <FilterBar
+                      filter={filter}
+                      onFilterChange={setFilter}
+                      onReset={() => setFilter({ domain: null, type: null, duration: null, minStipend: 0 })}
+                    />
+                   </div>
                  </motion.div>
                </>
              )}
           </AnimatePresence>
 
-          {/* Desktop Filter Sidebar */}
-          <div className="hidden lg:block shrink-0 sticky top-32 z-20 h-fit transition-all duration-500">
+          {/* Desktop Sidebar (lg:block, compacts content) */}
+          <div className="hidden lg:block shrink-0 sticky top-32 z-20 h-fit">
             <AnimatePresence mode="wait">
               {isSidebarOpen && (
                 <motion.div
@@ -187,11 +172,11 @@ export default function Internships() {
                   transition={{ duration: 0.4, ease: "easeInOut" }}
                   className="overflow-hidden"
                 >
-                  <div className="w-[360px]">
+                  <div className="w-[360px] pr-4">
                     <FilterBar
                       filter={filter}
                       onFilterChange={setFilter}
-                      onReset={() => setFilter({ domain: null, type: null, duration: null })}
+                      onReset={() => setFilter({ domain: null, type: null, duration: null, minStipend: 0 })}
                     />
                   </div>
                 </motion.div>
@@ -199,7 +184,7 @@ export default function Internships() {
             </AnimatePresence>
           </div>
 
-          {/* Right Area: List of Cards with forced stability */}
+          {/* Cards Area - Takes remaining space, compacting when sidebar opens */}
           <div className="flex-1 w-full min-h-[70vh] md:min-h-0">
             {filtered.length > 0 ? (
               <div className="flex flex-col gap-6">
@@ -216,7 +201,7 @@ export default function Internships() {
                     poster={internship.poster}
                     accentColor={internship.accentColor}
                     description={internship.description}
-                    showFullDescription={!isSidebarOpen}
+                    showFullDescription={!isSidebarOpen} 
                   />
                 ))}
               </div>
