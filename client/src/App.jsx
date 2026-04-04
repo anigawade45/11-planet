@@ -19,7 +19,7 @@ import Team from "./pages/Team";
 import Profile from "./pages/Profile";
 import Internships from "./pages/Internships";
 import InternshipDetail from "./pages/InternshipDetail";
-
+import Research from "./pages/Research";
 function App() {
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -72,6 +72,7 @@ function App() {
           <Route path="/internships/:id" element={<InternshipDetail />} />
           <Route path="/team" element={<Team />} />
           <Route path="*" element={<NotFound />} />
+          <Route path="/research" element={<Research />} /> 
         </Routes>
       </main>
       <Footer />
