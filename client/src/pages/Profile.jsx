@@ -16,7 +16,6 @@ import {
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { LoaderOverlay } from "@/components/layout/PageLoader";
-import "@/css/profile.css";
 
 // ─── Custom Platform Overview ────────────────────────────────────
 function PlatformOverview() {

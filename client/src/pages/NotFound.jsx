@@ -4,7 +4,6 @@ import FuzzyText from '../components/FuzzyText';
 import { Button } from '../components/ui/button';
 import { MoveLeft } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
-import "@/css/notfound.css";
 
 const NotFound = () => {
     const { theme } = useTheme();

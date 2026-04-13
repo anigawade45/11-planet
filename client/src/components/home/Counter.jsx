@@ -1,7 +1,6 @@
 import React from "react";
 import { Users, Zap, Code2 } from "lucide-react";
 import { motion, useInView, animate, useReducedMotion } from "framer-motion";
-import "@/css/counter.css"
 
 const AnimatedNumber = ({ value, suffix = "", prefix = "" }) => {
   const [count, setCount] = React.useState(0);

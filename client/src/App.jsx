@@ -1,8 +1,8 @@
 import { useEffect } from "react";
 import Lenis from "lenis";
 import "./App.css";
-import { Routes, Route } from "react-router-dom";
-import { AuthenticateWithRedirectCallback } from "@clerk/clerk-react";
+import { Routes, Route, Navigate } from "react-router-dom";
+import { AuthenticateWithRedirectCallback, useAuth } from "@clerk/clerk-react";
 import Home from "./pages/Home";
 import NotFound from "./pages/NotFound";
 import SignInPage from "./pages/auth/SignInPage";
@@ -12,6 +12,7 @@ import CustomCursor from "./components/layout/CustomCursor";
 import Footer from "./components/layout/Footer";
 import PageLoader from "./components/layout/PageLoader";
 import BackButton from "./components/layout/BackButton";
+import { Toaster } from "sonner";
 import Courses from "./pages/Courses";
 import CourseDetail from "./pages/CourseDetail";
 import Team from "./pages/Team";
@@ -19,6 +20,13 @@ import Profile from "./pages/Profile";
 import Internships from "./pages/Internships";
 import InternshipDetail from "./pages/InternshipDetail";
 import About from "./pages/About";
+import Research from "./pages/Research";
+
+const ProtectedRoute = ({ children }) => {
+  const { isLoaded, isSignedIn } = useAuth();
+  if (!isLoaded) return null;
+  return isSignedIn ? children : <Navigate to="/sign-in" />;
+};
 
 
 function App() {
@@ -55,6 +63,7 @@ function App() {
       <Navbar />
       <BackButton />
       <PageLoader />
+      <Toaster richColors position="top-right" />
       <main className="">
         <Routes>
           <Route path="/" element={<Home />} />
@@ -71,6 +80,14 @@ function App() {
           <Route path="/internships" element={<Internships />} />
           <Route path="/internships/:id" element={<InternshipDetail />} />
           <Route path="/team" element={<Team />} />
+          <Route
+            path="/research"
+            element={
+              <ProtectedRoute>
+                <Research />
+              </ProtectedRoute>
+            }
+          />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

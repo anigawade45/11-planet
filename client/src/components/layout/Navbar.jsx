@@ -20,7 +20,6 @@ import { gsap } from "gsap";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { useTheme } from "../../context/ThemeContext";
-import "@/css/navbar.css";
 import { StaggeredMenu } from "../StaggeredMenu";
 
 const Navbar = () => {
@@ -75,7 +74,7 @@ const Navbar = () => {
             },
           ],
         },
-        { label: "Research & PhD", href: "#research-phd", icon: Microscope },
+        { label: "Research & PhD", href: "/research", icon: Microscope },
         { label: "Mini Projects", href: "#mini-projects", icon: Cpu },
         { label: "Custom Projects", href: "#custom-projects", icon: Briefcase },
       ],
@@ -129,6 +128,7 @@ const Navbar = () => {
     { title: "About", href: "/about", label: "ABOUT" },
     { title: "Team", href: "/team", label: "TEAM" },
     { title: "Internships", href: "/internships", label: "INTERNSHIPS" },
+    { title: "Research", href: "/research", label: "RESEARCH" },
   ];
 
   useEffect(() => {
