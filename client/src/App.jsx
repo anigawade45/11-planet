@@ -13,14 +13,17 @@ import CustomCursor from "./components/layout/CustomCursor";
 import Footer from "./components/layout/Footer";
 import PageLoader from "./components/layout/PageLoader";
 import About from "./pages/About";
-import Courses from "./pages/Courses";
-import CourseDetail from "./pages/CourseDetail";
-import Team from "./pages/Team";
 import Profile from "./pages/Profile";
-import Internships from "./pages/Internships";
-import InternshipDetail from "./pages/InternshipDetail";
+import Team from "./pages/Team";
 import Research from "./pages/Research";
-function App() {
+import CourseDetail from "./pages/CourseDetail";
+import Internships from "./pages/Internships";
+import BackButton from "./components/layout/BackButton";
+import Courses from "./pages/Courses";
+import InternshipDetail from "./pages/InternshipDetail";
+import ProtectedRoute from "./components/shared/ProtectedRoute";
+
+const App = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
 
@@ -71,6 +74,14 @@ function App() {
           <Route path="/internships" element={<Internships />} />
           <Route path="/internships/:id" element={<InternshipDetail />} />
           <Route path="/team" element={<Team />} />
+          <Route
+            path="/research"
+            element={
+              <ProtectedRoute>
+                <Research />
+              </ProtectedRoute>
+            }
+          />
           <Route path="*" element={<NotFound />} />
           <Route path="/research" element={<Research />} /> 
         </Routes>

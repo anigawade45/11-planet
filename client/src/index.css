@@ -3,6 +3,11 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "./css/auth.css";
+@import "./css/research.css";
+@import "./css/profile.css";
+@import "./css/navbar.css";
+@import "./css/notfound.css";
+@import "./css/counter.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -273,6 +278,6 @@ html.lenis body {
 
   /* Dark Mode: Dark Glass (Matching WhyChooseUs base) */
   .dark .unified-card {
-    @apply bg-[var(--dsb-2)]/80 backdrop-blur-xl border-primary/60;
+    @apply bg-(--dsb-2)/80 backdrop-blur-xl border-primary/60;
   }
-}
+}

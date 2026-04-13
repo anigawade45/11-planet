@@ -9,12 +9,14 @@ import ShinyText from "@/components/ShinyText";
 import RotatingText from "@/components/RotatingText";
 import StarField from '@/components/shared/StarField'
 import "@/css/hero.css";
+import { useNavigate } from "react-router-dom";
 
 import { planets } from "@/data/planets";
 
 const Hero = () => {
     const mouseX = useMotionValue(0);
     const mouseY = useMotionValue(0);
+    const navigate = useNavigate();
 
     const [isReady, setIsReady] = useState(false);
 
@@ -129,12 +131,12 @@ const Hero = () => {
                         >
                             <Button
                                 size="lg"
-                                onClick={() => scrollToSection('expertise')} // Assuming 'Expertise' section has an ID, or general 'services'
+                                onClick={() => navigate('/courses')}
                                 className="relative w-full px-6 sm:px-8 py-4 sm:py-6 h-auto rounded-full bg-white/5 dark:bg-[#39687a]/40 text-black dark:text-white font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-3 border border-white/10 overflow-hidden btn-reveal-fill shadow-xl"
-                                aria-label="Explore Solutions"
+                                aria-label="Explore Courses"
                             >
                                 <span className="relative z-10 flex items-center gap-2">
-                                    Explore Solutions
+                                    Explore Courses
                                     <MoveRight className="w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1.5 transition-transform duration-300" />
                                 </span>
                             </Button>
