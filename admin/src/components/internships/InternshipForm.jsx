@@ -1,12 +1,12 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { 
-  Sheet, 
-  SheetContent, 
-  SheetHeader, 
-  SheetTitle,
-  SheetDescription,
-  SheetFooter
-} from '@/components/ui/sheet';
+  Dialog, 
+  DialogContent, 
+  DialogHeader, 
+  DialogTitle,
+  DialogDescription,
+  DialogFooter
+} from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { 
@@ -164,9 +164,6 @@ const InternshipForm = ({ open, onClose, internship = null, onSuccess }) => {
 
     setLoading(true);
     try {
-      // simulate API processing
-      await new Promise(r => setTimeout(r, 1200));
-
       const mockSavedInternship = {
         id: internship ? internship.id : `int-${Math.floor(Math.random()*1000)}`,
         ...formData,
@@ -190,16 +187,16 @@ const InternshipForm = ({ open, onClose, internship = null, onSuccess }) => {
   };
 
   return (
-    <Sheet open={open} onOpenChange={(isOpen) => !isOpen && onClose()}>
-      <SheetContent className="sm:max-w-2xl border-l border-border bg-background text-slate-900 dark:text-slate-50 overflow-y-auto">
-        <SheetHeader className="mb-6 mt-2">
-          <SheetTitle className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
+    <Dialog open={open} onOpenChange={(isOpen) => !isOpen && onClose()}>
+      <DialogContent className="sm:max-w-4xl border border-border rounded-xl bg-background text-slate-900 dark:text-slate-50 overflow-y-auto max-h-[90vh]">
+        <DialogHeader className="mb-6 mt-2">
+          <DialogTitle className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
             {internship ? 'Edit Internship' : 'Create Internship'}
-          </SheetTitle>
-          <SheetDescription className="text-muted-foreground">
+          </DialogTitle>
+          <DialogDescription className="text-muted-foreground">
             {internship ? 'Update the details for this internship.' : 'Fill in the structured data down below to post a new internship.'}
-          </SheetDescription>
-        </SheetHeader>
+          </DialogDescription>
+        </DialogHeader>
 
         <form onSubmit={handleSubmit} className="internship-form-container">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -388,7 +385,7 @@ const InternshipForm = ({ open, onClose, internship = null, onSuccess }) => {
 
           </div>
 
-          <SheetFooter className="mt-8 pt-6 border-t border-border flex justify-end gap-3 sm:space-x-0">
+          <DialogFooter className="mt-8 pt-6 border-t border-border flex justify-end gap-3 sm:space-x-0">
             <Button type="button" variant="outline" onClick={onClose} disabled={loading} className="h-11 px-6 rounded-xl text-slate-900 dark:text-slate-50">
               Cancel
             </Button>
@@ -402,10 +399,10 @@ const InternshipForm = ({ open, onClose, internship = null, onSuccess }) => {
               {loading ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : null}
               {internship ? 'Save Changes' : 'Create Internship'}
             </Button>
-          </SheetFooter>
+          </DialogFooter>
         </form>
-      </SheetContent>
-    </Sheet>
+      </DialogContent>
+    </Dialog>
   );
 };
 

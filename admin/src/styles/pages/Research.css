@@ -1,0 +1,39 @@
+.research-page-container {
+  padding: 2rem;
+  width: 100%;
+}
+
+.research-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.research-filters {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.research-table-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+}
+
+@media (max-width: 768px) {
+  .research-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .research-filters {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

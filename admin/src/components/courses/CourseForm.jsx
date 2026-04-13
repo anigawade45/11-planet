@@ -1,12 +1,12 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetDescription,
-  SheetFooter
-} from '@/components/ui/sheet';
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter
+} from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
@@ -202,7 +202,16 @@ const CourseForm = ({ open, onClose, course = null, onSuccess }) => {
 
   // Submit Handler
   const handleSubmit = async (e) => {
-    e.preventDefault();
+    if (e && e.preventDefault) e.preventDefault();
+    
+    // Prevent accidental 'Enter' key form submissions before Step 5
+    if (currentStep < 5) {
+      if (validateStep(currentStep)) {
+        nextStep();
+      }
+      return;
+    }
+
     if (!validateStep(1) || !validateStep(2) || !validateStep(3) || !validateStep(4)) {
       toast.error('Please complete all required fields properly');
       return;
@@ -210,8 +219,6 @@ const CourseForm = ({ open, onClose, course = null, onSuccess }) => {
 
     setLoading(true);
     try {
-      // simulate API delay using FormData pattern
-      await new Promise(r => setTimeout(r, 1500));
       const mockSavedCourse = {
         ...formData,
         _id: course ? course._id : `crs${Math.floor(Math.random() * 10000)}`,
@@ -231,13 +238,13 @@ const CourseForm = ({ open, onClose, course = null, onSuccess }) => {
   };
 
   return (
-    <Sheet open={open} onOpenChange={(isOpen) => !isOpen && onClose()}>
-      <SheetContent className="sm:max-w-3xl border-l border-border bg-background text-slate-900 dark:text-slate-50 overflow-y-auto">
-        <SheetHeader className="mb-6 mt-2">
-          <SheetTitle className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
+    <Dialog open={open} onOpenChange={(isOpen) => !isOpen && onClose()}>
+      <DialogContent className="sm:max-w-5xl border border-border rounded-xl bg-background text-slate-900 dark:text-slate-50 overflow-y-auto max-h-[90vh]">
+        <DialogHeader className="mb-6 mt-2">
+          <DialogTitle className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
             {course ? 'Edit Course' : 'Create New Course'}
-          </SheetTitle>
-        </SheetHeader>
+          </DialogTitle>
+        </DialogHeader>
 
         {/* Stepper Header */}
         <div className="stepper-container">
@@ -256,7 +263,7 @@ const CourseForm = ({ open, onClose, course = null, onSuccess }) => {
           })}
         </div>
 
-        <form onSubmit={handleSubmit} className="course-form-container mt-8">
+        <div className="course-form-container mt-8">
 
           {/* STEP 1 */}
           {currentStep === 1 && (
@@ -468,7 +475,7 @@ const CourseForm = ({ open, onClose, course = null, onSuccess }) => {
           )}
 
           {/* Footer Navigation */}
-          <SheetFooter className="mt-8 pt-6 border-t border-border flex justify-between gap-3 sm:space-x-0">
+          <DialogFooter className="mt-8 pt-6 border-t border-border flex justify-between gap-3 sm:space-x-0">
             {currentStep > 1 ? (
               <Button type="button" variant="outline" className="h-12 px-6 rounded-xl gap-2 font-bold" onClick={prevStep} disabled={loading}>
                 <ArrowLeft className="w-4 h-4" /> Back
@@ -484,15 +491,15 @@ const CourseForm = ({ open, onClose, course = null, onSuccess }) => {
                 Next <ArrowRight className="w-4 h-4" />
               </Button>
             ) : (
-              <Button type="submit" disabled={loading} className="h-12 px-8 rounded-xl font-bold bg-emerald-500 hover:bg-emerald-600 text-white shadow-lg shadow-emerald-500/20 ml-auto transition-all">
+              <Button type="button" onClick={handleSubmit} disabled={loading} className="h-12 px-8 rounded-xl font-bold bg-emerald-500 hover:bg-emerald-600 text-white shadow-lg shadow-emerald-500/20 ml-auto transition-all">
                 {loading ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : null}
                 {course ? 'Save Changes' : 'Publish Course'}
               </Button>
             )}
-          </SheetFooter>
-        </form>
-      </SheetContent>
-    </Sheet>
+          </DialogFooter>
+        </div>
+      </DialogContent>
+    </Dialog>
   );
 };
 
