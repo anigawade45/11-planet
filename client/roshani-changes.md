@@ -65,3 +65,24 @@
 - **Bottom CTA Container Upgrade**: Revamped the footer CTA text into a high-end Deep Space Glass container (`.cta-container`), featuring an upper neon line gradient, extreme box shadows, and smooth hover depth effects.
 - **Immersive Theme Architecture**: Fully refactored `.team-page` to natively support dynamic global CSS variables (`--team-bg`, `--team-card-bg`, etc.), allowing immediate and flawless visual toggling between Light Mode (crisp white/navy structural logic) and Dark Mode (deep space blue) while preserving all vivid category accent layer transparencies safely.
 - **Mobile Responsive Engine**: Extensively optimized layout rendering for `< 768px` and `< 480px` viewports. The hero element intelligently scales internal avatars and fonts, the dynamic tab-filters horizontally wrap smoothly without clipping, action buttons auto vertically stack (covering `100%` screen width), and the expertise domains correctly compress into a single-column grid safely preserving UI fidelity.
+
+---
+### Date : 04/04/2026
+
+#### 5. RESEARCH HUB INTEGRATION & ENHANCEMENTS
+
+**Research Dashboard (`client/src/pages/Research.jsx`)**
+- **Authentication Guard**: Implemented robust access control using Clerk (`useAuth`). Unauthenticated users are presented with a premium locked screen with clear CTA to sign in restricting access to research features.
+- **Dynamic Interface**: Built a top-level dual-tab layout ("My Submissions" and "Submit New") with hardware-accelerated Framer Motion transitions (`AnimatePresence`) for seamless navigation.
+- **Data Visualization**: Above-the-fold dashboard stats displaying document counts, pending approval tracking, and authorship metrics. Integrated fallback dummy data (`DUMMY_SUBMISSIONS`) for smooth UI development without API dependency.
+
+**Research Data Table (`client/src/components/research/ResearchTable.jsx`)**
+- **Advanced Table UI**: Uses a clean, scalable table design to track Title, Type, Date, and Status of submissions.
+- **Deep Inspection Sheet**: Implemented a slide-out `Sheet` from Radix UI detailing specific metadata like Abstract, Authors, Guide, and options for PDF download.
+- **Empty States & Interactions**: Included beautifully stylized animated empty states guiding the user to make their first submission.
+
+**File Submissions (`client/src/components/research/ResearchSubmitForm.jsx`)**
+- **Multi-stage Upload**: Developed a focused form tailored for capturing research metadata (abstract, author arrays, guide names) alongside robust document uploads.
+
+**Global Routing Configuration (`client/src/App.jsx`)**
+- **Route Injection**: Integrated the new `/research` path directly into the top-level app router mapping to the `Research` page component.
