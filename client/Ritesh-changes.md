@@ -1,3 +1,17 @@
+### **Date : 04/04/2026**
+
+#### 1. INTERNSHIP FILTER EVOLUTION
+- **Unified Hamburger Toggle**: Replaced the previous desktop toggle with a high-visibility, persistent **Three-dash (hamburger)** menu at the top-left of the discovery section. This unifies the trigger experience across all device sizes.
+- **Dynamic Content Compacting**: 
+    - Refined the desktop layout so that opening the filter bar **compacts the internship cards** instead of overlaying them. 
+    - Implemented smooth Framer Motion width transitions (0 to 360px) to provide a fluid, premium layout shift.
+- **Mobile Width Optimization**: Adjusted the mobile filter drawer width to **75% (max 300px)**, ensuring it doesn't overwhelm the screen and allows a clear view of the underlying content.
+- **No-Blur Clarity**: Completely removed backdrop blur effects as requested, ensuring the internship cards in the background remain sharp and visible while filtering.
+- **Full-Height Sidebar**: Optimized the filter sidebar to occupy the full viewport height with a dedicated scroll area, preventing layout breaks on smaller desktop screens.
+- **Automatic Adjustments**: Ensured that applying filters (Domain, Type, Stipend, etc.) triggers instantaneous, animated recalculations of the card list for immediate feedback.
+
+---
+
 ### **Date : 26/03/2026**
 
 #### 1. MOBILE EXPERIENCE REFINEMENT

@@ -15,8 +15,8 @@ export default function FilterBar({ filter, onFilterChange, onReset }) {
   const handleDuration = (val) => onFilterChange({ ...filter, duration: val === 'All' ? null : val });
 
   return (
-    <div className="w-full flex flex-col gap-10 bg-card border-2 border-border/50 rounded-[3rem] p-10 shadow-xl">
-      <div className="flex items-center justify-between mb-2 pb-4 border-b border-border">
+    <div className="w-full flex flex-col gap-8">
+      <div className="flex items-center justify-between pb-4 border-b border-border">
         <div className="flex items-center gap-2">
           <div className="relative">
             <Filter className="text-blue-500 fill-blue-500/10" size={20} />
