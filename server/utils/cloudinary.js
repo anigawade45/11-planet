@@ -6,7 +6,7 @@ import fs from "fs";
  * @param {string} localFilePath - Path to the local temporary file.
  * @returns {Promise<object|null>} Cloudinary upload response or null if failed.
  */
-export const uploadOnCloudinary = async (localFilePath) => {
+export const uploadOnCloudinary = async (localFilePath, folder = "research_papers") => {
     try {
         if (!localFilePath) return null;
         
@@ -19,7 +19,7 @@ export const uploadOnCloudinary = async (localFilePath) => {
         
         const response = await cloudinary.uploader.upload(localFilePath, {
             resource_type: "auto",
-            folder: "research_papers"
+            folder: folder
         });
         
         // Delete local temporary file

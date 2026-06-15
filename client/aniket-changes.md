@@ -15,12 +15,30 @@
 - **Disk Clean Up**: Automated deletion of temporary local files inside the `./uploads` directory immediately after a successful or failed Cloudinary upload.
 - **Backend Inquiry Endpoint Integration**: Updated the `submitResearchInquiry` controller to invoke the upload utility and handle validation/upload failures gracefully.
 
-#### 3. FILE OPERATIONS
+#### 3. CUSTOM PROJECTS FEATURE
+- **Custom Projects Page**: Created a new public page `/custom-projects` matching the premium layout, starry background, and structure of the Research page.
+- **Multi-Step Wizard Form**: Redesigned the large form into a user-friendly 3-step animated wizard (Lead Student, Partner Student, Project Specs) to prevent visual clutter and overwhelm.
+- **Step Indicator Timeline**: Added a custom horizontal timeline showing the current progress and letting users navigate between finished steps.
+- **Connector Line Alignment**: Adjusted the horizontal progress connector to align precisely with the vertical centers of the step circles (at 20px top offset) to fix the layout centering issue.
+- **Dual-Student Form Structure**: Implemented separate form sections for Student 1 (required Lead) and Student 2 (required Partner) including names, emails, and contact numbers.
+- **Uniqueness Validation**: Added client-side and server-side checks enforcing that Student 1 and Student 2 cannot have duplicate names, email addresses, or contact numbers.
+- **Layout & Positioning**: Positioned the "Request Custom Project Guidance" heading and introductory paragraph centered at the top of the form container for improved readability.
+- **Project Specifications**: Added text input for Domain Group and an optional Tech Stack input, alongside a detailed Textarea for the Project Idea.
+- **Dynamic Attachment upload**: Integrated drag-and-drop custom proposal outline document upload to Cloudinary under the `custom_projects` directory.
+- **Backend Architecture**: Updated the `CustomProject` Mongoose schema, controller, and router to validate and store the dual-student fields, optional tech stack, and project idea.
+- **Unified Navigation**: Reconfigured the Navbar to point Custom Projects to the newly introduced public route instead of a legacy anchor tag.
+
+#### 4. FILE OPERATIONS
 - **Created**:
     - `server/utils/cloudinary.js`
+    - `server/models/CustomProject.model.js`
+    - `server/controllers/customProject.controller.js`
+    - `server/routes/customProject.routes.js`
+    - `client/src/pages/CustomProjects.jsx`
 - **Updated**:
     - `client/src/App.jsx`
     - `client/src/pages/Research.jsx`
+    - `client/src/components/layout/Navbar.jsx`
     - `client/aniket-changes.md`
     - `server/package.json`
     - `server/models/Research.model.js`
