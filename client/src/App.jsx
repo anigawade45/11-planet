@@ -79,16 +79,8 @@ const App = () => {
           <Route path="/internships" element={<Internships />} />
           <Route path="/internships/:id" element={<InternshipDetail />} />
           <Route path="/team" element={<Team />} />
-          <Route
-            path="/research"
-            element={
-              <ProtectedRoute>
-                <Research />
-              </ProtectedRoute>
-            }
-          />
-          <Route path="*" element={<NotFound />} />
-          <Route path="/research" element={<Research />} /> 
+          <Route path="/research" element={<Research />} />
+          <Route path="*" element={<NotFound />} /> 
         </Routes>
       </main>
       <Footer />

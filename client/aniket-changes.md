@@ -3,16 +3,26 @@
 #### 1. RESEARCH UI THEME ADAPTATIONS
 - **Light/Dark Mode Support**: Overhauled `Research.jsx` page container and structural layout to dynamically inherit global theme variables (`bg-background`, `text-foreground`, `bg-card`, `border-border`, `text-card-foreground`).
 - **Heading Styling**: Simplified the main H1 heading to use a single solid `text-foreground` color instead of a text gradient span, matching global header conventions.
-- **Form Standardizations**: Standardized inputs, textareas, select tags, and submit buttons to inherit CSS custom property styling supporting full Light and Dark mode compliance.
+- **Form Standardizations**: Standardized inputs, textareas, and submit buttons to inherit CSS custom property styling supporting full Light and Dark mode compliance.
+- **Removed Side Checkmarks**: Removed the informational highlight blocks ("No File Upload Needed" and "Direct PhD Mentoring") on the left-hand side of the section.
+- **Manual Domain Group**: Changed the Domain Group selection from a fixed dropdown list to a manually typed, mandatory text input.
+- **Document Attachment Form**: Added a custom drag-and-drop file upload layout letting users choose a required outline document.
+- **Public Routing**: Unlocked the `/research` route in `App.jsx` by removing the `<ProtectedRoute>` wrapper, making the page publicly accessible to non-registered visitors.
 
-#### 2. BACKEND INQUIRY ENDPOINT INTEGRATION
-- **Database Model**: Defined `ResearchInquiry` Mongoose database model for storing mentorship submissions in MongoDB.
-- **Controller Logic**: Implemented `submitResearchInquiry` controller with field validations (`fullName`, `email`, `researchTopic`, `message`) and loose auth checks.
-- **Endpoint Routing**: Created public post routing and registered the backend router under `/api/research`.
+#### 2. CLOUDINARY FILE UPLOAD INTEGRATION
+- **Cloudinary Storage**: Routed research paper submissions to Cloudinary. The document path saved in the `ResearchInquiry` model now stores the Cloudinary secure URL.
+- **Dynamic Configuration (ESM Fix)**: Implemented `cloudinary.config()` dynamically within the utility function to circumvent ES Modules static import hoisting issues (avoiding undefined `process.env` during initial module evaluation).
+- **Disk Clean Up**: Automated deletion of temporary local files inside the `./uploads` directory immediately after a successful or failed Cloudinary upload.
+- **Backend Inquiry Endpoint Integration**: Updated the `submitResearchInquiry` controller to invoke the upload utility and handle validation/upload failures gracefully.
 
 #### 3. FILE OPERATIONS
+- **Created**:
+    - `server/utils/cloudinary.js`
 - **Updated**:
+    - `client/src/App.jsx`
     - `client/src/pages/Research.jsx`
+    - `client/aniket-changes.md`
+    - `server/package.json`
     - `server/models/Research.model.js`
     - `server/controllers/research.controller.js`
     - `server/routes/research.routes.js`

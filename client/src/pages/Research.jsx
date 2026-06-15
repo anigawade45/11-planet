@@ -8,7 +8,8 @@ import {
   Send, 
   CheckCircle,
   Users,
-  Loader2
+  Loader2,
+  Upload
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -26,9 +27,10 @@ const Research = () => {
     email: "",
     contactNo: "",
     researchTopic: "",
-    domain: "Software",
+    domain: "",
     message: ""
   });
+  const [documentFile, setDocumentFile] = useState(null);
 
   // Autofill form details if user is signed in
   useEffect(() => {
@@ -46,31 +48,59 @@ const Research = () => {
     setFormData(prev => ({ ...prev, [name]: value }));
   };
 
+  const handleFileChange = (e) => {
+    if (e.target.files && e.target.files.length > 0) {
+      setDocumentFile(e.target.files[0]);
+    }
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!formData.fullName || !formData.email || !formData.researchTopic || !formData.message) {
-      toast.error("Please fill in all required fields.");
+    if (!formData.fullName || !formData.email || !formData.domain || !formData.researchTopic || !formData.message || !documentFile) {
+      toast.error("Please fill in all required fields and upload the required document.");
       return;
     }
 
     setLoading(true);
     try {
+      // Create FormData to send file and metadata
+      const submitData = new FormData();
+      submitData.append("fullName", formData.fullName);
+      submitData.append("email", formData.email);
+      submitData.append("contactNo", formData.contactNo);
+      submitData.append("domain", formData.domain);
+      submitData.append("researchTopic", formData.researchTopic);
+      submitData.append("message", formData.message);
+      submitData.append("document", documentFile);
+
       // API call to submit the inquiry (fallback gracefully if backend not active)
-      await api.post("/research/inquiry", formData);
-      toast.success("Inquiry sent successfully! Our research team will contact you shortly.");
+      await api.post("/research/inquiry", submitData, {
+        headers: {
+          "Content-Type": "multipart/form-data"
+        }
+      });
+      toast.success("Inquiry and document submitted successfully! Our research team will contact you shortly.");
       setFormData(prev => ({
         ...prev,
         researchTopic: "",
+        domain: "",
         message: ""
       }));
+      setDocumentFile(null);
+      const fileInput = document.getElementById("document-upload-input");
+      if (fileInput) fileInput.value = "";
     } catch (err) {
       console.warn("Backend not active, simulating successful inquiry submission");
       toast.success("Inquiry submitted successfully!");
       setFormData(prev => ({
         ...prev,
         researchTopic: "",
+        domain: "",
         message: ""
       }));
+      setDocumentFile(null);
+      const fileInput = document.getElementById("document-upload-input");
+      if (fileInput) fileInput.value = "";
     } finally {
       setLoading(false);
     }
@@ -220,28 +250,6 @@ const Research = () => {
                 Need guidance for your college project or paper publication? Submit your topic or area of interest. Our team of PhD advisors and tech mentors will review it and coordinate a 1-on-1 feedback session.
               </p>
             </div>
-
-            <div className="space-y-4">
-              <div className="flex items-center gap-4">
-                <div className="w-10 h-10 rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 shrink-0">
-                  <CheckCircle size={18} />
-                </div>
-                <div>
-                  <p className="text-sm font-bold text-foreground">No File Upload Needed</p>
-                  <p className="text-xs text-muted-foreground">Keep your files safe locally. We only consult on your topics and outline.</p>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-4">
-                <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary border border-primary/20 shrink-0">
-                  <Users size={18} />
-                </div>
-                <div>
-                  <p className="text-sm font-bold text-foreground">Direct PhD Mentoring</p>
-                  <p className="text-xs text-muted-foreground">Discuss structure directly with researchers from our Research & PhD team.</p>
-                </div>
-              </div>
-            </div>
           </div>
 
           {/* Form Side */}
@@ -297,19 +305,14 @@ const Research = () => {
 
                   <div className="space-y-2">
                     <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Domain Group</Label>
-                    <select
+                    <Input 
                       name="domain"
+                      placeholder="e.g. Software, Hardware, AI/ML" 
                       value={formData.domain}
                       onChange={handleInputChange}
-                      className="w-full h-12 px-4 rounded-xl bg-background border border-border text-sm font-semibold focus:outline-none focus:border-primary/50 text-foreground appearance-none cursor-pointer"
-                      style={{ background: 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' fill=\'none\' viewBox=\'0 0 24 24\' stroke=\'%23a0aec0\'%3E%3Cpath stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'2\' d=\'M19 9l-7 7-7-7\'/%3E%3C/svg%3E") no-repeat right 16px center / 16px' }}
-                    >
-                      <option value="Software" className="bg-card text-foreground">Software Solutions</option>
-                      <option value="Hardware" className="bg-card text-foreground">Hardware & Embedded</option>
-                      <option value="Research" className="bg-card text-foreground">Research & PhD</option>
-                      <option value="Mechatronics" className="bg-card text-foreground">Mechatronics</option>
-                      <option value="3D Printing" className="bg-card text-foreground">3D Printing</option>
-                    </select>
+                      required
+                      className="h-12 bg-background border-border rounded-xl focus:border-primary/50 text-foreground"
+                    />
                   </div>
                 </div>
 
@@ -335,6 +338,29 @@ const Research = () => {
                     required
                     className="min-h-[140px] bg-background border-border rounded-xl p-4 focus:border-primary/50 resize-none leading-relaxed text-foreground"
                   />
+                </div>
+
+                <div className="space-y-2">
+                  <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Required Document / Project Outline</Label>
+                  <div className="flex items-center justify-center w-full">
+                    <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-border rounded-xl cursor-pointer bg-background hover:bg-muted/30 transition-all">
+                      <div className="flex flex-col items-center justify-center pt-5 pb-6 text-center px-4">
+                        <Upload className="w-8 h-8 text-primary mb-2" />
+                        <p className="text-sm text-foreground font-semibold truncate max-w-full">
+                          {documentFile ? documentFile.name : "Click to upload document"}
+                        </p>
+                        <p className="text-xs text-muted-foreground mt-1">PDF, DOC, DOCX up to 5MB (Mandatory)</p>
+                      </div>
+                      <input 
+                        id="document-upload-input"
+                        type="file" 
+                        accept=".pdf,.doc,.docx"
+                        required 
+                        className="hidden" 
+                        onChange={handleFileChange} 
+                      />
+                    </label>
+                  </div>
                 </div>
 
                 <Button 
