@@ -75,7 +75,7 @@ const Navbar = () => {
           ],
         },
         { label: "Research & PhD", href: "/research", icon: Microscope },
-        { label: "Mini Projects", href: "#mini-projects", icon: Cpu },
+        { label: "Mini Projects", href: "/mini-projects", icon: Cpu },
         { label: "Custom Projects", href: "#custom-projects", icon: Briefcase },
       ],
     },

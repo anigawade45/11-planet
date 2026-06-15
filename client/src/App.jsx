@@ -22,6 +22,9 @@ import BackButton from "./components/layout/BackButton";
 import Courses from "./pages/Courses";
 import InternshipDetail from "./pages/InternshipDetail";
 import ProtectedRoute from "./components/shared/ProtectedRoute";
+import MiniProjects from "./pages/MiniProjects";
+import MiniProjectDetail from "./pages/MiniProjectDetail";
+
 
 const App = () => {
   useEffect(() => {
@@ -73,6 +76,8 @@ const App = () => {
           <Route path="/courses/:id" element={<CourseDetail />} />
           <Route path="/internships" element={<Internships />} />
           <Route path="/internships/:id" element={<InternshipDetail />} />
+          <Route path="/mini-projects" element={<MiniProjects />} />
+          <Route path="/mini-projects/:id" element={<MiniProjectDetail />} />
           <Route path="/team" element={<Team />} />
           <Route
             path="/research"
