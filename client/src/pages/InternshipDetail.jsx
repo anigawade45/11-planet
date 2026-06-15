@@ -9,7 +9,7 @@ import {
   Palette,
   Briefcase
 } from 'lucide-react';
-import { internships } from '../data/internship';
+import api from '../lib/api';
 import InternshipCard from '../components/internship/InternshipCard';
 import ApplyModal from '../components/ApplyModal';
 import NotFound from './NotFound';
@@ -33,21 +33,38 @@ export default function InternshipDetail() {
   const { user, isSignedIn } = useUser();
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
 
+  const [internship, setInternship] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [allInternships, setAllInternships] = useState([]);
+
   useEffect(() => {
     window.scrollTo(0, 0);
+    const fetchInternship = async () => {
+      try {
+        setLoading(true);
+        const [detailRes, allRes] = await Promise.all([
+          api.get(`/internships/${id}`),
+          api.get('/internships?status=Active')
+        ]);
+        setInternship(detailRes.data.data);
+        setAllInternships(allRes.data.data || []);
+      } catch (error) {
+        console.error("Failed to fetch internship details", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchInternship();
   }, [id]);
-
-  const internship = useMemo(() => 
-    internships.find(i => i.id === id),
-  [id]);
 
   const relatedInternships = useMemo(() => {
     if (!internship) return [];
-    return internships
-      .filter(i => i.domain === internship.domain && i.id !== internship.id)
+    return allInternships
+      .filter(i => i.domain === internship.domain && i._id !== internship._id)
       .slice(0, 3);
-  }, [internship]);
+  }, [internship, allInternships]);
 
+  if (loading) return <div className="min-h-screen flex justify-center items-center"><div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500"></div></div>;
   if (!internship) return <NotFound />;
 
   const Icon = domainIcons[internship.domain] || Briefcase;
@@ -101,15 +118,15 @@ export default function InternshipDetail() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {relatedInternships.map(item => (
                 <InternshipCard
-                  key={item.id}
-                  id={item.id}
+                  key={item._id}
+                  id={item._id}
                   title={item.role}
                   domain={item.domain}
                   type={item.type}
                   duration={item.duration}
                   stipend={item.stipend}
                   skills={item.skills}
-                  poster={item.poster}
+                  poster={item.posterUrl}
                   accentColor={item.accentColor}
                   variant="vertical"
                 />

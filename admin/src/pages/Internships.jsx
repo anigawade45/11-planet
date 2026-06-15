@@ -14,7 +14,7 @@ import { Plus, Edit, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import InternshipForm from '@/components/internships/InternshipForm';
 import ConfirmDialog from '@/components/shared/ConfirmDialog';
-import { dummyInternships } from '../data/internships.js';
+import adminApi from '@/lib/adminApi';
 import '../styles/pages/Internships.css';
 
 const StatusBadge = ({ status }) => {
@@ -45,10 +45,15 @@ const Internships = () => {
 
   useEffect(() => {
     const fetchInitialData = async () => {
-      setLoading(true);
-      await new Promise(r => setTimeout(r, 600));
-      setInternships(dummyInternships);
-      setLoading(false);
+      try {
+        setLoading(true);
+        const { data } = await adminApi.get('/internships');
+        setInternships(data.data || []);
+      } catch (error) {
+        toast.error('Failed to fetch internships');
+      } finally {
+        setLoading(false);
+      }
     };
     fetchInitialData();
   }, []);
@@ -74,11 +79,11 @@ const Internships = () => {
 
   const columns = [
     {
-      key: 'poster',
+      key: 'posterUrl',
       label: 'Poster',
       render: (row) => (
         <img
-          src={row.poster || "https://via.placeholder.com/150"}
+          src={row.posterUrl || "https://via.placeholder.com/150"}
           alt={row.role}
           className="w-10 h-10 rounded-lg object-cover bg-muted border border-border"
         />
@@ -149,7 +154,7 @@ const Internships = () => {
             size="icon"
             className="h-8 w-8 rounded-lg hover:bg-rose-500/10 hover:text-rose-500 transition-all text-muted-foreground"
             onClick={() => {
-              setDeletingId(row.id);
+              setDeletingId(row._id);
               setDeleteModalOpen(true);
             }}
           >
@@ -162,9 +167,8 @@ const Internships = () => {
 
   const handleDelete = async () => {
     try {
-      // simulate API
-      await new Promise(r => setTimeout(r, 600));
-      setInternships(internships.filter(i => i.id !== deletingId));
+      await adminApi.delete(`/internships/${deletingId}`);
+      setInternships(internships.filter(i => i._id !== deletingId));
       toast.success('Internship deleted successfully');
     } catch (error) {
       toast.error('Failed to delete internship');
@@ -176,7 +180,7 @@ const Internships = () => {
 
   const handleFormSuccess = (newData) => {
     if (selectedInternship) {
-      setInternships(internships.map(i => i.id === newData.id ? newData : i));
+      setInternships(internships.map(i => i._id === newData._id ? newData : i));
     } else {
       setInternships([newData, ...internships]);
     }

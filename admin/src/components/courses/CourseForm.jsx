@@ -19,22 +19,38 @@ import {
 import { useDropzone } from 'react-dropzone';
 import { toast } from 'sonner';
 import { Loader2, Image as ImageIcon, X, Check, ArrowUp, ArrowDown, Plus, Trash2, ArrowLeft, ArrowRight } from 'lucide-react';
+import adminApi from '@/lib/adminApi';
 import '../../styles/components/CourseForm.css';
 
 // Reusable Tag Input
 function TagInput({ tags, setTags, placeholder }) {
   const [input, setInput] = useState('');
-  const handleKey = (e) => {
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      if (input.trim() && !tags.includes(input.trim())) {
-        setTags([...tags, input.trim()]);
-        setInput('');
-      } else if (tags.includes(input.trim())) {
-        toast.error("Tag already exists");
-      }
+
+  const addTag = (val) => {
+    const trimmed = val.trim();
+    if (!trimmed) return;
+    
+    // Split by comma if present
+    const newTags = trimmed.split(',').map(t => t.trim()).filter(t => t !== '' && !tags.includes(t));
+    if (newTags.length > 0) {
+      setTags([...tags, ...newTags]);
+      setInput('');
+    } else {
+      setInput('');
     }
   };
+
+  const handleKey = (e) => {
+    if (e.key === 'Enter' || e.key === ',') {
+      e.preventDefault();
+      addTag(input);
+    }
+  };
+
+  const handleBlur = () => {
+    addTag(input);
+  };
+
   return (
     <div className='flex flex-wrap gap-2 border border-input rounded-xl p-3 bg-background focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 transition-all min-h-[50px]'>
       {tags.map((t, i) => (
@@ -48,7 +64,8 @@ function TagInput({ tags, setTags, placeholder }) {
         value={input}
         onChange={e => setInput(e.target.value)}
         onKeyDown={handleKey}
-        placeholder={placeholder}
+        onBlur={handleBlur}
+        placeholder={tags.length === 0 ? placeholder : "Add more..."}
       />
     </div>
   );
@@ -95,8 +112,13 @@ const CourseForm = ({ open, onClose, course = null, onSuccess }) => {
       if (course) {
         setFormData({
           ...course,
+          posterUrl: (course.posterUrl && !course.posterUrl.startsWith('blob:')) ? course.posterUrl : null,
           syllabus: course.syllabus?.length > 0 ? course.syllabus : [{ week: 1, title: '', topics: [] }],
-          instructor: course.instructor || { name: '', title: '', bio: '', photoUrl: null, photoFile: null },
+          instructor: course.instructor ? {
+            ...course.instructor,
+            photoUrl: (course.instructor.photoUrl && !course.instructor.photoUrl.startsWith('blob:')) ? course.instructor.photoUrl : null,
+            photoFile: null
+          } : { name: '', title: '', bio: '', photoUrl: null, photoFile: null },
           posterFile: null
         });
       } else {
@@ -219,18 +241,67 @@ const CourseForm = ({ open, onClose, course = null, onSuccess }) => {
 
     setLoading(true);
     try {
-      const mockSavedCourse = {
-        ...formData,
-        _id: course ? course._id : `crs${Math.floor(Math.random() * 10000)}`,
-        status: course ? course.status : 'Draft', // Default status
-        createdAt: course ? course.createdAt : new Date().toISOString(),
-        enrolled: course ? course.enrolled : 0
+      const form = new FormData();
+      
+      // Basic info
+      form.append('title', formData.title);
+      form.append('tagline', formData.tagline);
+      form.append('domain', formData.domain);
+      form.append('level', formData.level);
+      form.append('price', formData.price);
+      form.append('duration', formData.duration);
+      form.append('description', formData.description);
+      
+      // Only append posterUrl if it's a real URL (not a blob)
+      if (formData.posterUrl && !formData.posterUrl.startsWith('blob:')) {
+        form.append('posterUrl', formData.posterUrl);
+      }
+      
+      // Arrays and Objects as JSON strings
+      form.append('learnings', JSON.stringify(formData.learnings));
+      form.append('syllabus', JSON.stringify(formData.syllabus));
+      
+      // Instructor (as JSON string, but without the file)
+      const instructorData = {
+        name: formData.instructor.name,
+        title: formData.instructor.title,
+        bio: formData.instructor.bio,
+        // Only include photoUrl if it's a real URL
+        photoUrl: (formData.instructor.photoUrl && !formData.instructor.photoUrl.startsWith('blob:')) 
+          ? formData.instructor.photoUrl 
+          : null
       };
+      form.append('instructor', JSON.stringify(instructorData));
 
-      toast.success(course ? 'Course updated successfully!' : 'Course created successfully!');
-      onSuccess(mockSavedCourse);
+      // Files
+      if (formData.posterFile) {
+        form.append('posterFile', formData.posterFile);
+      }
+      if (formData.instructor.photoFile) {
+        form.append('instructorPhoto', formData.instructor.photoFile);
+      }
+
+      let savedCourse;
+      if (course) {
+        const { data } = await adminApi.put(`/courses/${course._id}`, form, {
+          headers: { 'Content-Type': 'multipart/form-data' }
+        });
+        savedCourse = data.data;
+        toast.success('Course updated successfully!');
+      } else {
+        // Explicitly set status to Published for new courses
+        form.append('status', 'Published');
+        const { data } = await adminApi.post('/courses', form, {
+          headers: { 'Content-Type': 'multipart/form-data' }
+        });
+        savedCourse = data.data;
+        toast.success('Course created successfully!');
+      }
+
+      onSuccess(savedCourse);
       onClose();
     } catch (error) {
+      console.error(error);
       toast.error('Failed to save course. Please try again.');
     } finally {
       setLoading(false);
@@ -381,13 +452,16 @@ const CourseForm = ({ open, onClose, course = null, onSuccess }) => {
                   <div key={index} className="week-container bg-background">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
                       <div className="flex items-center gap-3 w-full sm:w-auto">
-                        <span className="bg-primary/10 text-primary font-bold w-10 h-10 rounded-full flex items-center justify-center shrink-0">W{weekData.week}</span>
-                        <Input
-                          value={weekData.title}
-                          onChange={e => updateWeek(index, 'title', e.target.value)}
-                          placeholder="e.g. Introduction to HTML"
-                          className="h-10 rounded-lg border-input bg-transparent text-slate-900 dark:text-slate-50 font-medium sm:min-w-[300px]"
-                        />
+                        <span className={`font-bold w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${!weekData.title.trim() || weekData.topics.length === 0 ? 'bg-rose-500/10 text-rose-500' : 'bg-primary/10 text-primary'}`}>W{weekData.week}</span>
+                        <div className="flex-1 sm:w-auto flex flex-col gap-1">
+                          <Input
+                            value={weekData.title}
+                            onChange={e => updateWeek(index, 'title', e.target.value)}
+                            placeholder="e.g. Introduction to HTML"
+                            className={`h-10 rounded-lg border-input bg-transparent text-slate-900 dark:text-slate-50 font-medium sm:min-w-[300px] ${!weekData.title.trim() ? 'border-rose-500 focus-visible:ring-rose-500' : ''}`}
+                          />
+                          {!weekData.title.trim() && <span className="text-[10px] text-rose-500 font-bold uppercase ml-1">Title is required</span>}
+                        </div>
                       </div>
                       <div className="syllabus-controls shrink-0">
                         <Button type="button" variant="ghost" size="icon" className="h-8 w-8 text-slate-900 dark:text-slate-50" disabled={index === 0} onClick={() => moveWeek(index, 'up')}><ArrowUp className="w-4 h-4" /></Button>
@@ -396,7 +470,9 @@ const CourseForm = ({ open, onClose, course = null, onSuccess }) => {
                       </div>
                     </div>
                     <div className="pl-0 sm:pl-14">
-                      <p className="text-[10px] font-black uppercase text-muted-foreground mb-1 ml-1">Topics</p>
+                      <p className={`text-[10px] font-black uppercase mb-1 ml-1 ${weekData.topics.length === 0 ? 'text-rose-500' : 'text-muted-foreground'}`}>
+                        Topics {weekData.topics.length === 0 && <span className="lowercase font-bold">(Add at least one)</span>}
+                      </p>
                       <TagInput
                         tags={weekData.topics}
                         setTags={tags => updateWeek(index, 'topics', tags)}

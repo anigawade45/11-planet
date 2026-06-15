@@ -79,9 +79,9 @@ export default function InternshipDetailHero({ internship, Icon }) {
 
         {/* Right Side: Image Card */}
         <div className="w-full md:w-3/4 lg:w-2/5 aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl relative border-4 border-white dark:border-white/5 shrink-0 bg-muted group">
-          {internship.poster ? (
+          {internship.posterUrl ? (
             <img
-              src={internship.poster}
+              src={internship.posterUrl}
               alt={internship.role}
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
             />

@@ -1,17 +1,19 @@
-import dotenv from "dotenv";
+import 'dotenv/config';
 import connectDB from "./config/db.js";
 import express from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 
-dotenv.config({
-    path: './.env'
-});
-
 const app = express();
 
 app.use(cors({
-    origin: process.env.FRONTEND_URL || 'http://localhost:5173',
+    origin: [
+        process.env.FRONTEND_URL, 
+        process.env.CLIENT_URL, 
+        process.env.ADMIN_URL, 
+        'http://localhost:5173', 
+        'http://localhost:5174'
+    ].filter(Boolean),
     credentials: true
 }));
 
@@ -22,9 +24,13 @@ app.use(cookieParser());
 
 // Routes import
 import userRouter from './routes/user.routes.js';
+import courseRouter from './routes/course.routes.js';
+import internshipRouter from './routes/internship.routes.js';
 
 // Routes declaration
 app.use("/api/users", userRouter);
+app.use("/api/courses", courseRouter);
+app.use("/api/internships", internshipRouter);
 
 // http://localhost:8000/api/users/sync
 
