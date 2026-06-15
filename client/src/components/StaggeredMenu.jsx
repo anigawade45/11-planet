@@ -474,12 +474,18 @@ const StaggeredMenu = forwardRef(({
                     className="sm-panel-itemWrap relative overflow-hidden leading-none"
                     key={it.label + idx}>
                     <a
-                      className="sm-panel-item relative text-black font-semibold text-[4rem] cursor-pointer leading-none tracking-[-2px] uppercase transition-[background,color] duration-150 ease-linear inline-block no-underline pr-[1.4em]"
+                      className={`sm-panel-item relative font-semibold text-[4rem] cursor-pointer leading-none tracking-[-2px] uppercase transition-[background,color] duration-150 ease-linear inline-block no-underline pr-[1.4em] ${it.label === 'Internships' ? 'sm-internship-target' : 'text-black'}`}
                       href={it.link}
                       aria-label={it.ariaLabel}
                       data-index={idx + 1}>
                       <span
                         className="sm-panel-itemLabel inline-block[transform-origin:50%_100% will-change-transform">
+                        {it.label === 'Internships' && (
+                          <span className="relative inline-flex h-6 w-6 mr-3 align-middle">
+                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00E0FF] opacity-75"></span>
+                            <span className="relative inline-flex rounded-full h-6 w-6 bg-[#00E0FF]"></span>
+                          </span>
+                        )}
                         {it.label}
                       </span>
                     </a>
@@ -572,6 +578,12 @@ const StaggeredMenu = forwardRef(({
 .sm-scope .sm-panel-item { position: relative; color: #03314C; font-weight: 700; font-size: 3.5rem; cursor: pointer; line-height: 1.1; letter-spacing: -0.02em; text-transform: uppercase; transition: color 0.25s; display: inline-block; text-decoration: none; padding-right: 1em; }
 .sm-scope .sm-panel-itemLabel { display: inline-block; will-change: transform; transform-origin: 50% 100%; }
 .sm-scope .sm-panel-item:hover { color: var(--sm-accent, #ff0000); }
+.sm-scope .sm-internship-target { color: #00E0FF !important; animation: sm-target-pulse 2s infinite ease-in-out; }
+.sm-scope .sm-internship-target:hover { color: #00E0FF !important; text-shadow: 0 0 15px rgba(0, 224, 255, 0.8); }
+@keyframes sm-target-pulse {
+  0%, 100% { text-shadow: 0 0 4px rgba(0, 224, 255, 0.3); }
+  50% { text-shadow: 0 0 15px rgba(0, 224, 255, 0.75); }
+}
 .sm-scope .sm-panel-list[data-numbering] { counter-reset: smItem; }
 .sm-scope .sm-panel-list[data-numbering] .sm-panel-item::after { counter-increment: smItem; content: counter(smItem, decimal-leading-zero); position: absolute; top: 0.1em; right: 2.5em; font-size: 14px; font-weight: 400; color: var(--sm-accent, #ff0000); letter-spacing: 0; pointer-events: none; user-select: none; opacity: var(--sm-num-opacity, 0); }
 @media (max-width: 1024px) { 

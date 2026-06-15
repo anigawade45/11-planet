@@ -1,3 +1,25 @@
+### Date : 15/06/2026
+
+#### 1. RESEARCH UI THEME ADAPTATIONS
+- **Light/Dark Mode Support**: Overhauled `Research.jsx` page container and structural layout to dynamically inherit global theme variables (`bg-background`, `text-foreground`, `bg-card`, `border-border`, `text-card-foreground`).
+- **Heading Styling**: Simplified the main H1 heading to use a single solid `text-foreground` color instead of a text gradient span, matching global header conventions.
+- **Form Standardizations**: Standardized inputs, textareas, select tags, and submit buttons to inherit CSS custom property styling supporting full Light and Dark mode compliance.
+
+#### 2. BACKEND INQUIRY ENDPOINT INTEGRATION
+- **Database Model**: Defined `ResearchInquiry` Mongoose database model for storing mentorship submissions in MongoDB.
+- **Controller Logic**: Implemented `submitResearchInquiry` controller with field validations (`fullName`, `email`, `researchTopic`, `message`) and loose auth checks.
+- **Endpoint Routing**: Created public post routing and registered the backend router under `/api/research`.
+
+#### 3. FILE OPERATIONS
+- **Updated**:
+    - `client/src/pages/Research.jsx`
+    - `server/models/Research.model.js`
+    - `server/controllers/research.controller.js`
+    - `server/routes/research.routes.js`
+    - `server/index.js`
+
+---
+
 ### Date : 26/03/2026
 
 #### 1. ABOUT PAGE ARCHITECTURE & UI MODULARIZATION

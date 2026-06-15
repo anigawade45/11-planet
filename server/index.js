@@ -24,6 +24,7 @@ app.use(cookieParser());
 
 // Routes import
 import userRouter from './routes/user.routes.js';
+<<<<<<< HEAD
 import courseRouter from './routes/course.routes.js';
 import internshipRouter from './routes/internship.routes.js';
 
@@ -31,6 +32,13 @@ import internshipRouter from './routes/internship.routes.js';
 app.use("/api/users", userRouter);
 app.use("/api/courses", courseRouter);
 app.use("/api/internships", internshipRouter);
+=======
+import researchRouter from './routes/research.routes.js';
+
+// Routes declaration
+app.use("/api/users", userRouter);
+app.use("/api/research", researchRouter);
+>>>>>>> origin/main
 
 // http://localhost:8000/api/users/sync
 

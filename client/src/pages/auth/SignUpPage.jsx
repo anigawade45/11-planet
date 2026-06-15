@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useSignUp } from "@clerk/clerk-react";
+import { useSignUp, useAuth } from "@clerk/clerk-react";
 import { useNavigate, Link } from "react-router-dom";
 import AuthLayout from "@/components/layout/AuthLayout";
 import { motion, AnimatePresence } from "framer-motion";
@@ -9,9 +9,6 @@ import {
   Lock,
   User,
   ArrowRight,
-  Chrome,
-  Facebook,
-  LayoutGrid,
   Loader2,
   CheckCircle2,
   AlertCircle,
@@ -19,19 +16,12 @@ import {
   Check,
 } from "lucide-react";
 import { FcGoogle } from "react-icons/fc";
-import { FaFacebook, FaMicrosoft } from "react-icons/fa";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import axios from "axios";
+
+import api from "@/lib/api";
 import { cn } from "@/lib/utils";
 import registrationAnimation from "@/assets/lotties-animations/animations/12345.json";
 
@@ -98,38 +88,11 @@ function StepIndicator({ current }) {
 }
 
 // ─── Data ──────────────────────────────────────────────────────────
-const PROFESSIONS = [
-  { value: "student", label: "Student", emoji: "🎓" },
-  { value: "researcher", label: "Researcher", emoji: "🔬" },
-  { value: "faculty", label: "Faculty", emoji: "👨‍🏫" },
-  { value: "professional", label: "Professional", emoji: "💼" },
-  { value: "other", label: "Other", emoji: "✨" },
-];
-
-const DEGREE_LEVELS = [
-  { value: "ug", label: "UG (Undergraduate)", emoji: "📘" },
-  { value: "pg", label: "PG (Postgraduate)", emoji: "📗" },
-  { value: "phd", label: "PhD", emoji: "📙" },
-];
-
-const RESEARCH_DOMAINS = [
-  { value: "it", label: "IT / Computer Science", emoji: "💻" },
-  { value: "hardware", label: "Hardware / Electronics", emoji: "🔧" },
-  { value: "biotech", label: "Bio-Technology", emoji: "🧬" },
-  { value: "data", label: "Data Science / AI", emoji: "📊" },
-  { value: "physics", label: "Physics / Math", emoji: "⚛️" },
-  { value: "other", label: "Other", emoji: "🔭" },
-];
-
 const signUpSchema = z.object({
   username: z.string().min(3, "Username must be at least 3 characters").max(20, "Username is too long"),
   emailAddress: z.string().email("Invalid email address"),
   password: z.string().min(8, "Password must be at least 8 characters"),
   contactNo: z.string().length(10, "Phone number must be exactly 10 digits"),
-  profession: z.string().min(1, "Please select your profession"),
-  degree: z.string().optional(),
-  stream: z.string().optional(),
-  domain: z.string().optional(),
 });
 
 const slideVariants = {
@@ -141,9 +104,10 @@ const slideTransition = { duration: 0.28, ease: [0.22, 1, 0.36, 1] };
 
 const SignUpPage = () => {
   const { isLoaded, signUp, setActive } = useSignUp();
+  const { getToken } = useAuth();
   const navigate = useNavigate();
 
-  const [step, setStep] = useState(0); 
+  const [step, setStep] = useState(0);
   const [direction, setDirection] = useState(1);
 
   // Form states
@@ -152,10 +116,7 @@ const SignUpPage = () => {
   const [password, setPassword] = useState("");
   const [contactNo, setContactNo] = useState("");
   const [countryCode, setCountryCode] = useState("+91");
-  const [profession, setProfession] = useState("");
-  const [degree, setDegree] = useState("");
-  const [stream, setStream] = useState("");
-  const [domain, setDomain] = useState("");
+
 
   const [code, setCode] = useState("");
   const [loading, setLoading] = useState(false);
@@ -185,14 +146,10 @@ const SignUpPage = () => {
       emailAddress,
       password,
       contactNo,
-      profession,
-      degree,
-      stream,
-      domain,
     });
 
     if (!validation.success) {
-      setError(validation.error.errors[0].message);
+      setError(validation.error.issues?.[0]?.message || "Validation error");
       return;
     }
 
@@ -217,19 +174,20 @@ const SignUpPage = () => {
       const result = await signUp.attemptEmailAddressVerification({ code });
       if (result.status === "complete") {
         await setActive({ session: result.createdSessionId });
-        
+
         // Save profile to server
         const digits = contactNo.replace(/\D/g, "");
         const payload = {
           clerkUserId: result.createdUserId,
           contactNo: `+91${digits}`,
-          profession,
-          ...(profession === "student" && { degreeLevel: degree, stream }),
-          ...(profession === "researcher" && { researchDomain: domain }),
+          email: emailAddress,
+          fullName: username,
         };
 
-        const BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000/api";
-        await axios.post(`${BASE}/users/profile`, payload).catch(() => {
+        const token = await getToken();
+        await api.post(`/users/profile`, payload, {
+          headers: token ? { Authorization: `Bearer ${token}` } : {}
+        }).catch(() => {
           console.warn("Profile API not reachable — saved locally for now");
         });
 
@@ -315,70 +273,7 @@ const SignUpPage = () => {
                     </div>
                   </div>
 
-                  <div className="space-y-1.5 md:col-span-2">
-                    <Label className="text-[11px] uppercase tracking-wider font-bold opacity-60 ml-1">Profession</Label>
-                    <Select value={profession} onValueChange={setProfession}>
-                      <SelectTrigger className="h-9 text-sm rounded-lg">
-                        <SelectValue placeholder="Select your profession" />
-                      </SelectTrigger>
-                      <SelectContent className="z-10001">
-                        {PROFESSIONS.map((p) => (
-                          <SelectItem key={p.value} value={p.value} className="py-2 pl-9 text-xs font-bold">
-                            <span className="flex items-center gap-2">
-                              <span className="text-sm">{p.emoji}</span> {p.label}
-                            </span>
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </div>
-
-                  <AnimatePresence>
-                    {profession === "student" && (
-                      <motion.div key="student-fields" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} className="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-3.5 overflow-hidden">
-                        <div className="space-y-1.5 col-span-1">
-                          <Label className="text-[11px] uppercase tracking-wider font-bold opacity-60 ml-1">Level</Label>
-                          <Select value={degree} onValueChange={setDegree}>
-                            <SelectTrigger className="h-9 text-sm rounded-lg">
-                              <SelectValue placeholder="Degree" />
-                            </SelectTrigger>
-                            <SelectContent className="z-10001">
-                              {DEGREE_LEVELS.map((d) => (
-                                <SelectItem key={d.value} value={d.value} className="py-2 pl-9 text-xs font-bold">
-                                  <span className="flex items-center gap-2">
-                                    <span className="text-sm">{d.emoji}</span> {d.label}
-                                  </span>
-                                </SelectItem>
-                              ))}
-                            </SelectContent>
-                          </Select>
-                        </div>
-                        <div className="space-y-1.5 col-span-1">
-                          <Label className="text-[11px] uppercase tracking-wider font-bold opacity-60 ml-1">Branch</Label>
-                          <Input type="text" placeholder="Physics" value={stream} onChange={(e) => setStream(e.target.value)} className="h-9 text-sm rounded-lg" />
-                        </div>
-                      </motion.div>
-                    )}
-                    {profession === "researcher" && (
-                      <motion.div key="researcher-fields" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} className="md:col-span-2 space-y-1.5 overflow-hidden">
-                        <Label className="text-[11px] uppercase tracking-wider font-bold opacity-60 ml-1">Research Realm</Label>
-                        <Select value={domain} onValueChange={setDomain}>
-                          <SelectTrigger className="h-9 text-sm rounded-lg">
-                            <SelectValue placeholder="Field of study" />
-                          </SelectTrigger>
-                          <SelectContent className="z-10001">
-                            {RESEARCH_DOMAINS.map((rd) => (
-                              <SelectItem key={rd.value} value={rd.value} className="py-2 pl-9 text-xs font-bold">
-                                <span className="flex items-center gap-2">
-                                  <span className="text-sm">{rd.emoji}</span> {rd.label}
-                                </span>
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                  <div id="clerk-captcha" className="md:col-span-2 flex justify-center"></div>
                 </div>
 
                 <Button disabled={loading} className="w-full h-10 rounded-lg bg-[#6c96a2] hover:bg-[#6c96a2]/90 text-white font-black text-xs uppercase tracking-[0.2em] shadow-lg transition-all active:scale-[0.98]">
@@ -392,17 +287,16 @@ const SignUpPage = () => {
                 <Separator className="flex-1 opacity-50" />
               </div>
 
-              <div className="grid grid-cols-3 gap-2">
-                {[
-                  { icon: FcGoogle, fn: () => oAuth("oauth_google"), title: "Google", color: "" },
-                  { icon: FaFacebook, fn: () => oAuth("oauth_facebook"), title: "Facebook", color: "text-[#1877F2]" },
-                  { icon: FaMicrosoft, fn: () => oAuth("oauth_microsoft"), title: "Microsoft", color: "text-[#00A4EF]" }
-                ].map(({ icon: Icon, fn, title, color }) => (
-                  <Button key={title} variant="outline" size="sm" onClick={fn} className="rounded-lg border-[#6c96a2]/20 hover:bg-[#6c96a2]/5 h-9">
-                    <Icon className={cn("w-4 h-4", color)} />
-                  </Button>
-                ))}
-              </div>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => oAuth("oauth_google")}
+                className="w-full rounded-lg border-[#6c96a2]/20 hover:bg-[#6c96a2]/5 h-9 flex items-center justify-center gap-2"
+                title="Sign up with Google"
+              >
+                <FcGoogle className="w-4 h-4" />
+                <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Continue with Google</span>
+              </Button>
 
               <p className="text-center text-muted-foreground font-bold text-[10px] tracking-tight uppercase opacity-70">
                 Member of the legacy? <Link to="/sign-in" className="text-primary hover:underline font-black ml-1">Login</Link>
@@ -427,7 +321,7 @@ const SignUpPage = () => {
 
               <div className="space-y-1">
                 <h2 className="text-3xl font-black tracking-tighter uppercase">Verification</h2>
-                <p className="text-muted-foreground text-sm font-medium">Authentication code transmitted to <br/><span className="text-foreground font-bold">{emailAddress}</span></p>
+                <p className="text-muted-foreground text-sm font-medium">Authentication code transmitted to <br /><span className="text-foreground font-bold">{emailAddress}</span></p>
               </div>
 
               {error && <ErrorBanner message={error} />}

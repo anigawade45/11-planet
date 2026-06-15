@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 import { Monitor, Microscope, Cpu, Palette, Briefcase, Clock } from 'lucide-react';
 
 const domainIcons = {
-  "IT": Monitor,
+  "Software": Monitor,
   "Research": Microscope,
   "Hardware": Cpu,
   "Design": Palette,
@@ -13,7 +13,7 @@ const domainIcons = {
 };
 
 const domainGradients = {
-  "IT": "from-cyan-500/20 to-blue-500/20",
+  "Software": "from-cyan-500/20 to-blue-500/20",
   "Research": "from-blue-500/20 to-indigo-500/20",
   "Hardware": "from-emerald-500/20 to-teal-500/20",
   "Design": "from-pink-500/20 to-rose-500/20",

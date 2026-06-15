@@ -20,7 +20,7 @@ import InternshipDetailContent from '../components/internship-detail/InternshipD
 import InternshipDetailApplyCard from '../components/internship-detail/InternshipDetailApplyCard';
 
 const domainIcons = {
-  "IT": Monitor,
+  "Software": Monitor,
   "Research": Microscope,
   "Hardware": Cpu,
   "Design": Palette,

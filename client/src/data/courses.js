@@ -10,7 +10,7 @@ export const courses = [
         id: 'c1',
         title: 'Full Stack Web Dev',
         tagline: 'React to Node',
-        domain: 'IT',
+        domain: 'Software',
         level: 'Intermediate',
         duration: '3 Months',
         price: 0,

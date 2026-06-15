@@ -55,7 +55,6 @@ const Navbar = () => {
                 { label: "BCA Projects", href: "#bca-projects" },
                 { label: "BBA Projects", href: "#bba-projects" },
                 { label: "BCom Projects", href: "#bcom-projects" },
-                { label: "LLB Projects", href: "#llb-projects" },
                 { label: "BSc Projects", href: "#bsc-projects" },
               ],
             },
@@ -63,19 +62,20 @@ const Navbar = () => {
               label: "PG Degree Projects",
               href: "#pg-degree",
               subItems: [
-                { label: "MA Projects", href: "#ma-projects" },
+                { label: "ME / MTech Projects", href: "#me-mtech" },
                 { label: "MBA Projects", href: "#mba-projects" },
-                { label: "MCom Projects", href: "#mcom-projects" },
                 { label: "MCA Projects", href: "#mca-projects" },
-                { label: "MEd Projects", href: "#med-projects" },
-                { label: "LLM Projects", href: "#llm-projects" },
-                { label: "MSc Projects", href: "#msc-projects" },
               ],
             },
           ],
         },
+<<<<<<< HEAD
         { label: "Research & PhD", href: "/research", icon: Microscope },
         { label: "Mini Projects", href: "/mini-projects", icon: Cpu },
+=======
+        { label: "Research", href: "/research", icon: Microscope },
+        { label: "Mini Projects", href: "#mini-projects", icon: Cpu },
+>>>>>>> origin/main
         { label: "Custom Projects", href: "#custom-projects", icon: Briefcase },
       ],
     },
@@ -85,16 +85,16 @@ const Navbar = () => {
       label: "SERVICES",
       subItems: [
         {
-          label: "IT Services",
-          href: "#it-services",
+          label: "Software Services",
+          href: "#software-services",
           icon: Monitor,
           subItems: [
             { label: "Web Development", href: "#web-dev" },
             { label: "App Development", href: "#app-dev" },
             { label: "UI/UX Design", href: "#ui-ux" },
-            { label: "Cloud Solutions", href: "#cloud" },
-            { label: "Cybersecurity", href: "#security" },
             { label: "DevOps", href: "#devops" },
+            { label: "ARVR", href: "#arvr" },
+            { label: "ML Models", href: "#ml-models" },
           ],
         },
         {
@@ -126,9 +126,8 @@ const Navbar = () => {
       ],
     },
     { title: "About", href: "/about", label: "ABOUT" },
-    { title: "Team", href: "/team", label: "TEAM" },
+    { title: "Courses", href: "/courses", label: "COURSES" },
     { title: "Internships", href: "/internships", label: "INTERNSHIPS" },
-    { title: "Research", href: "/research", label: "RESEARCH" },
   ];
 
   useEffect(() => {
@@ -268,49 +267,77 @@ const Navbar = () => {
               className="flex items-center gap-2 list-none m-0 p-0 h-full"
               role="menubar"
             >
-              {navLinks.map((link, i) => (
-                <li
-                  key={link.title}
-                  className="h-full relative group"
-                  role="none"
-                  onMouseEnter={() => handleEnter(i)}
-                  onMouseLeave={() => handleLeave(i)}
-                >
-                  <a
-                    href={link.href}
-                    role="menuitem"
-                    aria-current={activeTab === link.href ? "page" : undefined}
-                    onClick={() => setActiveTab(link.href)}
-                    className={cn(
-                      "nav-link-base",
-                      scrolled ? "h-9" : "h-12",
-                      activeTab === link.href
-                        ? scrolled
-                          ? theme === "dark"
-                            ? "text-dsb-1"
-                            : "text-white"
-                          : "text-foreground"
-                        : scrolled
-                          ? theme === "dark"
-                            ? "text-dsb-1/60 hover:text-dsb-1"
-                            : "text-white/60 hover:text-white"
-                          : "text-muted-foreground hover:text-foreground",
-                    )}
+              {navLinks.map((link, i) => {
+                const isInternship = link.title === "Internships";
+                return (
+                  <li
+                    key={link.title}
+                    className="h-full relative group flex items-center"
+                    role="none"
+                    onMouseEnter={() => !isInternship && handleEnter(i)}
+                    onMouseLeave={() => !isInternship && handleLeave(i)}
                   >
-                    <span
-                      ref={(el) => (circleRefs.current[i] = el)}
-                      className="absolute left-1/2 bottom-0 rounded-full z-1 block pointer-events-none bg-primary"
-                      style={{ willChange: "transform" }}
-                    />
-                    <span className="relative z-2 h-full flex items-center">
-                      <span className="pill-label block transition-all duration-300">
-                        {link.label}
-                      </span>
-                      <span className="pill-label-hover absolute inset-0 flex items-center justify-center text-primary-foreground opacity-0 transition-all duration-300">
-                        {link.label}
-                      </span>
-                    </span>
-                  </a>
+                    {isInternship ? (
+                      <a
+                        href={link.href}
+                        role="menuitem"
+                        aria-current={activeTab === link.href ? "page" : undefined}
+                        onClick={() => setActiveTab(link.href)}
+                        className={cn(
+                          "nav-link-internship",
+                          scrolled ? "h-9 text-xs" : "h-12 text-sm",
+                          theme === "dark"
+                            ? "bg-neon-cyan/5 text-neon-cyan"
+                            : "bg-neon-cyan/10 text-dsb-1"
+                        )}
+                      >
+                        <span className="relative z-10 flex items-center gap-2">
+                          <span className="relative flex h-2 w-2">
+                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-neon-cyan opacity-75"></span>
+                            <span className="relative inline-flex rounded-full h-2 w-2 bg-neon-cyan"></span>
+                          </span>
+                          <span>{link.label}</span>
+                        </span>
+                        {/* Shimmer effect */}
+                        <span className="absolute inset-0 w-full h-full bg-linear-to-r from-transparent via-white/20 to-transparent -translate-x-[200%] group-hover:translate-x-[200%] transition-transform duration-1000 ease-in-out z-0"></span>
+                      </a>
+                    ) : (
+                      <a
+                        href={link.href}
+                        role="menuitem"
+                        aria-current={activeTab === link.href ? "page" : undefined}
+                        onClick={() => setActiveTab(link.href)}
+                        className={cn(
+                          "nav-link-base",
+                          scrolled ? "h-9" : "h-12",
+                          activeTab === link.href
+                            ? scrolled
+                              ? theme === "dark"
+                                ? "text-dsb-1"
+                                : "text-white"
+                              : "text-foreground"
+                            : scrolled
+                              ? theme === "dark"
+                                ? "text-dsb-1/60 hover:text-dsb-1"
+                                : "text-white/60 hover:text-white"
+                              : "text-muted-foreground hover:text-foreground",
+                        )}
+                      >
+                        <span
+                          ref={(el) => (circleRefs.current[i] = el)}
+                          className="absolute left-1/2 bottom-0 rounded-full z-1 block pointer-events-none bg-primary"
+                          style={{ willChange: "transform" }}
+                        />
+                        <span className="relative z-2 h-full flex items-center">
+                          <span className="pill-label block transition-all duration-300">
+                            {link.label}
+                          </span>
+                          <span className="pill-label-hover absolute inset-0 flex items-center justify-center text-primary-foreground opacity-0 transition-all duration-300">
+                            {link.label}
+                          </span>
+                        </span>
+                      </a>
+                    )}
 
                   {/* Dropdown Menu */}
                   <AnimatePresence>
@@ -425,8 +452,9 @@ const Navbar = () => {
                       </div>
                     )}
                   </AnimatePresence>
-                </li>
-              ))}
+                 </li>
+              );
+            })}
             </ul>
           </div>
 

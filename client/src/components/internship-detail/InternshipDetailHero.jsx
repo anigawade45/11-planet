@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ChevronLeft, Clock, Wallet, Users } from 'lucide-react';
 
 const domainGradients = {
-  "IT": "from-cyan-500/20 to-blue-500/20",
+  "Software": "from-cyan-500/20 to-blue-500/20",
   "Research": "from-blue-500/20 to-indigo-500/20",
   "Hardware": "from-emerald-500/20 to-teal-500/20",
   "Design": "from-pink-500/20 to-rose-500/20",

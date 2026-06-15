@@ -4,9 +4,8 @@ import { useNavigate, Link } from "react-router-dom";
 import AuthLayout from "@/components/layout/AuthLayout";
 import { motion } from "framer-motion";
 import { z } from "zod";
-import { Mail, Lock, ArrowRight, Chrome, Facebook, LayoutGrid, Loader2, AlertCircle } from "lucide-react";
+import { Mail, Lock, ArrowRight, Loader2, AlertCircle } from "lucide-react";
 import { FcGoogle } from "react-icons/fc";
-import { FaFacebook, FaMicrosoft } from "react-icons/fa";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -43,7 +42,7 @@ const SignInPage = () => {
 
         const validation = signInSchema.safeParse({ emailAddress, password });
         if (!validation.success) {
-            setError(validation.error.errors[0].message);
+            setError(validation.error.issues?.[0]?.message || "Validation error");
             return;
         }
 
@@ -157,24 +156,16 @@ const SignInPage = () => {
                         <Separator className="flex-1 opacity-50" />
                     </div>
 
-                    <div className="grid grid-cols-3 gap-2">
-                        {[
-                            { icon: FcGoogle, fn: () => oAuth("oauth_google"), title: "Google", color: "" },
-                            { icon: FaFacebook, fn: () => oAuth("oauth_facebook"), title: "Facebook", color: "text-[#1877F2]" },
-                            { icon: FaMicrosoft, fn: () => oAuth("oauth_microsoft"), title: "Microsoft", color: "text-[#00A4EF]" }
-                        ].map(({ icon: Icon, fn, title, color }) => (
-                            <Button
-                                key={title}
-                                variant="outline"
-                                size="sm"
-                                onClick={fn}
-                                className="rounded-lg border-[#6c96a2]/20 hover:bg-[#6c96a2]/5 h-9"
-                                title={`Sign in with ${title}`}
-                            >
-                                <Icon className={cn("w-4 h-4", color)} />
-                            </Button>
-                        ))}
-                    </div>
+                    <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => oAuth("oauth_google")}
+                        className="w-full rounded-lg border-[#6c96a2]/20 hover:bg-[#6c96a2]/5 h-9 flex items-center justify-center gap-2"
+                        title="Sign in with Google"
+                    >
+                        <FcGoogle className="w-4 h-4" />
+                        <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Continue with Google</span>
+                    </Button>
 
                     <p className="text-center text-muted-foreground font-bold text-[10px] tracking-tight uppercase opacity-70">
                         New to the legacy?{" "}
