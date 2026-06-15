@@ -53,7 +53,7 @@ export default function StarField() {
   );
 
   const initStars = useCallback((W, H) => {
-    starsRef.current = Array.from({ length: 450 }, () => makeStar(W, H));
+    starsRef.current = Array.from({ length: 150 }, () => makeStar(W, H));
   }, []);
 
   useEffect(() => {
@@ -115,22 +115,11 @@ export default function StarField() {
           if (star.x < -2) star.x = W + 2;
         }
 
-        // Draw — larger stars get a soft glow halo
+        // Draw — larger stars get a soft glow halo (optimized with nested circles to avoid heavy radial gradients)
         if (star.r > 1.2) {
-          const grd = ctx.createRadialGradient(
-            star.x,
-            star.y,
-            0,
-            star.x,
-            star.y,
-            star.r * 2.5,
-          );
-          grd.addColorStop(0, `rgba(255,255,255,${star.op})`);
-          grd.addColorStop(0.5, `rgba(200,230,255,${star.op * 0.4})`);
-          grd.addColorStop(1, "rgba(0,0,0,0)");
           ctx.beginPath();
-          ctx.arc(star.x, star.y, star.r * 2.5, 0, Math.PI * 2);
-          ctx.fillStyle = grd;
+          ctx.arc(star.x, star.y, star.r * 2.2, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(200,230,255,${star.op * 0.25})`;
           ctx.fill();
         }
 
@@ -157,11 +146,12 @@ export default function StarField() {
       ref={canvasRef}
       aria-hidden="true"
       style={{
-        position: "absolute",
-        inset: 0,
-        width: "100%",
-        height: "100%",
-        zIndex: 0,
+        position: "fixed",
+        top: 0,
+        left: 0,
+        width: "100vw",
+        height: "100vh",
+        zIndex: -1,
         pointerEvents: "none",
         // Fade out smoothly when switching to light mode
         opacity: isDark ? 1 : 0,

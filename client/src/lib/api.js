@@ -12,12 +12,12 @@ const api = axios.create({
 })
 
 // ── Uncomment this block when backend is live ─────────────────────
-// api.interceptors.request.use(async (config) => {
-//     try {
-//         const token = await window.Clerk?.session?.getToken()
-//         if (token) config.headers.Authorization = `Bearer ${token}`
-//     } catch {}
-//     return config
-// })
+api.interceptors.request.use(async (config) => {
+    try {
+        const token = await window.Clerk?.session?.getToken()
+        if (token) config.headers.Authorization = `Bearer ${token}`
+    } catch {}
+    return config
+})
 
 export default api
