@@ -28,7 +28,7 @@ export const internships = [
         company: "11-Planet Tech",
 
         // ── Classification ──────────────────────────────────────────
-        domain: "IT",               // FilterBar dropdown value
+        domain: "Software",               // FilterBar dropdown value
         type: "online",           // "online" | "offline" | "hybrid"
         duration: "3 Months",         // FilterBar dropdown value
 
@@ -258,7 +258,7 @@ export const internships = [
         id: "int-006",
         role: "Cybersecurity Intern",
         company: "11-Planet Security",
-        domain: "IT",
+        domain: "Software",
         type: "online",
         duration: "3 Months",
         stipend: "₹7,000/mo",
@@ -346,7 +346,7 @@ export const internships = [
         id: "int-008",
         role: "Mobile App Development Intern",
         company: "11-Planet Mobile",
-        domain: "IT",
+        domain: "Software",
         type: "online",
         duration: "3 Months",
         stipend: "₹4,500/mo",
@@ -392,7 +392,7 @@ export const internships = [
 export const INTERNSHIP_DOMAINS = [
     ...new Set(internships.map(i => i.domain))
 ]
-// → ["IT", "Research", "Hardware", "Design", "Business"]
+// → ["Software", "Research", "Hardware", "Design", "Business"]
 
 // All unique durations — drives the duration dropdown
 export const INTERNSHIP_DURATIONS = [

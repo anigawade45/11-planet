@@ -22,8 +22,12 @@ import BackButton from "./components/layout/BackButton";
 import Courses from "./pages/Courses";
 import InternshipDetail from "./pages/InternshipDetail";
 import ProtectedRoute from "./components/shared/ProtectedRoute";
+import { useAuth } from "./context/AuthContext";
+import MobileNumberModal from "./components/layout/MobileNumberModal";
 
 const App = () => {
+  const { isSignedIn, needsMobileNumber } = useAuth();
+
   useEffect(() => {
     window.scrollTo(0, 0);
 
@@ -55,6 +59,7 @@ const App = () => {
     <div className="min-h-screen bg-background text-foreground transition-colors duration-300">
       <CustomCursor />
       <Navbar />
+      {isSignedIn && needsMobileNumber && <MobileNumberModal />}
 
       <PageLoader />
       <Toaster position="top-center" expand={true} richColors />

@@ -22,9 +22,11 @@ app.use(cookieParser());
 
 // Routes import
 import userRouter from './routes/user.routes.js';
+import researchRouter from './routes/research.routes.js';
 
 // Routes declaration
 app.use("/api/users", userRouter);
+app.use("/api/research", researchRouter);
 
 // http://localhost:8000/api/users/sync
 

@@ -11,8 +11,9 @@
 //    import { useAuth } from '@/context/AuthContext'
 //    const { user, isSignedIn, displayName, avatarUrl } = useAuth()
 // ─────────────────────────────────────────────────────────────────
-import { createContext, useContext, useCallback } from 'react'
+import { createContext, useContext, useCallback, useState, useEffect } from 'react'
 import { useUser, useAuth as useClerkAuth } from '@clerk/clerk-react'
+import api from '../lib/api'
 
 const AuthContext = createContext(null)
 
@@ -20,6 +21,10 @@ const AuthContext = createContext(null)
 export function AuthProvider({ children }) {
     const { user, isLoaded, isSignedIn } = useUser()
     const { signOut: clerkSignOut } = useClerkAuth()
+
+    const [profile, setProfile] = useState(null)
+    const [profileLoading, setProfileLoading] = useState(true)
+    const [needsMobileNumber, setNeedsMobileNumber] = useState(false)
 
     // ── Computed helpers ──────────────────────────────────────────
 
@@ -44,25 +49,70 @@ export function AuthProvider({ children }) {
         .toUpperCase()
         .slice(0, 2)
 
+    useEffect(() => {
+        const fetchProfile = async () => {
+            if (!isSignedIn || !user) {
+                setProfile(null)
+                setProfileLoading(false)
+                setNeedsMobileNumber(false)
+                return
+            }
+            try {
+                setProfileLoading(true)
+                const res = await api.get('/users/me')
+                setProfile(res.data.user)
+                setNeedsMobileNumber(!res.data.user.contactNo)
+            } catch (err) {
+                if (err.response?.status === 404) {
+                    // Create skeleton profile for Google OAuth / newly registered users
+                    try {
+                        const createRes = await api.post('/users/profile', {
+                            clerkUserId: user.id,
+                            email: user.primaryEmailAddress?.emailAddress || '',
+                            fullName: user.fullName || user.username || ''
+                        })
+                        setProfile(createRes.data.user)
+                        setNeedsMobileNumber(!createRes.data.user.contactNo)
+                    } catch (createErr) {
+                        console.error('Failed to create skeleton profile:', createErr)
+                    }
+                } else {
+                    console.error('Error fetching user profile:', err)
+                }
+            } finally {
+                setProfileLoading(false)
+            }
+        }
+
+        if (isLoaded) {
+            fetchProfile()
+        }
+    }, [isLoaded, isSignedIn, user])
+
     // Clean sign out
     const signOut = useCallback(async () => {
         await clerkSignOut()
+        setProfile(null)
+        setNeedsMobileNumber(false)
     }, [clerkSignOut])
 
-    // ── Placeholders — filled in when backend is ready ────────────
-    // These are null now but the shape is defined so Profile.jsx
-    // can render "not filled yet" states without breaking.
-    const profile = null          // will be: { contactNo, profession, degree... }
-    const profileLoading = false  // will be: true while fetching
-    const profileComplete = false // will be: true after Step 2 is saved to DB
-    const isStudent = false    // will be: profile?.profession === 'student'
-    const isResearcher = false    // will be: profile?.profession === 'researcher'
-    const isAdmin = false    // will be: profile?.role === 'admin'
+    const profileComplete = !!profile?.contactNo
+    const isStudent = profile?.profession === 'student'
+    const isResearcher = profile?.profession === 'researcher'
+    const isAdmin = profile?.role === 'admin'
 
-    // Stub — will call PATCH /users/me when backend is ready
-    const updateProfile = async () => {
-        console.warn('updateProfile: backend not connected yet')
-        return { success: false, error: 'Backend not ready' }
+    const updateProfile = async (updates) => {
+        try {
+            const res = await api.patch('/users/me', updates)
+            setProfile(res.data.user)
+            if (updates.contactNo) {
+                setNeedsMobileNumber(false)
+            }
+            return { success: true, user: res.data.user }
+        } catch (err) {
+            console.error('Failed to update profile:', err)
+            return { success: false, error: err.response?.data?.message || err.message }
+        }
     }
 
     // ── Context value ─────────────────────────────────────────────
@@ -77,13 +127,14 @@ export function AuthProvider({ children }) {
         initials,
         signOut,
 
-        // Server profile — all null/false until backend is connected
+        // Server profile
         profile,
         profileLoading,
         profileComplete,
         isStudent,
         isResearcher,
         isAdmin,
+        needsMobileNumber,
         updateProfile,
     }
 

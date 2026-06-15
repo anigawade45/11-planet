@@ -91,7 +91,7 @@ const Footer = () => {
                 <ul className="space-y-4">
                   {[
                     { label: 'Student Projects', href: '#student' },
-                    { label: 'IT Solutions', href: '#it-services' },
+                    { label: 'Software Solutions', href: '#software-services' },
                     { label: 'Hardware Support', href: '#hardware-services' },
                     { label: 'Business Growth', href: '#business-services' }
                   ].map((link) => (

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useSignUp } from "@clerk/clerk-react";
+import { useSignUp, useAuth } from "@clerk/clerk-react";
 import { useNavigate, Link } from "react-router-dom";
 import AuthLayout from "@/components/layout/AuthLayout";
 import { motion, AnimatePresence } from "framer-motion";
@@ -104,6 +104,7 @@ const slideTransition = { duration: 0.28, ease: [0.22, 1, 0.36, 1] };
 
 const SignUpPage = () => {
   const { isLoaded, signUp, setActive } = useSignUp();
+  const { getToken } = useAuth();
   const navigate = useNavigate();
 
   const [step, setStep] = useState(0);
@@ -179,9 +180,14 @@ const SignUpPage = () => {
         const payload = {
           clerkUserId: result.createdUserId,
           contactNo: `+91${digits}`,
+          email: emailAddress,
+          fullName: username,
         };
 
-        await api.post(`/users/profile`, payload).catch(() => {
+        const token = await getToken();
+        await api.post(`/users/profile`, payload, {
+          headers: token ? { Authorization: `Bearer ${token}` } : {}
+        }).catch(() => {
           console.warn("Profile API not reachable — saved locally for now");
         });
 
