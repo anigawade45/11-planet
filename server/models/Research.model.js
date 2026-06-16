@@ -1,30 +1,3 @@
-<<<<<<< HEAD
-import mongoose from 'mongoose';
-
-const researchSchema = new mongoose.Schema({
-    title: { type: String, required: true },
-    description: { type: String },
-    abstract: { type: String },
-    domain: { type: String },
-    documentType: { type: String },
-    guide: { type: String },
-    studentName: { type: String },
-    email: { type: String },
-    coAuthors: [String],
-    pdfUrl: { type: String },
-    status: { 
-        type: String, 
-        enum: ["Draft", "Under Review", "Approved", "Rejected", "Published"], 
-        default: 'Under Review' 
-    },
-    feedback: { type: String },
-    publicationDate: { type: Date },
-    link: { type: String },
-}, { timestamps: true });
-
-const Research = mongoose.model('Research', researchSchema);
-export default Research;
-=======
 import mongoose, { Schema } from 'mongoose';
 
 const researchInquirySchema = new Schema({
@@ -47,4 +20,3 @@ const researchInquirySchema = new Schema({
 const ResearchInquiry = mongoose.model('ResearchInquiry', researchInquirySchema);
 
 export default ResearchInquiry;
->>>>>>> d7f9075ba3c7bda5ff43f376aecd8a7a1feec0a1

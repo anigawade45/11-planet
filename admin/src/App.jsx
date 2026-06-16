@@ -6,12 +6,13 @@ import Internships from './pages/Internships';
 import Courses from './pages/Courses';
 import Research from './pages/Research';
 import ResearchDetails from './pages/ResearchDetails';
+import CustomProjects from './pages/CustomProjects';
+import CustomProjectDetails from './pages/CustomProjectDetails';
 import Dashboard from './pages/Dashboard';
 import Login from './pages/Login';
 import Users from './pages/Users';
 import Applications from './pages/Applications';
 import Settings from './pages/Settings';
-import Reports from './pages/Reports';
 
 function App() {
   return (
@@ -26,8 +27,9 @@ function App() {
           <Route path="/courses" element={<Courses />} />
           <Route path="/research" element={<Research />} />
           <Route path="/research/:id/researchDetails" element={<ResearchDetails />} />
+          <Route path="/custom-projects" element={<CustomProjects />} />
+          <Route path="/custom-projects/:id/details" element={<CustomProjectDetails />} />
           <Route path="/settings" element={<Settings />} />
-          <Route path="/reports" element={<Reports />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Route>

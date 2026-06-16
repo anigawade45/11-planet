@@ -10,7 +10,7 @@ import {
   FileText,
   BookOpen,
   FlaskConical,
-  BarChart3,
+  Layers,
   Settings,
   ChevronLeft,
   ChevronRight,
@@ -27,7 +27,7 @@ const navItems = [
   { label: 'Applications', href: '/applications', icon: FileText },
   { label: 'Courses', href: '/courses', icon: BookOpen },
   { label: 'Research', href: '/research', icon: FlaskConical },
-  { label: 'Reports', href: '/reports', icon: BarChart3 },
+  { label: 'Custom Projects', href: '/custom-projects', icon: Layers },
   { label: 'Settings', href: '/settings', icon: Settings },
 ];
 
@@ -49,7 +49,6 @@ const AdminSidebar = () => {
   const collapsed = isMobile ? true : isSidebarCollapsed;
 
   return (
-<<<<<<< HEAD
     <>
       {/* Mobile Overlay */}
       <AnimatePresence>
@@ -75,14 +74,6 @@ const AdminSidebar = () => {
           isMobileMenuOpen ? "translate-x-0 w-[280px]" : "-translate-x-full"
         )}
       >
-=======
-    <motion.aside
-      initial={false}
-      animate={{ width: collapsed ? 80 : 280 }}
-      transition={{ type: 'spring', stiffness: 300, damping: 35, restDelta: 0.001 }}
-      className="fixed top-0 bottom-0 left-0 z-50 flex flex-col bg-white/95 dark:bg-dsb-1/95 backdrop-blur-2xl text-foreground dark:text-white border-r border-border dark:border-white/10 overflow-hidden rounded-none shadow-[4px_0_24px_rgba(0,0,0,0.05)] dark:shadow-[4px_0_24px_rgba(0,0,0,0.3)] sidebar-cosmic-light h-full"
-    >
->>>>>>> d7f9075ba3c7bda5ff43f376aecd8a7a1feec0a1
       {/* Logo Section */}
       <div className="p-6 flex items-center gap-4 border-b border-border dark:border-white/5 h-20 shrink-0 bg-muted/30 dark:bg-white/5">
         <div className="w-10 h-10 rounded-xl bg-linear-to-br from-dsb-2 to-bs flex items-center justify-center shrink-0 shadow-[0_0_20px_rgba(0,224,255,0.2)] border border-neon-cyan/30">

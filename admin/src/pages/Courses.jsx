@@ -5,7 +5,6 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Plus, Edit, Trash2, Eye, EyeOff } from 'lucide-react';
 import { toast } from 'sonner';
-import adminApi from '@/lib/adminApi';
 import CourseForm from '@/components/courses/CourseForm';
 import ConfirmDialog from '@/components/shared/ConfirmDialog';
 import adminApi from '@/lib/adminApi';
@@ -39,24 +38,12 @@ const Courses = () => {
 
   useEffect(() => {
     const fetchCourses = async () => {
-<<<<<<< HEAD
-      setLoading(true);
-      try {
-        const response = await adminApi.get('/admin/courses');
-        if (response.data.success) {
-          setCourses(response.data.courses);
-        }
-      } catch (error) {
-        console.error("Failed to fetch courses:", error);
-        toast.error("Failed to load courses");
-=======
       try {
         setLoading(true);
         const { data } = await adminApi.get('/courses');
         setCourses(data.data || []);
       } catch (error) {
         toast.error("Failed to fetch courses");
->>>>>>> d7f9075ba3c7bda5ff43f376aecd8a7a1feec0a1
       } finally {
         setLoading(false);
       }
@@ -89,18 +76,9 @@ const Courses = () => {
 
   const handleDelete = async () => {
     try {
-<<<<<<< HEAD
-      setLoading(true);
-      const response = await adminApi.delete(`/admin/courses/${deletingId}`);
-      if (response.data.success) {
-        setCourses(courses.filter(c => c._id !== deletingId));
-        toast.success('Course deleted successfully');
-      }
-=======
       await adminApi.delete(`/courses/${deletingId}`);
       setCourses(courses.filter(c => c._id !== deletingId));
       toast.success('Course deleted successfully');
->>>>>>> d7f9075ba3c7bda5ff43f376aecd8a7a1feec0a1
     } catch (error) {
       console.error("Delete failed:", error);
       toast.error('Failed to delete course');

@@ -12,7 +12,6 @@ import {
 } from '@/components/ui/select';
 import { Plus, Edit, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
-import adminApi from '@/lib/adminApi';
 import InternshipForm from '@/components/internships/InternshipForm';
 import ConfirmDialog from '@/components/shared/ConfirmDialog';
 import adminApi from '@/lib/adminApi';
@@ -46,7 +45,6 @@ const Internships = () => {
 
   useEffect(() => {
     const fetchInitialData = async () => {
-<<<<<<< HEAD
       setLoading(true);
       try {
         const response = await adminApi.get('/admin/internships');
@@ -68,14 +66,6 @@ const Internships = () => {
       } catch (error) {
         console.error("Failed to fetch internships:", error);
         toast.error("Failed to load internships");
-=======
-      try {
-        setLoading(true);
-        const { data } = await adminApi.get('/internships');
-        setInternships(data.data || []);
-      } catch (error) {
-        toast.error('Failed to fetch internships');
->>>>>>> d7f9075ba3c7bda5ff43f376aecd8a7a1feec0a1
       } finally {
         setLoading(false);
       }
@@ -192,18 +182,12 @@ const Internships = () => {
 
   const handleDelete = async () => {
     try {
-<<<<<<< HEAD
       setLoading(true);
       const response = await adminApi.delete(`/admin/internships/${deletingId}`);
       if (response.data.success) {
         setInternships(internships.filter(i => i.id !== deletingId));
         toast.success('Internship deleted successfully');
       }
-=======
-      await adminApi.delete(`/internships/${deletingId}`);
-      setInternships(internships.filter(i => i._id !== deletingId));
-      toast.success('Internship deleted successfully');
->>>>>>> d7f9075ba3c7bda5ff43f376aecd8a7a1feec0a1
     } catch (error) {
       console.error("Delete failed:", error);
       toast.error('Failed to delete internship');

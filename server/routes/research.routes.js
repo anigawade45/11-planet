@@ -1,12 +1,3 @@
-<<<<<<< HEAD
-import express from "express";
-import { getMyResearch, submitResearch } from "../controllers/research.controller.js";
-
-const router = express.Router();
-
-router.get("/my", getMyResearch);
-router.post("/submit", submitResearch);
-=======
 import express from 'express';
 import { upload } from '../middleware/upload.middleware.js';
 import { 
@@ -25,6 +16,5 @@ router.post('/inquiry', upload.single('document'), submitResearchInquiry);
 router.get('/', getAllResearchInquiries);
 router.get('/:id', getResearchInquiryById);
 router.patch('/:id/status', updateResearchInquiryStatus);
->>>>>>> d7f9075ba3c7bda5ff43f376aecd8a7a1feec0a1
 
 export default router;

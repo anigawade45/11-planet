@@ -20,7 +20,6 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { useDropzone } from 'react-dropzone';
 import { toast } from 'sonner';
-import adminApi from '@/lib/adminApi';
 import { Loader2, Image as ImageIcon, X } from 'lucide-react';
 import adminApi from '@/lib/adminApi';
 import '../../styles/components/InternshipForm.css';
@@ -168,7 +167,6 @@ const InternshipForm = ({ open, onClose, internship = null, onSuccess }) => {
 
     setLoading(true);
     try {
-<<<<<<< HEAD
       const payload = {
         title: formData.role,
         company: formData.company,
@@ -208,54 +206,6 @@ const InternshipForm = ({ open, onClose, internship = null, onSuccess }) => {
         });
         onClose();
       }
-=======
-      const form = new FormData();
-      form.append('role', formData.role);
-      form.append('company', formData.company);
-      form.append('type', formData.type);
-      form.append('domain', formData.domain);
-      form.append('duration', formData.duration);
-      if (formData.stipend) form.append('stipend', formData.stipend);
-      form.append('maxStudents', formData.maxStudents);
-      if (formData.deadline) form.append('deadline', formData.deadline);
-      form.append('description', formData.description);
-      
-      form.append('skills', JSON.stringify(formData.skills));
-      form.append('requirements', JSON.stringify(formData.requirements));
-      form.append('whatYouLearn', JSON.stringify(formData.whatYouLearn));
-      form.append('mentor', JSON.stringify({
-        name: formData.mentor.name,
-        title: formData.mentor.title,
-        photoUrl: (formData.mentor.photoUrl && !formData.mentor.photoFile) ? formData.mentor.photoUrl : undefined
-      }));
-
-      if (formData.status) form.append('status', formData.status);
-
-      if (formData.posterUrl && !formData.posterFile) {
-        form.append('posterUrl', formData.posterUrl);
-      }
-      if (formData.posterFile) {
-        form.append('posterFile', formData.posterFile);
-      }
-      if (formData.mentor.photoFile) {
-        form.append('mentorPhoto', formData.mentor.photoFile);
-      }
-
-      if (internship) {
-        const { data } = await adminApi.put(`/internships/${internship._id}`, form, {
-          headers: { 'Content-Type': 'multipart/form-data' }
-        });
-        toast.success('Internship updated successfully!');
-        onSuccess(data.data);
-      } else {
-        const { data } = await adminApi.post('/internships', form, {
-          headers: { 'Content-Type': 'multipart/form-data' }
-        });
-        toast.success('Internship created successfully!');
-        onSuccess(data.data);
-      }
-      onClose();
->>>>>>> d7f9075ba3c7bda5ff43f376aecd8a7a1feec0a1
     } catch (error) {
       console.error("Save failed:", error);
       toast.error('Failed to save internship');

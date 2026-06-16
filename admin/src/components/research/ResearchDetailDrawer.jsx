@@ -8,19 +8,14 @@ import {
 } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Download, FileText, User, Mail, Phone, Layers, Calendar, Ban, CheckCircle } from 'lucide-react';
+import { Download, FileText, User, Mail, Phone, Layers, Calendar, Ban, CheckCircle, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
-<<<<<<< HEAD
 import adminApi from '@/lib/adminApi';
-import { Loader2, Download, FileText, User } from 'lucide-react';
-=======
->>>>>>> d7f9075ba3c7bda5ff43f376aecd8a7a1feec0a1
 import '../../styles/components/ResearchDetailDrawer.css';
 
 const ResearchDetailDrawer = ({ open, onClose, submission, onUpdateStatus }) => {
   if (!submission) return null;
 
-<<<<<<< HEAD
   const handleUpdate = async () => {
     setLoading(true);
     try {
@@ -39,16 +34,6 @@ const ResearchDetailDrawer = ({ open, onClose, submission, onUpdateStatus }) => 
       toast.error('Failed to update status');
     } finally {
       setLoading(false);
-=======
-  const handleStatusChange = (newStatus) => {
-    if (onUpdateStatus) {
-      onUpdateStatus(submission.id, newStatus);
-      if (newStatus === 'contacted') {
-        toast.success("Inquiry successfully marked as Contacted");
-      } else if (newStatus === 'discarded') {
-        toast.info("Inquiry marked as Discarded");
-      }
->>>>>>> d7f9075ba3c7bda5ff43f376aecd8a7a1feec0a1
     }
   };
 

@@ -20,7 +20,6 @@ import { useDropzone } from 'react-dropzone';
 import { toast } from 'sonner';
 import adminApi from '@/lib/adminApi';
 import { Loader2, Image as ImageIcon, X, Check, ArrowUp, ArrowDown, Plus, Trash2, ArrowLeft, ArrowRight } from 'lucide-react';
-import adminApi from '@/lib/adminApi';
 import '../../styles/components/CourseForm.css';
 
 // Reusable Tag Input
@@ -242,21 +241,6 @@ const CourseForm = ({ open, onClose, course = null, onSuccess }) => {
 
     setLoading(true);
     try {
-<<<<<<< HEAD
-      const payload = {
-        title: formData.title,
-        tagline: formData.tagline,
-        description: formData.description,
-        instructor: formData.instructor.name,
-        duration: formData.duration,
-        price: formData.price,
-        thumbnail: formData.posterUrl,
-        category: formData.domain,
-        level: formData.level,
-        learnings: formData.learnings,
-        syllabus: formData.syllabus,
-        status: course ? course.status : 'Draft'
-=======
       const form = new FormData();
       
       // Basic info
@@ -286,26 +270,9 @@ const CourseForm = ({ open, onClose, course = null, onSuccess }) => {
         photoUrl: (formData.instructor.photoUrl && !formData.instructor.photoUrl.startsWith('blob:')) 
           ? formData.instructor.photoUrl 
           : null
->>>>>>> d7f9075ba3c7bda5ff43f376aecd8a7a1feec0a1
       };
       form.append('instructor', JSON.stringify(instructorData));
 
-<<<<<<< HEAD
-      let response;
-      if (course) {
-        response = await adminApi.patch(`/admin/courses/${course._id}`, payload);
-      } else {
-        response = await adminApi.post('/admin/courses', payload);
-      }
-
-      if (response.data.success) {
-        toast.success(course ? 'Course updated successfully!' : 'Course created successfully!');
-        onSuccess(response.data.course);
-        onClose();
-      }
-    } catch (error) {
-      console.error("Save failed:", error);
-=======
       // Files
       if (formData.posterFile) {
         form.append('posterFile', formData.posterFile);
@@ -335,7 +302,6 @@ const CourseForm = ({ open, onClose, course = null, onSuccess }) => {
       onClose();
     } catch (error) {
       console.error(error);
->>>>>>> d7f9075ba3c7bda5ff43f376aecd8a7a1feec0a1
       toast.error('Failed to save course. Please try again.');
     } finally {
       setLoading(false);

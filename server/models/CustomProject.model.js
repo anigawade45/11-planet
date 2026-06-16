@@ -12,7 +12,12 @@ const customProjectSchema = new Schema({
   projectIdea: { type: String, required: true, trim: true },
   documentName: { type: String, required: true }, // Original outline file name
   documentPath: { type: String, required: true }, // Cloudinary secure URL
-  clerkUserId: { type: String, default: null, index: true }
+  clerkUserId: { type: String, default: null, index: true },
+  contactStatus: { 
+    type: String, 
+    enum: ['not contacted', 'contacted', 'discarded'], 
+    default: 'not contacted' 
+  }
 }, { timestamps: true });
 
 const CustomProject = mongoose.model('CustomProject', customProjectSchema);

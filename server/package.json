@@ -9,11 +9,8 @@
   },
   "dependencies": {
     "@clerk/clerk-sdk-node": "^4.13.23",
-<<<<<<< HEAD
     "bcryptjs": "^3.0.3",
-=======
     "cloudinary": "^2.10.0",
->>>>>>> d7f9075ba3c7bda5ff43f376aecd8a7a1feec0a1
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",

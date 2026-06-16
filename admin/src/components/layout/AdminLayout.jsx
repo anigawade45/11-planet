@@ -8,23 +8,7 @@ import { motion } from 'framer-motion';
 
 const AdminLayout = () => {
   const { isSidebarCollapsed } = useLayout();
-<<<<<<< HEAD
   const [isMobile, setIsMobile] = React.useState(typeof window !== 'undefined' ? window.innerWidth < 768 : false);
-=======
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-    handleResize();
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-
-  const collapsed = isMobile ? true : isSidebarCollapsed;
-  const sidebarWidth = collapsed ? 80 : 280;
->>>>>>> d7f9075ba3c7bda5ff43f376aecd8a7a1feec0a1
 
   React.useEffect(() => {
     const handleResize = () => setIsMobile(window.innerWidth < 768);
