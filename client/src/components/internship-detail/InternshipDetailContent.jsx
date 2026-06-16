@@ -58,7 +58,7 @@ export default function InternshipDetailContent({ internship }) {
 
             <div className="w-32 h-32 md:w-40 md:h-40 rounded-3xl overflow-hidden shrink-0 border-8 border-secondary group-hover:border-blue-500/20 transition-all duration-700">
               <img
-                src={internship.mentor.photo}
+                src={internship.mentor.photoUrl}
                 alt={internship.mentor.name}
                 className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
               />

@@ -10,7 +10,7 @@ export default function CourseInstructor({ instructor }) {
       <div className="bg-card border border-border rounded-3xl p-8 max-w-3xl flex flex-col sm:flex-row gap-8 items-center sm:items-start shadow-sm hover:shadow-lg transition-shadow duration-300">
         <div className="w-40 h-40 rounded-full overflow-hidden border-4 border-muted shadow-xl shrink-0">
           <img
-            src={instructor.photo}
+            src={instructor.photoUrl || "https://ui-avatars.com/api/?name=" + instructor.name}
             alt={instructor.name}
             className="w-full h-full object-cover"
             onError={(e) => { e.target.src = "https://ui-avatars.com/api/?name=" + instructor.name }}

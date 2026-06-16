@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useCallback, useEffect } from 'react';
-import { courses as initialCourses } from '../data/courses';
+import api from '../lib/api';
 import '../css/courses/Courses.css';
 import useCoursesFilter from '../hooks/useCoursesFilter';
 import useDebounce from '../hooks/useDebounce';
@@ -15,13 +15,19 @@ const Courses = () => {
   const [courses, setCourses] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  // Simulation: Initial load
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setCourses(initialCourses);
-      setLoading(false);
-    }, 100);
-    return () => clearTimeout(timer);
+    const fetchCourses = async () => {
+      try {
+        setLoading(true);
+        const { data } = await api.get('/courses?status=Published');
+        setCourses(data.data || []);
+      } catch (error) {
+        console.error("Failed to fetch courses", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchCourses();
   }, []);
 
   // Filter & Search State

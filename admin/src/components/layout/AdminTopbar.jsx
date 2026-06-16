@@ -49,24 +49,22 @@ const AdminTopbar = () => {
 
         {/* Ultra-Premium User Command Center */}
         <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <button className="relative flex items-center gap-3 pl-2 pr-4 py-1.5 rounded-full hover:bg-white/5 dark:hover:bg-white-[0.02] transition-all border border-transparent hover:border-border/30 group outline-none cursor-pointer">
-              <div className="relative">
-                <div className="w-10 h-10 rounded-full bg-linear-to-br from-dsb-2 via-primary to-neon-cyan p-[2px] shadow-[0_0_15px_rgba(0,224,255,0.2)] group-hover:shadow-[0_0_20px_rgba(0,224,255,0.4)] transition-all">
-                  <div className="w-full h-full rounded-full bg-background flex items-center justify-center overflow-hidden">
-                    <span className="text-xs font-black text-foreground uppercase tracking-widest text-gradient-white">
-                      {adminUser?.name?.substring(0, 2) || 'AD'}
-                    </span>
-                  </div>
+          <DropdownMenuTrigger className="relative flex items-center gap-3 pl-2 pr-4 py-1.5 rounded-full hover:bg-white/5 dark:hover:bg-white-[0.02] transition-all border border-transparent hover:border-border/30 group outline-none cursor-pointer">
+            <div className="relative">
+              <div className="w-10 h-10 rounded-full bg-linear-to-br from-dsb-2 via-primary to-neon-cyan p-[2px] shadow-[0_0_15px_rgba(0,224,255,0.2)] group-hover:shadow-[0_0_20px_rgba(0,224,255,0.4)] transition-all">
+                <div className="w-full h-full rounded-full bg-background flex items-center justify-center overflow-hidden">
+                  <span className="text-xs font-black text-foreground uppercase tracking-widest text-gradient-white">
+                    {adminUser?.name?.substring(0, 2) || 'AD'}
+                  </span>
                 </div>
-                {/* Active Indicator */}
-                <span className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-500 border-2 border-background shadow-[0_0_10px_rgba(16,185,129,0.5)]"></span>
               </div>
-              <div className="hidden sm:flex flex-col items-start leading-none gap-0.5 mt-0.5">
-                <span className="text-sm font-black text-foreground uppercase tracking-tight">{adminUser?.name || 'Admin'}</span>
-                <span className="text-[9px] text-muted-foreground/80 uppercase tracking-[0.3em] font-bold">Workspace Master</span>
-              </div>
-            </button>
+              {/* Active Indicator */}
+              <span className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-500 border-2 border-background shadow-[0_0_10px_rgba(16,185,129,0.5)]"></span>
+            </div>
+            <div className="hidden sm:flex flex-col items-start leading-none gap-0.5 mt-0.5">
+              <span className="text-sm font-black text-foreground uppercase tracking-tight">{adminUser?.name || 'Admin'}</span>
+              <span className="text-[9px] text-muted-foreground/80 uppercase tracking-[0.3em] font-bold">Workspace Master</span>
+            </div>
           </DropdownMenuTrigger>
           
           <DropdownMenuContent 

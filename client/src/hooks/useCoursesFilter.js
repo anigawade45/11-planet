@@ -46,7 +46,7 @@ export default function useCoursesFilter(
       if (sortBy === "duration")
         return getDurationNumber(b.duration) - getDurationNumber(a.duration);
 
-      return b.id.localeCompare(a.id);
+      return String(b._id || b.id || "").localeCompare(String(a._id || a.id || ""));
     });
   }, [filteredCourses, sortBy]);
 

@@ -34,6 +34,7 @@ const Navbar = () => {
   const circleRefs = useRef([]);
   const tlRefs = useRef([]);
   const activeTweenRefs = useRef([]);
+  const timeoutRef = useRef(null);
 
   const navLinks = [
     {
@@ -47,15 +48,43 @@ const Navbar = () => {
           icon: GraduationCap,
           subItems: [
             {
+              label: "School Projects",
+              href: "#school",
+              subItems: [
+                { label: "Physics Projects", href: "#school-physics" },
+                { label: "Chemistry Projects", href: "#school-chemistry" },
+                { label: "Biology / Life Science", href: "#school-biology" },
+                { label: "Environmental Science", href: "#school-environmental" },
+                { label: "Mathematics Models", href: "#school-maths" },
+                { label: "Robotics & Automation", href: "#school-robotics" },
+                { label: "Electronics & IoT", href: "#school-electronics" },
+                { label: "Renewable Energy", href: "#school-energy" },
+                { label: "Computer Science & Coding", href: "#school-cs" },
+                { label: "DIY Working Models", href: "#school-diy" },
+              ],
+            },
+            {
+              label: "Diploma Projects",
+              href: "#diploma",
+              subItems: [
+                { label: "Computer Engineering", href: "#diploma-computer" },
+                { label: "IT", href: "#diploma-it" },
+                { label: "Electrical", href: "#diploma-electrical" },
+                { label: "Mechanical", href: "#diploma-mechanical" },
+                { label: "Civil", href: "#diploma-civil" },
+                { label: "Electronics", href: "#diploma-electronics" },
+                { label: "AI & Data Science", href: "#diploma-ai-ds" },
+                { label: "IoT", href: "#diploma-iot" },
+                { label: "Final Year Projects", href: "#diploma-final" },
+              ],
+            },
+            {
               label: "UG Degree Projects",
               href: "#ug-degree",
               subItems: [
                 { label: "BE / BTech Projects", href: "#be-projects" },
-                { label: "BA Projects", href: "#ba-projects" },
                 { label: "BCA Projects", href: "#bca-projects" },
                 { label: "BBA Projects", href: "#bba-projects" },
-                { label: "BCom Projects", href: "#bcom-projects" },
-                { label: "BSc Projects", href: "#bsc-projects" },
               ],
             },
             {
@@ -70,7 +99,6 @@ const Navbar = () => {
           ],
         },
         { label: "Research", href: "/research", icon: Microscope },
-        { label: "Mini Projects", href: "#mini-projects", icon: Cpu },
         { label: "Custom Projects", href: "/custom-projects", icon: Briefcase },
       ],
     },
@@ -186,10 +214,24 @@ const Navbar = () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", layout);
       tlRefs.current.forEach((tl) => tl?.kill());
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
     };
   }, []);
 
   const handleEnter = (i) => {
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
+      timeoutRef.current = null;
+    }
+    
+    // Clean up animation on other elements
+    tlRefs.current.forEach((tl, idx) => {
+      if (idx !== i) {
+        activeTweenRefs.current[idx]?.kill();
+        activeTweenRefs.current[idx] = tl?.reverse();
+      }
+    });
+
     setHoveredIndex(i);
     const tl = tlRefs.current[i];
     if (!tl) return;
@@ -198,11 +240,14 @@ const Navbar = () => {
   };
 
   const handleLeave = (i) => {
-    setHoveredIndex(null);
-    const tl = tlRefs.current[i];
-    if (!tl) return;
-    activeTweenRefs.current[i]?.kill();
-    activeTweenRefs.current[i] = tl.reverse();
+    if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    timeoutRef.current = setTimeout(() => {
+      setHoveredIndex(null);
+      const tl = tlRefs.current[i];
+      if (!tl) return;
+      activeTweenRefs.current[i]?.kill();
+      activeTweenRefs.current[i] = tl.reverse();
+    }, 200);
   };
 
   return (
@@ -390,6 +435,12 @@ const Navbar = () => {
                                 >
                                   <a
                                     href={sub.href}
+                                    onClick={(e) => {
+                                      if (sub.href.startsWith('/')) {
+                                        e.preventDefault();
+                                        navigate(sub.href);
+                                      }
+                                    }}
                                     className="flex items-center justify-between px-4 py-2.5 text-sm font-bold rounded-lg hover:bg-primary/10 hover:text-primary transition-colors text-foreground/80 dark:text-gray-200 text-left whitespace-nowrap"
                                   >
                                     <span className="flex items-center">
@@ -405,13 +456,13 @@ const Navbar = () => {
 
                                   {/* Nested Dropdown for Student Projects */}
                                   {sub.subItems && (
-                                    <div className="absolute left-full top-0 ml-2 hidden group-hover/sub:block z-50">
+                                    <div className="absolute left-full top-0 pl-2 hidden group-hover/sub:block z-50">
                                       <motion.div
                                         initial={{ opacity: 0, x: -10 }}
                                         animate={{ opacity: 1, x: 0 }}
-                                        className="bg-white/90 dark:bg-dsb-1/95 backdrop-blur-xl border border-white/20 rounded-xl p-4 shadow-2xl min-w-[500px]"
+                                        className="bg-white/90 dark:bg-dsb-1/95 backdrop-blur-xl border border-white/20 rounded-xl p-4 shadow-2xl min-w-[850px]"
                                       >
-                                        <div className="grid grid-cols-2 gap-2 w-full">
+                                        <div className="grid grid-cols-4 gap-4 w-full">
                                           {sub.subItems.map((nested) => (
                                             <div
                                               key={nested.label}
@@ -426,6 +477,12 @@ const Navbar = () => {
                                                     <a
                                                       key={deepNested.label}
                                                       href={deepNested.href}
+                                                      onClick={(e) => {
+                                                        if (deepNested.href.startsWith('/')) {
+                                                          e.preventDefault();
+                                                          navigate(deepNested.href);
+                                                        }
+                                                      }}
                                                       className="block px-3 py-1.5 text-sm rounded-md hover:bg-primary/10 hover:text-primary transition-colors text-foreground/70 dark:text-gray-400"
                                                     >
                                                       {deepNested.label}

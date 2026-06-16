@@ -6,10 +6,11 @@ const CourseCard = memo(({ course }) => {
   if (!course) return null;
 
   const {
-    id,
+    id: originalId,
+    _id,
     title,
     tagline,
-    poster,
+    posterUrl,
     rating,
     duration,
     studentsEnrolled,
@@ -21,15 +22,20 @@ const CourseCard = memo(({ course }) => {
   const formattedPrice = price === 0 ? "Free" : `₹${price}`;
   const formattedStudents = studentsEnrolled?.toLocaleString() || '0';
 
+  const courseId = originalId || _id;
+
   return (
-    <Link to={`/courses/${id}`} className="block h-full">
+    <Link to={`/courses/${courseId}`} className="block h-full">
       <div className="group h-full bg-card hover:bg-muted/30 border border-border rounded-2xl md:rounded-3xl overflow-hidden transition-all duration-500 hover:shadow-[0_20px_40px_rgba(0,0,0,0.1)] md:hover:-translate-y-2 flex flex-row md:flex-col">
         {/* Banner Image */}
         <div className="relative w-[35%] md:w-full aspect-square md:aspect-16/9 overflow-hidden shrink-0">
           <img
-            src={poster}
+            src={posterUrl || "https://images.unsplash.com/photo-1633356122544-f134324a6cee?q=80&w=2070&auto=format&fit=crop"}
             alt={title}
             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+            onError={(e) => {
+              e.target.src = "https://images.unsplash.com/photo-1633356122544-f134324a6cee?q=80&w=2070&auto=format&fit=crop";
+            }}
           />
           <div className="absolute top-2 left-2 md:top-4 md:left-4">
             <span className="bg-background/90 backdrop-blur-md text-foreground text-[8px] md:text-[10px] font-black px-2 md:px-2.5 py-0.5 md:py-1 rounded-full uppercase tracking-tighter shadow-sm border border-border whitespace-nowrap">
