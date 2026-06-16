@@ -21,12 +21,15 @@
 .research-table-card {
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 1rem;
+  border-radius: 0px;
   overflow: hidden;
   box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
 }
 
 @media (max-width: 768px) {
+  .research-page-container {
+    padding: 1rem 0.5rem; /* Expand cards horizontally by minimizing margins */
+  }
   .research-header {
     flex-direction: column;
     align-items: flex-start;

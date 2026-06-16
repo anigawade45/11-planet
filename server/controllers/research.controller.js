@@ -46,6 +46,64 @@ const submitResearchInquiry = asyncHandler(async (req, res) => {
     });
 });
 
+// @desc    Get all research inquiries (Admin)
+// @route   GET /api/research
+// @access  Private/Admin
+const getAllResearchInquiries = asyncHandler(async (req, res) => {
+    const inquiries = await ResearchInquiry.find().sort({ createdAt: -1 });
+    
+    return res.status(200).json({
+        success: true,
+        data: inquiries
+    });
+});
+
+// @desc    Update a research inquiry's contact status (Admin)
+// @route   PATCH /api/research/:id/status
+// @access  Private/Admin
+const updateResearchInquiryStatus = asyncHandler(async (req, res) => {
+    const { id } = req.params;
+    const { contactStatus } = req.body;
+
+    if (!contactStatus || !['not contacted', 'contacted', 'discarded'].includes(contactStatus)) {
+        throw new ApiError(400, "Please provide a valid contactStatus ('not contacted', 'contacted', 'discarded').");
+    }
+
+    const inquiry = await ResearchInquiry.findById(id);
+    if (!inquiry) {
+        throw new ApiError(404, "Research inquiry not found.");
+    }
+
+    inquiry.contactStatus = contactStatus;
+    await inquiry.save();
+
+    return res.status(200).json({
+        success: true,
+        message: "Status updated successfully.",
+        inquiry
+    });
+});
+
+// @desc    Get a research inquiry by ID (Admin)
+// @route   GET /api/research/:id
+// @access  Private/Admin
+const getResearchInquiryById = asyncHandler(async (req, res) => {
+    const { id } = req.params;
+    const inquiry = await ResearchInquiry.findById(id);
+    
+    if (!inquiry) {
+        throw new ApiError(404, "Research inquiry not found.");
+    }
+
+    return res.status(200).json({
+        success: true,
+        data: inquiry
+    });
+});
+
 export {
-    submitResearchInquiry
+    submitResearchInquiry,
+    getAllResearchInquiries,
+    updateResearchInquiryStatus,
+    getResearchInquiryById
 };

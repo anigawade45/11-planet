@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import '@/styles/layout/AdminSidebar.css';
 
 import { NavLink } from 'react-router-dom';
@@ -14,8 +14,7 @@ import {
   Settings,
   ChevronLeft,
   ChevronRight,
-  Rocket,
-  LogOut
+  Rocket
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useAdminAuth } from '@/context/AdminAuthContext';
@@ -36,10 +35,23 @@ const AdminSidebar = () => {
   const { isSidebarCollapsed, toggleSidebar } = useLayout();
   const { logout } = useAdminAuth();
 
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  const collapsed = isMobile ? true : isSidebarCollapsed;
+
   return (
     <motion.aside
       initial={false}
-      animate={{ width: isSidebarCollapsed ? 80 : 280 }}
+      animate={{ width: collapsed ? 80 : 280 }}
       transition={{ type: 'spring', stiffness: 300, damping: 35, restDelta: 0.001 }}
       className="fixed top-0 bottom-0 left-0 z-50 flex flex-col bg-white/95 dark:bg-dsb-1/95 backdrop-blur-2xl text-foreground dark:text-white border-r border-border dark:border-white/10 overflow-hidden rounded-none shadow-[4px_0_24px_rgba(0,0,0,0.05)] dark:shadow-[4px_0_24px_rgba(0,0,0,0.3)] sidebar-cosmic-light h-full"
     >
@@ -49,7 +61,7 @@ const AdminSidebar = () => {
           <Rocket className="text-neon-cyan w-6 h-6 animate-pulse" />
         </div>
         <AnimatePresence>
-          {!isSidebarCollapsed && (
+          {!collapsed && (
             <motion.span
               initial={{ opacity: 0, x: -10 }}
               animate={{ opacity: 1, x: 0 }}
@@ -85,7 +97,7 @@ const AdminSidebar = () => {
                   isActive ? "text-primary dark:text-neon-cyan" : "group-hover:text-primary dark:group-hover:text-neon-cyan"
                 )} />
                 <AnimatePresence>
-                  {!isSidebarCollapsed && (
+                  {!collapsed && (
                     <motion.span
                       initial={{ opacity: 0, width: 0 }}
                       animate={{ opacity: 1, width: 'auto' }}
@@ -110,24 +122,26 @@ const AdminSidebar = () => {
         ))}
       </nav>
 
-      {/* Bottom Section */}
-      <div className="p-4 border-t border-border dark:border-white/5 space-y-3 bg-muted/20 dark:bg-black/20 shrink-0">
-        {/* Collapse Toggle */}
-        <button
-          onClick={toggleSidebar}
-          className="w-full flex items-center justify-center py-3 rounded-2xl bg-muted dark:bg-white/5 hover:bg-primary/10 dark:hover:bg-white/10 transition-all border border-transparent hover:border-primary/20 dark:hover:border-white/10 group"
-          title={isSidebarCollapsed ? "Expand Sidebar" : "Collapse Sidebar"}
-        >
-          {isSidebarCollapsed ? (
-            <ChevronRight className="w-5 h-5 text-muted-foreground group-hover:text-primary dark:group-hover:text-neon-cyan transition-colors" />
-          ) : (
-            <div className="flex items-center gap-2 text-muted-foreground group-hover:text-primary dark:group-hover:text-neon-cyan transition-colors">
-              <ChevronLeft className="w-5 h-5" />
-              <span className="text-[10px] font-black uppercase tracking-[0.2em]">Minimize</span>
-            </div>
-          )}
-        </button>
-      </div>
+      {/* Bottom Section - hidden on mobile viewports */}
+      {!isMobile && (
+        <div className="p-4 border-t border-border dark:border-white/5 space-y-3 bg-muted/20 dark:bg-black/20 shrink-0">
+          {/* Collapse Toggle */}
+          <button
+            onClick={toggleSidebar}
+            className="w-full flex items-center justify-center py-3 rounded-2xl bg-muted dark:bg-white/5 hover:bg-primary/10 dark:hover:bg-white/10 transition-all border border-transparent hover:border-primary/20 dark:hover:border-white/10 group"
+            title={collapsed ? "Expand Sidebar" : "Collapse Sidebar"}
+          >
+            {collapsed ? (
+              <ChevronRight className="w-5 h-5 text-muted-foreground group-hover:text-primary dark:group-hover:text-neon-cyan transition-colors" />
+            ) : (
+              <div className="flex items-center gap-2 text-muted-foreground group-hover:text-primary dark:group-hover:text-neon-cyan transition-colors">
+                <ChevronLeft className="w-5 h-5" />
+                <span className="text-[10px] font-black uppercase tracking-[0.2em]">Minimize</span>
+              </div>
+            )}
+          </button>
+        </div>
+      )}
     </motion.aside>
   );
 };
