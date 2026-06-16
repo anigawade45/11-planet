@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { BarChart, ArrowRight, Megaphone, Search, FileText, Award, BarChart2, Users } from "lucide-react";
+import { BarChart, ArrowRight, Megaphone, Search, FileText, Award, BarChart2, Users, Film } from "lucide-react";
 import StarField from "../../../components/shared/StarField";
 import ShinyText from "../../../components/ShinyText";
 import { getServicesByCategory } from "../../../data/servicesData";
@@ -12,7 +12,8 @@ const iconMap = {
   "content-writing": FileText,
   "branding": Award,
   "business-analysis": BarChart2,
-  "consulting": Users
+  "consulting": Users,
+  "reelographic": Film
 };
 
 export default function BusinessServices() {

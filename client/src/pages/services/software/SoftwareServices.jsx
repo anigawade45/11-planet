@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Monitor, ArrowRight, Code, Smartphone, Palette, GitBranch, Compass, Brain } from "lucide-react";
+import { Monitor, ArrowRight, Code, Smartphone, Palette, GitBranch, Compass, Brain, Cpu } from "lucide-react";
 import StarField from "../../../components/shared/StarField";
 import ShinyText from "../../../components/ShinyText";
 import { getServicesByCategory } from "../../../data/servicesData";
@@ -10,7 +10,8 @@ const iconMap = {
   "web-development": Code,
   "app-development": Smartphone,
   "ui-ux-design": Palette,
-  "devops": GitBranch,
+  "deep-learning": Brain,
+  "ai-application": Cpu,
   "ar-vr": Compass,
   "ml-models": Brain
 };

@@ -38,7 +38,8 @@ import BusinessServices from "./pages/services/business/BusinessServices";
 import WebDevelopment from "./pages/services/software/WebDevelopment";
 import AppDevelopment from "./pages/services/software/AppDevelopment";
 import UIUXDesign from "./pages/services/software/UIUXDesign";
-import DevOps from "./pages/services/software/DevOps";
+import DeepLearning from "./pages/services/software/DeepLearning";
+import AIApplication from "./pages/services/software/AIApplication";
 import ARVR from "./pages/services/software/ARVR";
 import MLModels from "./pages/services/software/MLModels";
 
@@ -49,6 +50,7 @@ import IoTProjects from "./pages/services/hardware/IoTProjects";
 import RaspberryPiProjects from "./pages/services/hardware/RaspberryPiProjects";
 import PCBDesign from "./pages/services/hardware/PCBDesign";
 import AutomationProjects from "./pages/services/hardware/AutomationProjects";
+import ThreeDPrinting from "./pages/services/hardware/ThreeDPrinting";
 
 // Business Services Detail Pages
 import DigitalMarketing from "./pages/services/business/DigitalMarketing";
@@ -57,6 +59,7 @@ import ContentWriting from "./pages/services/business/ContentWriting";
 import Branding from "./pages/services/business/Branding";
 import BusinessAnalysis from "./pages/services/business/BusinessAnalysis";
 import Consulting from "./pages/services/business/Consulting";
+import Reelographic from "./pages/services/business/Reelographic";
 
 const App = () => {
   const { isSignedIn, needsMobileNumber } = useAuth();
@@ -127,7 +130,8 @@ const App = () => {
           <Route path="/services/software/web-development" element={<WebDevelopment />} />
           <Route path="/services/software/app-development" element={<AppDevelopment />} />
           <Route path="/services/software/ui-ux-design" element={<UIUXDesign />} />
-          <Route path="/services/software/devops" element={<DevOps />} />
+          <Route path="/services/software/deep-learning" element={<DeepLearning />} />
+          <Route path="/services/software/ai-application" element={<AIApplication />} />
           <Route path="/services/software/ar-vr" element={<ARVR />} />
           <Route path="/services/software/ml-models" element={<MLModels />} />
 
@@ -138,6 +142,7 @@ const App = () => {
           <Route path="/services/hardware/raspberry-pi-projects" element={<RaspberryPiProjects />} />
           <Route path="/services/hardware/pcb-design" element={<PCBDesign />} />
           <Route path="/services/hardware/automation-projects" element={<AutomationProjects />} />
+          <Route path="/services/hardware/3d-printing" element={<ThreeDPrinting />} />
 
           {/* Business Detail Routes */}
           <Route path="/services/business/digital-marketing" element={<DigitalMarketing />} />
@@ -146,6 +151,7 @@ const App = () => {
           <Route path="/services/business/branding" element={<Branding />} />
           <Route path="/services/business/business-analysis" element={<BusinessAnalysis />} />
           <Route path="/services/business/consulting" element={<Consulting />} />
+          <Route path="/services/business/reelographic" element={<Reelographic />} />
 
           <Route path="*" element={<NotFound />} /> 
         </Routes>

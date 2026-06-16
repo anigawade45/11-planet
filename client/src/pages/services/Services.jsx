@@ -21,9 +21,10 @@ export default function Services() {
         "Web Development",
         "App Development",
         "UI/UX Design",
-        "DevOps Automation",
-        "AR/VR Environments",
-        "ML & AI Models"
+        "Deep Learning",
+        "AI Application",
+        "AR/VR",
+        "ML Models"
       ],
       path: "/services/software"
     },
@@ -41,7 +42,8 @@ export default function Services() {
         "IoT Integrations",
         "Raspberry Pi setups",
         "PCB Design layouts",
-        "Automation Projects"
+        "Automation Projects",
+        "3D Printing"
       ],
       path: "/services/hardware"
     },
@@ -59,7 +61,8 @@ export default function Services() {
         "Content Copywriting",
         "Corporate Branding",
         "Business Analysis",
-        "Strategic Consulting"
+        "Strategic Consulting",
+        "Reelographic"
       ],
       path: "/services/business"
     }
@@ -144,13 +147,13 @@ export default function Services() {
                     {cat.tagline}
                   </p>
 
-                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed mb-8 font-medium">
+                  <p className="text-sm md:text-base text-foreground/80 dark:text-muted-foreground leading-relaxed mb-8 font-medium">
                     {cat.description}
                   </p>
 
                   {/* Sample Service Items list */}
                   <div className="space-y-3 mb-10">
-                    <h4 className="text-[10px] font-black tracking-widest text-muted-foreground uppercase mb-2">Capabilities</h4>
+                    <h4 className="text-[10px] font-black tracking-widest text-foreground/60 dark:text-muted-foreground uppercase mb-2">Capabilities</h4>
                     <div className="grid grid-cols-2 gap-2">
                       {cat.items.map((item, index) => (
                         <div key={index} className="flex items-center gap-2">

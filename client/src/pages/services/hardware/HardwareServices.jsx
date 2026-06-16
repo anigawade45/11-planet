@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { HardDrive, ArrowRight, Cpu, Rocket, Wifi, CircuitBoard, Layers, Zap } from "lucide-react";
+import { HardDrive, ArrowRight, Cpu, Rocket, Wifi, CircuitBoard, Layers, Zap, Box } from "lucide-react";
 import StarField from "../../../components/shared/StarField";
 import ShinyText from "../../../components/ShinyText";
 import { getServicesByCategory } from "../../../data/servicesData";
@@ -12,7 +12,8 @@ const iconMap = {
   "iot-projects": Wifi,
   "raspberry-pi-projects": CircuitBoard,
   "pcb-design": Layers,
-  "automation-projects": Zap
+  "automation-projects": Zap,
+  "3d-printing": Box
 };
 
 export default function HardwareServices() {
