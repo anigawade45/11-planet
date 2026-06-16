@@ -5,6 +5,7 @@ import AdminProtectedRoute from './components/layout/AdminProtectedRoute';
 import Internships from './pages/Internships';
 import Courses from './pages/Courses';
 import Research from './pages/Research';
+import ResearchDetails from './pages/ResearchDetails';
 import Dashboard from './pages/Dashboard';
 import Login from './pages/Login';
 import Users from './pages/Users';
@@ -24,6 +25,7 @@ function App() {
           <Route path="/internships" element={<Internships />} />
           <Route path="/courses" element={<Courses />} />
           <Route path="/research" element={<Research />} />
+          <Route path="/research/:id/researchDetails" element={<ResearchDetails />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="/reports" element={<Reports />} />
           <Route path="*" element={<Navigate to="/" replace />} />

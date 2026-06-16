@@ -9,7 +9,12 @@ const researchInquirySchema = new Schema({
   message: { type: String, required: true, trim: true },
   documentName: { type: String, required: true }, // Uploaded document original name
   documentPath: { type: String, required: true }, // Path to the uploaded document
-  clerkUserId: { type: String, default: null, index: true }
+  clerkUserId: { type: String, default: null, index: true },
+  contactStatus: { 
+    type: String, 
+    enum: ['not contacted', 'contacted', 'discarded'], 
+    default: 'not contacted' 
+  }
 }, { timestamps: true });
 
 const ResearchInquiry = mongoose.model('ResearchInquiry', researchInquirySchema);
