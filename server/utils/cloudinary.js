@@ -1,31 +1,38 @@
 import { v2 as cloudinary } from "cloudinary";
 import fs from "fs";
 
-cloudinary.config({
-  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-  api_key: process.env.CLOUDINARY_API_KEY,
-  api_secret: process.env.CLOUDINARY_API_SECRET,
-});
-
-const uploadOnCloudinary = async (localFilePath) => {
-  try {
-    if (!localFilePath) return null;
-    console.log("Uploading to Cloudinary:", localFilePath);
-    // Upload the file on cloudinary
-    const response = await cloudinary.uploader.upload(localFilePath, {
-      resource_type: "auto",
-    });
-    console.log("Cloudinary Upload Success:", response.secure_url);
-    // File has been uploaded successfully
-    fs.unlinkSync(localFilePath);
-    return response;
-  } catch (error) {
-    console.error("Cloudinary Upload Error:", error);
-    if (fs.existsSync(localFilePath)) {
-      fs.unlinkSync(localFilePath); // Remove the locally saved temporary file as the upload operation failed
+/**
+ * Uploads a local file to Cloudinary and deletes the local temporary file.
+ * @param {string} localFilePath - Path to the local temporary file.
+ * @returns {Promise<object|null>} Cloudinary upload response or null if failed.
+ */
+export const uploadOnCloudinary = async (localFilePath, folder = "research_papers") => {
+    try {
+        if (!localFilePath) return null;
+        
+        // Configure Cloudinary using environment variables (done inside the function to ensure process.env is populated)
+        cloudinary.config({
+            cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+            api_key: process.env.CLOUDINARY_API_KEY,
+            api_secret: process.env.CLOUDINARY_API_SECRET
+        });
+        
+        const response = await cloudinary.uploader.upload(localFilePath, {
+            resource_type: "auto",
+            folder: folder
+        });
+        
+        // Delete local temporary file
+        if (fs.existsSync(localFilePath)) {
+            fs.unlinkSync(localFilePath);
+        }
+        return response;
+    } catch (error) {
+        // Make sure to clean up the local file if upload fails
+        if (fs.existsSync(localFilePath)) {
+            fs.unlinkSync(localFilePath);
+        }
+        console.error("Cloudinary upload failed:", error);
+        return null;
     }
-    return null;
-  }
 };
-
-export { uploadOnCloudinary };

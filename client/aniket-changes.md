@@ -3,16 +3,44 @@
 #### 1. RESEARCH UI THEME ADAPTATIONS
 - **Light/Dark Mode Support**: Overhauled `Research.jsx` page container and structural layout to dynamically inherit global theme variables (`bg-background`, `text-foreground`, `bg-card`, `border-border`, `text-card-foreground`).
 - **Heading Styling**: Simplified the main H1 heading to use a single solid `text-foreground` color instead of a text gradient span, matching global header conventions.
-- **Form Standardizations**: Standardized inputs, textareas, select tags, and submit buttons to inherit CSS custom property styling supporting full Light and Dark mode compliance.
+- **Form Standardizations**: Standardized inputs, textareas, and submit buttons to inherit CSS custom property styling supporting full Light and Dark mode compliance.
+- **Removed Side Checkmarks**: Removed the informational highlight blocks ("No File Upload Needed" and "Direct PhD Mentoring") on the left-hand side of the section.
+- **Manual Domain Group**: Changed the Domain Group selection from a fixed dropdown list to a manually typed, mandatory text input.
+- **Document Attachment Form**: Added a custom drag-and-drop file upload layout letting users choose a required outline document.
+- **Public Routing**: Unlocked the `/research` route in `App.jsx` by removing the `<ProtectedRoute>` wrapper, making the page publicly accessible to non-registered visitors.
 
-#### 2. BACKEND INQUIRY ENDPOINT INTEGRATION
-- **Database Model**: Defined `ResearchInquiry` Mongoose database model for storing mentorship submissions in MongoDB.
-- **Controller Logic**: Implemented `submitResearchInquiry` controller with field validations (`fullName`, `email`, `researchTopic`, `message`) and loose auth checks.
-- **Endpoint Routing**: Created public post routing and registered the backend router under `/api/research`.
+#### 2. CLOUDINARY FILE UPLOAD INTEGRATION
+- **Cloudinary Storage**: Routed research paper submissions to Cloudinary. The document path saved in the `ResearchInquiry` model now stores the Cloudinary secure URL.
+- **Dynamic Configuration (ESM Fix)**: Implemented `cloudinary.config()` dynamically within the utility function to circumvent ES Modules static import hoisting issues (avoiding undefined `process.env` during initial module evaluation).
+- **Disk Clean Up**: Automated deletion of temporary local files inside the `./uploads` directory immediately after a successful or failed Cloudinary upload.
+- **Backend Inquiry Endpoint Integration**: Updated the `submitResearchInquiry` controller to invoke the upload utility and handle validation/upload failures gracefully.
 
-#### 3. FILE OPERATIONS
+#### 3. CUSTOM PROJECTS FEATURE
+- **Custom Projects Page**: Created a new public page `/custom-projects` matching the premium layout, starry background, and structure of the Research page.
+- **Multi-Step Wizard Form**: Redesigned the large form into a user-friendly 3-step animated wizard (Lead Student, Partner Student, Project Specs) to prevent visual clutter and overwhelm.
+- **Step Indicator Timeline**: Added a custom horizontal timeline showing the current progress and letting users navigate between finished steps.
+- **Connector Line Alignment**: Adjusted the horizontal progress connector to align precisely with the vertical centers of the step circles (at 20px top offset) to fix the layout centering issue.
+- **Dual-Student Form Structure**: Implemented separate form sections for Student 1 (required Lead) and Student 2 (required Partner) including names, emails, and contact numbers.
+- **Uniqueness Validation**: Added client-side and server-side checks enforcing that Student 1 and Student 2 cannot have duplicate names, email addresses, or contact numbers.
+- **Layout & Positioning**: Positioned the "Request Custom Project Guidance" heading and introductory paragraph centered at the top of the form container for improved readability.
+- **Project Specifications**: Added text input for Domain Group and an optional Tech Stack input, alongside a detailed Textarea for the Project Idea.
+- **Dynamic Attachment upload**: Integrated drag-and-drop custom proposal outline document upload to Cloudinary under the `custom_projects` directory.
+- **Backend Architecture**: Updated the `CustomProject` Mongoose schema, controller, and router to validate and store the dual-student fields, optional tech stack, and project idea.
+- **Unified Navigation**: Reconfigured the Navbar to point Custom Projects to the newly introduced public route instead of a legacy anchor tag.
+
+#### 4. FILE OPERATIONS
+- **Created**:
+    - `server/utils/cloudinary.js`
+    - `server/models/CustomProject.model.js`
+    - `server/controllers/customProject.controller.js`
+    - `server/routes/customProject.routes.js`
+    - `client/src/pages/CustomProjects.jsx`
 - **Updated**:
+    - `client/src/App.jsx`
     - `client/src/pages/Research.jsx`
+    - `client/src/components/layout/Navbar.jsx`
+    - `client/aniket-changes.md`
+    - `server/package.json`
     - `server/models/Research.model.js`
     - `server/controllers/research.controller.js`
     - `server/routes/research.routes.js`

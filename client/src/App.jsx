@@ -16,6 +16,7 @@ import About from "./pages/About";
 import Profile from "./pages/Profile";
 import Team from "./pages/Team";
 import Research from "./pages/Research";
+import CustomProjects from "./pages/CustomProjects";
 import CourseDetail from "./pages/CourseDetail";
 import Internships from "./pages/Internships";
 import BackButton from "./components/layout/BackButton";
@@ -83,16 +84,9 @@ const App = () => {
           <Route path="/mini-projects" element={<MiniProjects />} />
           <Route path="/mini-projects/:id" element={<MiniProjectDetail />} />
           <Route path="/team" element={<Team />} />
-          <Route
-            path="/research"
-            element={
-              <ProtectedRoute>
-                <Research />
-              </ProtectedRoute>
-            }
-          />
-          <Route path="*" element={<NotFound />} />
-          <Route path="/research" element={<Research />} /> 
+          <Route path="/research" element={<Research />} />
+          <Route path="/custom-projects" element={<CustomProjects />} />
+          <Route path="*" element={<NotFound />} /> 
         </Routes>
       </main>
       <Footer />

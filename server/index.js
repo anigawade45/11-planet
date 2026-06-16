@@ -1,72 +1,127 @@
 import 'dotenv/config';
-import connectDB from "./config/db.js";
-import express from "express";
-import cors from "cors";
-import cookieParser from "cookie-parser";
+import express from 'express';
+import cors from 'cors';
+import cookieParser from 'cookie-parser';
 
-const app = express();
+import connectDB from './config/db.js';
+import { ApiError } from './utils/ApiError.js';
 
-app.use(cors({
-    origin: [
-        process.env.FRONTEND_URL, 
-        process.env.CLIENT_URL, 
-        process.env.ADMIN_URL, 
-        'http://localhost:5173', 
-        'http://localhost:5174'
-    ].filter(Boolean),
-    credentials: true
-}));
-
-app.use(express.json({ limit: "16kb" }));
-app.use(express.urlencoded({ extended: true, limit: "16kb" }));
-app.use(express.static("public"));
-app.use(cookieParser());
-
-// Routes import
 import userRouter from './routes/user.routes.js';
+import researchRouter from './routes/research.routes.js';
+import customProjectRouter from './routes/customProject.routes.js';
 import courseRouter from './routes/course.routes.js';
 import internshipRouter from './routes/internship.routes.js';
 
-// Routes declaration
-app.use("/api/users", userRouter);
-app.use("/api/courses", courseRouter);
-app.use("/api/internships", internshipRouter);
+const app = express();
 
-// http://localhost:8000/api/users/sync
+/* ---------------------------------
+   CORS Configuration
+---------------------------------- */
+const allowedOrigins = [
+    process.env.FRONTEND_URL,
+    process.env.CLIENT_URL,
+    process.env.ADMIN_URL,
+    'http://localhost:5173',
+    'http://localhost:5174',
+].filter(Boolean);
 
-// Basic route
+app.use(
+    cors({
+        origin: (origin, callback) => {
+            // Allow requests with no origin (Postman, mobile apps, curl)
+            if (!origin) {
+                return callback(null, true);
+            }
+
+            if (allowedOrigins.includes(origin)) {
+                return callback(null, true);
+            }
+
+            return callback(
+                new Error(`CORS policy does not allow access from ${origin}`)
+            );
+        },
+        credentials: true,
+    })
+);
+
+/* ---------------------------------
+   Middlewares
+---------------------------------- */
+app.use(express.json({ limit: '16kb' }));
+app.use(express.urlencoded({ extended: true, limit: '16kb' }));
+app.use(cookieParser());
+app.use(express.static('public'));
+
+/* ---------------------------------
+   Routes
+---------------------------------- */
 app.get('/', (req, res) => {
-    res.send('11-planet API is running...');
+    res.status(200).send('11-planet API is running 🚀');
 });
 
-// Error handling middleware
-import { ApiError } from "./utils/ApiError.js";
+app.use('/api/users', userRouter);
+app.use('/api/research', researchRouter);
+app.use('/api/custom-projects', customProjectRouter);
+app.use('/api/courses', courseRouter);
+app.use('/api/internships', internshipRouter);
+
+/* ---------------------------------
+   404 Route Handler
+---------------------------------- */
+app.use((req, res) => {
+    res.status(404).json({
+        success: false,
+        message: `Route not found: ${req.originalUrl}`,
+    });
+});
+
+/* ---------------------------------
+   Global Error Handler
+---------------------------------- */
 app.use((err, req, res, next) => {
+    console.error('❌ Error:', err);
+
     if (err instanceof ApiError) {
         return res.status(err.statusCode).json({
             success: false,
             message: err.message,
-            errors: err.errors
+            errors: err.errors || [],
         });
     }
-    
-    console.error(err.stack);
-    return res.status(500).json({
+
+    return res.status(err.statusCode || 500).json({
         success: false,
-        message: "Internal Server Error",
-        error: process.env.NODE_ENV === 'development' ? err.message : undefined
+        message: err.message || 'Internal Server Error',
+        ...(process.env.NODE_ENV === 'development' && {
+            stack: err.stack,
+        }),
     });
 });
 
-
+/* ---------------------------------
+   Server Startup
+---------------------------------- */
 const PORT = process.env.PORT || 5000;
 
-connectDB()
-    .then(() => {
+const startServer = async () => {
+    try {
+        await connectDB();
+
         app.listen(PORT, () => {
-            console.log(`⚙️ Server is running at port : ${PORT}`);
+            console.log(`
+====================================
+🚀 Server running successfully
+🌐 Port: ${PORT}
+📦 Environment: ${process.env.NODE_ENV || 'development'}
+====================================
+`);
         });
-    })
-    .catch((err) => {
-        console.log("MONGO db connection failed !!! ", err);
-    });
+    } catch (error) {
+        console.error('❌ MongoDB Connection Failed');
+        console.error(error);
+        process.exit(1);
+    }
+};
+
+startServer();

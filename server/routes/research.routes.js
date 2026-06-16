@@ -1,9 +1,10 @@
 import express from 'express';
+import { upload } from '../middleware/upload.middleware.js';
 import { submitResearchInquiry } from '../controllers/research.controller.js';
 
 const router = express.Router();
 
-// Public route to submit a research mentorship inquiry
-router.post('/inquiry', submitResearchInquiry);
+// Public route to submit a research mentorship inquiry along with a required document attachment
+router.post('/inquiry', upload.single('document'), submitResearchInquiry);
 
 export default router;
