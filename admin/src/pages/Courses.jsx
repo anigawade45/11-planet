@@ -7,7 +7,7 @@ import { Plus, Edit, Trash2, Eye, EyeOff } from 'lucide-react';
 import { toast } from 'sonner';
 import CourseForm from '@/components/courses/CourseForm';
 import ConfirmDialog from '@/components/shared/ConfirmDialog';
-import { dummyCourses } from '../data/courses.js';
+import adminApi from '@/lib/adminApi';
 import '../styles/pages/Courses.css';
 
 const StatusBadge = ({ status }) => {
@@ -37,12 +37,16 @@ const Courses = () => {
   const [deletingId, setDeletingId] = useState(null);
 
   useEffect(() => {
-    // Simulate API Fetch
     const fetchCourses = async () => {
-      setLoading(true);
-      await new Promise(r => setTimeout(r, 600));
-      setCourses(dummyCourses);
-      setLoading(false);
+      try {
+        setLoading(true);
+        const { data } = await adminApi.get('/courses');
+        setCourses(data.data || []);
+      } catch (error) {
+        toast.error("Failed to fetch courses");
+      } finally {
+        setLoading(false);
+      }
     };
     fetchCourses();
   }, []);
@@ -62,9 +66,8 @@ const Courses = () => {
   const togglePublishStatus = async (course) => {
     try {
       const newStatus = course.status === 'Published' ? 'Draft' : 'Published';
-      // simulate API: adminApi.patch(`/api/courses/${course._id}/status`, { status: newStatus })
-      await new Promise(r => setTimeout(r, 400));
-      setCourses(courses.map(c => c._id === course._id ? { ...c, status: newStatus } : c));
+      const { data } = await adminApi.patch(`/courses/${course._id}/status`, { status: newStatus });
+      setCourses(courses.map(c => c._id === course._id ? data.data : c));
       toast.success(`Course successfully marked as ${newStatus}`);
     } catch (error) {
       toast.error("Failed to update course status");
@@ -73,8 +76,7 @@ const Courses = () => {
 
   const handleDelete = async () => {
     try {
-      // simulate API: adminApi.delete(`/api/courses/${deletingId}`);
-      await new Promise(r => setTimeout(r, 600));
+      await adminApi.delete(`/courses/${deletingId}`);
       setCourses(courses.filter(c => c._id !== deletingId));
       toast.success('Course deleted successfully');
     } catch (error) {

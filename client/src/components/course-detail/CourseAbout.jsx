@@ -12,7 +12,7 @@ const CourseAbout = ({ course, aboutRef }) => {
       <div className="bg-muted/50 border border-border p-5 sm:p-8 rounded-2xl sm:rounded-3xl">
         <h4 className="text-xl sm:text-2xl font-bold text-foreground mb-5 sm:mb-6">What you'll learn</h4>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-y-3 sm:gap-y-4 gap-x-6">
-          {course.whatYouLearn.map((item, idx) => (
+          {(course.learnings || []).map((item, idx) => (
             <div key={idx} className="flex items-start gap-3">
               <CheckCircle2 className="w-5 h-5 sm:w-6 sm:h-6 text-emerald-500 shrink-0 mt-1" />
               <span className="text-foreground font-medium text-[14px] sm:text-[15px] leading-relaxed">{item}</span>

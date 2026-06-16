@@ -21,6 +21,7 @@ import { Label } from '@/components/ui/label';
 import { useDropzone } from 'react-dropzone';
 import { toast } from 'sonner';
 import { Loader2, Image as ImageIcon, X } from 'lucide-react';
+import adminApi from '@/lib/adminApi';
 import '../../styles/components/InternshipForm.css';
 
 // Simple tag input component
@@ -67,6 +68,7 @@ const InternshipForm = ({ open, onClose, internship = null, onSuccess }) => {
     duration: '',
     stipend: '',
     maxStudents: '',
+    deadline: '',
     description: '',
     skills: [],
     requirements: [],
@@ -93,16 +95,17 @@ const InternshipForm = ({ open, onClose, internship = null, onSuccess }) => {
           duration: internship.duration || '',
           stipend: internship.stipend || '',
           maxStudents: internship.maxStudents || '',
+          deadline: internship.deadline ? new Date(internship.deadline).toISOString().split('T')[0] : '',
           description: internship.description || '',
           skills: internship.skills || [],
           requirements: internship.requirements || [],
           whatYouLearn: internship.whatYouLearn || [],
-          posterUrl: internship.poster || null,
+          posterUrl: internship.posterUrl || null,
           posterFile: null,
           mentor: {
             name: internship.mentor?.name || '',
             title: internship.mentor?.title || '',
-            photoUrl: internship.mentor?.photo || null,
+            photoUrl: internship.mentor?.photoUrl || null,
             photoFile: null
           },
           status: internship.status || 'Active'
@@ -110,7 +113,7 @@ const InternshipForm = ({ open, onClose, internship = null, onSuccess }) => {
       } else {
         setFormData({
           role: '', company: '', type: 'Online', domain: '', duration: '', stipend: '',
-          maxStudents: '', description: '', skills: [], requirements: [], whatYouLearn: [],
+          maxStudents: '', deadline: '', description: '', skills: [], requirements: [], whatYouLearn: [],
           posterUrl: null, posterFile: null,
           mentor: { name: '', title: '', photoUrl: null, photoFile: null },
           status: 'Active'
@@ -152,7 +155,7 @@ const InternshipForm = ({ open, onClose, internship = null, onSuccess }) => {
 
   // Validations
   const isValid = () => {
-    if (!formData.role || !formData.company || !formData.type || !formData.domain || !formData.duration || !formData.maxStudents) return false;
+    if (!formData.role || !formData.company || !formData.type || !formData.domain || !formData.duration || !formData.maxStudents || !formData.deadline) return false;
     if (formData.description.length < 100) return false;
     if (!formData.mentor.name || !formData.mentor.title) return false;
     return true;
@@ -164,20 +167,51 @@ const InternshipForm = ({ open, onClose, internship = null, onSuccess }) => {
 
     setLoading(true);
     try {
-      const mockSavedInternship = {
-        id: internship ? internship.id : `int-${Math.floor(Math.random()*1000)}`,
-        ...formData,
-        poster: formData.posterUrl,
-        mentor: {
-          ...formData.mentor,
-          photo: formData.mentor.photoUrl
-        },
-        status: formData.status,
-        postedAt: internship ? internship.postedAt : new Date().toISOString()
-      };
+      const form = new FormData();
+      form.append('role', formData.role);
+      form.append('company', formData.company);
+      form.append('type', formData.type);
+      form.append('domain', formData.domain);
+      form.append('duration', formData.duration);
+      if (formData.stipend) form.append('stipend', formData.stipend);
+      form.append('maxStudents', formData.maxStudents);
+      if (formData.deadline) form.append('deadline', formData.deadline);
+      form.append('description', formData.description);
+      
+      form.append('skills', JSON.stringify(formData.skills));
+      form.append('requirements', JSON.stringify(formData.requirements));
+      form.append('whatYouLearn', JSON.stringify(formData.whatYouLearn));
+      form.append('mentor', JSON.stringify({
+        name: formData.mentor.name,
+        title: formData.mentor.title,
+        photoUrl: (formData.mentor.photoUrl && !formData.mentor.photoFile) ? formData.mentor.photoUrl : undefined
+      }));
 
-      toast.success(internship ? 'Internship updated successfully!' : 'Internship created successfully!');
-      onSuccess(mockSavedInternship);
+      if (formData.status) form.append('status', formData.status);
+
+      if (formData.posterUrl && !formData.posterFile) {
+        form.append('posterUrl', formData.posterUrl);
+      }
+      if (formData.posterFile) {
+        form.append('posterFile', formData.posterFile);
+      }
+      if (formData.mentor.photoFile) {
+        form.append('mentorPhoto', formData.mentor.photoFile);
+      }
+
+      if (internship) {
+        const { data } = await adminApi.put(`/internships/${internship._id}`, form, {
+          headers: { 'Content-Type': 'multipart/form-data' }
+        });
+        toast.success('Internship updated successfully!');
+        onSuccess(data.data);
+      } else {
+        const { data } = await adminApi.post('/internships', form, {
+          headers: { 'Content-Type': 'multipart/form-data' }
+        });
+        toast.success('Internship created successfully!');
+        onSuccess(data.data);
+      }
       onClose();
     } catch (error) {
       toast.error('Failed to save internship');
@@ -277,6 +311,14 @@ const InternshipForm = ({ open, onClose, internship = null, onSuccess }) => {
               <Input 
                 type="number" min="1" value={formData.maxStudents} onChange={e => setFormData({...formData, maxStudents: e.target.value})} 
                 placeholder="e.g. 10" className="h-11 rounded-xl bg-transparent text-slate-900 dark:text-slate-50 placeholder:text-muted-foreground"
+              />
+            </div>
+
+            <div className="form-group">
+              <label className="form-label text-slate-900 dark:text-slate-50">Application Deadline <span className="text-destructive">*</span></label>
+              <Input 
+                type="date" value={formData.deadline} onChange={e => setFormData({...formData, deadline: e.target.value})} 
+                className="h-11 rounded-xl bg-transparent text-slate-900 dark:text-slate-50 placeholder:text-muted-foreground"
               />
             </div>
 

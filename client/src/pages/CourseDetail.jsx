@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '@clerk/clerk-react';
-import { courses } from '../data/courses';
+import api from '../lib/api';
 import Testimonials from '../components/home/Testimonials';
 import CourseSyllabus from '../components/course-detail/CourseSyllabus';
 import CourseInstructor from '../components/course-detail/CourseInstructor';
@@ -25,16 +25,22 @@ const CourseDetail = () => {
 
   const [loading, setLoading] = useState(true);
 
-  const course = useMemo(() => {
-    return courses.find(c => c.id === id) || null;
-  }, [id]);
+  const [course, setCourse] = useState(null);
 
   useEffect(() => {
-    // Simulation: Load course after 1.5s
-    const timer = setTimeout(() => {
-      setLoading(false);
-    }, 1200);
-    return () => clearTimeout(timer);
+    const fetchCourse = async () => {
+      try {
+        setLoading(true);
+        const { data } = await api.get(`/courses/${id}`);
+        setCourse(data.data);
+      } catch (error) {
+        console.error("Failed to fetch course details", error);
+        setCourse(null);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchCourse();
   }, [id]);
 
   const [activeTab, setActiveTab] = useState('About');
@@ -116,7 +122,7 @@ const CourseDetail = () => {
   }, [scrollToSection]);
 
   const formattedStudents = useMemo(() => {
-    return course?.studentsEnrolled?.toLocaleString() || '0';
+    return course?.enrolled?.toLocaleString() || '0';
   }, [course]);
 
   // Early return after hooks
