@@ -80,10 +80,12 @@ const Courses = () => {
       setCourses(courses.filter(c => c._id !== deletingId));
       toast.success('Course deleted successfully');
     } catch (error) {
+      console.error("Delete failed:", error);
       toast.error('Failed to delete course');
     } finally {
       setDeleteModalOpen(false);
       setDeletingId(null);
+      setLoading(false);
     }
   };
 

@@ -1,0 +1,70 @@
+import express from "express";
+import { 
+    loginAdmin, 
+    getDashboardStats, 
+    getAllUsers, 
+    getAllApplications, 
+    updateApplicationStatus,
+    seedAdmin,
+    getAllInternships,
+    createInternship,
+    updateInternship,
+    deleteInternship,
+    getAllCourses,
+    createCourse,
+    deleteCourse,
+    getAllResearch,
+    createResearch,
+    deleteResearch
+} from "../controllers/admin.controller.js";
+import jwt from "jsonwebtoken";
+import { ApiError } from "../utils/ApiError.js";
+
+const router = express.Router();
+
+// Middleware to verify Admin JWT
+const verifyAdmin = (req, res, next) => {
+    const token = req.headers.authorization?.split(" ")[1];
+    if (!token) {
+        throw new ApiError(401, "Unauthorized: No token provided");
+    }
+
+    try {
+        const decoded = jwt.verify(token, process.env.JWT_SECRET);
+        if (decoded.role !== 'admin') {
+            throw new ApiError(403, "Forbidden: Admin access only");
+        }
+        req.adminId = decoded.id;
+        next();
+    } catch (error) {
+        throw new ApiError(401, "Unauthorized: Invalid token");
+    }
+};
+
+// Public routes
+router.post("/login", loginAdmin);
+router.post("/seed", seedAdmin); // For dev purposes
+
+// Protected routes
+router.get("/stats", verifyAdmin, getDashboardStats);
+router.get("/users", verifyAdmin, getAllUsers);
+router.get("/applications", verifyAdmin, getAllApplications);
+router.patch("/applications/:id", verifyAdmin, updateApplicationStatus);
+
+// Internships
+router.get("/internships", verifyAdmin, getAllInternships);
+router.post("/internships", verifyAdmin, createInternship);
+router.patch("/internships/:id", verifyAdmin, updateInternship);
+router.delete("/internships/:id", verifyAdmin, deleteInternship);
+
+// Courses
+router.get("/courses", verifyAdmin, getAllCourses);
+router.post("/courses", verifyAdmin, createCourse);
+router.delete("/courses/:id", verifyAdmin, deleteCourse);
+
+// Research
+router.get("/research", verifyAdmin, getAllResearch);
+router.post("/research", verifyAdmin, createResearch);
+router.delete("/research/:id", verifyAdmin, deleteResearch);
+
+export default router;

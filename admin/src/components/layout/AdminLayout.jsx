@@ -8,29 +8,21 @@ import { motion } from 'framer-motion';
 
 const AdminLayout = () => {
   const { isSidebarCollapsed } = useLayout();
-  const [isMobile, setIsMobile] = useState(false);
+  const [isMobile, setIsMobile] = React.useState(typeof window !== 'undefined' ? window.innerWidth < 768 : false);
 
-  useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-    handleResize();
+  React.useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth < 768);
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
-
-  const collapsed = isMobile ? true : isSidebarCollapsed;
-  const sidebarWidth = collapsed ? 80 : 280;
-
-  // Standardized spring transition for perfect sync
+  
+  const sidebarWidth = isMobile ? 0 : (isSidebarCollapsed ? 80 : 280);
   const layoutTransition = { type: 'spring', stiffness: 300, damping: 35, restDelta: 0.001 };
 
   return (
     <div className="fixed inset-0 m-0 p-0 bg-background text-foreground overflow-hidden transition-colors duration-500">
-      {/* Panel 1: Fixed Sidebar */}
       <AdminSidebar />
 
-      {/* Panel 2: Fixed Content Area - Fills the remaining space exactly */}
       <motion.div 
         animate={{ 
           left: sidebarWidth,

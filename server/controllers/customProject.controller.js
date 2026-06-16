@@ -70,6 +70,64 @@ const submitCustomProjectInquiry = asyncHandler(async (req, res) => {
     });
 });
 
+// @desc    Get all custom project inquiries (Admin)
+// @route   GET /api/custom-projects
+// @access  Private/Admin
+const getAllCustomProjects = asyncHandler(async (req, res) => {
+    const projects = await CustomProject.find().sort({ createdAt: -1 });
+    
+    return res.status(200).json({
+        success: true,
+        data: projects
+    });
+});
+
+// @desc    Get a custom project inquiry by ID (Admin)
+// @route   GET /api/custom-projects/:id
+// @access  Private/Admin
+const getCustomProjectById = asyncHandler(async (req, res) => {
+    const { id } = req.params;
+    const project = await CustomProject.findById(id);
+    
+    if (!project) {
+        throw new ApiError(404, "Custom project inquiry not found.");
+    }
+
+    return res.status(200).json({
+        success: true,
+        data: project
+    });
+});
+
+// @desc    Update a custom project inquiry's contact status (Admin)
+// @route   PATCH /api/custom-projects/:id/status
+// @access  Private/Admin
+const updateCustomProjectStatus = asyncHandler(async (req, res) => {
+    const { id } = req.params;
+    const { contactStatus } = req.body;
+
+    if (!contactStatus || !['not contacted', 'contacted', 'discarded'].includes(contactStatus)) {
+        throw new ApiError(400, "Please provide a valid contactStatus ('not contacted', 'contacted', 'discarded').");
+    }
+
+    const project = await CustomProject.findById(id);
+    if (!project) {
+        throw new ApiError(404, "Custom project inquiry not found.");
+    }
+
+    project.contactStatus = contactStatus;
+    await project.save();
+
+    return res.status(200).json({
+        success: true,
+        message: "Status updated successfully.",
+        inquiry: project
+    });
+});
+
 export {
-    submitCustomProjectInquiry
+    submitCustomProjectInquiry,
+    getAllCustomProjects,
+    getCustomProjectById,
+    updateCustomProjectStatus
 };

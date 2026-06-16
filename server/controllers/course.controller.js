@@ -1,4 +1,4 @@
-import Course from '../models/course.model.js';
+import Course from '../models/Course.model.js';
 import { ApiError } from '../utils/ApiError.js';
 import { uploadOnCloudinary } from '../utils/cloudinary.js';
 
