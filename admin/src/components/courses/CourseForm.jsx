@@ -18,6 +18,7 @@ import {
 } from '@/components/ui/select';
 import { useDropzone } from 'react-dropzone';
 import { toast } from 'sonner';
+import adminApi from '@/lib/adminApi';
 import { Loader2, Image as ImageIcon, X, Check, ArrowUp, ArrowDown, Plus, Trash2, ArrowLeft, ArrowRight } from 'lucide-react';
 import '../../styles/components/CourseForm.css';
 
@@ -219,18 +220,35 @@ const CourseForm = ({ open, onClose, course = null, onSuccess }) => {
 
     setLoading(true);
     try {
-      const mockSavedCourse = {
-        ...formData,
-        _id: course ? course._id : `crs${Math.floor(Math.random() * 10000)}`,
-        status: course ? course.status : 'Draft', // Default status
-        createdAt: course ? course.createdAt : new Date().toISOString(),
-        enrolled: course ? course.enrolled : 0
+      const payload = {
+        title: formData.title,
+        tagline: formData.tagline,
+        description: formData.description,
+        instructor: formData.instructor.name,
+        duration: formData.duration,
+        price: formData.price,
+        thumbnail: formData.posterUrl,
+        category: formData.domain,
+        level: formData.level,
+        learnings: formData.learnings,
+        syllabus: formData.syllabus,
+        status: course ? course.status : 'Draft'
       };
 
-      toast.success(course ? 'Course updated successfully!' : 'Course created successfully!');
-      onSuccess(mockSavedCourse);
-      onClose();
+      let response;
+      if (course) {
+        response = await adminApi.patch(`/admin/courses/${course._id}`, payload);
+      } else {
+        response = await adminApi.post('/admin/courses', payload);
+      }
+
+      if (response.data.success) {
+        toast.success(course ? 'Course updated successfully!' : 'Course created successfully!');
+        onSuccess(response.data.course);
+        onClose();
+      }
     } catch (error) {
+      console.error("Save failed:", error);
       toast.error('Failed to save course. Please try again.');
     } finally {
       setLoading(false);

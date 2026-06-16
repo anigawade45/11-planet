@@ -5,6 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Plus, Edit, Trash2, Eye, EyeOff } from 'lucide-react';
 import { toast } from 'sonner';
+import adminApi from '@/lib/adminApi';
 import CourseForm from '@/components/courses/CourseForm';
 import ConfirmDialog from '@/components/shared/ConfirmDialog';
 import { dummyCourses } from '../data/courses.js';
@@ -37,12 +38,19 @@ const Courses = () => {
   const [deletingId, setDeletingId] = useState(null);
 
   useEffect(() => {
-    // Simulate API Fetch
     const fetchCourses = async () => {
       setLoading(true);
-      await new Promise(r => setTimeout(r, 600));
-      setCourses(dummyCourses);
-      setLoading(false);
+      try {
+        const response = await adminApi.get('/admin/courses');
+        if (response.data.success) {
+          setCourses(response.data.courses);
+        }
+      } catch (error) {
+        console.error("Failed to fetch courses:", error);
+        toast.error("Failed to load courses");
+      } finally {
+        setLoading(false);
+      }
     };
     fetchCourses();
   }, []);
@@ -73,15 +81,19 @@ const Courses = () => {
 
   const handleDelete = async () => {
     try {
-      // simulate API: adminApi.delete(`/api/courses/${deletingId}`);
-      await new Promise(r => setTimeout(r, 600));
-      setCourses(courses.filter(c => c._id !== deletingId));
-      toast.success('Course deleted successfully');
+      setLoading(true);
+      const response = await adminApi.delete(`/admin/courses/${deletingId}`);
+      if (response.data.success) {
+        setCourses(courses.filter(c => c._id !== deletingId));
+        toast.success('Course deleted successfully');
+      }
     } catch (error) {
+      console.error("Delete failed:", error);
       toast.error('Failed to delete course');
     } finally {
       setDeleteModalOpen(false);
       setDeletingId(null);
+      setLoading(false);
     }
   };
 

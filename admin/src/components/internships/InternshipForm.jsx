@@ -20,6 +20,7 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { useDropzone } from 'react-dropzone';
 import { toast } from 'sonner';
+import adminApi from '@/lib/adminApi';
 import { Loader2, Image as ImageIcon, X } from 'lucide-react';
 import '../../styles/components/InternshipForm.css';
 
@@ -164,22 +165,47 @@ const InternshipForm = ({ open, onClose, internship = null, onSuccess }) => {
 
     setLoading(true);
     try {
-      const mockSavedInternship = {
-        id: internship ? internship.id : `int-${Math.floor(Math.random()*1000)}`,
-        ...formData,
-        poster: formData.posterUrl,
+      const payload = {
+        title: formData.role,
+        company: formData.company,
+        type: formData.type,
+        category: formData.domain,
+        duration: formData.duration,
+        stipend: formData.stipend,
+        maxStudents: formData.maxStudents,
+        description: formData.description,
+        skills: formData.skills,
+        requirements: formData.requirements,
+        whatYouLearn: formData.whatYouLearn,
+        thumbnail: formData.posterUrl,
         mentor: {
-          ...formData.mentor,
+          name: formData.mentor.name,
+          title: formData.mentor.title,
           photo: formData.mentor.photoUrl
         },
-        status: formData.status,
-        postedAt: internship ? internship.postedAt : new Date().toISOString()
+        status: formData.status === 'Active' ? 'open' : 'closed'
       };
 
-      toast.success(internship ? 'Internship updated successfully!' : 'Internship created successfully!');
-      onSuccess(mockSavedInternship);
-      onClose();
+      let response;
+      if (internship) {
+        response = await adminApi.patch(`/admin/internships/${internship.id}`, payload);
+      } else {
+        response = await adminApi.post('/admin/internships', payload);
+      }
+
+      if (response.data.success) {
+        toast.success(internship ? 'Internship updated successfully!' : 'Internship created successfully!');
+        const saved = response.data.internship;
+        onSuccess({
+          id: saved._id,
+          role: saved.title,
+          ...saved,
+          status: saved.status === 'open' ? 'Active' : 'Closed'
+        });
+        onClose();
+      }
     } catch (error) {
+      console.error("Save failed:", error);
       toast.error('Failed to save internship');
     } finally {
       setLoading(false);

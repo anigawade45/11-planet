@@ -29,6 +29,7 @@ import {
   Legend
 } from 'recharts';
 import StatCard from '@/components/shared/StatCard';
+import adminApi from '@/lib/adminApi';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Link } from 'react-router-dom';
@@ -51,19 +52,34 @@ const COLORS = ['#6C96A2', '#39687A', '#03314C'];
 
 const Dashboard = () => {
   const [isLoading, setIsLoading] = useState(true);
+  const [stats, setStats] = useState([
+    { title: 'Total Users', value: '0', icon: Users, trend: 'up', trendValue: 0, iconColor: "text-neon-cyan" },
+    { title: 'Active Internships', value: '0', icon: Briefcase, trend: 'up', trendValue: 0, iconColor: "text-emerald-400" },
+    { title: 'Pending Apps', value: '0', icon: FileText, trend: 'down', trendValue: 0, iconColor: "text-rose-400" },
+    { title: 'Total Revenue', value: '₹0', icon: IndianRupee, trend: 'up', trendValue: 0, iconColor: "text-amber-400" },
+  ]);
 
   useEffect(() => {
-    // Simulate loading
-    const timer = setTimeout(() => setIsLoading(false), 800);
-    return () => clearTimeout(timer);
+    const fetchStats = async () => {
+      try {
+        const response = await adminApi.get('/admin/stats');
+        if (response.data.success) {
+          const { totalUsers, activeInternships, pendingApplications, totalRevenue } = response.data.stats;
+          setStats([
+            { title: 'Total Users', value: totalUsers.toLocaleString(), icon: Users, trend: 'up', trendValue: 12, iconColor: "text-neon-cyan" },
+            { title: 'Active Internships', value: activeInternships.toString(), icon: Briefcase, trend: 'up', trendValue: 8, iconColor: "text-emerald-400" },
+            { title: 'Pending Apps', value: pendingApplications.toString(), icon: FileText, trend: 'down', trendValue: 3, iconColor: "text-rose-400" },
+            { title: 'Total Revenue', value: totalRevenue, icon: IndianRupee, trend: 'up', trendValue: 15, iconColor: "text-amber-400" },
+          ]);
+        }
+      } catch (error) {
+        console.error("Failed to fetch dashboard stats:", error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    fetchStats();
   }, []);
-
-  const stats = [
-    { title: 'Total Users', value: '8,432', icon: Users, trend: 'up', trendValue: 12, iconColor: "text-neon-cyan" },
-    { title: 'Active Internships', value: '142', icon: Briefcase, trend: 'up', trendValue: 8, iconColor: "text-emerald-400" },
-    { title: 'Pending Apps', value: '56', icon: FileText, trend: 'down', trendValue: 3, iconColor: "text-rose-400" },
-    { title: 'Total Revenue', value: '₹4.2L', icon: IndianRupee, trend: 'up', trendValue: 15, iconColor: "text-amber-400" },
-  ];
 
   const containerVariants = {
     hidden: { opacity: 0 },

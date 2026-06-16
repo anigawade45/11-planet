@@ -33,16 +33,35 @@ const navItems = [
 ];
 
 const AdminSidebar = () => {
-  const { isSidebarCollapsed, toggleSidebar } = useLayout();
+  const { isSidebarCollapsed, toggleSidebar, isMobileMenuOpen, toggleMobileMenu } = useLayout();
   const { logout } = useAdminAuth();
 
   return (
-    <motion.aside
-      initial={false}
-      animate={{ width: isSidebarCollapsed ? 80 : 280 }}
-      transition={{ type: 'spring', stiffness: 300, damping: 35, restDelta: 0.001 }}
-      className="fixed top-0 bottom-0 left-0 z-50 flex flex-col bg-white/95 dark:bg-dsb-1/95 backdrop-blur-2xl text-foreground dark:text-white border-r border-border dark:border-white/10 overflow-hidden rounded-none shadow-[4px_0_24px_rgba(0,0,0,0.05)] dark:shadow-[4px_0_24px_rgba(0,0,0,0.3)] sidebar-cosmic-light h-full"
-    >
+    <>
+      {/* Mobile Overlay */}
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={toggleMobileMenu}
+            className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[60] md:hidden"
+          />
+        )}
+      </AnimatePresence>
+
+      <motion.aside
+        initial={false}
+        animate={{ 
+          width: isSidebarCollapsed ? 80 : 280,
+        }}
+        transition={{ type: 'spring', stiffness: 300, damping: 35 }}
+        className={cn(
+          "fixed top-0 bottom-0 left-0 z-[70] flex flex-col bg-white/95 dark:bg-dsb-1/95 backdrop-blur-2xl text-foreground dark:text-white border-r border-border dark:border-white/10 overflow-hidden rounded-none shadow-[4px_0_24px_rgba(0,0,0,0.05)] dark:shadow-[4px_0_24px_rgba(0,0,0,0.3)] sidebar-cosmic-light h-full transition-all duration-500 md:translate-x-0",
+          isMobileMenuOpen ? "translate-x-0 w-[280px]" : "-translate-x-full"
+        )}
+      >
       {/* Logo Section */}
       <div className="p-6 flex items-center gap-4 border-b border-border dark:border-white/5 h-20 shrink-0 bg-muted/30 dark:bg-white/5">
         <div className="w-10 h-10 rounded-xl bg-linear-to-br from-dsb-2 to-bs flex items-center justify-center shrink-0 shadow-[0_0_20px_rgba(0,224,255,0.2)] border border-neon-cyan/30">
@@ -129,6 +148,7 @@ const AdminSidebar = () => {
         </button>
       </div>
     </motion.aside>
+    </>
   );
 };
 

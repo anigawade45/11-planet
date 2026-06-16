@@ -18,6 +18,7 @@ import {
   SelectTrigger, 
   SelectValue 
 } from '@/components/ui/select';
+import adminApi from '@/lib/adminApi';
 import { Eye, ShieldAlert, UserCheck, Trash2, Mail, Calendar, Briefcase } from 'lucide-react';
 import { toast } from 'sonner';
 
@@ -28,19 +29,30 @@ const Users = () => {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [filters, setFilters] = useState({ search: '', profession: 'All', page: 1 });
 
-  // Mock data fetching
   useEffect(() => {
     const fetchUsers = async () => {
       setLoading(true);
-      // simulate API: adminApi.get(`/admin/users`, { params: filters });
-      await new Promise(r => setTimeout(r, 1000));
-      setUsers([
-        { id: 1, name: 'Atharva Patil', email: 'atharva@example.com', profession: 'Student', degree: 'BE CS', joined: '2026-01-15', status: 'Active' },
-        { id: 2, name: 'Sonal Verma', email: 'sonal@example.com', profession: 'Researcher', degree: 'PhD Physics', joined: '2026-02-10', status: 'Active' },
-        { id: 3, name: 'Rajesh G.', email: 'rajesh@example.com', profession: 'Professional', degree: 'MBA', joined: '2026-03-05', status: 'Banned' },
-        { id: 4, name: 'Neha S.', email: 'neha@example.com', profession: 'Faculty', degree: 'MTech', joined: '2026-03-12', status: 'Active' },
-      ]);
-      setLoading(false);
+      try {
+        const response = await adminApi.get('/admin/users');
+        if (response.data.success) {
+          // Map backend fields to frontend expectations if necessary
+          const mappedUsers = response.data.users.map(u => ({
+            id: u._id,
+            name: u.username || 'N/A',
+            email: u.email || 'N/A',
+            profession: u.profession || 'Other',
+            degree: u.degreeLevel || '',
+            joined: new Date(u.createdAt).toLocaleDateString(),
+            status: u.status || 'Active'
+          }));
+          setUsers(mappedUsers);
+        }
+      } catch (error) {
+        console.error("Failed to fetch users:", error);
+        toast.error("Failed to load users");
+      } finally {
+        setLoading(false);
+      }
     };
     fetchUsers();
   }, [filters]);

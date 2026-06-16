@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useCallback, useEffect } from 'react';
+import api from '../lib/api';
 import { courses as initialCourses } from '../data/courses';
 import '../css/courses/Courses.css';
 import useCoursesFilter from '../hooks/useCoursesFilter';
@@ -17,11 +18,27 @@ const Courses = () => {
 
   // Simulation: Initial load
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setCourses(initialCourses);
-      setLoading(false);
-    }, 100);
-    return () => clearTimeout(timer);
+    const fetchCourses = async () => {
+      try {
+        const res = await api.get('/admin/courses');
+        if (res.data.success) {
+          const dbCourses = res.data.courses.map(c => ({
+            ...c,
+            posterUrl: c.thumbnail || c.posterUrl,
+            domain: c.category || c.domain
+          }));
+          setCourses([...dbCourses, ...initialCourses]);
+        } else {
+          setCourses(initialCourses);
+        }
+      } catch (err) {
+        console.error("Failed to fetch courses:", err);
+        setCourses(initialCourses);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchCourses();
   }, []);
 
   // Filter & Search State

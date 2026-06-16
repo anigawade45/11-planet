@@ -12,6 +12,7 @@ import {
 } from '@/components/ui/select';
 import { Plus, Edit, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
+import adminApi from '@/lib/adminApi';
 import InternshipForm from '@/components/internships/InternshipForm';
 import ConfirmDialog from '@/components/shared/ConfirmDialog';
 import { dummyInternships } from '../data/internships.js';
@@ -46,9 +47,29 @@ const Internships = () => {
   useEffect(() => {
     const fetchInitialData = async () => {
       setLoading(true);
-      await new Promise(r => setTimeout(r, 600));
-      setInternships(dummyInternships);
-      setLoading(false);
+      try {
+        const response = await adminApi.get('/admin/internships');
+        if (response.data.success) {
+          const mapped = response.data.internships.map(i => ({
+            id: i._id,
+            role: i.title,
+            company: i.company || "11-Planet",
+            type: i.type || "Online",
+            domain: i.category || i.domain || "Research",
+            poster: i.thumbnail || i.poster,
+            mentor: i.mentor || { name: "N/A" },
+            postedAt: i.createdAt,
+            status: i.status === 'open' ? 'Active' : 'Closed',
+            ...i
+          }));
+          setInternships(mapped);
+        }
+      } catch (error) {
+        console.error("Failed to fetch internships:", error);
+        toast.error("Failed to load internships");
+      } finally {
+        setLoading(false);
+      }
     };
     fetchInitialData();
   }, []);
@@ -90,7 +111,7 @@ const Internships = () => {
       sortable: true,
       render: (row) => (
         <div>
-          <span className="font-semibold text-slate-900 dark:text-slate-50 break-words">{row.role}</span>
+          <span className="font-semibold text-slate-900 dark:text-slate-50 wrap-break-word">{row.role}</span>
           <br />
           <span className="text-xs text-muted-foreground">{row.company}</span>
         </div>
@@ -162,15 +183,19 @@ const Internships = () => {
 
   const handleDelete = async () => {
     try {
-      // simulate API
-      await new Promise(r => setTimeout(r, 600));
-      setInternships(internships.filter(i => i.id !== deletingId));
-      toast.success('Internship deleted successfully');
+      setLoading(true);
+      const response = await adminApi.delete(`/admin/internships/${deletingId}`);
+      if (response.data.success) {
+        setInternships(internships.filter(i => i.id !== deletingId));
+        toast.success('Internship deleted successfully');
+      }
     } catch (error) {
+      console.error("Delete failed:", error);
       toast.error('Failed to delete internship');
     } finally {
       setDeleteModalOpen(false);
       setDeletingId(null);
+      setLoading(false);
     }
   };
 
@@ -210,7 +235,7 @@ const Internships = () => {
             value={filters.status}
             onValueChange={(val) => setFilters({ ...filters, status: val })}
           >
-            <SelectTrigger className="w-full sm:w-[160px] h-10 rounded-xl bg-background border-border text-slate-900 dark:text-slate-50">
+            <SelectTrigger className="w-full sm:w-40 h-10 rounded-xl bg-background border-border text-slate-900 dark:text-slate-50">
               <SelectValue placeholder="Status" />
             </SelectTrigger>
             <SelectContent>
@@ -224,7 +249,7 @@ const Internships = () => {
             value={filters.type}
             onValueChange={(val) => setFilters({ ...filters, type: val })}
           >
-            <SelectTrigger className="w-full sm:w-[160px] h-10 rounded-xl bg-background border-border text-slate-900 dark:text-slate-50">
+            <SelectTrigger className="w-full sm:w-40 h-10 rounded-xl bg-background border-border text-slate-900 dark:text-slate-50">
               <SelectValue placeholder="Type" />
             </SelectTrigger>
             <SelectContent>

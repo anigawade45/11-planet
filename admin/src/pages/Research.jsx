@@ -18,6 +18,8 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Loader2, Search, FileText } from 'lucide-react';
 import { Input } from '@/components/ui/input';
+import { toast } from 'sonner';
+import adminApi from '@/lib/adminApi';
 import { researchData } from '../data/research';
 import ResearchDetailDrawer from '../components/research/ResearchDetailDrawer';
 import '../styles/pages/Research.css';
@@ -47,10 +49,27 @@ const Research = () => {
   useEffect(() => {
     const fetchData = async () => {
       setLoading(true);
-      // Simulate API load
-      await new Promise(r => setTimeout(r, 600));
-      setData(researchData);
-      setLoading(false);
+      try {
+        const response = await adminApi.get('/admin/research');
+        if (response.data.success) {
+          const mapped = response.data.research.map(r => ({
+            id: r._id,
+            studentName: "Student", // We might need to link this to a real user later
+            documentType: r.domain || "Research Paper",
+            title: r.title,
+            submittedDate: new Date(r.createdAt).toLocaleDateString(),
+            guideName: r.guide,
+            status: r.status,
+            ...r
+          }));
+          setData(mapped);
+        }
+      } catch (error) {
+        console.error("Failed to fetch research:", error);
+        toast.error("Failed to load research submissions");
+      } finally {
+        setLoading(false);
+      }
     };
     fetchData();
   }, []);

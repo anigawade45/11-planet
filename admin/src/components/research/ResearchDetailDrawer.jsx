@@ -16,6 +16,7 @@ import {
 } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
 import { toast } from 'sonner';
+import adminApi from '@/lib/adminApi';
 import { Loader2, Download, FileText, User } from 'lucide-react';
 import '../../styles/components/ResearchDetailDrawer.css';
 
@@ -38,19 +39,18 @@ const ResearchDetailDrawer = ({ open, onClose, submission, onSuccess }) => {
   const handleUpdate = async () => {
     setLoading(true);
     try {
-      // Simulate API call
-      await new Promise(r => setTimeout(r, 1000));
-      toast.success('Research status updated successfully');
-      
-      const updatedSubmission = {
-        ...submission,
+      const response = await adminApi.patch(`/admin/research/${submission.id}`, {
         status: selectedStatus,
         feedback: feedback
-      };
+      });
       
-      if (onSuccess) onSuccess(updatedSubmission);
-      onClose();
+      if (response.data.success) {
+        toast.success('Research status updated successfully');
+        if (onSuccess) onSuccess(response.data.research);
+        onClose();
+      }
     } catch(err) {
+      console.error("Update failed:", err);
       toast.error('Failed to update status');
     } finally {
       setLoading(false);
