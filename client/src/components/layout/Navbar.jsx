@@ -69,13 +69,8 @@ const Navbar = () => {
             },
           ],
         },
-<<<<<<< HEAD
-        { label: "Research & PhD", href: "/research", icon: Microscope },
-        { label: "Mini Projects", href: "/mini-projects", icon: Cpu },
-=======
         { label: "Research", href: "/research", icon: Microscope },
-        { label: "Mini Projects", href: "#mini-projects", icon: Cpu },
->>>>>>> origin/main
+        { label: "Mini Projects", href: "/mini-projects", icon: Cpu },
         { label: "Custom Projects", href: "#custom-projects", icon: Briefcase },
       ],
     },
@@ -395,6 +390,12 @@ const Navbar = () => {
                                 >
                                   <a
                                     href={sub.href}
+                                    onClick={(e) => {
+                                      if (sub.href.startsWith('/')) {
+                                        e.preventDefault();
+                                        navigate(sub.href);
+                                      }
+                                    }}
                                     className="flex items-center justify-between px-4 py-2.5 text-sm font-bold rounded-lg hover:bg-primary/10 hover:text-primary transition-colors text-foreground/80 dark:text-gray-200 text-left whitespace-nowrap"
                                   >
                                     <span className="flex items-center">
@@ -431,6 +432,12 @@ const Navbar = () => {
                                                     <a
                                                       key={deepNested.label}
                                                       href={deepNested.href}
+                                                      onClick={(e) => {
+                                                        if (deepNested.href.startsWith('/')) {
+                                                          e.preventDefault();
+                                                          navigate(deepNested.href);
+                                                        }
+                                                      }}
                                                       className="block px-3 py-1.5 text-sm rounded-md hover:bg-primary/10 hover:text-primary transition-colors text-foreground/70 dark:text-gray-400"
                                                     >
                                                       {deepNested.label}

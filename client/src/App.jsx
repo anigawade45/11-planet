@@ -22,6 +22,10 @@ import BackButton from "./components/layout/BackButton";
 import Courses from "./pages/Courses";
 import InternshipDetail from "./pages/InternshipDetail";
 import ProtectedRoute from "./components/shared/ProtectedRoute";
+import MiniProjects from "./pages/MiniProjects";
+import MiniProjectDetail from "./pages/MiniProjectDetail";
+import { useAuth } from "./context/AuthContext";
+import MobileNumberModal from "./components/layout/MobileNumberModal";
 
 const App = () => {
   const { isSignedIn, needsMobileNumber } = useAuth();

@@ -1,8 +1,35 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowLeft, Clock, Code, BookOpen, CheckCircle, MonitorPlay, Github } from 'lucide-react';
+import { ArrowLeft, Clock, Code, BookOpen, CheckCircle, MonitorPlay, Github, Youtube, ShoppingCart } from 'lucide-react';
 import { mockProjects } from './MiniProjects'; // Importing the mock data
+
+const HoverVideoPlayer = ({ url }) => {
+  const [isPlaying, setIsPlaying] = useState(false);
+  const src = isPlaying ? `${url}?autoplay=1&mute=1&controls=0` : url;
+  
+  return (
+    <div 
+      className="relative w-full aspect-video rounded-2xl overflow-hidden border border-border shadow-md"
+      onMouseEnter={() => setIsPlaying(true)}
+      onMouseLeave={() => setIsPlaying(false)}
+    >
+      <iframe
+        src={src}
+        title="Project Demo Video"
+        frameBorder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowFullScreen
+        className="w-full h-full pointer-events-none" 
+      ></iframe>
+      <div className={`absolute inset-0 bg-black/30 flex items-center justify-center transition-opacity pointer-events-none ${isPlaying ? 'opacity-0' : 'opacity-100'}`}>
+        <div className="bg-red-600 text-white rounded-full p-4 shadow-lg backdrop-blur-md">
+          <Youtube size={36} fill="currentColor" />
+        </div>
+      </div>
+    </div>
+  );
+};
 
 export default function MiniProjectDetail() {
   const { id } = useParams();
@@ -27,7 +54,7 @@ export default function MiniProjectDetail() {
 
   return (
     <div className="min-h-screen bg-background pt-24 sm:pt-32 pb-20 px-4 sm:px-12 lg:px-16 font-sans">
-      <div className="max-w-[1200px] mx-auto">
+      <div className="max-w-[1530px] mx-auto">
         
         {/* Back Button */}
         <button 
@@ -59,7 +86,7 @@ export default function MiniProjectDetail() {
                 className="px-4 py-1.5 rounded-full text-white text-sm font-bold border border-white/30"
                 style={{ backgroundColor: project.accentColor }}
               >
-                {project.difficulty}
+                {project.price}
               </span>
             </div>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-4 leading-tight">
@@ -79,6 +106,16 @@ export default function MiniProjectDetail() {
           {/* Main Content (Left side, 2 columns) */}
           <div className="lg:col-span-2 space-y-12">
             
+            {/* Video Demo Section */}
+            {project.videoLink && (
+              <section>
+                <h2 className="text-2xl font-bold text-foreground mb-4 flex items-center gap-2">
+                  <Youtube className="text-red-500" /> Project Demo
+                </h2>
+                <HoverVideoPlayer url={project.videoLink} />
+              </section>
+            )}
+
             {/* Description Section */}
             <section>
               <h2 className="text-2xl font-bold text-foreground mb-4">Overview</h2>
@@ -102,20 +139,7 @@ export default function MiniProjectDetail() {
               </ul>
             </section>
 
-            {/* Milestones / Tasks */}
-            <section>
-              <h2 className="text-2xl font-bold text-foreground mb-6">Implementation Steps</h2>
-              <div className="space-y-4">
-                {project.milestones.map((task, index) => (
-                  <div key={index} className="flex items-center gap-4 bg-card border border-border p-5 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
-                    <div className="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold shrink-0">
-                      {index + 1}
-                    </div>
-                    <p className="text-foreground font-medium text-lg">{task}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
+            {/* Milestones / Tasks removed as requested */}
           </div>
 
           {/* Sticky Sidebar (Right side, 1 column) */}
@@ -150,13 +174,17 @@ export default function MiniProjectDetail() {
               </div>
 
               {/* Action Buttons */}
-              <div className="flex flex-col gap-4">
-                <button className="w-full bg-foreground text-background hover:bg-blue-600 hover:text-white font-bold py-4 rounded-2xl flex items-center justify-center gap-2 transition-colors shadow-lg">
-                  <MonitorPlay size={20} /> View Live Demo
+              <div className="bg-card border border-border rounded-3xl p-8 shadow-sm flex flex-col gap-4">
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-muted-foreground font-medium text-lg">Price</span>
+                  <span className="text-3xl font-black text-foreground">{project.price}</span>
+                </div>
+                <button className="w-full bg-blue-600 text-white hover:bg-blue-700 font-bold py-4 rounded-2xl flex items-center justify-center gap-2 transition-all shadow-lg hover:shadow-blue-500/25 active:scale-95 text-lg">
+                  <ShoppingCart size={22} /> Buy Now
                 </button>
-                <button className="w-full bg-card text-foreground hover:bg-secondary border border-border font-bold py-4 rounded-2xl flex items-center justify-center gap-2 transition-colors">
-                  <Github size={20} /> Get Source Code
-                </button>
+                <p className="text-xs text-center text-muted-foreground mt-2">
+                  Instant access to source code and complete video tutorial
+                </p>
               </div>
 
             </div>

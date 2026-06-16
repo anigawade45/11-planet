@@ -1,3 +1,10 @@
+### **Date : 15/06/2026**
+
+#### 1. MiniProject Implementation
+- **Created using dummy data of mini projects for now, with images and other details,
+also added filter bars, to search for specific projects based on different filters.
+
+
 ### **Date : 04/04/2026**
 
 #### 1. INTERNSHIP FILTER EVOLUTION
