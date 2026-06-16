@@ -115,7 +115,8 @@ const Navbar = () => {
             { label: "Web Development", href: "/services/software/web-development" },
             { label: "App Development", href: "/services/software/app-development" },
             { label: "UI/UX Design", href: "/services/software/ui-ux-design" },
-            { label: "DevOps", href: "/services/software/devops" },
+            { label: "Deep Learning", href: "/services/software/deep-learning" },
+            { label: "AI Application", href: "/services/software/ai-application" },
             { label: "AR/VR", href: "/services/software/ar-vr" },
             { label: "ML Models", href: "/services/software/ml-models" },
           ],
@@ -131,6 +132,7 @@ const Navbar = () => {
             { label: "Raspberry Pi Projects", href: "/services/hardware/raspberry-pi-projects" },
             { label: "PCB Design", href: "/services/hardware/pcb-design" },
             { label: "Automation Projects", href: "/services/hardware/automation-projects" },
+            { label: "3D Printing", href: "/services/hardware/3d-printing" },
           ],
         },
         {
@@ -144,6 +146,7 @@ const Navbar = () => {
             { label: "Branding", href: "/services/business/branding" },
             { label: "Business Analysis", href: "/services/business/business-analysis" },
             { label: "Consulting", href: "/services/business/consulting" },
+            { label: "Reelographic", href: "/services/business/reelographic" },
           ],
         },
       ],
@@ -265,8 +268,8 @@ const Navbar = () => {
           "transition-all duration-700 flex items-center border",
           scrolled
             ? theme === "dark"
-              ? "min-h-14 sm:min-h-16 rounded-full px-4 sm:px-8 nav-blur-dark"
-              : "min-h-14 sm:min-h-16 rounded-full px-4 sm:px-8 nav-blur-light"
+              ? "min-h-14 sm:min-h-16 rounded-full px-4 sm:px-8 nav-blur-light"
+              : "min-h-14 sm:min-h-16 rounded-full px-4 sm:px-8 nav-blur-dark"
             : "min-h-16 sm:min-h-20 bg-background/90 dark:bg-background/30 border-border/10 backdrop-blur-2xl",
         )}
       >
@@ -284,8 +287,8 @@ const Navbar = () => {
                   "font-bold tracking-tight text-xl sm:text-2xl leading-none transition-colors",
                   scrolled
                     ? theme === "dark"
-                      ? "text-dsb-1"
-                      : "text-white"
+                      ? "text-white"
+                      : "text-dsb-1"
                     : "text-foreground",
                 )}
               >
@@ -359,13 +362,13 @@ const Navbar = () => {
                           activeTab === link.href
                             ? scrolled
                               ? theme === "dark"
-                                ? "text-dsb-1"
-                                : "text-white"
+                                ? "text-white"
+                                : "text-dsb-1"
                               : "text-foreground"
                             : scrolled
                               ? theme === "dark"
-                                ? "text-dsb-1/60 hover:text-dsb-1"
-                                : "text-white/60 hover:text-white"
+                                ? "text-white/60 hover:text-white"
+                                : "text-dsb-1/60 hover:text-dsb-1"
                               : "text-muted-foreground hover:text-foreground",
                         )}
                       >
@@ -574,8 +577,8 @@ const Navbar = () => {
                       "transition-colors duration-500 group-hover:text-primary-foreground hidden sm:inline",
                       scrolled
                         ? theme === "dark"
-                          ? "text-dsb-1"
-                          : "text-white"
+                          ? "text-white"
+                          : "text-dsb-1"
                         : "text-foreground",
                     )}
                   >
@@ -618,8 +621,8 @@ const Navbar = () => {
                 menuButtonColor={
                   scrolled
                     ? theme === "dark"
-                      ? "#39687a"
-                      : "#FFFFFF"
+                      ? "#FFFFFF"
+                      : "#031F30"
                     : theme === "dark"
                       ? "#6C96A2"
                       : "#031F30"

@@ -106,38 +106,72 @@ export const servicesData = [
     pricing: "Figma design packages range from $800 to $4,000 depending on screen counts and interactions."
   },
   {
-    id: "devops",
-    title: "DevOps",
+    id: "deep-learning",
+    title: "Deep Learning",
     category: "software",
-    path: "/services/software/devops",
-    tagline: "Streamline Deployments, Automate Infrastructure, and Maximize Uptime",
-    overview: "Establish continuous integration, robust automated testing, and secure, containerized architectures. We bridge development and operations to help you ship software faster, reduce system errors, and automate hosting platforms.",
+    path: "/services/software/deep-learning",
+    tagline: "Neural Networks, Computer Vision, and Complex Pattern Recognition",
+    overview: "Deploy deep neural network architectures to process high-dimensional datasets. We build custom convolutional networks (CNNs), recurrent models (RNNs), and transformers to handle image recognition, language processing, and sequence forecasting.",
     features: [
-      { title: "CI/CD Pipeline Design", description: "Automated building, testing, and shipping using GitHub Actions or GitLab CI." },
-      { title: "Containerization & Orchestration", description: "Creating lightweight, predictable environments using Docker and Kubernetes." },
-      { title: "Infrastructure as Code (IaC)", description: "Provisioning AWS, Azure, or GCP dynamically via Terraform scripts." },
-      { title: "Log Analysis & Monitoring", description: "Real-time alerts and dashboard systems using Prometheus, Grafana, or ELK Stack." },
-      { title: "Cloud Migrations", description: "Moving legacy software safely to modern serverless or microservice platforms." },
-      { title: "Zero-Downtime Deployments", description: "Implementing Blue-Green or Canary release patterns for continuous availability." }
+      { title: "Custom Neural Architectures", description: "Designing multi-layered DNNs, CNNs, and Transformers tailored to specific data inputs." },
+      { title: "Image & Object Recognition", description: "Detecting visual elements, segmentation overlays, and structural facial features in real time." },
+      { title: "Transfer Learning", description: "Adapting pre-trained models (like ResNet, BERT) to save compute costs and training hours." },
+      { title: "Hyperparameter Optimization", description: "Automated sweeps tuning learning rates, weight decays, and batch sizes." },
+      { title: "Model Compression", description: "Quantization and pruning techniques allowing weights to run quickly on edge devices." },
+      { title: "Generative Networks (GANs)", description: "Generating synthetic image data, textures, and style translations." }
     ],
-    technologies: ["Docker", "Kubernetes", "AWS", "Terraform", "GitHub Actions", "Ansible", "Prometheus", "Grafana"],
+    technologies: ["Python", "PyTorch", "TensorFlow", "CUDA", "OpenCV", "Keras", "NumPy", "TensorRT"],
     benefits: [
-      { title: "Rapid Time-to-Market", description: "Deploy changes to production multiple times a day with push-button steps." },
-      { title: "Drastically Reduced Errors", description: "Catch bugs pre-deployment through automated test suites in isolated runner instances." },
-      { title: "Infrastructure Cost Control", description: "Dynamic autoscaling and resource constraints prevent cloud budget waste." },
-      { title: "Fail-Safe Redundancy", description: "Multi-region failovers, instant database replication, and daily backups." }
+      { title: "Unlock Unstructured Data", description: "Turn raw videos, audio, and documents into clean actionable metrics." },
+      { title: "Autonomous Decision Loops", description: "Systems that classify assets and trigger actions without human intervention." },
+      { title: "High Placement Accuracy", description: "Exceeds standard statistical models in complex speech and visual tasks." },
+      { title: "Edge Compatibility", description: "Quantized weights run smoothly on Raspberry Pi and mobile chips." }
     ],
     process: [
-      { step: "01", title: "Infrastructure Audit", description: "Inspecting current deployment servers, configurations, and release bottlenecks." },
-      { step: "02", title: "Architecture Design", description: "Designing secure networking (VPCs), containers, and automated workflows." },
-      { step: "03", title: "Pipeline Integration", description: "Writing scripts to build, lint, scan, test, and release application source code." },
-      { step: "04", title: "Monitoring Setup", description: "Configuring telemetry dashboards, auto-scaling rules, and on-call alerting." }
+      { step: "01", title: "Dataset Structuring", description: "Gathering, labeling, and normalizing high-dimensional training directories." },
+      { step: "02", title: "Architecture Design", description: "Selecting hidden layer sizes, activation functions, and layer nodes." },
+      { step: "03", title: "Model Training", description: "Running epochs, evaluating loss curves, and optimizing hyper-parameters." },
+      { step: "04", title: "API Compilation", description: "Packaging models into micro-services ready for live prediction pipelines." }
     ],
     faq: [
-      { question: "Which cloud provider do you recommend?", answer: "We support AWS, Google Cloud, and Azure. For smaller startups, Vercel, Render, or digitalOcean are great alternatives to reduce management overhead." },
-      { question: "Will DevOps disrupt our current live systems?", answer: "No. We build pipelines in parallel staging environments and execute shifts using zero-downtime routing strategies." }
+      { question: "What is the difference between Deep Learning and standard ML?", answer: "Deep learning uses multi-layered neural networks to automatically learn features from raw inputs (like images or audio) without manual feature engineering." },
+      { question: "What hardware is required for training?", answer: "Training deep models requires high-end CUDA-enabled GPUs. However, once trained, the model can often run on standard servers or edge devices." }
     ],
-    pricing: "Consulting and execution packages start at $2,000/month or flat rates based on pipeline complexity."
+    pricing: "Custom model designs start from $3,500. Dataset prep is quoted separately."
+  },
+  {
+    id: "ai-application",
+    title: "AI Application",
+    category: "software",
+    path: "/services/software/ai-application",
+    tagline: "Integrate Generative AI, Chatbots, and Custom Agentic Workflows",
+    overview: "Embed intelligence into your software. We build production-ready AI applications, integrating large language models (LLMs), retrieval-augmented generation (RAG) filesystems, and autonomous agents that automate complex customer support, document analysis, and content generation workflows.",
+    features: [
+      { title: "LLM Orchestration", description: "Chaining prompts, memory states, and API tools using frameworks like LangChain." },
+      { title: "Retrieval-Augmented Generation (RAG)", description: "Connecting LLMs to private corporate document stores for hallucination-free answers." },
+      { title: "AI Agent Workflows", description: "Autonomous agents capable of calling external APIs, drafting emails, and updating databases." },
+      { title: "Semantic Search & Vector DBs", description: "Storing and searching multi-dimensional vectors using Pinecone, Milvus, or pgvector." },
+      { title: "Multimodal Processing", description: "Interpreting combination inputs (text + images) to extract structured values." },
+      { title: "Guardrails & Safety Filters", description: "Blocking toxic outputs, prompt injections, and preserving user PII privacy." }
+    ],
+    technologies: ["Python", "LangChain", "OpenAI API", "LlamaIndex", "Pinecone", "FastAPI", "React", "Node.js"],
+    benefits: [
+      { title: "Drastic Efficiency Gain", description: "Automate customer support queries and content draft generation instantly." },
+      { title: "Private Knowledge Bases", description: "Query internal enterprise documents securely without public data leaks." },
+      { title: "Autonomous Action Steps", description: "Agents draft replies, format tickets, and fetch details without manual supervision." },
+      { title: "Scalable API Pipelines", description: "Fast asynchronous endpoints handling thousands of prompts smoothly." }
+    ],
+    process: [
+      { step: "01", title: "API & Store Setup", description: "Registering keys, configuring vector database indexes, and parsing documents." },
+      { step: "02", title: "Prompt Engineering", description: "Drafting system prompts, tuning temperature variables, and setting memory rules." },
+      { step: "03", title: "Integration & Testing", description: "Connecting agent nodes to existing chat interfaces or ticket databases." },
+      { step: "04", title: "Guardrails Configuration", description: "Filtering prompt injections, censoring outputs, and going live." }
+    ],
+    faq: [
+      { question: "Is our business data sent to public AI servers?", answer: "No. We utilize secure private APIs or host local open-source models (like Llama 3) inside your private cloud network." },
+      { question: "What is RAG?", answer: "Retrieval-Augmented Generation. It checks your private database first to fetch relevant snippets, then sends only those snippets to the LLM to get a precise, fact-checked answer." }
+    ],
+    pricing: "AI agent integrations start from $2,500 depending on APIs and databases."
   },
   {
     id: "ar-vr",
@@ -415,6 +449,40 @@ export const servicesData = [
     ],
     pricing: "Custom builds start at $1,200. Pricing varies with solenoid and mechanical sizes."
   },
+  {
+    id: "3d-printing",
+    title: "3D Printing",
+    category: "hardware",
+    path: "/services/hardware/3d-printing",
+    tagline: "Rapid Prototyping, FDM/SLA High-Precision Printing, and 3D Modeling",
+    overview: "Bring your digital models to life. We offer custom 3D printing services using FDM and SLA technologies, optimized for durability, high detail, and fit-testing, producing mechanical prototypes and customized components.",
+    features: [
+      { title: "FDM Printing", description: "Durable mechanical parts using PLA, ABS, PETG, and TPU materials." },
+      { title: "SLA Resin Printing", description: "Ultra high-precision models with smooth surface finishes and complex details." },
+      { title: "CAD Modeling Support", description: "Transforming 2D sketches and ideas into print-ready 3D mesh files." },
+      { title: "Post-Processing & Finishing", description: "Sanding, supports removal, UV curing, and visual color coatings." },
+      { title: "Functional Fit Testing", description: "Validating clearances, snap fits, and threads for multi-part mechanical sets." },
+      { title: "Batch Manufacturing", description: "Low-volume production runs for custom bracket enclosures and hardware mounts." }
+    ],
+    technologies: ["Cura", "PrusaSlicer", "SolidWorks", "FDM Printers", "SLA Resin Printers", "Fusion 360"],
+    benefits: [
+      { title: "Rapid Development Cycle", description: "Iterate physical shapes and clearances in hours instead of weeks." },
+      { title: "Material Versatility", description: "Select stiff, flexible, heat-resistant, or transparent components." },
+      { title: "No Minimum Orders", description: "Print single items or batch series without expensive mold tooling setup costs." },
+      { title: "Accurate Dimensions", description: "Tolerance checks ensuring printed parts align perfectly with electronic casings." }
+    ],
+    process: [
+      { step: "01", title: "Mesh Optimization", description: "Checking STL files for manifold errors, adjusting wall thicknesses, and selecting print orientations." },
+      { step: "02", title: "Slicing & Setting", description: "Choosing infill percentages, layer heights, support structures, and temperature curves." },
+      { step: "03", title: "Physical Print Run", description: "Calibrating the print bed and executing layer-by-layer material deposition." },
+      { step: "04", title: "Post-Processing", description: "Curing, washing, removing support artifacts, and sanding for smooth fits." }
+    ],
+    faq: [
+      { question: "What file formats do you accept for 3D printing?", answer: "We accept STL, OBJ, STEP, and solidworks file configurations. If you only have sketches, we can build the 3D model for you." },
+      { question: "How large can you print?", answer: "Our standard FDM build volume is 300x300x350mm. Larger designs are split into multiple interlocking components." }
+    ],
+    pricing: "Prints start at $20. Custom design work is quoted at $50/hour."
+  },
 
   // =========================================================================
   // BUSINESS SERVICES
@@ -624,6 +692,40 @@ export const servicesData = [
       { question: "Can we hire you for a monthly advisory role?", answer: "Yes, we offer retainer packages for monthly advisory meetings with leadership teams." }
     ],
     pricing: "Hourly rate is $150. Retainer packages starting from $1,000/month."
+  },
+  {
+    id: "reelographic",
+    title: "Reelographic",
+    category: "business",
+    path: "/services/business/reelographic",
+    tagline: "Short-Form Video Production, Reels, TikToks, and Viral Storytelling",
+    overview: "Maximize your brand views on social networks. We script, edit, and optimize engaging short-form video content (Reels, TikToks, and YouTube Shorts) designed to capture attention in the first 3 seconds and drive organic reach.",
+    features: [
+      { title: "Hook-Driven Scripting", description: "Writing attention-grabbing scripts optimized for user retention curves." },
+      { title: "Professional Video Editing", description: "Adding dynamic zoom transitions, kinetic typography subtitles, and sound effects." },
+      { title: "Trend Alignment", description: "Leveraging viral audio tracks and editing patterns matching current algorithms." },
+      { title: "Content Batching", description: "Producing a month's worth of short videos in a single planning session." },
+      { title: "Thumbnails & Titles", description: "Designing visually clickable cover graphics and SEO optimized captions." },
+      { title: "Engagement Optimization", description: "Analyzing average view times, loops, and shares to improve future drafts." }
+    ],
+    technologies: ["Premiere Pro", "CapCut Pro", "After Effects", "DaVinci Resolve", "Audition", "Figma"],
+    benefits: [
+      { title: "High Retention Rates", description: "Dynamic edit styles keep viewers watching to improve algorithm ranking." },
+      { title: "Turnkey Video Pipeline", description: "Send raw clips or ideas, and receive fully-edited, upload-ready reels." },
+      { title: "Cohesive Visual Tone", description: "Matching brand color grades, layouts, and typography across all clips." },
+      { title: "Data-Driven Iterations", description: "Regular performance reports showing click-throughs and retention spikes." }
+    ],
+    process: [
+      { step: "01", title: "Concept Scripting", description: "Drafting structural Hooks, voiceover paragraphs, and visual B-roll descriptions." },
+      { step: "02", title: "Footage Assembly", description: "Reviewing raw video takes, trimming speech gaps, and layering voice audios." },
+      { step: "03", title: "Visual Processing", description: "Adding keyframes, animations, stickers, and styled auto-captions." },
+      { step: "04", title: "Sound Mastering", description: "Aligning trending audios and mixing clean sound effects for high impacts." }
+    ],
+    faq: [
+      { question: "What do I need to provide for a video project?", answer: "Just raw smartphone recordings or basic ideas. We handle the scripting, editing, captioning, and sound design." },
+      { question: "How fast do you deliver finished clips?", answer: "Batch deliveries (10 videos) are typically completed within 5-7 business days." }
+    ],
+    pricing: "Monthly video batches start at $400 for 10 edited videos."
   }
 ];
 

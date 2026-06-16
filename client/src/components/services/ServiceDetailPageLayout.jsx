@@ -25,7 +25,9 @@ import {
   ArrowRight,
   ChevronDown,
   Sparkles,
-  DollarSign
+  DollarSign,
+  Box,
+  Film
 } from "lucide-react";
 import StarField from "../shared/StarField";
 import ShinyText from "../ShinyText";
@@ -36,7 +38,8 @@ const iconMap = {
   "web-development": Globe,
   "app-development": Smartphone,
   "ui-ux-design": Palette,
-  "devops": GitBranch,
+  "deep-learning": Brain,
+  "ai-application": Cpu,
   "ar-vr": Compass,
   "ml-models": Brain,
   "arduino-projects": Cpu,
@@ -45,12 +48,14 @@ const iconMap = {
   "raspberry-pi-projects": CircuitBoard,
   "pcb-design": Layers,
   "automation-projects": Zap,
+  "3d-printing": Box,
   "digital-marketing": Megaphone,
   "seo-optimization": Search,
   "content-writing": FileText,
   "branding": Award,
   "business-analysis": BarChart2,
-  "consulting": Users
+  "consulting": Users,
+  "reelographic": Film
 };
 
 export default function ServiceDetailPageLayout({ service }) {
@@ -189,7 +194,7 @@ export default function ServiceDetailPageLayout({ service }) {
                 Service Overview
               </h2>
             </div>
-            <p className="text-base md:text-xl text-muted-foreground leading-relaxed">
+            <p className="text-base md:text-xl text-foreground/80 dark:text-muted-foreground leading-relaxed">
               {service.overview}
             </p>
           </motion.div>
@@ -306,7 +311,7 @@ export default function ServiceDetailPageLayout({ service }) {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="unified-card max-w-3xl mx-auto p-8 md:p-12 bg-linear-to-br from-primary/10 to-accent/10 backdrop-blur-md border border-primary/30 flex flex-col md:flex-row items-center justify-between gap-8"
+          className="unified-card max-w-3xl mx-auto p-6 md:p-12 dark:bg-linear-to-br dark:from-primary/10 dark:to-accent/10 backdrop-blur-md border border-primary/30 flex flex-col md:flex-row items-center justify-between gap-8"
         >
           <div className="space-y-4 text-center md:text-left">
             <div className="flex items-center gap-2 justify-center md:justify-start text-primary">
@@ -321,7 +326,7 @@ export default function ServiceDetailPageLayout({ service }) {
 
           <button
             onClick={handleContactClick}
-            className="w-full md:w-auto px-8 py-4 bg-foreground text-background font-black rounded-full hover:scale-105 transition-transform shrink-0"
+            className="w-full md:w-auto px-8 py-4 bg-white !text-primary dark:bg-primary dark:!text-primary-foreground font-black rounded-full hover:scale-105 active:scale-95 transition-all duration-300 shadow-md hover:bg-white/90 dark:hover:bg-primary/90 shrink-0 border border-transparent"
           >
             Request Details
           </button>
@@ -365,7 +370,7 @@ export default function ServiceDetailPageLayout({ service }) {
                       exit={{ height: 0, opacity: 0 }}
                       transition={{ duration: 0.25, ease: "easeInOut" }}
                     >
-                      <div className="p-5 border-t border-border/10 text-sm md:text-base text-muted-foreground leading-relaxed bg-muted/10">
+                      <div className="p-5 border-t border-border/10 text-sm md:text-base text-foreground/80 dark:text-muted-foreground leading-relaxed bg-muted/10">
                         {item.answer}
                       </div>
                     </motion.div>
@@ -379,7 +384,7 @@ export default function ServiceDetailPageLayout({ service }) {
 
       {/* 9. CTA SECTION */}
       <section className="relative z-10 max-w-7xl mx-auto px-6 py-12 md:py-20 border-t border-border/20">
-        <div className="unified-card relative overflow-hidden rounded-[2.5rem] p-10 md:p-20 bg-linear-to-r from-primary to-accent border-none text-white text-center flex flex-col items-center justify-center">
+        <div className="unified-card relative overflow-hidden rounded-[1.5rem] md:rounded-[2.5rem] p-6 md:p-20 bg-linear-to-r from-primary to-accent border-none text-white text-center flex flex-col items-center justify-center">
           {/* Accent lighting effect */}
           <div className="absolute inset-0 bg-radial-gradient(circle_at_center,rgba(255,255,255,0.1),transparent_70%) pointer-events-none" />
 
@@ -392,9 +397,9 @@ export default function ServiceDetailPageLayout({ service }) {
 
           <button
             onClick={handleContactClick}
-            className="px-10 py-5 bg-white text-dsb-1 text-lg font-black rounded-full shadow-2xl hover:scale-105 active:scale-95 transition-transform duration-300 relative z-10 flex items-center gap-3"
+            className="px-10 py-5 bg-white !text-dsb-1 text-base md:text-lg font-black rounded-full shadow-2xl hover:scale-105 active:scale-95 transition-transform duration-300 relative z-10 flex items-center gap-3"
           >
-            Get Started <ArrowRight className="w-5 h-5" />
+            Get Started <ArrowRight className="w-5 h-5 !text-dsb-1" />
           </button>
         </div>
       </section>
@@ -423,7 +428,7 @@ export default function ServiceDetailPageLayout({ service }) {
                   <h3 className="text-lg font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
                     {related.title}
                   </h3>
-                  <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed">
+                  <p className="text-xs text-foreground/70 dark:text-muted-foreground line-clamp-2 leading-relaxed">
                     {related.tagline}
                   </p>
                 </div>
