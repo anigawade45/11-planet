@@ -55,3 +55,13 @@
 - **Detail Drawer Viewer**: Implemented the `ResearchDetailDrawer` right-aligned `Sheet` component to inspect submission metadata.
 - **Embedded Document PDF UI**: Bundled an `<iframe>` container directly inside the Drawer to preview documents alongside a manual "Download PDF" fallback button.
 - **Feedback & Status Hooks**: Engineered form controls for updating the specific submission's condition in realtime, alongside text feedback blocks for mentors.
+
+### Date: 2026-06-15 (Research Module Form Field Alignments & View-Only Transition)
+
+**Features Added:**
+- **Aligned Form Fields**: Redesigned `/research` page to align precisely with the client-side Research Submit Form fields (Student Name, Domain Group, Email Address, Contact Number, and Proposed Topic/Title).
+- **Streamlined Research Listing**: Simplified the `DataTable` on `/research` page to show only the necessary columns: Student Name, Domain, Email ID, Contact, and Topic & Title.
+- **Action Status & Request Date Columns**: Added **Date of Request** and **Action Status** columns to the list table, sorting submissions to show the latest requests at the top. New requests default to "Not Contacted".
+- **Dynamic Date & Action Filters**: Introduced filters to query submissions by Date/Period (All Time, Today, This Week, This Month) and Action Status (All, Not Contacted, Contacted, Discarded).
+- **Action Control Buttons & Toast Notifications in Drawer**: Configured **Discard Idea** and **Mark Contacted** action controls in the detail drawer to allow the admin to modify the action status in real-time, triggering success and info toast notifications. All other fields remain read-only.
+- **Improved Details View**: Added structured Student Information details section (Full Name, Email, Contact, Domain Badge), Proposed Topic, Idea/Requirement Description, and PDF viewer with download option.
