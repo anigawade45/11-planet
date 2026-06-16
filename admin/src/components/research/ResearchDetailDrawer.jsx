@@ -134,7 +134,13 @@ const ResearchDetailDrawer = ({ open, onClose, submission, onUpdateStatus }) => 
             {submission.documentUrl ? (
               <div className="flex flex-col gap-3">
                 <div className="research-pdf-viewer h-[260px]">
-                  <iframe src={submission.documentUrl} width="100%" height="100%" title="PDF Viewer" className="border-0" />
+                  <iframe 
+                    src={`https://docs.google.com/gview?url=${encodeURIComponent(submission.documentUrl)}&embedded=true`} 
+                    width="100%" 
+                    height="100%" 
+                    title="PDF Viewer" 
+                    className="border-0" 
+                  />
                 </div>
                 <Button 
                   variant="outline" 

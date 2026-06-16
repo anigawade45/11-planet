@@ -152,7 +152,13 @@ const ResearchDetails = () => {
             {submission.documentPath ? (
               <div className="space-y-4">
                 <div className="border border-border rounded-xl overflow-hidden bg-muted h-[450px]">
-                  <iframe src={submission.documentPath} width="100%" height="100%" title="PDF Viewer" className="border-0" />
+                  <iframe 
+                    src={`https://docs.google.com/gview?url=${encodeURIComponent(submission.documentPath)}&embedded=true`} 
+                    width="100%" 
+                    height="100%" 
+                    title="PDF Viewer" 
+                    className="border-0" 
+                  />
                 </div>
                 <Button 
                   variant="outline" 
