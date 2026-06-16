@@ -4,12 +4,12 @@ import { Users } from "lucide-react";
 import { inViewAnimation } from "../../animations/aboutAnimations";
 
 const TEAM_CHIPS = [
-  { label: "IT Solutions", tag: "Dev", color: "#4f9cf9" },
+  { label: "Software Solutions", tag: "Dev", color: "#4f9cf9" },
   { label: "Hardware & Embedded", tag: "IOT", color: "#f9a84f" },
   { label: "Student Projects", tag: "Edu", color: "#a78bfa" },
   { label: "Research & PhD", tag: "Lab", color: "#fbbf24" },
   { label: "Business Solutions", tag: "Biz", color: "#34d399" },
-  { label: "Cyber Security", tag: "Sec", color: "#f87171" },
+  { label: "3D Printing", tag: "3D", color: "#f87171" },
 ];
 
 export default function TeamCTA() {
@@ -29,7 +29,7 @@ export default function TeamCTA() {
           <h2 className="about-team-cta__title">Meet Our Interdisciplinary Teams</h2>
           <p className="about-team-cta__sub" style={{ opacity: 0.8, lineHeight: 1.8 }}>
             Our strength lies in our diversity. With specialized groups across 
-            IT, Hardware, Research, and Security, we bring a holistic approach 
+            Software, Hardware, Research, and 3D Printing, we bring a holistic approach 
             to every challenge.
           </p>
           

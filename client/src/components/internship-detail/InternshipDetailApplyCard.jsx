@@ -42,7 +42,11 @@ export default function InternshipDetailApplyCard({ internship, handleApply }) {
             </Button>
             <p className="text-center text-[10px] font-black text-muted-foreground uppercase tracking-widest flex items-center justify-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
-              Ends on {new Date(internship.deadline).toLocaleDateString()}
+              {internship.deadline ? (
+                <>Ends on {new Date(internship.deadline).toLocaleDateString()}</>
+              ) : (
+                <>Apply ASAP</>
+              )}
             </p>
           </div>
         </div>

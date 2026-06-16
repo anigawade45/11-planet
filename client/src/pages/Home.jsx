@@ -5,8 +5,8 @@ import Expertise from '@/components/home/Expertise'
 import WhyChooseUs from '@/components/home/WhyChooseUs'
 import Testimonials from '@/components/home/Testimonials'
 import InstaUpdates from '@/components/home/InstaUpdates'
-import Contact from '@/components/home/Contact'
-import Projects from '@/components/home/Projects'
+// import Contact from '@/components/home/Contact'
+// import Projects from '@/components/home/Projects'
 import StarField from '@/components/shared/StarField'
 
 const Home = () => {
@@ -16,11 +16,11 @@ const Home = () => {
       <Hero />
       <Counter />
       <Expertise />
-      <Projects />
+      {/* <Projects /> */}
       <WhyChooseUs />
       <Testimonials />
       <InstaUpdates />
-      <Contact />
+      {/* <Contact /> */}
     </div>
   )
 }

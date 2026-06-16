@@ -2,6 +2,8 @@ import mongoose, { Schema } from 'mongoose';
 
 const userSchema = new Schema({
   clerkUserId: { type: String, required: true, unique: true, index: true },
+  fullName: { type: String, default: '' },
+  email: { type: String, default: '' },
   contactNo: { type: String, default: '' },
   profession: { type: String, enum: ['student', 'researcher', 'faculty', 'professional', 'other'], default: 'student' },
   degreeLevel: { type: String, enum: ['ug', 'pg', 'phd', ''], default: '' },

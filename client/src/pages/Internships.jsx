@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import InternshipCard from '../components/internship/InternshipCard';
 import FilterBar from '../components/internship/FilterBar';
 import SplitText from '../components/SplitText';
-import { internships } from '../data/internship';
+import api from '../lib/api';
 import { Search, MapPin, Clock, Wallet, Filter, PanelLeftClose, PanelLeftOpen, Frown, Menu, X } from 'lucide-react';
 import '../css/internships/Internships.css';
 
@@ -31,6 +31,8 @@ export default function Internships() {
     duration: null,
     minStipend: 0
   });
+  const [internships, setInternships] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
@@ -69,6 +71,21 @@ export default function Internships() {
     return [...dbInternships, ...internships];
   }, [dbInternships]);
 
+  useEffect(() => {
+    const fetchInternships = async () => {
+      try {
+        setLoading(true);
+        const { data } = await api.get('/internships?status=Active');
+        setInternships(data.data || []);
+      } catch (error) {
+        console.error("Failed to fetch internships", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchInternships();
+  }, []);
+
   // Debounce search
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -84,12 +101,16 @@ export default function Internships() {
       const matchType = !filter.type || i.type === filter.type;
       const matchDuration = !filter.duration || i.duration === filter.duration;
       const matchStipend = parseStipend(i.stipend) >= (filter.minStipend || 0);
-      const matchSearch = i.role.toLowerCase().includes(debouncedSearch.toLowerCase()) ||
-        i.company.toLowerCase().includes(debouncedSearch.toLowerCase());
+      const matchSearch = i.role?.toLowerCase().includes(debouncedSearch.toLowerCase()) ||
+        i.company?.toLowerCase().includes(debouncedSearch.toLowerCase());
 
       return matchDomain && matchType && matchDuration && matchStipend && matchSearch;
     });
+<<<<<<< HEAD
   }, [filter, debouncedSearch, allInternships]);
+=======
+  }, [internships, filter, debouncedSearch]);
+>>>>>>> d7f9075ba3c7bda5ff43f376aecd8a7a1feec0a1
 
   const resetFilters = () => {
     setFilter({ domain: null, type: null, duration: null, minStipend: 0 });
@@ -214,19 +235,23 @@ export default function Internships() {
 
           {/* Cards Area - Takes remaining space, compacting when sidebar opens */}
           <div className="flex-1 w-full min-h-[70vh] md:min-h-0">
-            {filtered.length > 0 ? (
+            {loading ? (
+              <div className="flex justify-center items-center h-64">
+                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500"></div>
+              </div>
+            ) : filtered.length > 0 ? (
               <div className="flex flex-col gap-6">
                 {filtered.map((internship) => (
                   <InternshipCard
-                    key={internship.id}
-                    id={internship.id}
+                    key={internship._id}
+                    id={internship._id}
                     title={internship.role}
                     domain={internship.domain}
                     type={internship.type}
                     duration={internship.duration}
                     stipend={internship.stipend}
                     skills={internship.skills}
-                    poster={internship.poster}
+                    poster={internship.posterUrl}
                     accentColor={internship.accentColor}
                     description={internship.description}
                     showFullDescription={!isSidebarOpen} 

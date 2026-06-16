@@ -4,12 +4,12 @@ import {
     BookOpen,
     Microscope,
     Briefcase,
-    Shield,
+    Printer,
 } from 'lucide-react';
 
 export const expertises = [
     {
-        title: "IT Solutions",
+        title: "Software Solutions",
         description: "Full-stack development, cloud architecture, and enterprise software solutions.",
         icon: Code2,
         image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=1000&q=80",
@@ -49,11 +49,11 @@ export const expertises = [
         tag: "Enterprise"
     },
     {
-        title: "Cyber Security",
-        description: "Protecting digital assets with advanced encryption and threat detection systems.",
-        icon: Shield,
-        image: "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=1000&q=80",
-        technologies: ["PenTesting", "Encryption", "Firewalls", "SOC", "Malware Analysis"],
-        tag: "Security"
+        title: "3D Printing",
+        description: "Additive manufacturing, custom prototyping, 3D CAD modeling, and industrial printing solutions.",
+        icon: Printer,
+        image: "https://images.unsplash.com/photo-1615840287214-7fe58a8b668f?w=1000&q=80",
+        technologies: ["FDM/SLA", "CAD Modeling", "Rapid Prototyping", "Slicing Software", "PLA/ABS"],
+        tag: "Prototyping"
     }
 ];

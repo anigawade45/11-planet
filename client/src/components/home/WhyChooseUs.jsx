@@ -23,8 +23,8 @@ const features = [
                 <path d="M16 3.13a4 4 0 0 1 0 7.75" />
             </svg>
         ),
-        title: "Industry + Academic Focus",
-        description: "Perfect blend of real-world implementation and academic requirements."
+        title: "Academic Focus",
+        description: "Perfect alignment with university guidelines and academic requirements."
     },
     {
         icon: (
@@ -34,7 +34,7 @@ const features = [
             </svg>
         ),
         title: "End-to-End Support",
-        description: "24/7 assistance from concept to deployment, including documentation and maintenance."
+        description: "Reliable assistance from concept to deployment, including documentation and maintenance."
     },
     {
         icon: (

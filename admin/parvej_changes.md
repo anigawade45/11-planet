@@ -55,3 +55,56 @@
 - **Detail Drawer Viewer**: Implemented the `ResearchDetailDrawer` right-aligned `Sheet` component to inspect submission metadata.
 - **Embedded Document PDF UI**: Bundled an `<iframe>` container directly inside the Drawer to preview documents alongside a manual "Download PDF" fallback button.
 - **Feedback & Status Hooks**: Engineered form controls for updating the specific submission's condition in realtime, alongside text feedback blocks for mentors.
+
+### Date: 2026-06-15 (Research Module Form Field Alignments & View-Only Transition)
+
+**Features Added:**
+- **Aligned Form Fields**: Redesigned `/research` page to align precisely with the client-side Research Submit Form fields (Student Name, Domain Group, Email Address, Contact Number, and Proposed Topic/Title).
+- **Streamlined Research Listing**: Simplified the `DataTable` on `/research` page to show only the necessary columns: Student Name, Domain, Email ID, Contact, and Topic & Title.
+- **Action Status & Request Date Columns**: Added **Date of Request** and **Action Status** columns to the list table, sorting submissions to show the latest requests at the top. New requests default to "Not Contacted".
+- **Dynamic Date & Action Filters**: Introduced filters to query submissions by Date/Period (All Time, Today, This Week, This Month) and Action Status (All, Not Contacted, Contacted, Discarded).
+- **Action Control Buttons & Toast Notifications in Drawer**: Configured **Discard Idea** and **Mark Contacted** action controls in the detail drawer to allow the admin to modify the action status in real-time, triggering success and info toast notifications. All other fields remain read-only.
+- **Improved Details View**: Added structured Student Information details section (Full Name, Email, Contact, Domain Badge), Proposed Topic, Idea/Requirement Description, and PDF viewer with download option.
+
+### Date: 2026-06-16 (Research Table Redesign & Separate Details Page)
+
+**Features Added:**
+- **Table Data Redesign**: Removed Domain and Email ID from the list table row, reducing columns to Student Name, Topic & Title, Contact, Date of Request, Action Status, and View Details.
+- **Scrollable Horizontal Layout**: Configured a scrollable horizontal wrapper (`overflow-x-auto min-w-[900px]`) for the table. This guarantees layout integrity when the sidebar is minimized/toggled and on smaller mobile devices.
+- **Separate Full-Size Page (`ResearchDetails`)**: Migrated detail viewing from a right-side drawer to a separate full-size page registered at the path `/research/:id/researchDetails`.
+- **Responsive Layout**: Designed a 3-column-wide responsive split view (2 columns for Topic info/PDF Document, 1 column for Student Info/Admin Actions) collapsing cleanly into 1 column on mobile viewports.
+
+### Date: 2026-06-16 (Mobile Optimization & Locked Sidebar in Mobile View)
+
+**Features Added:**
+- **Locked Minimized Sidebar on Mobile**: Configured `AdminSidebar.jsx` and `AdminLayout.jsx` to dynamically monitor screen width. On screens < 768px (mobile view), the sidebar is forced to remain collapsed/minimized (80px wide), the text labels are hidden, and the toggle buttons are removed.
+- **Table Card List Transformation on Mobile**: In `Research.jsx`, replaced the horizontal scroll table on mobile with a clean, full-screen card list layout. Cards adapt to mobile viewports cleanly, showing Name, Topic, Contact, Request Date, Action Status, and the View Details button without horizontal scroll.
+
+### Date: 2026-06-16 (Desktop Sharp Edges & Larger Mobile Cards Layout)
+
+**Features Added:**
+- **Table Card Sharp Corners**: Updated `Research.css` to remove rounded corners (`border-radius: 0px`) from the desktop list table container.
+- **Larger Mobile Card Layout**: Enlarged mobile cards by upgrading padding (`p-7`), setting roundness to `rounded-3xl`, increasing font sizes, adding descriptive icons (Phone/Calendar) for details, and enlarging the height of the details button (`h-12`).
+
+### Date: 2026-06-16 (Compact Mobile Cards & Maximized Desktop Width)
+
+**Features Added:**
+- **Expanded Mobile Card Width**: Modified `Research.css` to reduce outer padding on mobile devices to `padding: 1rem 0.5rem`, allowing card layouts to stretch horizontally.
+- **Compact Mobile Card Layout**: Formatted cards in `Research.jsx` to be clean and compact (using `p-5` padding, `space-y-3` gap, and smaller font hierarchies) to fit more data cleanly.
+- **Maximized Desktop Details View**: Removed the `max-w-6xl` limit on the details page `ResearchDetails.jsx` and reduced default padding to `p-4 md:p-6`, enabling the view to span the entire screen width on desktop monitors.
+
+### Date: 2026-06-16 (Backend Database & Server Integration)
+
+**Features Added:**
+- **Mongoose Model Update**: Expanded the `ResearchInquiry` schema in `Research.model.js` to include the `contactStatus` field (enum: `'not contacted'`, `'contacted'`, `'discarded'`) defaulting to `'not contacted'`.
+- **Backend API Routes & Controllers**: Implemented Express routes and controller handlers in `research.controller.js` and `research.routes.js`:
+  - `GET /api/research`: Fetches all submissions from MongoDB sorted by `createdAt` descending.
+  - `GET /api/research/:id`: Retrieves details of a specific submission by its `_id`.
+  - `PATCH /api/research/:id/status`: Updates the `contactStatus` of a submission.
+- **Frontend Real-Time Data Synchronization**: Integrated `adminApi` in both `Research.jsx` and `ResearchDetails.jsx` to fetch real-time data from the MongoDB database, replacing mock data. All status transitions are saved directly to MongoDB.
+
+### Date: 2026-06-16 (Axios Relative Path Correction & Bug Fix)
+
+**Features Added:**
+- **Axios Relative Path Correction**: Changed the API relative request endpoints in `Research.jsx` and `ResearchDetails.jsx` from `/api/research` to `/research`. This resolves a 404 lookup bug that appended `/api` twice (resulting in `/api/api/research`), successfully enabling the admin panel to retrieve and display the MongoDB database records.
+- **CORS Origin Support**: Configured the backend server CORS policy in `server/index.js` to allow origins `['http://localhost:5173', 'http://localhost:5174']`. This resolves the browser CORS blocking issue that prevented the admin dashboard running on port 5174 from connecting to the server. The admin page can now successfully fetch real-time MongoDB database records.

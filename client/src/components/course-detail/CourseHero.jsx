@@ -26,7 +26,7 @@ const CourseHero = memo(({ course, shortDescription, formattedStudents, handleEn
           <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 sm:gap-6 text-sm md:text-base font-medium mb-10">
             <div className="flex items-center gap-1.5 text-amber-500 font-bold bg-amber-500/10 px-3 py-1.5 rounded-lg border border-amber-500/20">
               <Star className="w-4 h-4 sm:w-5 sm:h-5 fill-current" />
-              <span className="text-base sm:text-lg">{course.rating}</span>
+              <span className="text-base sm:text-lg">{course.rating || '4.8'}</span>
             </div>
             <div className="flex flex-col sm:flex-row items-center gap-1 sm:gap-2 text-muted-foreground">
               <div className="flex items-center gap-2">
@@ -58,7 +58,7 @@ const CourseHero = memo(({ course, shortDescription, formattedStudents, handleEn
         {/* Poster Image (Right side, ~40%) */}
         <div className="w-full md:w-2/3 lg:w-2/5 aspect-video md:aspect-4/3 rounded-2xl md:rounded-3xl overflow-hidden shadow-2xl relative group border border-white/10 shrink-0">
           <img
-            src={course.poster}
+            src={course.posterUrl || "https://images.unsplash.com/photo-1633356122544-f134324a6cee?q=80&w=2070&auto=format&fit=crop"}
             alt={course.title}
             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
           />

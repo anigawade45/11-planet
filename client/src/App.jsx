@@ -16,14 +16,21 @@ import About from "./pages/About";
 import Profile from "./pages/Profile";
 import Team from "./pages/Team";
 import Research from "./pages/Research";
+import CustomProjects from "./pages/CustomProjects";
 import CourseDetail from "./pages/CourseDetail";
 import Internships from "./pages/Internships";
 import BackButton from "./components/layout/BackButton";
 import Courses from "./pages/Courses";
 import InternshipDetail from "./pages/InternshipDetail";
 import ProtectedRoute from "./components/shared/ProtectedRoute";
+import MiniProjects from "./pages/MiniProjects";
+import MiniProjectDetail from "./pages/MiniProjectDetail";
+import { useAuth } from "./context/AuthContext";
+import MobileNumberModal from "./components/layout/MobileNumberModal";
 
 const App = () => {
+  const { isSignedIn, needsMobileNumber } = useAuth();
+
   useEffect(() => {
     window.scrollTo(0, 0);
 
@@ -55,6 +62,7 @@ const App = () => {
     <div className="min-h-screen bg-background text-foreground transition-colors duration-300">
       <CustomCursor />
       <Navbar />
+      {isSignedIn && needsMobileNumber && <MobileNumberModal />}
 
       <PageLoader />
       <Toaster position="top-center" expand={true} richColors />
@@ -73,17 +81,12 @@ const App = () => {
           <Route path="/courses/:id" element={<CourseDetail />} />
           <Route path="/internships" element={<Internships />} />
           <Route path="/internships/:id" element={<InternshipDetail />} />
+          <Route path="/mini-projects" element={<MiniProjects />} />
+          <Route path="/mini-projects/:id" element={<MiniProjectDetail />} />
           <Route path="/team" element={<Team />} />
-          <Route
-            path="/research"
-            element={
-              <ProtectedRoute>
-                <Research />
-              </ProtectedRoute>
-            }
-          />
-          <Route path="*" element={<NotFound />} />
-          <Route path="/research" element={<Research />} /> 
+          <Route path="/research" element={<Research />} />
+          <Route path="/custom-projects" element={<CustomProjects />} />
+          <Route path="*" element={<NotFound />} /> 
         </Routes>
       </main>
       <Footer />

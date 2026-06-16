@@ -25,7 +25,7 @@ const createUserProfile = asyncHandler(async (req, res) => {
         user = await User.findOneAndUpdate(
             { clerkUserId: userId },
             { $set: profileData },
-            { new: true, runValidators: true }
+            { returnDocument: 'after', runValidators: true }
         );
     }
 
@@ -56,7 +56,7 @@ const updateCurrentUser = asyncHandler(async (req, res) => {
     const user = await User.findOneAndUpdate(
         { clerkUserId: userId },
         { $set: updates },
-        { new: true, runValidators: true }
+        { returnDocument: 'after', runValidators: true }
     );
 
     if (!user) {

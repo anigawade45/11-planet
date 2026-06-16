@@ -1,14 +1,14 @@
 // client/src/data/team.js
 // 6 Sections matching the "Our Expertise" page:
-//   IT Solutions · Hardware & Embedded · Student Projects
-//   Research & PhD · Business Solutions · Cyber Security
+//   Software Solutions · Hardware & Embedded · Student Projects
+//   Research & PhD · Business Solutions · 3D Printing
 
 export const team = [
 
-  // ── 1. IT SOLUTIONS ──────────────────────────────────────────────────────
+  // ── 1. SOFTWARE SOLUTIONS ──────────────────────────────────────────────────
   {
     id: 1,
-    section: "IT Solutions",
+    section: "Software Solutions",
     sectionTag: "Development",
     name: "Aniket Sharma",
     role: "Full Stack Developer",
@@ -19,7 +19,7 @@ export const team = [
   },
   {
     id: 2,
-    section: "IT Solutions",
+    section: "Software Solutions",
     sectionTag: "Development",
     name: "Ritesh Kumar",
     role: "Frontend Developer",
@@ -125,26 +125,26 @@ export const team = [
     linkedin: "https://linkedin.com/in/vivek-gupta",
   },
 
-  // ── 6. CYBER SECURITY ─────────────────────────────────────────────────────
+  // ── 6. 3D PRINTING ────────────────────────────────────────────────────────
   {
     id: 11,
-    section: "Cyber Security",
-    sectionTag: "Security",
+    section: "3D Printing",
+    sectionTag: "Prototyping",
     name: "Raj Patel",
-    role: "Security Engineer",
-    domain: "Penetration Testing · OWASP · Threat Modelling",
-    bio: "Protects 11-Planet's platform with rigorous security audits and zero-trust architecture.",
+    role: "Additive Manufacturing Engineer",
+    domain: "FDM / SLA · CAD Modeling · Slice Optimisation",
+    bio: "Specialises in advanced slice planning and materials engineering for high-tolerance component printing.",
     photo: new URL("../assets/team/male7.png", import.meta.url).href,
     linkedin: "https://linkedin.com/in/raj-patel",
   },
   {
     id: 12,
-    section: "Cyber Security",
-    sectionTag: "Security",
+    section: "3D Printing",
+    sectionTag: "Prototyping",
     name: "Parvej Khan",
-    role: "DevSecOps Engineer",
-    domain: "CI/CD Security · Docker · Cloud Security",
-    bio: "Embeds security into every stage of the development pipeline for a resilient, compliant platform.",
+    role: "Rapid Prototyping Lead",
+    domain: "SolidWorks · Fusion 360 · Industrial Design",
+    bio: "Transforms conceptual models into physical prototypes using state-of-the-art SLA and metal printing technologies.",
     photo: new URL("../assets/team/male8.png", import.meta.url).href,
     linkedin: "https://linkedin.com/in/parvej-khan",
   },
@@ -157,12 +157,12 @@ export const teamSections = [...new Set(team.map((m) => m.section))];
 
 /** Per-section metadata: Lucide icon name + accent colour + tag */
 export const sectionMeta = {
-  "IT Solutions":        { icon: "Code2",       accent: "#4f9cf9", tag: "Development" },
+  "Software Solutions":        { icon: "Code2",       accent: "#4f9cf9", tag: "Development" },
   "Hardware & Embedded": { icon: "Cpu",          accent: "#f9a84f", tag: "Engineering" },
   "Student Projects":    { icon: "BookOpen",     accent: "#a78bfa", tag: "Academic"    },
   "Research & PhD":      { icon: "FlaskConical", accent: "#fbbf24", tag: "Research"    },
   "Business Solutions":  { icon: "Briefcase",    accent: "#34d399", tag: "Enterprise"  },
-  "Cyber Security":      { icon: "ShieldCheck",  accent: "#f87171", tag: "Security"    },
+  "3D Printing":         { icon: "Printer",      accent: "#f87171", tag: "Prototyping" },
 };
 
 /** Filter members by section */

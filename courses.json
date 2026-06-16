@@ -1,0 +1,79 @@
+{
+  "success": true,
+  "data": [
+    {
+      "instructor": {
+        "name": "John Doe",
+        "title": "Senior Software Architect",
+        "bio": "Sarah has over 10 years of experience in full-stack development and has contributed to multiple open-source projects.",
+        "photoUrl": "blob:http://localhost:5174/d45b8c9f-c37d-4216-a759-2b754465b1b4"
+      },
+      "_id": "69f227cf339423c13fa7b47f",
+      "title": "Full Stack",
+      "tagline": "Master modern web development from zero to hero.",
+      "domain": "IT",
+      "level": "Intermediate",
+      "price": 4999,
+      "duration": "4 weeks",
+      "posterUrl": "blob:http://localhost:5174/81ca4df6-4d2e-403f-9d1e-094896157191",
+      "description": "\"Comprehensive course covering MongoDB, Express, React, and Node.js. Build real-world projects and learn deployment strategies.vvvvvvvvvvvvvvvvvvvvvvvv",
+      "learnings": [
+        "Build scalable web applications using React",
+        "Design and implement RESTful APIs with Node.js and Express",
+        "Manage databases with MongoDB and Mongoose",
+        "Authentication and Authorization using JWT"
+      ],
+      "syllabus": [
+        {
+          "week": 1,
+          "title": "HTML, CSS, JS",
+          "topics": [
+            "Semantic HTML\"",
+            "\"CSS Grid/Flexbox\"",
+            "\"ES6+ Features\"",
+            "\"Asynchronous JS"
+          ],
+          "_id": "69f227cf339423c13fa7b480"
+        },
+        {
+          "week": 2,
+          "title": "Frontend Development with React",
+          "topics": [
+            "Components & Props\"",
+            "\"Hooks (useState",
+            "useEffect)\"",
+            "\"Context API\"",
+            "\"Routing"
+          ],
+          "_id": "69f227cf339423c13fa7b481"
+        },
+        {
+          "week": 3,
+          "title": "Backend Development with Node.js",
+          "topics": [
+            "Express Basics\"",
+            "\"Middleware\"",
+            "\"MVC Architecture\"",
+            "\"REST API Design"
+          ],
+          "_id": "69f227cf339423c13fa7b482"
+        },
+        {
+          "week": 4,
+          "title": "Database Management",
+          "topics": [
+            "MongoDB Atlas",
+            "Mongoose Schemas\"CRUD Operations\"",
+            "\"Data Modeling"
+          ],
+          "_id": "69f227cf339423c13fa7b483"
+        }
+      ],
+      "enrolled": 0,
+      "status": "Published",
+      "createdAt": "2026-04-29T15:46:23.708Z",
+      "updatedAt": "2026-05-05T15:21:14.392Z",
+      "__v": 0
+    }
+  ]
+}

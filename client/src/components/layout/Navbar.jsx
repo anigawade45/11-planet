@@ -34,6 +34,7 @@ const Navbar = () => {
   const circleRefs = useRef([]);
   const tlRefs = useRef([]);
   const activeTweenRefs = useRef([]);
+  const timeoutRef = useRef(null);
 
   const navLinks = [
     {
@@ -47,36 +48,58 @@ const Navbar = () => {
           icon: GraduationCap,
           subItems: [
             {
+              label: "School Projects",
+              href: "#school",
+              subItems: [
+                { label: "Physics Projects", href: "#school-physics" },
+                { label: "Chemistry Projects", href: "#school-chemistry" },
+                { label: "Biology / Life Science", href: "#school-biology" },
+                { label: "Environmental Science", href: "#school-environmental" },
+                { label: "Mathematics Models", href: "#school-maths" },
+                { label: "Robotics & Automation", href: "#school-robotics" },
+                { label: "Electronics & IoT", href: "#school-electronics" },
+                { label: "Renewable Energy", href: "#school-energy" },
+                { label: "Computer Science & Coding", href: "#school-cs" },
+                { label: "DIY Working Models", href: "#school-diy" },
+              ],
+            },
+            {
+              label: "Diploma Projects",
+              href: "#diploma",
+              subItems: [
+                { label: "Computer Engineering", href: "#diploma-computer" },
+                { label: "IT", href: "#diploma-it" },
+                { label: "Electrical", href: "#diploma-electrical" },
+                { label: "Mechanical", href: "#diploma-mechanical" },
+                { label: "Civil", href: "#diploma-civil" },
+                { label: "Electronics", href: "#diploma-electronics" },
+                { label: "AI & Data Science", href: "#diploma-ai-ds" },
+                { label: "IoT", href: "#diploma-iot" },
+                { label: "Final Year Projects", href: "#diploma-final" },
+              ],
+            },
+            {
               label: "UG Degree Projects",
               href: "#ug-degree",
               subItems: [
                 { label: "BE / BTech Projects", href: "#be-projects" },
-                { label: "BA Projects", href: "#ba-projects" },
                 { label: "BCA Projects", href: "#bca-projects" },
                 { label: "BBA Projects", href: "#bba-projects" },
-                { label: "BCom Projects", href: "#bcom-projects" },
-                { label: "LLB Projects", href: "#llb-projects" },
-                { label: "BSc Projects", href: "#bsc-projects" },
               ],
             },
             {
               label: "PG Degree Projects",
               href: "#pg-degree",
               subItems: [
-                { label: "MA Projects", href: "#ma-projects" },
+                { label: "ME / MTech Projects", href: "#me-mtech" },
                 { label: "MBA Projects", href: "#mba-projects" },
-                { label: "MCom Projects", href: "#mcom-projects" },
                 { label: "MCA Projects", href: "#mca-projects" },
-                { label: "MEd Projects", href: "#med-projects" },
-                { label: "LLM Projects", href: "#llm-projects" },
-                { label: "MSc Projects", href: "#msc-projects" },
               ],
             },
           ],
         },
-        { label: "Research & PhD", href: "/research", icon: Microscope },
-        { label: "Mini Projects", href: "#mini-projects", icon: Cpu },
-        { label: "Custom Projects", href: "#custom-projects", icon: Briefcase },
+        { label: "Research", href: "/research", icon: Microscope },
+        { label: "Custom Projects", href: "/custom-projects", icon: Briefcase },
       ],
     },
     {
@@ -85,16 +108,16 @@ const Navbar = () => {
       label: "SERVICES",
       subItems: [
         {
-          label: "IT Services",
-          href: "#it-services",
+          label: "Software Services",
+          href: "#software-services",
           icon: Monitor,
           subItems: [
             { label: "Web Development", href: "#web-dev" },
             { label: "App Development", href: "#app-dev" },
             { label: "UI/UX Design", href: "#ui-ux" },
-            { label: "Cloud Solutions", href: "#cloud" },
-            { label: "Cybersecurity", href: "#security" },
             { label: "DevOps", href: "#devops" },
+            { label: "ARVR", href: "#arvr" },
+            { label: "ML Models", href: "#ml-models" },
           ],
         },
         {
@@ -126,9 +149,8 @@ const Navbar = () => {
       ],
     },
     { title: "About", href: "/about", label: "ABOUT" },
-    { title: "Team", href: "/team", label: "TEAM" },
+    { title: "Courses", href: "/courses", label: "COURSES" },
     { title: "Internships", href: "/internships", label: "INTERNSHIPS" },
-    { title: "Research", href: "/research", label: "RESEARCH" },
   ];
 
   useEffect(() => {
@@ -192,10 +214,24 @@ const Navbar = () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", layout);
       tlRefs.current.forEach((tl) => tl?.kill());
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
     };
   }, []);
 
   const handleEnter = (i) => {
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
+      timeoutRef.current = null;
+    }
+    
+    // Clean up animation on other elements
+    tlRefs.current.forEach((tl, idx) => {
+      if (idx !== i) {
+        activeTweenRefs.current[idx]?.kill();
+        activeTweenRefs.current[idx] = tl?.reverse();
+      }
+    });
+
     setHoveredIndex(i);
     const tl = tlRefs.current[i];
     if (!tl) return;
@@ -204,11 +240,14 @@ const Navbar = () => {
   };
 
   const handleLeave = (i) => {
-    setHoveredIndex(null);
-    const tl = tlRefs.current[i];
-    if (!tl) return;
-    activeTweenRefs.current[i]?.kill();
-    activeTweenRefs.current[i] = tl.reverse();
+    if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    timeoutRef.current = setTimeout(() => {
+      setHoveredIndex(null);
+      const tl = tlRefs.current[i];
+      if (!tl) return;
+      activeTweenRefs.current[i]?.kill();
+      activeTweenRefs.current[i] = tl.reverse();
+    }, 200);
   };
 
   return (
@@ -268,49 +307,77 @@ const Navbar = () => {
               className="flex items-center gap-2 list-none m-0 p-0 h-full"
               role="menubar"
             >
-              {navLinks.map((link, i) => (
-                <li
-                  key={link.title}
-                  className="h-full relative group"
-                  role="none"
-                  onMouseEnter={() => handleEnter(i)}
-                  onMouseLeave={() => handleLeave(i)}
-                >
-                  <a
-                    href={link.href}
-                    role="menuitem"
-                    aria-current={activeTab === link.href ? "page" : undefined}
-                    onClick={() => setActiveTab(link.href)}
-                    className={cn(
-                      "nav-link-base",
-                      scrolled ? "h-9" : "h-12",
-                      activeTab === link.href
-                        ? scrolled
-                          ? theme === "dark"
-                            ? "text-dsb-1"
-                            : "text-white"
-                          : "text-foreground"
-                        : scrolled
-                          ? theme === "dark"
-                            ? "text-dsb-1/60 hover:text-dsb-1"
-                            : "text-white/60 hover:text-white"
-                          : "text-muted-foreground hover:text-foreground",
-                    )}
+              {navLinks.map((link, i) => {
+                const isInternship = link.title === "Internships";
+                return (
+                  <li
+                    key={link.title}
+                    className="h-full relative group flex items-center"
+                    role="none"
+                    onMouseEnter={() => !isInternship && handleEnter(i)}
+                    onMouseLeave={() => !isInternship && handleLeave(i)}
                   >
-                    <span
-                      ref={(el) => (circleRefs.current[i] = el)}
-                      className="absolute left-1/2 bottom-0 rounded-full z-1 block pointer-events-none bg-primary"
-                      style={{ willChange: "transform" }}
-                    />
-                    <span className="relative z-2 h-full flex items-center">
-                      <span className="pill-label block transition-all duration-300">
-                        {link.label}
-                      </span>
-                      <span className="pill-label-hover absolute inset-0 flex items-center justify-center text-primary-foreground opacity-0 transition-all duration-300">
-                        {link.label}
-                      </span>
-                    </span>
-                  </a>
+                    {isInternship ? (
+                      <a
+                        href={link.href}
+                        role="menuitem"
+                        aria-current={activeTab === link.href ? "page" : undefined}
+                        onClick={() => setActiveTab(link.href)}
+                        className={cn(
+                          "nav-link-internship",
+                          scrolled ? "h-9 text-xs" : "h-12 text-sm",
+                          theme === "dark"
+                            ? "bg-neon-cyan/5 text-neon-cyan"
+                            : "bg-neon-cyan/10 text-dsb-1"
+                        )}
+                      >
+                        <span className="relative z-10 flex items-center gap-2">
+                          <span className="relative flex h-2 w-2">
+                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-neon-cyan opacity-75"></span>
+                            <span className="relative inline-flex rounded-full h-2 w-2 bg-neon-cyan"></span>
+                          </span>
+                          <span>{link.label}</span>
+                        </span>
+                        {/* Shimmer effect */}
+                        <span className="absolute inset-0 w-full h-full bg-linear-to-r from-transparent via-white/20 to-transparent -translate-x-[200%] group-hover:translate-x-[200%] transition-transform duration-1000 ease-in-out z-0"></span>
+                      </a>
+                    ) : (
+                      <a
+                        href={link.href}
+                        role="menuitem"
+                        aria-current={activeTab === link.href ? "page" : undefined}
+                        onClick={() => setActiveTab(link.href)}
+                        className={cn(
+                          "nav-link-base",
+                          scrolled ? "h-9" : "h-12",
+                          activeTab === link.href
+                            ? scrolled
+                              ? theme === "dark"
+                                ? "text-dsb-1"
+                                : "text-white"
+                              : "text-foreground"
+                            : scrolled
+                              ? theme === "dark"
+                                ? "text-dsb-1/60 hover:text-dsb-1"
+                                : "text-white/60 hover:text-white"
+                              : "text-muted-foreground hover:text-foreground",
+                        )}
+                      >
+                        <span
+                          ref={(el) => (circleRefs.current[i] = el)}
+                          className="absolute left-1/2 bottom-0 rounded-full z-1 block pointer-events-none bg-primary"
+                          style={{ willChange: "transform" }}
+                        />
+                        <span className="relative z-2 h-full flex items-center">
+                          <span className="pill-label block transition-all duration-300">
+                            {link.label}
+                          </span>
+                          <span className="pill-label-hover absolute inset-0 flex items-center justify-center text-primary-foreground opacity-0 transition-all duration-300">
+                            {link.label}
+                          </span>
+                        </span>
+                      </a>
+                    )}
 
                   {/* Dropdown Menu */}
                   <AnimatePresence>
@@ -368,6 +435,12 @@ const Navbar = () => {
                                 >
                                   <a
                                     href={sub.href}
+                                    onClick={(e) => {
+                                      if (sub.href.startsWith('/')) {
+                                        e.preventDefault();
+                                        navigate(sub.href);
+                                      }
+                                    }}
                                     className="flex items-center justify-between px-4 py-2.5 text-sm font-bold rounded-lg hover:bg-primary/10 hover:text-primary transition-colors text-foreground/80 dark:text-gray-200 text-left whitespace-nowrap"
                                   >
                                     <span className="flex items-center">
@@ -383,13 +456,13 @@ const Navbar = () => {
 
                                   {/* Nested Dropdown for Student Projects */}
                                   {sub.subItems && (
-                                    <div className="absolute left-full top-0 ml-2 hidden group-hover/sub:block z-50">
+                                    <div className="absolute left-full top-0 pl-2 hidden group-hover/sub:block z-50">
                                       <motion.div
                                         initial={{ opacity: 0, x: -10 }}
                                         animate={{ opacity: 1, x: 0 }}
-                                        className="bg-white/90 dark:bg-dsb-1/95 backdrop-blur-xl border border-white/20 rounded-xl p-4 shadow-2xl min-w-[500px]"
+                                        className="bg-white/90 dark:bg-dsb-1/95 backdrop-blur-xl border border-white/20 rounded-xl p-4 shadow-2xl min-w-[850px]"
                                       >
-                                        <div className="grid grid-cols-2 gap-2 w-full">
+                                        <div className="grid grid-cols-4 gap-4 w-full">
                                           {sub.subItems.map((nested) => (
                                             <div
                                               key={nested.label}
@@ -404,6 +477,12 @@ const Navbar = () => {
                                                     <a
                                                       key={deepNested.label}
                                                       href={deepNested.href}
+                                                      onClick={(e) => {
+                                                        if (deepNested.href.startsWith('/')) {
+                                                          e.preventDefault();
+                                                          navigate(deepNested.href);
+                                                        }
+                                                      }}
                                                       className="block px-3 py-1.5 text-sm rounded-md hover:bg-primary/10 hover:text-primary transition-colors text-foreground/70 dark:text-gray-400"
                                                     >
                                                       {deepNested.label}
@@ -425,8 +504,9 @@ const Navbar = () => {
                       </div>
                     )}
                   </AnimatePresence>
-                </li>
-              ))}
+                 </li>
+              );
+            })}
             </ul>
           </div>
 

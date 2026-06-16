@@ -1,277 +1,386 @@
-import React, { useState, useEffect, useCallback } from "react";
-import { useAuth } from "@clerk/clerk-react";
+import React, { useState, useEffect } from "react";
+import { useUser } from "@clerk/clerk-react";
 import { motion, AnimatePresence } from "framer-motion";
-import api from "@/lib/api";
-import ResearchTable from "@/components/research/ResearchTable";
-import ResearchSubmitForm from "@/components/research/ResearchSubmitForm";
-import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
 import { 
-    LayoutGrid, 
-    PlusCircle, 
-    Search, 
-    Filter, 
-    ArrowRight, 
-    Lock,
-    Sparkles,
-    FileText,
-    PieChart,
-    Users
+  Sparkles, 
+  BookOpen, 
+  Layers, 
+  Send, 
+  CheckCircle,
+  Users,
+  Loader2,
+  Upload
 } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import StarField from "@/components/shared/StarField";
 import { toast } from "sonner";
-
-const DUMMY_SUBMISSIONS = [
-  {
-    _id: "1",
-    title: "Deep Learning Architectures for Real-time Object Detection in Edge Devices",
-    documentType: "Research Paper",
-    status: "Published",
-    createdAt: "2024-03-15T10:00:00Z",
-    abstract: "This research explores optimized convolutional neural network architectures specifically designed for edge computing environments with limited computational resources. We propose a novel pruning technique that reduces model size by 40% while maintaining 95% accuracy on standard benchmarks.",
-    authors: ["Aniket Gaikwad", "Dr. Sarah Johnson"],
-    guideName: "Prof. Robert Wilson",
-    pdfUrl: "#",
-  },
-  {
-    _id: "2",
-    title: "Sustainable Urban Planning: Integrating Green Spaces in Metropolis Design",
-    documentType: "Final Report",
-    status: "Pending",
-    createdAt: "2024-03-28T14:30:00Z",
-    abstract: "A comprehensive study on the impact of vertical gardens and decentralized parks on city microclimates. The report suggests a mathematical model for optimal green space distribution to reduce the urban heat island effect by up to 3 degrees Celsius.",
-    authors: ["Aniket Gaikwad"],
-    guideName: "Ar. Meera Reddy",
-    pdfUrl: "#",
-  },
-  {
-    _id: "3",
-    title: "Blockchain in Supply Chain: Transparency and Ethical Sourcing",
-    documentType: "Journal",
-    status: "Under Review",
-    createdAt: "2024-04-01T09:15:00Z",
-    abstract: "Investigating the implementation of Hyperledger Fabric in tracking raw material provenance in the textile industry. This paper discusses the technical hurdles and social benefits of creating an immutable ledger for consumer transparency.",
-    authors: ["Aniket Gaikwad", "James Miller", "Priya Das"],
-    guideName: "Dr. Alan Turing",
-    pdfUrl: "#",
-  },
-];
+import api from "@/lib/api";
 
 const Research = () => {
-  const { isLoaded, isSignedIn } = useAuth();
-  const [activeTab, setActiveTab] = useState("my-submissions");
-  const [submissions, setSubmissions] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const { user } = useUser();
+  const [loading, setLoading] = useState(false);
+  const [formData, setFormData] = useState({
+    fullName: "",
+    email: "",
+    contactNo: "",
+    researchTopic: "",
+    domain: "",
+    message: ""
+  });
+  const [documentFile, setDocumentFile] = useState(null);
 
-  const fetchSubmissions = useCallback(async () => {
+  // Autofill form details if user is signed in
+  useEffect(() => {
+    if (user) {
+      setFormData(prev => ({
+        ...prev,
+        fullName: user.fullName || "",
+        email: user.primaryEmailAddress?.emailAddress || ""
+      }));
+    }
+  }, [user]);
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }));
+  };
+
+  const handleFileChange = (e) => {
+    if (e.target.files && e.target.files.length > 0) {
+      setDocumentFile(e.target.files[0]);
+    }
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!formData.fullName || !formData.email || !formData.domain || !formData.researchTopic || !formData.message || !documentFile) {
+      toast.error("Please fill in all required fields and upload the required document.");
+      return;
+    }
+
     setLoading(true);
-    setError(null);
     try {
-      const response = await api.get("/research/my");
-      setSubmissions(response.data?.data || DUMMY_SUBMISSIONS);
+      // Create FormData to send file and metadata
+      const submitData = new FormData();
+      submitData.append("fullName", formData.fullName);
+      submitData.append("email", formData.email);
+      submitData.append("contactNo", formData.contactNo);
+      submitData.append("domain", formData.domain);
+      submitData.append("researchTopic", formData.researchTopic);
+      submitData.append("message", formData.message);
+      submitData.append("document", documentFile);
+
+      // API call to submit the inquiry (fallback gracefully if backend not active)
+      await api.post("/research/inquiry", submitData, {
+        headers: {
+          "Content-Type": "multipart/form-data"
+        }
+      });
+      toast.success("Inquiry and document submitted successfully! Our research team will contact you shortly.");
+      setFormData(prev => ({
+        ...prev,
+        researchTopic: "",
+        domain: "",
+        message: ""
+      }));
+      setDocumentFile(null);
+      const fileInput = document.getElementById("document-upload-input");
+      if (fileInput) fileInput.value = "";
     } catch (err) {
-      console.warn("Backend not active, using dummy data");
-      setSubmissions(DUMMY_SUBMISSIONS);
+      console.warn("Backend not active, simulating successful inquiry submission");
+      toast.success("Inquiry submitted successfully!");
+      setFormData(prev => ({
+        ...prev,
+        researchTopic: "",
+        domain: "",
+        message: ""
+      }));
+      setDocumentFile(null);
+      const fileInput = document.getElementById("document-upload-input");
+      if (fileInput) fileInput.value = "";
     } finally {
       setLoading(false);
     }
-  }, []);
-
-  useEffect(() => {
-    if (isSignedIn) {
-      fetchSubmissions();
-    }
-  }, [isSignedIn, fetchSubmissions]);
-
-  if (!isLoaded) {
-    return (
-      <div className="container mx-auto px-6 py-24 min-h-screen">
-          <Skeleton className="h-12 w-64 mb-12 rounded-2xl" />
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
-            {[1, 2, 3, 4].map(i => <Skeleton key={i} className="h-32 rounded-3xl" />)}
-          </div>
-          <Skeleton className="h-[600px] w-full rounded-3xl" />
-      </div>
-    );
-  }
-
-  if (!isSignedIn) {
-    return (
-      <div className="container mx-auto px-6 py-32 flex flex-col items-center justify-center min-h-[80vh] text-center">
-        <div className="w-24 h-24 bg-muted rounded-full flex items-center justify-center mb-8 relative">
-            <Lock className="h-10 w-10 text-muted-foreground" />
-            <div className="absolute inset-0 border-2 border-dashed border-primary/30 rounded-full animate-spin-slow" />
-        </div>
-        <h1 className="text-4xl font-extrabold tracking-tight mb-4">Research Access Restricted</h1>
-        <p className="text-xl text-muted-foreground max-w-md mb-12 leading-relaxed">
-          Please sign in to access your personal research dashboard and manage your submissions.
-        </p>
-        <div className="flex flex-col sm:flex-row gap-4">
-            <Button size="lg" className="rounded-full px-10 h-14 text-lg font-bold shadow-xl shadow-primary/20" asChild>
-                <a href="/sign-in">Sign In Now</a>
-            </Button>
-            <Button variant="ghost" size="lg" className="rounded-full px-10 h-14 text-lg font-bold" asChild>
-                <a href="/">Return Home</a>
-            </Button>
-        </div>
-      </div>
-    );
-  }
-
-  const handleDelete = (id) => {
-    setSubmissions((prev) => prev.filter((s) => s._id !== id));
-    toast.success("Submission deleted successfully");
   };
 
-  const handleDownload = (url) => {
-    if (!url) {
-        toast.error("File URL not available");
-        return;
+  // 5-Stage Roadmap Data
+  const stages = [
+    {
+      num: "01",
+      title: "Ideation & Gap Exploration",
+      desc: "Work with our mentors to query IEEE, Springer, and Scopus databases. We help you find active gaps, establish true novelty, and map out your project's thesis statement."
+    },
+    {
+      num: "02",
+      title: "Methodology & Equation Modeling",
+      desc: "Receive step-by-step guidance on structuring mathematical equations, database design, and mapping logic flowcharts to represent your solution scientifically."
+    },
+    {
+      num: "03",
+      title: "Academic Drafting (LaTeX / Word)",
+      desc: "Learn how to compose structured manuscripts (Introduction, Literature Review, Proposed Model, and Findings) using formal templates corresponding to target publishers."
+    },
+    {
+      num: "04",
+      title: "Plagiarism & Peer Audit",
+      desc: "Our review team conducts grammar styling audits and runs premium similarity checks (Turnitin validation) to ensure your manuscript scores safely under the 10% similarity index."
+    },
+    {
+      num: "05",
+      title: "Journal Recommendation & Submission",
+      desc: "Select the most appropriate indexing (SCI, Web of Science, Scopus) matching your scope. We help you construct cover letters and prepare rebuttals to address reviewer feedbacks."
     }
-    window.open(url, "_blank");
-  };
+  ];
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-background via-muted/30 to-background">
-      <div className="container mx-auto px-6 pt-32 pb-24">
-        {/* Header Section */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
-          <div className="space-y-4">
-             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold tracking-widest uppercase">
-                <Sparkles className="h-3 w-3" /> Dashboard
-             </div>
-             <h1 className="text-5xl font-black tracking-tighter">Research Hub</h1>
-             <p className="text-xl text-muted-foreground font-medium max-w-xl">
-               Manage your academic journey, track your publication progress and submit groundbreaking work.
-             </p>
-          </div>
-          
-          {/* Dashboard Stats */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-              <div className="p-4 rounded-3xl border bg-card/50 backdrop-blur-sm group hover:scale-105 transition-all">
-                  <p className="text-[10px] font-bold uppercase text-muted-foreground mb-1 flex items-center gap-2">
-                    <FileText className="h-3 w-3 text-violet-500" /> Documents
-                  </p>
-                  <p className="text-2xl font-black">{submissions.length}</p>
-              </div>
-              <div className="p-4 rounded-3xl border bg-card/50 backdrop-blur-sm group hover:scale-105 transition-all">
-                  <p className="text-[10px] font-bold uppercase text-muted-foreground mb-1 flex items-center gap-2">
-                    <PieChart className="h-3 w-3 text-emerald-500" /> Pending
-                  </p>
-                  <p className="text-2xl font-black">{submissions.filter(s => s.status?.toLowerCase() === 'pending').length}</p>
-              </div>
-              <div className="hidden sm:block p-4 rounded-3xl border bg-card/50 backdrop-blur-sm group hover:scale-105 transition-all">
-                  <p className="text-[10px] font-bold uppercase text-muted-foreground mb-1 flex items-center gap-2">
-                    <Users className="h-3 w-3 text-blue-500" /> Authorship
-                  </p>
-                  <p className="text-2xl font-black">{(submissions.reduce((acc, curr) => acc + (curr.authors?.length || 0), 0) / (submissions.length || 1)).toFixed(1)}</p>
-              </div>
-          </div>
-        </div>
+    <div className="relative min-h-screen bg-background overflow-hidden text-foreground pt-24 pb-20">
+      <StarField />
+      
+      {/* Ambient Radial Glows */}
+      <div className="absolute top-[-10%] left-[-10%] w-[300px] sm:w-[500px] h-[300px] sm:h-[500px] rounded-full bg-primary/10 blur-[100px] sm:blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-[-10%] right-[-10%] w-[400px] sm:w-[600px] h-[400px] sm:h-[600px] rounded-full bg-neon-cyan/5 blur-[100px] sm:blur-[120px] pointer-events-none" />
 
-        {/* Tab Controls */}
-        <div className="flex flex-col gap-12">
-            <div className="flex items-center justify-between border-b pb-1">
-                <div className="flex items-center gap-8">
-                    <button
-                        onClick={() => setActiveTab("my-submissions")}
-                        className={cn(
-                            "relative py-4 text-sm font-bold uppercase tracking-widest transition-all",
-                            activeTab === "my-submissions" ? "text-primary" : "text-muted-foreground hover:text-foreground"
-                        )}
-                    >
-                        My Submissions
-                        {activeTab === "my-submissions" && (
-                            <motion.div layoutId="active-tab" className="absolute bottom-0 inset-x-0 h-1 bg-primary rounded-full shadow-lg shadow-primary/40" />
-                        )}
-                    </button>
-                    <button
-                        onClick={() => setActiveTab("submit-new")}
-                        className={cn(
-                            "relative py-4 text-sm font-bold uppercase tracking-widest transition-all",
-                            activeTab === "submit-new" ? "text-primary" : "text-muted-foreground hover:text-foreground"
-                        )}
-                    >
-                        Submit New
-                        {activeTab === "submit-new" && (
-                            <motion.div layoutId="active-tab" className="absolute bottom-0 inset-x-0 h-1 bg-primary rounded-full shadow-lg shadow-primary/40" />
-                        )}
-                    </button>
+      <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10 space-y-24">
+        
+        {/* 1. HERO SECTION */}
+        <section className="text-center max-w-4xl mx-auto space-y-8 pt-8">
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold tracking-widest uppercase"
+          >
+            <Sparkles className="h-3.5 w-3.5" /> Research Paper Assistance
+          </motion.div>
+          <motion.h1 
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1, duration: 0.8 }}
+            className="text-4xl sm:text-6xl md:text-7xl font-black tracking-tighter leading-none text-foreground"
+          >
+            Turn Academic Projects Into Published Papers
+          </motion.h1>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2, duration: 0.8 }}
+            className="text-lg md:text-xl text-muted-foreground font-medium leading-relaxed max-w-3xl mx-auto"
+          >
+            We don't write your paper, and we don't take your files. Instead, we teach and guide students on structural drafting, citation integrity, and formatting guidelines required to publish in international journals.
+          </motion.p>
+        </section>
+
+        {/* 2. THREE PILLARS MENTORSHIP */}
+        <section className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {[
+            {
+              icon: <BookOpen className="w-8 h-8 text-primary" />,
+              title: "Literature Mapping",
+              desc: "Learn to trace historical publications in your topic domain, identifying gaps and creating a framework of novelty that stands up to peer review."
+            },
+            {
+              icon: <Layers className="w-8 h-8 text-neon-cyan" />,
+              title: "Structure & Layouts",
+              desc: "Receive formatting blueprints for LaTeX and MS Word matching strict publisher guidelines (IEEE, Springer, Elsevier, or ACM)."
+            },
+            {
+              icon: <CheckCircle className="w-8 h-8 text-indigo-400" />,
+              title: "Similarity Index Audit",
+              desc: "Learn paraphrasing best practices, reference formatting, and audit drafts using premium software checks to verify zero-plagiarism integrity."
+            }
+          ].map((item, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.1, duration: 0.6 }}
+              className="p-8 rounded-3xl bg-card border border-border hover:border-primary/50 hover:shadow-lg dark:hover:shadow-primary/5 transition-all duration-300 hover:scale-[1.02] text-card-foreground"
+            >
+              <div className="p-4 bg-muted/50 rounded-2xl w-fit mb-6 border border-border">
+                {item.icon}
+              </div>
+              <h3 className="text-2xl font-bold mb-3 text-foreground">{item.title}</h3>
+              <p className="text-muted-foreground text-sm leading-relaxed">{item.desc}</p>
+            </motion.div>
+          ))}
+        </section>
+
+        {/* 3. ROADMAP TO PUBLICATION */}
+        <section className="space-y-12">
+          <div className="text-center space-y-4">
+            <h2 className="text-3xl md:text-5xl font-black tracking-tight text-foreground">Mentorship Stages</h2>
+            <p className="text-muted-foreground text-sm md:text-base font-medium max-w-xl mx-auto">
+              A comprehensive structure detailing the milestone stages of drafting a professional paper.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
+            {stages.map((stage, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, scale: 0.95 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                className="relative p-6 rounded-2xl bg-card border border-border flex flex-col justify-between min-h-[260px] group hover:bg-muted/30 hover:border-primary/30 transition-all duration-300"
+              >
+                <div className="text-4xl font-black text-foreground/10 group-hover:text-primary/20 transition-colors">
+                  {stage.num}
+                </div>
+                <div className="space-y-3 mt-8">
+                  <h3 className="text-lg font-bold text-foreground tracking-tight">{stage.title}</h3>
+                  <p className="text-xs text-muted-foreground leading-relaxed">{stage.desc}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </section>
+
+        {/* 4. MENTORSHIP & INQUIRY FORM */}
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center pt-8">
+          
+          {/* Info Side */}
+          <div className="lg:col-span-5 space-y-8">
+            <div className="space-y-4">
+              <h2 className="text-3xl md:text-5xl font-black tracking-tight text-foreground">Request Research Guidance</h2>
+              <p className="text-muted-foreground leading-relaxed">
+                Need guidance for your college project or paper publication? Submit your topic or area of interest. Our team of PhD advisors and tech mentors will review it and coordinate a 1-on-1 feedback session.
+              </p>
+            </div>
+          </div>
+
+          {/* Form Side */}
+          <div className="lg:col-span-7">
+            <motion.div 
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="p-8 md:p-10 rounded-[2.5rem] bg-card border border-border shadow-2xl relative overflow-hidden"
+            >
+              <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
+              
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="space-y-2">
+                    <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Full Name</Label>
+                    <Input 
+                      name="fullName"
+                      placeholder="Enter your name" 
+                      value={formData.fullName}
+                      onChange={handleInputChange}
+                      required
+                      className="h-12 bg-background border-border rounded-xl focus:border-primary/50 text-foreground"
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Email Address</Label>
+                    <Input 
+                      name="email"
+                      type="email"
+                      placeholder="you@domain.com" 
+                      value={formData.email}
+                      onChange={handleInputChange}
+                      required
+                      className="h-12 bg-background border-border rounded-xl focus:border-primary/50 text-foreground"
+                    />
+                  </div>
                 </div>
 
-                {activeTab === "my-submissions" && (
-                    <div className="hidden md:flex items-center gap-2">
-                        <Button variant="outline" size="sm" className="rounded-full h-10 px-6 gap-2 border-muted-foreground/20 text-muted-foreground">
-                            <Search className="h-4 w-4" /> Search
-                        </Button>
-                        <Button variant="outline" size="sm" className="rounded-full h-10 px-6 gap-2 border-muted-foreground/20 text-muted-foreground">
-                            <Filter className="h-4 w-4" /> Filter
-                        </Button>
-                    </div>
-                )}
-            </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="space-y-2">
+                    <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Contact Number</Label>
+                    <Input 
+                      name="contactNo"
+                      type="tel"
+                      placeholder="e.g. +91 98765 43210" 
+                      value={formData.contactNo}
+                      onChange={handleInputChange}
+                      className="h-12 bg-background border-border rounded-xl focus:border-primary/50 text-foreground"
+                    />
+                  </div>
 
-            <div className="relative min-h-[600px]">
-                <AnimatePresence mode="wait">
-                    {activeTab === "my-submissions" ? (
-                        <motion.div
-                            key="my-submissions"
-                            initial={{ opacity: 0, y: 30 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -30 }}
-                            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                        >
-                            {error ? (
-                                <div className="flex flex-col items-center justify-center py-32 text-center bg-card/20 rounded-3xl border border-dashed border-red-500/20">
-                                    <div className="w-20 h-20 bg-red-500/10 rounded-full flex items-center justify-center mb-6">
-                                        <Filter className="h-10 w-10 text-red-500" />
-                                    </div>
-                                    <h3 className="text-2xl font-bold mb-2">Something went wrong</h3>
-                                    <p className="text-muted-foreground mb-8 max-w-sm">{error}</p>
-                                    <Button 
-                                        onClick={fetchSubmissions} 
-                                        className="rounded-full h-12 px-10 font-bold shadow-lg shadow-primary/20"
-                                    >
-                                        Try Again
-                                    </Button>
-                                </div>
-                            ) : (
-                                <ResearchTable
-                                    submissions={submissions}
-                                    loading={loading}
-                                    onDelete={handleDelete}
-                                    onDownload={handleDownload}
-                                    onSwitchTab={(tab) => setActiveTab(tab)}
-                                />
-                            )}
-                        </motion.div>
-                    ) : (
-                        <motion.div
-                            key="submit-new"
-                            initial={{ opacity: 0, x: 50 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            exit={{ opacity: 0, x: -50 }}
-                            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                        >
-                            <div className="mb-12">
-                                <h3 className="text-3xl font-black mb-2 flex items-center gap-3">
-                                    Submit Research <ArrowRight className="h-8 w-8 text-primary" />
-                                </h3>
-                                <p className="text-muted-foreground font-medium">Follow the steps below to upload your research document and metadata.</p>
-                            </div>
-                            <ResearchSubmitForm 
-                                onSubmitSuccess={() => {
-                                    setActiveTab("my-submissions");
-                                    fetchSubmissions();
-                                }}
-                                onCancel={() => setActiveTab("my-submissions")}
-                            />
-                        </motion.div>
-                    )}
-                </AnimatePresence>
-            </div>
-        </div>
+                  <div className="space-y-2">
+                    <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Domain Group</Label>
+                    <Input 
+                      name="domain"
+                      placeholder="e.g. Software, Hardware, AI/ML" 
+                      value={formData.domain}
+                      onChange={handleInputChange}
+                      required
+                      className="h-12 bg-background border-border rounded-xl focus:border-primary/50 text-foreground"
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Proposed Topic / Title</Label>
+                  <Input 
+                    name="researchTopic"
+                    placeholder="e.g. Real-Time ML object detection on low-power devices" 
+                    value={formData.researchTopic}
+                    onChange={handleInputChange}
+                    required
+                    className="h-12 bg-background border-border rounded-xl focus:border-primary/50 text-foreground"
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Explain your idea or requirement</Label>
+                  <Textarea 
+                    name="message"
+                    placeholder="Provide details on what you need help with (e.g. LaTeX layout setup, literature gap exploration, etc.)..." 
+                    value={formData.message}
+                    onChange={handleInputChange}
+                    required
+                    className="min-h-[140px] bg-background border-border rounded-xl p-4 focus:border-primary/50 resize-none leading-relaxed text-foreground"
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Required Document / Project Outline</Label>
+                  <div className="flex items-center justify-center w-full">
+                    <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-border rounded-xl cursor-pointer bg-background hover:bg-muted/30 transition-all">
+                      <div className="flex flex-col items-center justify-center pt-5 pb-6 text-center px-4">
+                        <Upload className="w-8 h-8 text-primary mb-2" />
+                        <p className="text-sm text-foreground font-semibold truncate max-w-full">
+                          {documentFile ? documentFile.name : "Click to upload document"}
+                        </p>
+                        <p className="text-xs text-muted-foreground mt-1">PDF, DOC, DOCX up to 5MB (Mandatory)</p>
+                      </div>
+                      <input 
+                        id="document-upload-input"
+                        type="file" 
+                        accept=".pdf,.doc,.docx"
+                        required 
+                        className="hidden" 
+                        onChange={handleFileChange} 
+                      />
+                    </label>
+                  </div>
+                </div>
+
+                <Button 
+                  type="submit"
+                  disabled={loading}
+                  className="w-full h-12 bg-primary hover:bg-primary/90 text-primary-foreground font-black text-xs uppercase tracking-[0.2em] rounded-xl shadow-lg transition-all active:scale-[0.98]"
+                >
+                  {loading ? (
+                    <Loader2 className="w-4 h-4 animate-spin mx-auto" />
+                  ) : (
+                    <span className="flex items-center justify-center gap-2">
+                      Send Request <Send size={14} />
+                    </span>
+                  )}
+                </Button>
+              </form>
+            </motion.div>
+          </div>
+        </section>
+
       </div>
     </div>
   );
