@@ -17,8 +17,19 @@ import {
     createResearch,
     deleteResearch
 } from "../controllers/admin.controller.js";
+import {
+    getResearchInquiryById,
+    updateResearchInquiryStatus
+} from "../controllers/research.controller.js";
+import {
+    getAllCustomProjects,
+    getCustomProjectById,
+    updateCustomProjectStatus
+} from "../controllers/customProject.controller.js";
 import jwt from "jsonwebtoken";
+
 import { ApiError } from "../utils/ApiError.js";
+
 
 const router = express.Router();
 
@@ -66,5 +77,15 @@ router.delete("/courses/:id", verifyAdmin, deleteCourse);
 router.get("/research", verifyAdmin, getAllResearch);
 router.post("/research", verifyAdmin, createResearch);
 router.delete("/research/:id", verifyAdmin, deleteResearch);
+router.get("/research/:id", verifyAdmin, getResearchInquiryById);
+router.patch("/research/:id/status", verifyAdmin, updateResearchInquiryStatus);
+
+// Custom Projects
+router.get("/custom-projects", verifyAdmin, getAllCustomProjects);
+router.get("/custom-projects/:id", verifyAdmin, getCustomProjectById);
+router.patch("/custom-projects/:id/status", verifyAdmin, updateCustomProjectStatus);
 
 export default router;
+
+
+

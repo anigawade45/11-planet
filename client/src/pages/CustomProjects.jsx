@@ -151,24 +151,12 @@ const CustomProjects = () => {
       const fileInput = document.getElementById("document-upload-input");
       if (fileInput) fileInput.value = "";
     } catch (err) {
-      console.warn("Backend not active, simulating successful inquiry submission");
-      toast.success("Custom project inquiry submitted successfully!");
-      setFormData(prev => ({
-        ...prev,
-        student2Name: "",
-        student2Email: "",
-        student2Contact: "",
-        domain: "",
-        techStack: "",
-        projectIdea: ""
-      }));
-      setDocumentFile(null);
-      setStep(1);
-      const fileInput = document.getElementById("document-upload-input");
-      if (fileInput) fileInput.value = "";
+      console.error("Custom project inquiry submission failed:", err);
+      toast.error(err.response?.data?.message || "Failed to submit custom project inquiry. Please try again later.");
     } finally {
       setLoading(false);
     }
+
   };
 
   const stages = [

@@ -1,3 +1,25 @@
+### Date : 16/06/2026
+
+#### 1. CLIENT-SIDE ERROR HANDLING FIXES
+- **Research Inquiry Submission**: Replaced error swallowing in `Research.jsx` with active error reporting using `toast.error`, logging the actual backend error response instead of showing a simulated success message.
+- **Custom Projects Form Submission**: Updated `CustomProjects.jsx` to toast real backend error messages rather than a simulated success notice on submission failures.
+
+#### 2. ADMIN DASHBOARD ROUTING SECURITY
+- **Research Details Page**: Updated `ResearchDetails.jsx` to request protected backend endpoints (`/admin/research/${id}` and `/admin/research/${id}/status`) under the admin namespace.
+- **Custom Projects Listing & Details**: Aligned `CustomProjects.jsx` and `CustomProjectDetails.jsx` to fetch data from the protected `/admin/custom-projects` namespace.
+
+#### 3. ENVIRONMENT CONFIGURATION
+- **Correct Client Base API URL**: Added `VITE_API_BASE_URL=http://localhost:5000/api` to `client/.env` to point the frontend to the correct backend server port rather than defaulting to port 8000.
+
+#### 4. FILE OPERATIONS
+- **Updated**:
+    - `client/.env`
+    - `client/src/pages/Research.jsx`
+    - `client/src/pages/CustomProjects.jsx`
+    - `client/aniket-changes.md`
+
+---
+
 ### Date : 15/06/2026
 
 #### 1. RESEARCH UI THEME ADAPTATIONS

@@ -1,3 +1,26 @@
+### Date : 16/06/2026
+
+#### 1. BACKEND ROUTING HARDENING & CONTROLLER ISOLATION
+- **Admin Routing Protection**: Mounted research inquiry details (`GET /research/:id`) and status update (`PATCH /research/:id/status`), along with custom projects retrieval and status endpoints under `admin.routes.js`, guarding them with the `verifyAdmin` JWT authentication middleware.
+- **Removed Exposed Public Endpoints**: Cleaned up `research.routes.js` and `customProject.routes.js` to remove public GET and PATCH controllers, preventing unauthenticated access to user details and status modifications.
+
+#### 2. OPTIONAL USER IDENTITIES (CLERK INTEGRATION)
+- **Loose Clerk Authentication**: Updated the `looseAuth` middleware inside `auth.middleware.js` to utilize Clerk's optional authentication check (`ClerkExpressWithAuth()`). This parses and extracts `req.userId` for authenticated users during public inquiry submissions while allowing non-registered guest users to submit requests without being rejected.
+
+#### 3. ENVIRONMENT CONFIGURATION
+- **Missing JWT Secret Key**: Added `JWT_SECRET` in `server/.env` to prevent administrative token generation and authorization check crashes.
+
+#### 4. FILE OPERATIONS
+- **Updated**:
+    - `server/.env`
+    - `server/middleware/auth.middleware.js`
+    - `server/routes/admin.routes.js`
+    - `server/routes/research.routes.js`
+    - `server/routes/customProject.routes.js`
+    - `server/aniket-changes.md`
+
+---
+
 ### Date : 25/04/2026
 
 #### 1. AUTHENTICATION & CLERK INTEGRATION

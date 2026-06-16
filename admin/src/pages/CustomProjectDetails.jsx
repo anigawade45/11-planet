@@ -29,7 +29,7 @@ const CustomProjectDetails = () => {
     const fetchDetails = async () => {
       try {
         setLoading(true);
-        const response = await adminApi.get(`/custom-projects/${id}`);
+        const response = await adminApi.get(`/admin/custom-projects/${id}`);
         if (response.data && response.data.success) {
           setSubmission(response.data.data);
         }
@@ -66,7 +66,7 @@ const CustomProjectDetails = () => {
 
   const handleStatusChange = async (newStatus) => {
     try {
-      const response = await adminApi.patch(`/custom-projects/${id}/status`, {
+      const response = await adminApi.patch(`/admin/custom-projects/${id}/status`, {
         contactStatus: newStatus
       });
       if (response.data && response.data.success) {
@@ -82,6 +82,7 @@ const CustomProjectDetails = () => {
       toast.error("Failed to update status");
     }
   };
+
 
   const formatDate = (dateStr) => {
     if (!dateStr) return 'N/A';

@@ -36,7 +36,7 @@ const CustomProjects = () => {
     const fetchData = async () => {
       setLoading(true);
       try {
-        const response = await adminApi.get('/custom-projects');
+        const response = await adminApi.get('/admin/custom-projects');
         if (response.data.success) {
           setData(response.data.data);
         }
@@ -49,6 +49,7 @@ const CustomProjects = () => {
     };
     fetchData();
   }, []);
+
 
   const formatDate = (dateStr) => {
     if (!dateStr) return 'N/A';

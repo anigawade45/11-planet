@@ -90,20 +90,12 @@ const Research = () => {
       const fileInput = document.getElementById("document-upload-input");
       if (fileInput) fileInput.value = "";
     } catch (err) {
-      console.warn("Backend not active, simulating successful inquiry submission");
-      toast.success("Inquiry submitted successfully!");
-      setFormData(prev => ({
-        ...prev,
-        researchTopic: "",
-        domain: "",
-        message: ""
-      }));
-      setDocumentFile(null);
-      const fileInput = document.getElementById("document-upload-input");
-      if (fileInput) fileInput.value = "";
+      console.error("Inquiry submission failed:", err);
+      toast.error(err.response?.data?.message || "Failed to submit inquiry. Please try again later.");
     } finally {
       setLoading(false);
     }
+
   };
 
   // 5-Stage Roadmap Data
