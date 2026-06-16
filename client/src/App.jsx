@@ -28,6 +28,36 @@ import MiniProjectDetail from "./pages/MiniProjectDetail";
 import { useAuth } from "./context/AuthContext";
 import MobileNumberModal from "./components/layout/MobileNumberModal";
 
+// Services Pages
+import Services from "./pages/services/Services";
+import SoftwareServices from "./pages/services/software/SoftwareServices";
+import HardwareServices from "./pages/services/hardware/HardwareServices";
+import BusinessServices from "./pages/services/business/BusinessServices";
+
+// Software Services Detail Pages
+import WebDevelopment from "./pages/services/software/WebDevelopment";
+import AppDevelopment from "./pages/services/software/AppDevelopment";
+import UIUXDesign from "./pages/services/software/UIUXDesign";
+import DevOps from "./pages/services/software/DevOps";
+import ARVR from "./pages/services/software/ARVR";
+import MLModels from "./pages/services/software/MLModels";
+
+// Hardware Services Detail Pages
+import ArduinoProjects from "./pages/services/hardware/ArduinoProjects";
+import RoboticsProjects from "./pages/services/hardware/RoboticsProjects";
+import IoTProjects from "./pages/services/hardware/IoTProjects";
+import RaspberryPiProjects from "./pages/services/hardware/RaspberryPiProjects";
+import PCBDesign from "./pages/services/hardware/PCBDesign";
+import AutomationProjects from "./pages/services/hardware/AutomationProjects";
+
+// Business Services Detail Pages
+import DigitalMarketing from "./pages/services/business/DigitalMarketing";
+import SEOOptimization from "./pages/services/business/SEOOptimization";
+import ContentWriting from "./pages/services/business/ContentWriting";
+import Branding from "./pages/services/business/Branding";
+import BusinessAnalysis from "./pages/services/business/BusinessAnalysis";
+import Consulting from "./pages/services/business/Consulting";
+
 const App = () => {
   const { isSignedIn, needsMobileNumber } = useAuth();
 
@@ -86,6 +116,37 @@ const App = () => {
           <Route path="/team" element={<Team />} />
           <Route path="/research" element={<Research />} />
           <Route path="/custom-projects" element={<CustomProjects />} />
+          
+          {/* Services Routes */}
+          <Route path="/services" element={<Services />} />
+          <Route path="/services/software" element={<SoftwareServices />} />
+          <Route path="/services/hardware" element={<HardwareServices />} />
+          <Route path="/services/business" element={<BusinessServices />} />
+
+          {/* Software Detail Routes */}
+          <Route path="/services/software/web-development" element={<WebDevelopment />} />
+          <Route path="/services/software/app-development" element={<AppDevelopment />} />
+          <Route path="/services/software/ui-ux-design" element={<UIUXDesign />} />
+          <Route path="/services/software/devops" element={<DevOps />} />
+          <Route path="/services/software/ar-vr" element={<ARVR />} />
+          <Route path="/services/software/ml-models" element={<MLModels />} />
+
+          {/* Hardware Detail Routes */}
+          <Route path="/services/hardware/arduino-projects" element={<ArduinoProjects />} />
+          <Route path="/services/hardware/robotics-projects" element={<RoboticsProjects />} />
+          <Route path="/services/hardware/iot-projects" element={<IoTProjects />} />
+          <Route path="/services/hardware/raspberry-pi-projects" element={<RaspberryPiProjects />} />
+          <Route path="/services/hardware/pcb-design" element={<PCBDesign />} />
+          <Route path="/services/hardware/automation-projects" element={<AutomationProjects />} />
+
+          {/* Business Detail Routes */}
+          <Route path="/services/business/digital-marketing" element={<DigitalMarketing />} />
+          <Route path="/services/business/seo-optimization" element={<SEOOptimization />} />
+          <Route path="/services/business/content-writing" element={<ContentWriting />} />
+          <Route path="/services/business/branding" element={<Branding />} />
+          <Route path="/services/business/business-analysis" element={<BusinessAnalysis />} />
+          <Route path="/services/business/consulting" element={<Consulting />} />
+
           <Route path="*" element={<NotFound />} /> 
         </Routes>
       </main>
