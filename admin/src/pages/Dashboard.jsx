@@ -9,85 +9,77 @@ import {
   IndianRupee, 
   ArrowRight,
   UserPlus,
-  Clock,
-  Rocket
+  Rocket,
+  ShieldCheck,
+  ChevronRight,
+  Database
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { 
-  LineChart, 
-  Line, 
-  AreaChart,
-  Area,
-  XAxis, 
-  YAxis, 
-  CartesianGrid, 
-  Tooltip, 
-  ResponsiveContainer,
-  PieChart, 
-  Pie, 
-  Cell,
-  Legend
-} from 'recharts';
 import StatCard from '@/components/shared/StatCard';
 import adminApi from '@/lib/adminApi';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Link } from 'react-router-dom';
-
-const lineData = [
-  { name: 'Oct', users: 400 },
-  { name: 'Nov', users: 600 },
-  { name: 'Dec', users: 800 },
-  { name: 'Jan', users: 1200 },
-  { name: 'Feb', users: 1500 },
-  { name: 'Mar', users: 2100 },
-];
-
-const pieData = [
-  { name: 'Online', value: 45 },
-  { name: 'Offline', value: 35 },
-  { name: 'Hybrid', value: 20 },
-];
-const COLORS = ['#6C96A2', '#39687A', '#03314C'];
+import { Link, useNavigate } from 'react-router-dom';
 
 const Dashboard = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [stats, setStats] = useState([
     { title: 'Total Users', value: '0', icon: Users, trend: 'up', trendValue: 0, iconColor: "text-neon-cyan" },
     { title: 'Active Internships', value: '0', icon: Briefcase, trend: 'up', trendValue: 0, iconColor: "text-emerald-400" },
-    { title: 'Pending Apps', value: '0', icon: FileText, trend: 'down', trendValue: 0, iconColor: "text-rose-400" },
+    { title: 'Total Projects', value: '0', icon: FileText, trend: 'up', trendValue: 0, iconColor: "text-rose-400" },
     { title: 'Total Revenue', value: '₹0', icon: IndianRupee, trend: 'up', trendValue: 0, iconColor: "text-amber-400" },
   ]);
 
+  const [recentUsers, setRecentUsers] = useState([]);
+  const [recentProjects, setRecentProjects] = useState([]);
+  const navigate = useNavigate();
+
   useEffect(() => {
-    const fetchStats = async () => {
+    const fetchDashboardData = async () => {
       try {
-        const response = await adminApi.get('/admin/stats');
-        if (response.data.success) {
-          const { totalUsers, activeInternships, pendingApplications, totalRevenue } = response.data.stats;
+        setIsLoading(true);
+        // Fetch stats
+        const statsRes = await adminApi.get('/admin/stats');
+        if (statsRes.data.success) {
+          const { totalUsers, activeInternships, totalProjects, totalRevenue } = statsRes.data.stats;
           setStats([
-            { title: 'Total Users', value: totalUsers.toLocaleString(), icon: Users, trend: 'up', trendValue: 12, iconColor: "text-neon-cyan" },
-            { title: 'Active Internships', value: activeInternships.toString(), icon: Briefcase, trend: 'up', trendValue: 8, iconColor: "text-emerald-400" },
-            { title: 'Pending Apps', value: pendingApplications.toString(), icon: FileText, trend: 'down', trendValue: 3, iconColor: "text-rose-400" },
-            { title: 'Total Revenue', value: totalRevenue, icon: IndianRupee, trend: 'up', trendValue: 15, iconColor: "text-amber-400" },
+            { title: 'Total Users', value: totalUsers?.toLocaleString() || '0', icon: Users, trend: 'up', trendValue: 12, iconColor: "text-neon-cyan" },
+            { title: 'Active Internships', value: (activeInternships || 0).toString(), icon: Briefcase, trend: 'up', trendValue: 8, iconColor: "text-emerald-400" },
+            { title: 'Total Projects', value: (totalProjects || 0).toString(), icon: FileText, trend: 'up', trendValue: 3, iconColor: "text-rose-400" },
+            { title: 'Total Revenue', value: `₹${totalRevenue?.toLocaleString() || 0}`, icon: IndianRupee, trend: 'up', trendValue: 15, iconColor: "text-amber-400" },
           ]);
         }
+
+        // Fetch recent users
+        const usersRes = await adminApi.get('/admin/users');
+        if (usersRes.data.success) {
+          // Sort descending by createdAt and take top 4
+          const sortedUsers = usersRes.data.users.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)).slice(0, 4);
+          setRecentUsers(sortedUsers);
+        }
+
+        // Fetch recent projects
+        const projectsRes = await adminApi.get('/projects');
+        if (projectsRes.data && projectsRes.data.data) {
+          // Sort descending by createdAt and take top 3
+          const sortedProjects = projectsRes.data.data.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)).slice(0, 3);
+          setRecentProjects(sortedProjects);
+        }
+
       } catch (error) {
-        console.error("Failed to fetch dashboard stats:", error);
+        console.error("Failed to fetch dashboard data:", error);
       } finally {
         setIsLoading(false);
       }
     };
-    fetchStats();
+    fetchDashboardData();
   }, []);
 
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: {
-        staggerChildren: 0.1
-      }
+      transition: { staggerChildren: 0.1 }
     }
   };
 
@@ -102,11 +94,12 @@ const Dashboard = () => {
 
   if (isLoading) {
     return (
-      <div className="flex items-center justify-center h-full min-h-[60vh]">
+      <div className="flex flex-col items-center justify-center h-full min-h-[60vh] gap-4">
         <div className="relative w-20 h-20">
-          <div className="absolute inset-0 border-4 border-primary/20 rounded-full animate-pulse" />
-          <div className="absolute inset-0 border-4 border-t-neon-cyan rounded-full animate-spin" />
+          <div className="absolute inset-0 border-4 border-primary/10 rounded-full" />
+          <div className="absolute inset-0 border-4 border-t-primary rounded-full animate-spin" />
         </div>
+        <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground animate-pulse">Initializing Dashboard...</p>
       </div>
     );
   }
@@ -116,135 +109,135 @@ const Dashboard = () => {
       variants={containerVariants}
       initial="hidden"
       animate="visible"
-      className="space-y-12 pb-20"
+      className="space-y-8 md:space-y-12 pb-20"
     >
       {/* Header Section */}
-      <motion.div variants={itemVariants} className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-        <div className="space-y-4">
-          <div className="flex items-center gap-2 px-3 py-1 bg-neon-cyan/10 border border-neon-cyan/20 w-fit rounded-full">
-            <div className="w-1.5 h-1.5 rounded-full bg-neon-cyan animate-pulse" />
-            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-neon-cyan">System Live</span>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50">Admin Dashboard</h1>
+          <p className="text-muted-foreground italic mt-1">Real-time platform telemetry & operations.</p>
+        </div>
+        <div className="flex items-center gap-3 w-full sm:w-auto">
+          <div className="flex items-center gap-2 px-3 py-1.5 bg-emerald-500/10 border border-emerald-500/20 w-fit rounded-full">
+            <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400">System Online</span>
           </div>
-          <h1 className="text-4xl md:text-7xl font-black tracking-tighter text-foreground dark:text-white uppercase leading-none">
-            Admin <span className="text-gradient-white">Insights</span>
-          </h1>
-          <p className="text-cs/60 font-black uppercase tracking-[0.3em] text-[10px] md:text-xs italic">
-            Navigating the 11-Planet digital ecosystem
-          </p>
-        </div>
-        <div className="flex gap-3">
-          <Button variant="outline" className="rounded-2xl h-14 px-8 border-border/50 font-black uppercase tracking-widest text-xs hover:bg-muted/50 transition-all shadow-xl">
-            Analytics Report
-          </Button>
-          <Button className="rounded-2xl h-14 px-8 bg-linear-to-br from-bs to-afb text-white font-black uppercase tracking-widest text-xs shadow-[0_0_30px_rgba(108,150,162,0.3)] border-none hover:scale-105 transition-all">
-            Refresh Data
+          <Button 
+            className="flex-1 sm:flex-none rounded-xl h-10 px-4 bg-primary hover:bg-primary/90 text-primary-foreground font-medium transition-all"
+            onClick={() => window.location.reload()}
+          >
+            <Database className="w-4 h-4 mr-2" />
+            Sync Data
           </Button>
         </div>
-      </motion.div>
+      </div>
 
-      {/* Stats Grid */}
-      <motion.div variants={itemVariants} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+      {/* Stats Grid - 2 columns on mobile, 4 on desktop */}
+      <motion.div variants={itemVariants} className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6 lg:gap-8">
         {stats.map((stat) => (
           <StatCard key={stat.title} {...stat} />
         ))}
       </motion.div>
 
-      {/* Charts & Activity */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-        {/* Growth Chart */}
-        <motion.div variants={itemVariants} className="lg:col-span-2 unified-card bg-white/40 dark:bg-card/40 backdrop-blur-3xl p-8 border-border/50 dark:border-white/5 group">
-          <div className="flex items-center justify-between mb-10">
+      {/* Dynamic Data Widgets */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8 items-start">
+        
+        {/* Recent Registrations Widget */}
+        <motion.div variants={itemVariants} className="bg-card border border-border/50 rounded-3xl p-5 md:p-8 shadow-2xl shadow-primary/5 flex flex-col h-full relative overflow-hidden group">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-neon-cyan/5 rounded-full blur-[100px] pointer-events-none group-hover:bg-neon-cyan/10 transition-colors duration-700" />
+          
+          <div className="flex items-center justify-between mb-6 md:mb-8 relative z-10">
             <div className="space-y-1">
-              <h2 className="text-2xl font-black tracking-tighter text-foreground dark:text-white uppercase leading-none">
-                Engagement Matrix
+              <h2 className="text-xl md:text-2xl font-black tracking-tighter text-foreground dark:text-white uppercase leading-tight">
+                New Initiates
               </h2>
-              <p className="text-[10px] uppercase tracking-[0.4em] text-muted-foreground/60 font-black italic">User growth velocity</p>
+              <p className="text-[9px] md:text-[10px] uppercase tracking-widest text-muted-foreground font-bold">Latest registered users</p>
             </div>
-            <div className="px-4 py-2 rounded-2xl bg-primary/10 border border-primary/20 text-[10px] font-black uppercase tracking-widest text-primary">
-              Real-time Sync
-            </div>
-          </div>
-          <div className="w-full h-[350px]">
-            <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={lineData}>
-                <defs>
-                  <linearGradient id="areaGradient" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#00E0FF" stopOpacity={0.3}/>
-                    <stop offset="95%" stopColor="#00E0FF" stopOpacity={0}/>
-                  </linearGradient>
-                  <linearGradient id="lineStroke" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stopColor="#00E0FF" />
-                    <stop offset="100%" stopColor="#6C96A2" />
-                  </linearGradient>
-                </defs>
-                <XAxis 
-                  dataKey="name" 
-                  axisLine={false} 
-                  tickLine={false} 
-                  tick={{ fontSize: 10, fill: 'var(--foreground)', opacity: 0.4, fontWeight: 900, textTransform: 'uppercase' }} 
-                  dy={20} 
-                />
-                <YAxis 
-                  hide
-                />
-                <Tooltip 
-                  cursor={{ stroke: 'rgba(0, 224, 255, 0.2)', strokeWidth: 2 }}
-                  contentStyle={{ 
-                    backgroundColor: 'rgba(255, 255, 255, 0.8)', 
-                    borderRadius: '20px', 
-                    border: '1px solid rgba(0, 224, 255, 0.2)',
-                    backdropFilter: 'blur(20px)',
-                    padding: '16px',
-                    boxShadow: '0 20px 50px -12px rgba(0, 0, 0, 0.1)'
-                  }}
-                  itemStyle={{ color: 'var(--dsb-1)', fontWeight: 900, fontSize: '14px' }}
-                  labelStyle={{ display: 'none' }}
-                />
-                <Area 
-                  type="monotone" 
-                  dataKey="users" 
-                  stroke="url(#lineStroke)" 
-                  strokeWidth={4} 
-                  fillOpacity={1} 
-                  fill="url(#areaGradient)" 
-                  animationDuration={2000}
-                />
-              </AreaChart>
-            </ResponsiveContainer>
-          </div>
-        </motion.div>
-
-        {/* Activity Feed */}
-        <motion.div variants={itemVariants} className="space-y-6">
-          <div className="flex items-center justify-between px-2">
-            <h2 className="text-2xl font-black tracking-tighter text-foreground dark:text-white uppercase">
-              Signals
-            </h2>
-            <Badge className="bg-white/5 text-cs border-white/10 uppercase tracking-widest p-2 px-3">Live Feed</Badge>
+            <Button variant="ghost" size="icon" className="rounded-xl h-10 w-10 hover:bg-primary/10 text-primary transition-all" onClick={() => navigate('/users')}>
+              <ArrowRight className="w-4 h-4" />
+            </Button>
           </div>
           
-          <div className="space-y-4">
-            {[
-              { text: 'New application from Atharva P.', time: '2 mins ago', icon: UserPlus, color: 'text-primary dark:text-neon-cyan', bg: 'bg-primary/5 dark:bg-white/5' },
-              { text: 'Internship budget updated', time: '1 hour ago', icon: Briefcase, color: 'text-bs', bg: 'bg-bs/5 dark:bg-white/5' },
-              { text: 'System backup complete', time: '5 hours ago', icon: Rocket, color: 'text-afb', bg: 'bg-afb/5 dark:bg-white/5' },
-            ].map((activity, i) => (
-              <div key={i} className="unified-card group hover:bg-muted/50 dark:hover:bg-white/5 transition-all p-5 flex gap-4 items-center bg-card/60 dark:bg-card/20 backdrop-blur-xl border-border/50 dark:border-white/5">
-                <div className={cn("w-12 h-12 rounded-xl flex items-center justify-center shrink-0 border border-transparent group-hover:border-primary/30 dark:group-hover:border-neon-cyan/30 transition-all", activity.bg, activity.color)}>
-                  <activity.icon className="w-5 h-5" />
+          <div className="space-y-3 md:space-y-4 relative z-10 flex-1">
+            {recentUsers.length > 0 ? recentUsers.map((user, i) => (
+              <div key={i} className="group/item flex items-center justify-between p-3 md:p-4 rounded-2xl bg-muted/30 border border-border/30 hover:bg-muted/60 hover:border-border/60 transition-all cursor-default">
+                <div className="flex items-center gap-3 md:gap-4 overflow-hidden">
+                  <div className="w-10 h-10 md:w-12 md:h-12 rounded-xl flex items-center justify-center bg-primary/10 text-primary font-black text-sm md:text-base shrink-0 group-hover/item:scale-105 transition-transform shadow-inner">
+                    {user.username?.charAt(0).toUpperCase() || 'U'}
+                  </div>
+                  <div className="flex flex-col min-w-0">
+                    <span className="text-sm font-black text-foreground truncate break-words">{user.username || 'N/A'}</span>
+                    <span className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground truncate">{user.email || 'N/A'}</span>
+                  </div>
                 </div>
-                <div className="flex flex-col gap-1">
-                  <span className="text-sm font-bold tracking-tight text-foreground dark:text-cs group-hover:text-white transition-colors">{activity.text}</span>
-                  <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">{activity.time}</span>
+                <div className="flex flex-col items-end shrink-0 pl-2">
+                  <Badge variant="outline" className="text-[8px] font-bold uppercase tracking-widest mb-1 bg-background">
+                    {user.profession || 'User'}
+                  </Badge>
+                  <span className="text-[8px] font-black text-muted-foreground/60 uppercase tracking-widest">
+                    {new Date(user.createdAt).toLocaleDateString()}
+                  </span>
                 </div>
               </div>
-            ))}
+            )) : (
+              <div className="flex flex-col items-center justify-center h-40 text-center border border-dashed border-border/50 rounded-2xl bg-muted/10">
+                <ShieldCheck className="w-8 h-8 text-muted-foreground/30 mb-2" />
+                <p className="text-xs font-black uppercase tracking-widest text-muted-foreground">No recent users</p>
+              </div>
+            )}
           </div>
-
-          <Button variant="ghost" className="w-full h-14 rounded-2xl border border-dashed border-white/10 text-cs/50 hover:text-neon-cyan hover:border-neon-cyan/30 hover:bg-neon-cyan/5 transition-all uppercase tracking-widest font-black text-[10px]">
-            Explore Command Logs
-          </Button>
         </motion.div>
+
+        {/* Recent Projects Widget */}
+        <motion.div variants={itemVariants} className="bg-card border border-border/50 rounded-3xl p-5 md:p-8 shadow-2xl shadow-primary/5 flex flex-col h-full relative overflow-hidden group">
+          <div className="absolute bottom-0 left-0 w-64 h-64 bg-rose-500/5 rounded-full blur-[100px] pointer-events-none group-hover:bg-rose-500/10 transition-colors duration-700" />
+          
+          <div className="flex items-center justify-between mb-6 md:mb-8 relative z-10">
+            <div className="space-y-1">
+              <h2 className="text-xl md:text-2xl font-black tracking-tighter text-foreground dark:text-white uppercase leading-tight">
+                Latest Deployments
+              </h2>
+              <p className="text-[9px] md:text-[10px] uppercase tracking-widest text-muted-foreground font-bold">Newly added capstones</p>
+            </div>
+            <Button variant="ghost" size="icon" className="rounded-xl h-10 w-10 hover:bg-rose-500/10 text-rose-500 transition-all" onClick={() => navigate('/projects')}>
+              <ArrowRight className="w-4 h-4" />
+            </Button>
+          </div>
+          
+          <div className="space-y-3 md:space-y-4 relative z-10 flex-1">
+            {recentProjects.length > 0 ? recentProjects.map((project, i) => (
+              <div key={i} className="group/item flex items-center gap-3 md:gap-4 p-2 md:p-3 rounded-2xl bg-muted/30 border border-border/30 hover:bg-muted/60 hover:border-border/60 transition-all cursor-default">
+                <img 
+                  src={project.posterPath || "https://via.placeholder.com/150"} 
+                  alt={project.name}
+                  className="w-16 h-16 md:w-20 md:h-20 rounded-xl object-cover border border-border/50 group-hover/item:shadow-lg transition-all shrink-0"
+                />
+                <div className="flex flex-col flex-1 min-w-0 py-1">
+                  <div className="flex justify-between items-start mb-1">
+                    <span className="text-sm md:text-base font-black text-foreground line-clamp-1 leading-tight break-words pr-2">{project.name}</span>
+                    <Badge className="bg-primary/10 text-primary border-none font-black px-1.5 py-0.5 text-[8px] uppercase tracking-widest rounded-md shrink-0">
+                      ₹{project.basePrice === 0 ? 'Free' : project.basePrice}
+                    </Badge>
+                  </div>
+                  <span className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground truncate mb-1">
+                    {project.domain || project.category}
+                  </span>
+                  <div className="flex items-center gap-2 mt-auto">
+                    <span className="text-[8px] font-black uppercase tracking-widest bg-background border border-border/50 px-1.5 py-0.5 rounded text-muted-foreground">
+                      {new Date(project.createdAt).toLocaleDateString()}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            )) : (
+              <div className="flex flex-col items-center justify-center h-40 text-center border border-dashed border-border/50 rounded-2xl bg-muted/10">
+                <Rocket className="w-8 h-8 text-muted-foreground/30 mb-2" />
+                <p className="text-xs font-black uppercase tracking-widest text-muted-foreground">No recent projects</p>
+              </div>
+            )}
+          </div>
+        </motion.div>
+
       </div>
     </motion.div>
   );

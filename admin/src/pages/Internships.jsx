@@ -262,12 +262,56 @@ const Internships = () => {
       </div>
 
       <div className="bg-card rounded-2xl border border-border overflow-hidden">
-        <DataTable
-          columns={columns}
-          data={getFilteredData()}
-          loading={loading}
-          onSearch={(val) => setFilters({ ...filters, search: val })}
-        />
+        <div className="hidden md:block">
+          <DataTable
+            columns={columns}
+            data={getFilteredData()}
+            loading={loading}
+            onSearch={(val) => setFilters({ ...filters, search: val })}
+          />
+        </div>
+
+        {/* Mobile Card Grid View */}
+        <div className="grid grid-cols-2 md:hidden gap-3 w-full p-4">
+          {getFilteredData().map(row => (
+            <div key={row._id} className="bg-background border border-border/50 rounded-xl p-3 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+              <div className="flex flex-col gap-2 mb-3">
+                <img 
+                  src={row.posterUrl || "https://via.placeholder.com/150"} 
+                  alt={row.role} 
+                  className="w-full h-24 rounded-lg object-cover bg-muted border border-border" 
+                />
+                <div>
+                  <p className="font-black text-xs text-foreground leading-tight line-clamp-2">{row.role}</p>
+                  <p className="text-[9px] font-bold text-muted-foreground truncate uppercase">{row.company}</p>
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-1.5 mb-3">
+                <Badge variant="outline" className="text-[8px] font-bold px-1.5 py-0 rounded-md truncate max-w-full">{row.domain}</Badge>
+                <Badge variant="outline" className="text-[8px] font-bold px-1.5 py-0 rounded-md">{row.type}</Badge>
+                <Badge className={cn("rounded-md border-none px-1.5 py-0 text-[8px] font-bold uppercase tracking-widest", row.status === 'Active' ? "bg-emerald-500/10 text-emerald-600" : "bg-rose-500/10 text-rose-600")}>
+                  {row.status || 'Active'}
+                </Badge>
+              </div>
+              <div className="flex gap-2 mt-auto pt-2 border-t border-border/50">
+                <Button 
+                  variant="outline" 
+                  className="flex-1 h-7 text-[9px] font-black uppercase border-primary/20 text-primary hover:bg-primary/5 rounded-lg" 
+                  onClick={() => { setSelectedInternship(row); setDrawerOpen(true); }}
+                >
+                  <Edit className="w-3 h-3 mr-1" /> Edit
+                </Button>
+                <Button 
+                  variant="outline" 
+                  className="w-7 h-7 p-0 border-rose-500/20 text-rose-500 hover:bg-rose-500/10 rounded-lg shrink-0" 
+                  onClick={() => { setDeletingId(row._id); setDeleteModalOpen(true); }}
+                >
+                  <Trash2 className="w-3 h-3" />
+                </Button>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
 
       <InternshipForm

@@ -50,7 +50,6 @@ const CustomProjects = () => {
     fetchData();
   }, []);
 
-
   const formatDate = (dateStr) => {
     if (!dateStr) return 'N/A';
     return dateStr.substring(0, 10);
@@ -60,7 +59,6 @@ const CustomProjects = () => {
     // 1. Search Query
     const query = searchQuery.toLowerCase();
     const matchesSearch = (
-      (item.projectName || "").toLowerCase().includes(query) ||
       (item.student1Name || "").toLowerCase().includes(query) ||
       (item.student2Name || "").toLowerCase().includes(query) ||
       (item.student1Email || "").toLowerCase().includes(query) ||
@@ -105,123 +103,145 @@ const CustomProjects = () => {
   };
 
   return (
-    <div className="research-page-container">
-      <div className="research-header">
+    <div className="space-y-6 pb-20">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div>
-          <h1 className="text-3xl font-black tracking-tight text-slate-900 dark:text-slate-50">Custom Projects</h1>
-          <p className="text-muted-foreground mt-1">Review custom project requests, student details, and domain queries in real-time.</p>
+          <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50">Custom Projects</h1>
+          <p className="text-muted-foreground italic mt-1">Review custom project requests and details in real-time.</p>
         </div>
         
-        <div className="research-filters">
+        <div className="flex flex-wrap items-center gap-3">
           <div className="relative w-full sm:w-64">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
             <Input 
               placeholder="Search by name, domain..." 
-              className="pl-9 h-11 bg-background rounded-xl text-slate-900 dark:text-slate-50"
+              className="pl-9 h-11 bg-card rounded-xl text-sm font-bold shadow-sm border-border/50 focus:border-primary/50 transition-all"
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
             />
           </div>
 
           <Select value={filterPeriod} onValueChange={setFilterPeriod}>
-            <SelectTrigger className="w-[140px] h-11 bg-background rounded-xl text-slate-900 dark:text-slate-50">
+            <SelectTrigger className="w-[140px] h-11 bg-card rounded-xl font-bold text-sm shadow-sm border-border/50">
               <SelectValue placeholder="Period" />
             </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="All">All Time</SelectItem>
-              <SelectItem value="Today">Today</SelectItem>
-              <SelectItem value="Week">This Week</SelectItem>
-              <SelectItem value="Month">This Month</SelectItem>
+            <SelectContent className="rounded-2xl border-border/50 bg-card/90 backdrop-blur-xl">
+              <SelectItem value="All" className="font-bold cursor-pointer">All Time</SelectItem>
+              <SelectItem value="Today" className="font-bold cursor-pointer">Today</SelectItem>
+              <SelectItem value="Week" className="font-bold cursor-pointer">This Week</SelectItem>
+              <SelectItem value="Month" className="font-bold cursor-pointer">This Month</SelectItem>
             </SelectContent>
           </Select>
 
           <Select value={filterStatus} onValueChange={setFilterStatus}>
-            <SelectTrigger className="w-[160px] h-11 bg-background rounded-xl text-slate-900 dark:text-slate-50">
+            <SelectTrigger className="w-[160px] h-11 bg-card rounded-xl font-bold text-sm shadow-sm border-border/50">
               <SelectValue placeholder="Action Status" />
             </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="All">All Statuses</SelectItem>
-              <SelectItem value="not contacted">Not Contacted</SelectItem>
-              <SelectItem value="contacted">Contacted</SelectItem>
-              <SelectItem value="discarded">Discarded</SelectItem>
+            <SelectContent className="rounded-2xl border-border/50 bg-card/90 backdrop-blur-xl">
+              <SelectItem value="All" className="font-bold cursor-pointer">All Statuses</SelectItem>
+              <SelectItem value="not contacted" className="font-bold cursor-pointer">Not Contacted</SelectItem>
+              <SelectItem value="contacted" className="font-bold cursor-pointer">Contacted</SelectItem>
+              <SelectItem value="discarded" className="font-bold cursor-pointer">Discarded</SelectItem>
             </SelectContent>
           </Select>
         </div>
       </div>
 
       {loading ? (
-        <div className="flex flex-col items-center justify-center h-48 text-muted-foreground">
-          <Loader2 className="w-8 h-8 animate-spin mb-2 text-primary" />
-          <span>Loading submissions...</span>
+        <div className="flex items-center justify-center min-h-[400px]">
+          <div className="relative w-16 h-16">
+            <div className="absolute inset-0 border-4 border-primary/20 rounded-full animate-pulse" />
+            <div className="absolute inset-0 border-4 border-t-primary rounded-full animate-spin" />
+          </div>
         </div>
       ) : sortedData.length === 0 ? (
-        <div className="flex flex-col items-center justify-center h-48 border border-dashed border-border rounded-xl text-muted-foreground bg-muted/10">
-          <FileText className="w-10 h-10 mb-3 opacity-20" />
-          <span>No submissions found matching your filters.</span>
+        <div className="flex flex-col items-center justify-center min-h-[400px] bg-card/20 rounded-3xl border border-dashed border-border/50 text-center p-8">
+          <FileText className="w-16 h-16 text-muted-foreground/30 mb-4" />
+          <h3 className="text-xl font-black uppercase tracking-widest text-foreground">No Submissions Found</h3>
+          <p className="text-sm text-muted-foreground max-w-md mx-auto mt-2">
+            Try adjusting your filters or search query to find what you're looking for.
+          </p>
+          <Button 
+            variant="outline" 
+            className="mt-6 rounded-xl border-primary/20 hover:bg-primary/5 text-primary uppercase font-black tracking-widest text-[10px]"
+            onClick={() => { setSearchQuery(''); setFilterPeriod('All'); setFilterStatus('All'); }}
+          >
+            Clear Filters
+          </Button>
         </div>
       ) : (
         <>
-          {/* 1. Desktop Table view */}
-          <div className="hidden md:block research-table-card">
-            <div className="overflow-x-auto w-full">
-              <Table className="min-w-[900px]">
-                <TableHeader className="bg-muted/50">
-                  <TableRow className="hover:bg-transparent border-border">
-                    <TableHead className="font-semibold text-slate-900 dark:text-slate-50 py-4 h-auto">Student 1</TableHead>
-                    <TableHead className="font-semibold text-slate-900 dark:text-slate-50">Student 2</TableHead>
-                    <TableHead className="font-semibold text-slate-900 dark:text-slate-50">Project Name</TableHead>
-                    <TableHead className="font-semibold text-slate-900 dark:text-slate-50">Domain</TableHead>
-                    <TableHead className="font-semibold text-slate-900 dark:text-slate-50">Project Idea</TableHead>
-                    <TableHead className="font-semibold text-slate-900 dark:text-slate-50">Date of Request</TableHead>
-                    <TableHead className="font-semibold text-slate-900 dark:text-slate-50">Action Status</TableHead>
-                    <TableHead className="text-right font-semibold text-slate-900 dark:text-slate-50">Actions</TableHead>
+          <div className="hidden md:block bg-card border border-border/50 rounded-3xl overflow-hidden shadow-2xl shadow-primary/5 relative">
+            <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-[100px] pointer-events-none" />
+            <div className="absolute bottom-0 left-0 w-64 h-64 bg-neon-cyan/5 rounded-full blur-[100px] pointer-events-none" />
+            
+            <div className="overflow-x-auto relative z-10 w-full">
+              <Table className="min-w-[1000px] w-full">
+                <TableHeader className="bg-muted/20 border-b border-border/50">
+                  <TableRow className="hover:bg-transparent">
+                    <TableHead className="font-black text-[10px] uppercase tracking-widest text-muted-foreground py-5 px-6">Student Info</TableHead>
+                    <TableHead className="font-black text-[10px] uppercase tracking-widest text-muted-foreground py-5 px-6">Domain</TableHead>
+                    <TableHead className="font-black text-[10px] uppercase tracking-widest text-muted-foreground py-5 px-6">Project Idea</TableHead>
+                    <TableHead className="font-black text-[10px] uppercase tracking-widest text-muted-foreground py-5 px-6">Date</TableHead>
+                    <TableHead className="font-black text-[10px] uppercase tracking-widest text-muted-foreground py-5 px-6">Status</TableHead>
+                    <TableHead className="text-right font-black text-[10px] uppercase tracking-widest text-muted-foreground py-5 px-6">Action</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {sortedData.map(item => (
-                    <TableRow key={item._id} className="hover:bg-muted/30 border-border group transition-colors">
-                      <TableCell className="font-bold text-slate-900 dark:text-slate-50 py-4">
-                        {item.student1Name}
+                    <TableRow key={item._id} className="hover:bg-primary/5 border-border/30 group transition-colors">
+                      <TableCell className="py-4 px-6">
+                        <div className="flex items-center gap-3">
+                          <div className="w-10 h-10 rounded-full bg-linear-to-br from-primary/20 to-primary/5 flex items-center justify-center font-black text-primary text-sm shadow-inner">
+                            {item.student1Name?.charAt(0) || 'S'}
+                          </div>
+                          <div>
+                            <p className="font-black text-foreground text-sm leading-tight">{item.student1Name}</p>
+                            <div className="flex items-center gap-1 mt-1 text-muted-foreground">
+                              <Phone className="w-3 h-3 text-primary/70" />
+                              <span className="text-xs font-bold">{item.student1Contact || "N/A"}</span>
+                            </div>
+                          </div>
+                        </div>
                       </TableCell>
-                      <TableCell className="font-bold text-slate-900 dark:text-slate-50 py-4">
-                        {item.student2Name}
-                      </TableCell>
-                      <TableCell className="font-bold text-slate-900 dark:text-slate-50 py-4">
-                        {item.projectName || "N/A"}
-                      </TableCell>
-                      <TableCell>
-                        <Badge variant="secondary" className="px-2 py-0.5 text-xs font-semibold bg-primary/10 text-primary border-0 rounded-md">
+                      <TableCell className="py-4 px-6">
+                        <Badge variant="outline" className="bg-primary/5 text-primary border-primary/20 rounded-lg font-black text-[10px] uppercase tracking-widest truncate max-w-[150px]">
                           {item.domain}
                         </Badge>
                       </TableCell>
-                      <TableCell>
-                        <p className="text-sm font-semibold text-slate-900 dark:text-slate-50 max-w-[280px] truncate" title={item.projectIdea}>
+                      <TableCell className="py-4 px-6">
+                        <p className="text-sm font-semibold text-foreground/80 max-w-[250px] truncate" title={item.projectIdea}>
                           {item.projectIdea}
                         </p>
                       </TableCell>
-                      <TableCell className="text-slate-700 dark:text-slate-300 font-medium">{formatDate(item.createdAt)}</TableCell>
-                      <TableCell>
+                      <TableCell className="py-4 px-6">
+                        <div className="flex items-center gap-2">
+                          <Calendar className="w-3.5 h-3.5 text-muted-foreground" />
+                          <span className="text-xs font-bold text-foreground/80">{formatDate(item.createdAt)}</span>
+                        </div>
+                      </TableCell>
+                      <TableCell className="py-4 px-6">
                         {item.contactStatus === 'contacted' ? (
-                          <Badge className="bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-400 border-0 font-bold px-2 py-0.5 rounded-md">
+                          <Badge className="bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400 border-none font-black px-2.5 py-1 text-[10px] uppercase tracking-[0.2em] rounded-lg">
                             Contacted
                           </Badge>
                         ) : item.contactStatus === 'discarded' ? (
-                          <Badge className="bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-300 border-0 font-bold px-2 py-0.5 rounded-md">
+                          <Badge className="bg-slate-500/10 text-slate-600 dark:bg-slate-500/20 dark:text-slate-400 border-none font-black px-2.5 py-1 text-[10px] uppercase tracking-[0.2em] rounded-lg">
                             Discarded
                           </Badge>
                         ) : (
-                          <Badge className="bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-400 border-0 font-bold px-2 py-0.5 rounded-md">
-                            Not Contacted
+                          <Badge className="bg-amber-500/10 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400 border-none font-black px-2.5 py-1 text-[10px] uppercase tracking-[0.2em] rounded-lg shadow-[0_0_15px_rgba(245,158,11,0.2)]">
+                            Pending
                           </Badge>
                         )}
                       </TableCell>
-                      <TableCell className="text-right">
+                      <TableCell className="py-4 px-6 text-right">
                         <Button 
                           variant="outline" 
                           onClick={() => handleViewDetails(item)}
-                          className="rounded-lg h-9 text-xs font-bold border-input bg-background hover:bg-primary hover:text-primary-foreground text-primary transition-all duration-200"
+                          className="rounded-xl h-9 text-[10px] font-black uppercase tracking-[0.2em] border-primary/20 text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-300"
                         >
-                          View Details
+                          View
                         </Button>
                       </TableCell>
                     </TableRow>
@@ -231,66 +251,57 @@ const CustomProjects = () => {
             </div>
           </div>
 
-          {/* 2. Mobile Card List view */}
-          <div className="block md:hidden space-y-4 w-full">
+          {/* Mobile Card Grid View */}
+          <div className="grid grid-cols-2 md:hidden gap-3 w-full">
             {sortedData.map(item => (
-              <div key={item._id} className="bg-card border border-border rounded-2xl p-5 shadow-sm space-y-3">
-                <div className="flex justify-between items-center gap-2 border-b border-border pb-2">
-                  <span className="font-extrabold text-slate-900 dark:text-slate-50 text-base">{item.student1Name} & {item.student2Name}</span>
-                  {item.contactStatus === 'contacted' ? (
-                    <Badge className="bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-400 border-0 font-bold px-2 py-0.5 text-[10px] rounded-md">
-                      Contacted
-                    </Badge>
-                  ) : item.contactStatus === 'discarded' ? (
-                    <Badge className="bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-300 border-0 font-bold px-2 py-0.5 text-[10px] rounded-md">
-                      Discarded
-                    </Badge>
-                  ) : (
-                    <Badge className="bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-400 border-0 font-bold px-2 py-0.5 text-[10px] rounded-md">
-                      Not Contacted
-                    </Badge>
-                  )}
-                </div>
+              <div key={item._id} className="bg-card border border-border/50 rounded-2xl p-3 shadow-sm flex flex-col justify-between hover:shadow-xl hover:border-primary/30 transition-all">
+                <div>
+                  <div className="flex flex-col items-start gap-2 mb-2">
+                    <span className="font-black text-foreground text-xs leading-tight break-words">{item.student1Name}</span>
+                    {item.contactStatus === 'contacted' ? (
+                      <Badge className="bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400 border-none font-black px-1.5 py-0.5 text-[8px] uppercase tracking-widest rounded-md shrink-0 w-fit">
+                        Contacted
+                      </Badge>
+                    ) : item.contactStatus === 'discarded' ? (
+                      <Badge className="bg-slate-500/10 text-slate-600 dark:bg-slate-500/20 dark:text-slate-400 border-none font-black px-1.5 py-0.5 text-[8px] uppercase tracking-widest rounded-md shrink-0 w-fit">
+                        Discarded
+                      </Badge>
+                    ) : (
+                      <Badge className="bg-amber-500/10 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400 border-none font-black px-1.5 py-0.5 text-[8px] uppercase tracking-widest rounded-md shrink-0 w-fit">
+                        Pending
+                      </Badge>
+                    )}
+                  </div>
 
-                <div className="space-y-1">
-                  <span className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground block">Project Name</span>
-                  <p className="text-sm font-extrabold text-primary leading-tight">
-                    {item.projectName || "N/A"}
-                  </p>
-                </div>
-
-                <div className="space-y-1">
-                  <span className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground block">Project Idea</span>
-                  <p className="text-sm font-semibold text-slate-900 dark:text-slate-50 leading-relaxed">
+                  <Badge variant="outline" className="bg-primary/5 text-primary border-primary/20 rounded-md font-bold text-[8px] uppercase tracking-widest mb-2 block w-fit break-words max-w-full">
+                    {item.domain}
+                  </Badge>
+                  
+                  <p className="text-[10px] font-medium text-muted-foreground line-clamp-4 mb-2 leading-relaxed">
                     {item.projectIdea}
                   </p>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3 pt-2 border-t border-border/50">
-                  <div className="flex items-center gap-2">
-                    <Layers className="w-3.5 h-3.5 text-primary shrink-0" />
-                    <div className="min-w-0">
-                      <span className="text-[8px] font-bold uppercase tracking-wider text-muted-foreground block">Domain</span>
-                      <span className="font-medium text-slate-700 dark:text-slate-300 text-xs truncate block">{item.domain}</span>
+                <div className="pt-2 border-t border-border/50 space-y-2 mt-auto">
+                  <div className="flex flex-col gap-1">
+                    <div className="flex items-center gap-1.5">
+                      <Phone className="w-3 h-3 text-primary shrink-0" />
+                      <span className="font-bold text-foreground/80 text-[10px] break-all">{item.student1Contact || "N/A"}</span>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <Calendar className="w-3 h-3 text-primary shrink-0" />
+                      <span className="font-bold text-foreground/80 text-[10px]">{formatDate(item.createdAt)}</span>
                     </div>
                   </div>
-                  
-                  <div className="flex items-center gap-2">
-                    <Calendar className="w-3.5 h-3.5 text-primary shrink-0" />
-                    <div>
-                      <span className="text-[8px] font-bold uppercase tracking-wider text-muted-foreground block">Request Date</span>
-                      <span className="font-medium text-slate-700 dark:text-slate-300 text-xs block">{formatDate(item.createdAt)}</span>
-                    </div>
-                  </div>
-                </div>
 
-                <Button 
-                  variant="outline" 
-                  onClick={() => handleViewDetails(item)}
-                  className="w-full h-10 text-xs font-bold border-input bg-background hover:bg-primary hover:text-primary-foreground text-primary transition-all duration-200 rounded-xl mt-1"
-                >
-                  View Details
-                </Button>
+                  <Button 
+                    variant="outline" 
+                    onClick={() => handleViewDetails(item)}
+                    className="w-full h-8 text-[9px] font-black uppercase tracking-[0.2em] border-primary/20 text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-200 rounded-lg mt-1"
+                  >
+                    View
+                  </Button>
+                </div>
               </div>
             ))}
           </div>

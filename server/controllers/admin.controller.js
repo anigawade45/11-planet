@@ -1,6 +1,5 @@
 import { Admin } from "../models/Admin.model.js";
 import User from "../models/User.model.js";
-import Application from "../models/Application.model.js";
 import Internship from "../models/Internship.model.js";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
@@ -50,11 +49,13 @@ export const loginAdmin = async (req, res, next) => {
     }
 };
 
+import StudentProject from "../models/StudentProject.model.js";
+
 export const getDashboardStats = async (req, res, next) => {
     try {
         const totalUsers = await User.countDocuments();
         const activeInternships = await Internship.countDocuments({ status: 'open' });
-        const pendingApplications = await Application.countDocuments({ status: 'Pending' });
+        const totalProjects = await StudentProject.countDocuments();
         
         // Mock revenue for now as we don't have a payments model yet
         const totalRevenue = "₹4.2L"; 
@@ -64,7 +65,7 @@ export const getDashboardStats = async (req, res, next) => {
             stats: {
                 totalUsers,
                 activeInternships,
-                pendingApplications,
+                totalProjects,
                 totalRevenue
             }
         });
@@ -85,43 +86,7 @@ export const getAllUsers = async (req, res, next) => {
     }
 };
 
-export const getAllApplications = async (req, res, next) => {
-    try {
-        const applications = await Application.find()
-            .populate('internshipId', 'title')
-            .sort({ createdAt: -1 });
-        res.status(200).json({
-            success: true,
-            applications
-        });
-    } catch (error) {
-        next(error);
-    }
-};
 
-export const updateApplicationStatus = async (req, res, next) => {
-    try {
-        const { id } = req.params;
-        const { status, adminNotes } = req.body;
-
-        const application = await Application.findByIdAndUpdate(
-            id,
-            { status, adminNotes },
-            { new: true }
-        );
-
-        if (!application) {
-            throw new ApiError(404, "Application not found");
-        }
-
-        res.status(200).json({
-            success: true,
-            application
-        });
-    } catch (error) {
-        next(error);
-    }
-};
 
 // --- Internship Management ---
 export const getAllInternships = async (req, res, next) => {
