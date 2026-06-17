@@ -11,11 +11,19 @@
 - **Mobile Sizing**: Scaled down Hero category badge padding, main title font sizes (`text-3xl sm:text-4xl md:text-5xl lg:text-7xl`), taglines, and buttons on mobile viewports for a cleaner hierarchy.
 - **Key Features Cards**: Reduced padding (`p-5 sm:p-6 md:p-8`), icon box sizing (`w-8 h-8 sm:w-10 sm:h-10`), titles, text margins, and descriptions (`text-xs sm:text-sm md:text-base`) for compact mobile presentation.
 
-#### 3. UX & PERFORMANCE OPTIMIZATIONS
+#### 3. CLIENT SERVICE INQUIRY FORM
+- **Form Interface**: Created `ServiceInquiry.jsx` featuring a premium cosmic dark theme 3-step wizard (Contact Details, Service Specifications, and Project Brief with optional attachment).
+- **Service Integration**: Pre-populates selected services automatically from the URL query parameter (e.g. `?service=web-development`).
+- **Route Registration**: Connected the `/service-inquiry` route path inside `App.jsx`.
+- **Details Redirection**: Updated `ServiceDetailPageLayout.jsx` to navigate to the new Service Inquiry form when "Get Started" is clicked instead of the Custom Projects page.
+
+#### 4. UX & PERFORMANCE OPTIMIZATIONS
 - **Bottom CTA Arrow**: Fixed the bottom white "Get Started" button's nested `ArrowRight` icon being invisible in light mode by adding a CSS specificity exception in `index.css` to prevent SVGs inside buttons from being forced to white.
 - **StarField Scroll Freeze Fix**: Optimized `StarField.jsx` layout logic to skip canvas re-scaling and star re-seeding on height changes less than `120px` (such as mobile browser URL bar toggles), completely resolving scroll lag.
 
-#### 4. FILE OPERATIONS
+#### 5. FILE OPERATIONS
+- **Created**:
+    - `client/src/pages/ServiceInquiry.jsx`
 - **Updated**:
     - `server/models/CustomProject.model.js`
     - `server/controllers/customProject.controller.js`
@@ -23,6 +31,7 @@
     - `client/src/components/services/ServiceDetailPageLayout.jsx`
     - `client/src/components/shared/StarField.jsx`
     - `client/src/index.css`
+    - `client/src/App.jsx`
     - `admin/src/pages/CustomProjects.jsx`
     - `admin/src/pages/CustomProjectDetails.jsx`
     - `client/aniket-changes.md`

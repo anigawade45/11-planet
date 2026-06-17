@@ -87,8 +87,8 @@ export default function ServiceDetailPageLayout({ service }) {
   };
 
   const handleContactClick = () => {
-    // Navigate to contact or custom projects page
-    navigate("/custom-projects");
+    // Navigate to the custom service inquiry form with service ID passed
+    navigate(`/service-inquiry?service=${service.id}`);
   };
 
   // Variants for staggered fade-in animations

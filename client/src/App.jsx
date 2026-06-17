@@ -17,6 +17,7 @@ import Profile from "./pages/Profile";
 import Team from "./pages/Team";
 import Research from "./pages/Research";
 import CustomProjects from "./pages/CustomProjects";
+import ServiceInquiry from "./pages/ServiceInquiry";
 import CourseDetail from "./pages/CourseDetail";
 import Internships from "./pages/Internships";
 import BackButton from "./components/layout/BackButton";
@@ -119,6 +120,7 @@ const App = () => {
           <Route path="/team" element={<Team />} />
           <Route path="/research" element={<Research />} />
           <Route path="/custom-projects" element={<CustomProjects />} />
+          <Route path="/service-inquiry" element={<ServiceInquiry />} />
           
           {/* Services Routes */}
           <Route path="/services" element={<Services />} />

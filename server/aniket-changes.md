@@ -1,3 +1,22 @@
+### Date : 17/06/2026
+
+#### 1. SERVICE INQUIRIES DATABASE & CONTROLLERS
+- **Database Model**: Created `ServiceInquiry.model.js` schema containing client credentials, company names, budget/timeline selections, project briefs, and reference document URLs.
+- **Inquiry Submission & Admin APIs**: Developed `serviceInquiry.controller.js` to process public inquiries with optional Cloudinary document attachments, alongside admin endpoints for fetching lists, fetching detail documents, and updating inquiry action statuses.
+- **Express Routes**: Registered new routes `/api/service-inquiries` in `index.js` and registered the protected admin queries inside `admin.routes.js`.
+
+#### 2. FILE OPERATIONS
+- **Created**:
+    - `server/models/ServiceInquiry.model.js`
+    - `server/controllers/serviceInquiry.controller.js`
+    - `server/routes/serviceInquiry.routes.js`
+- **Updated**:
+    - `server/index.js`
+    - `server/routes/admin.routes.js`
+    - `server/aniket-changes.md`
+
+---
+
 ### Date : 16/06/2026
 
 #### 1. BACKEND ROUTING HARDENING & CONTROLLER ISOLATION

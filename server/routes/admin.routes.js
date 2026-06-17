@@ -26,6 +26,11 @@ import {
     getCustomProjectById,
     updateCustomProjectStatus
 } from "../controllers/customProject.controller.js";
+import {
+    getAllServiceInquiries,
+    getServiceInquiryById,
+    updateServiceInquiryStatus
+} from "../controllers/serviceInquiry.controller.js";
 import jwt from "jsonwebtoken";
 
 import { ApiError } from "../utils/ApiError.js";
@@ -84,6 +89,11 @@ router.patch("/research/:id/status", verifyAdmin, updateResearchInquiryStatus);
 router.get("/custom-projects", verifyAdmin, getAllCustomProjects);
 router.get("/custom-projects/:id", verifyAdmin, getCustomProjectById);
 router.patch("/custom-projects/:id/status", verifyAdmin, updateCustomProjectStatus);
+
+// Service Inquiries
+router.get("/service-inquiries", verifyAdmin, getAllServiceInquiries);
+router.get("/service-inquiries/:id", verifyAdmin, getServiceInquiryById);
+router.patch("/service-inquiries/:id/status", verifyAdmin, updateServiceInquiryStatus);
 
 export default router;
 
