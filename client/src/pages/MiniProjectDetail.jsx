@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowLeft, Clock, Code, BookOpen, CheckCircle, MonitorPlay, Github, Youtube, ShoppingCart } from 'lucide-react';
+import { ArrowLeft, Code, BookOpen, CheckCircle, MonitorPlay, Github, Youtube, ShoppingCart } from 'lucide-react';
 import { mockProjects } from './MiniProjects'; // Importing the mock data
 
 const HoverVideoPlayer = ({ url }) => {
@@ -93,9 +93,7 @@ export default function MiniProjectDetail() {
               {project.title}
             </h1>
             <div className="flex items-center gap-6 text-white/80 font-medium">
-              <span className="flex items-center gap-2">
-                <Clock size={18} /> {project.duration}
-              </span>
+              {/* Duration removed as requested */}
             </div>
           </div>
         </div>
@@ -104,8 +102,15 @@ export default function MiniProjectDetail() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
           
           {/* Main Content (Left side, 2 columns) */}
-          <div className="lg:col-span-2 space-y-12">
-            
+          <div className="lg:col-span-2 space-y-8">
+            {/* Project Details box (from cards) */}
+            <section className="bg-card border border-border rounded-3xl p-6">
+              <div className="flex flex-col gap-3">
+                <h2 className="text-2xl font-bold text-foreground">{project.title}</h2>
+                <p className="text-muted-foreground">{project.description}</p>
+              </div>
+            </section>
+
             {/* Video Demo Section */}
             {project.videoLink && (
               <section>
@@ -116,30 +121,6 @@ export default function MiniProjectDetail() {
               </section>
             )}
 
-            {/* Description Section */}
-            <section>
-              <h2 className="text-2xl font-bold text-foreground mb-4">Overview</h2>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                {project.description}
-              </p>
-            </section>
-
-            {/* Key Learnings */}
-            <section className="bg-secondary/30 rounded-3xl p-8 border border-border">
-              <h2 className="text-2xl font-bold text-foreground mb-6 flex items-center gap-3">
-                <BookOpen className="text-blue-500" /> Key Learnings
-              </h2>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {project.learnings.map((learning, index) => (
-                  <li key={index} className="flex items-start gap-3">
-                    <CheckCircle className="text-green-500 shrink-0 mt-0.5" size={20} />
-                    <span className="text-foreground font-medium">{learning}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-
-            {/* Milestones / Tasks removed as requested */}
           </div>
 
           {/* Sticky Sidebar (Right side, 1 column) */}
@@ -160,18 +141,7 @@ export default function MiniProjectDetail() {
                 </div>
               </div>
 
-              {/* Prerequisites Card */}
-              <div className="bg-card border border-border rounded-3xl p-8 shadow-sm mb-8">
-                <h3 className="text-xl font-bold text-foreground mb-6">Prerequisites</h3>
-                <ul className="space-y-3 text-muted-foreground font-medium">
-                  {project.prerequisites.map((prereq, i) => (
-                    <li key={i} className="flex items-center gap-2">
-                      <div className="w-1.5 h-1.5 rounded-full bg-blue-500"></div>
-                      {prereq}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              {/* Prerequisites removed per request */}
 
               {/* Action Buttons */}
               <div className="bg-card border border-border rounded-3xl p-8 shadow-sm flex flex-col gap-4">

@@ -103,47 +103,30 @@ const MiniProjectCard = ({ project, showFullDescription = false }) => {
   };
 
   return (
-    <motion.div 
+    <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="group bg-card border border-border rounded-3xl overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col md:flex-row cursor-pointer"
+      className="group bg-card border border-border rounded-3xl overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col cursor-pointer h-full"
       onClick={() => navigate(`/mini-projects/${project._id}`)}
     >
-      <div className="md:w-1/3 relative overflow-hidden bg-muted">
-        <img 
-          src={project.posterUrl} 
-          alt={project.title} 
-          className="w-full h-48 md:h-full object-cover group-hover:scale-105 transition-transform duration-500"
+      <div className="w-full relative overflow-hidden bg-muted">
+        <img
+          src={project.posterUrl}
+          alt={project.title}
+          className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500"
           onError={(e) => {
-            e.target.src = "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1000&auto=format&fit=crop"; // fallback
+            e.target.src = "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1000&auto=format&fit=crop";
           }}
         />
-        <div className="absolute top-4 left-4 bg-background/90 backdrop-blur px-3 py-1 rounded-full border border-white/20 text-xs font-bold shadow-lg" style={{ color: project.accentColor }}>
-          {project.price}
-        </div>
       </div>
-      <div className="p-6 md:p-8 flex-1 flex flex-col justify-between">
+      <div className="p-7 flex-1 flex flex-col justify-between">
         <div>
-          <div className="flex items-center gap-2 mb-3 text-sm font-medium text-muted-foreground">
-            <span className="bg-secondary px-3 py-1 rounded-full">{project.domain}</span>
-            <span className="flex items-center gap-1">⏱️ {project.duration}</span>
-          </div>
-          <h3 className="text-2xl font-bold text-foreground mb-2 group-hover:text-blue-500 transition-colors">
+          <h3 className="text-2xl font-bold text-foreground mb-4 group-hover:text-blue-500 transition-colors">
             {project.title}
           </h3>
-          <p className={`text-muted-foreground ${showFullDescription ? '' : 'line-clamp-2'} mb-6`}>
-            {project.description}
-          </p>
         </div>
-        
-        <div className="flex items-center justify-between mt-auto">
-          <div className="flex gap-2 flex-wrap">
-            {project.techStack.map(tech => (
-              <span key={tech} className="text-xs font-semibold bg-primary/10 text-primary px-2 py-1 rounded-md">
-                {tech}
-              </span>
-            ))}
-          </div>
+        <div className="flex items-center justify-between mt-4">
+          <div className="text-lg font-bold text-foreground">{project.price}</div>
           <button className="text-sm font-bold bg-foreground text-background px-5 py-2 rounded-xl group-hover:bg-blue-600 group-hover:text-white transition-colors">
             View Details
           </button>
@@ -186,10 +169,10 @@ export default function MiniProjects() {
   };
 
   return (
-    <div className="min-h-screen bg-background pt-20 sm:pt-16 pb-20 px-4 sm:px-12 lg:px-16 overflow-visible font-sans">
+    <div className="min-h-screen bg-background pt-28 sm:pt-24 pb-20 px-4 sm:px-12 lg:px-16 overflow-visible font-sans">
       <div className="max-w-[1530px] mx-auto flex flex-col overflow-visible">
         {/* Page Hero */}
-        <div className="text-center mb-10">
+        {/* <div className="text-center mb-8">
           <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6">
             <SplitText
               text="Mini Projects"
@@ -200,16 +183,16 @@ export default function MiniProjects() {
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
             Kickstart your learning with hands-on mini projects. Search by domain, price range, and find the perfect project to boost your resume.
           </p>
-        </div>
+        </div> */}
 
         {/* Unified Search & Filter Bar */}
         <div className="flex items-center gap-4 w-full max-w-3xl mx-auto mb-16 px-2 sm:px-0">
           <button
             onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-            className="p-4 bg-card border border-border rounded-2xl shadow-sm hover:bg-secondary transition-all active:scale-95 text-blue-500 group"
+            className="lg:hidden p-3 bg-card border border-border rounded-2xl shadow-sm hover:bg-secondary transition-all active:scale-95 text-blue-500"
             title={isSidebarOpen ? "Close Filters" : "Open Filters"}
           >
-            <Menu size={24} className="group-hover:scale-110 transition-transform" />
+            <Menu size={20} />
           </button>
           <div className="relative flex-1">
             <div className="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none">
@@ -278,33 +261,21 @@ export default function MiniProjects() {
             )}
           </AnimatePresence>
 
-          {/* Desktop Sidebar (lg:block, compacts content) */}
+          {/* Desktop Sidebar (always visible on lg+) */}
           <div className="hidden lg:block shrink-0 sticky top-32 z-20 h-fit">
-            <AnimatePresence mode="wait">
-              {isSidebarOpen && (
-                <motion.div
-                  initial={{ width: 0, opacity: 0, x: -20 }}
-                  animate={{ width: "360px", opacity: 1, x: 0 }}
-                  exit={{ width: 0, opacity: 0, x: -20 }}
-                  transition={{ duration: 0.4, ease: "easeInOut" }}
-                  className="overflow-hidden"
-                >
-                  <div className="w-[360px] pr-4">
-                    <FilterBar
-                      filter={filter}
-                      onFilterChange={setFilter}
-                      onReset={() => setFilter({ domain: null, minPrice: 0 })}
-                    />
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
+            <div className="w-[300px] pr-4">
+              <FilterBar
+                filter={filter}
+                onFilterChange={setFilter}
+                onReset={() => setFilter({ domain: null, minPrice: 0 })}
+              />
+            </div>
           </div>
 
           {/* Cards Area - Takes remaining space, compacting when sidebar opens */}
           <div className="flex-1 w-full min-h-[70vh] md:min-h-0">
             {filtered.length > 0 ? (
-              <div className="flex flex-col gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {filtered.map((project) => (
                   <MiniProjectCard
                     key={project._id}
