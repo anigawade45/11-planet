@@ -43,7 +43,7 @@ export default function BusinessServices() {
             <span>Domain 3</span>
           </div>
 
-          <h1 className="text-4xl md:text-7xl font-black mb-6 tracking-tight text-foreground dark:text-white leading-tight uppercase">
+          <h1 className="text-4xl md:text-7xl font-black mb-6 tracking-tight text-foreground dark:text-white leading-tight">
             Business Services
           </h1>
 
@@ -77,7 +77,7 @@ export default function BusinessServices() {
                     <ServiceIcon className="w-6 h-6" />
                   </div>
 
-                  <h3 className="text-xl md:text-2xl font-black tracking-tight mb-2 uppercase group-hover:text-emerald-500 transition-colors">
+                  <h3 className="text-xl md:text-2xl font-black tracking-tight mb-2 group-hover:text-emerald-500 transition-colors">
                     {service.title}
                   </h3>
 

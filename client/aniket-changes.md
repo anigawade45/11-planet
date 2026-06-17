@@ -6,8 +6,8 @@
 - **Inquiry Form**: Updated `CustomProjects.jsx` step 3 with a required "Project Name" text input, validation checks, and automatic form resets.
 - **Admin Dashboard**: Integrated `projectName` into search filtering matching logic and added new display columns/layout blocks to both the admin project list view and the details viewer.
 
-#### 2. SERVICE DETAIL HEADINGS STYLING & COMPACTNESS
-- **Casing Standardisation**: Removed `uppercase` text transform utility classes from all page headings on the Service Details layout (Hero, Service Overview, Key Features & Capabilities, Tools & Technologies, Investment Overview, related services, FAQs, and CTA headings) to restore clean, readable Title Case.
+#### 2. SERVICES LISTING & DETAIL HEADINGS CASING
+- **Casing Standardisation**: Removed `uppercase` text transform utility classes from the main page title, domain titles (Software, Hardware, Business Services), taglines, and capabilities heading on the main [Services.jsx](file:///c:/Users/Admin/Desktop/11-planet/client/src/pages/services/Services.jsx) listing page, the domain-specific listing pages ([SoftwareServices.jsx](file:///c:/Users/Admin/Desktop/11-planet/client/src/pages/services/software/SoftwareServices.jsx), [HardwareServices.jsx](file:///c:/Users/Admin/Desktop/11-planet/client/src/pages/services/hardware/HardwareServices.jsx), and [BusinessServices.jsx](file:///c:/Users/Admin/Desktop/11-planet/client/src/pages/services/business/BusinessServices.jsx)), as well as all service details page layouts to restore readable Title Case.
 - **Mobile Sizing**: Scaled down Hero category badge padding, main title font sizes (`text-3xl sm:text-4xl md:text-5xl lg:text-7xl`), taglines, and buttons on mobile viewports for a cleaner hierarchy.
 - **Key Features Cards**: Reduced padding (`p-5 sm:p-6 md:p-8`), icon box sizing (`w-8 h-8 sm:w-10 sm:h-10`), titles, text margins, and descriptions (`text-xs sm:text-sm md:text-base`) for compact mobile presentation.
 
@@ -28,6 +28,10 @@
     - `server/models/CustomProject.model.js`
     - `server/controllers/customProject.controller.js`
     - `client/src/pages/CustomProjects.jsx`
+    - `client/src/pages/services/Services.jsx`
+    - `client/src/pages/services/software/SoftwareServices.jsx`
+    - `client/src/pages/services/hardware/HardwareServices.jsx`
+    - `client/src/pages/services/business/BusinessServices.jsx`
     - `client/src/components/services/ServiceDetailPageLayout.jsx`
     - `client/src/components/shared/StarField.jsx`
     - `client/src/index.css`

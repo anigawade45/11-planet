@@ -93,7 +93,7 @@ export default function Services() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="text-4xl md:text-7xl font-black mb-6 tracking-tight text-foreground dark:text-white leading-tight uppercase"
+            className="text-4xl md:text-7xl font-black mb-6 tracking-tight text-foreground dark:text-white leading-tight"
           >
             Our Services
           </motion.h1>
@@ -139,11 +139,11 @@ export default function Services() {
                     </span>
                   </div>
 
-                  <h2 className="text-2xl md:text-3xl font-black mb-2 tracking-tight text-foreground dark:text-white uppercase">
+                  <h2 className="text-2xl md:text-3xl font-black mb-2 tracking-tight text-foreground dark:text-white">
                     {cat.title}
                   </h2>
                   
-                  <p className="text-xs md:text-sm font-bold text-primary tracking-wide uppercase mb-6">
+                  <p className="text-xs md:text-sm font-bold text-primary tracking-wide mb-6">
                     {cat.tagline}
                   </p>
 
@@ -153,7 +153,7 @@ export default function Services() {
 
                   {/* Sample Service Items list */}
                   <div className="space-y-3 mb-10">
-                    <h4 className="text-[10px] font-black tracking-widest text-foreground/60 dark:text-muted-foreground uppercase mb-2">Capabilities</h4>
+                    <h4 className="text-[10px] font-black tracking-widest text-foreground/60 dark:text-muted-foreground mb-2">Capabilities</h4>
                     <div className="grid grid-cols-2 gap-2">
                       {cat.items.map((item, index) => (
                         <div key={index} className="flex items-center gap-2">
