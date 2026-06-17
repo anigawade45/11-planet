@@ -32,17 +32,7 @@ export default function Internships() {
   const [debouncedSearch, setDebouncedSearch] = useState('');
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
 
-  // Responsive sidebar default
-  useEffect(() => {
-    if (window.innerWidth < 1024) {
-      setIsSidebarOpen(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
+  // Fetch active internships
   useEffect(() => {
     const fetchInternships = async () => {
       try {

@@ -45,12 +45,27 @@ const Internships = () => {
 
   useEffect(() => {
     const fetchInitialData = async () => {
+      setLoading(true);
       try {
-        setLoading(true);
-        const { data } = await adminApi.get('/internships');
-        setInternships(data.data || []);
+        const response = await adminApi.get('/admin/internships');
+        if (response.data.success) {
+          const mapped = response.data.internships.map(i => ({
+            id: i._id,
+            role: i.title,
+            company: i.company || "11-Planet",
+            type: i.type || "Online",
+            domain: i.category || i.domain || "Research",
+            poster: i.thumbnail || i.poster,
+            mentor: i.mentor || { name: "N/A" },
+            postedAt: i.createdAt,
+            status: i.status === 'open' ? 'Active' : 'Closed',
+            ...i
+          }));
+          setInternships(mapped);
+        }
       } catch (error) {
-        toast.error('Failed to fetch internships');
+        console.error("Failed to fetch internships:", error);
+        toast.error("Failed to load internships");
       } finally {
         setLoading(false);
       }
@@ -95,7 +110,7 @@ const Internships = () => {
       sortable: true,
       render: (row) => (
         <div>
-          <span className="font-semibold text-slate-900 dark:text-slate-50 break-words">{row.role}</span>
+          <span className="font-semibold text-slate-900 dark:text-slate-50 wrap-break-word">{row.role}</span>
           <br />
           <span className="text-xs text-muted-foreground">{row.company}</span>
         </div>
@@ -167,14 +182,19 @@ const Internships = () => {
 
   const handleDelete = async () => {
     try {
-      await adminApi.delete(`/internships/${deletingId}`);
-      setInternships(internships.filter(i => i._id !== deletingId));
-      toast.success('Internship deleted successfully');
+      setLoading(true);
+      const response = await adminApi.delete(`/admin/internships/${deletingId}`);
+      if (response.data.success) {
+        setInternships(internships.filter(i => i.id !== deletingId));
+        toast.success('Internship deleted successfully');
+      }
     } catch (error) {
+      console.error("Delete failed:", error);
       toast.error('Failed to delete internship');
     } finally {
       setDeleteModalOpen(false);
       setDeletingId(null);
+      setLoading(false);
     }
   };
 
@@ -214,7 +234,7 @@ const Internships = () => {
             value={filters.status}
             onValueChange={(val) => setFilters({ ...filters, status: val })}
           >
-            <SelectTrigger className="w-full sm:w-[160px] h-10 rounded-xl bg-background border-border text-slate-900 dark:text-slate-50">
+            <SelectTrigger className="w-full sm:w-40 h-10 rounded-xl bg-background border-border text-slate-900 dark:text-slate-50">
               <SelectValue placeholder="Status" />
             </SelectTrigger>
             <SelectContent>
@@ -228,7 +248,7 @@ const Internships = () => {
             value={filters.type}
             onValueChange={(val) => setFilters({ ...filters, type: val })}
           >
-            <SelectTrigger className="w-full sm:w-[160px] h-10 rounded-xl bg-background border-border text-slate-900 dark:text-slate-50">
+            <SelectTrigger className="w-full sm:w-40 h-10 rounded-xl bg-background border-border text-slate-900 dark:text-slate-50">
               <SelectValue placeholder="Type" />
             </SelectTrigger>
             <SelectContent>
@@ -242,12 +262,56 @@ const Internships = () => {
       </div>
 
       <div className="bg-card rounded-2xl border border-border overflow-hidden">
-        <DataTable
-          columns={columns}
-          data={getFilteredData()}
-          loading={loading}
-          onSearch={(val) => setFilters({ ...filters, search: val })}
-        />
+        <div className="hidden md:block">
+          <DataTable
+            columns={columns}
+            data={getFilteredData()}
+            loading={loading}
+            onSearch={(val) => setFilters({ ...filters, search: val })}
+          />
+        </div>
+
+        {/* Mobile Card Grid View */}
+        <div className="grid grid-cols-2 md:hidden gap-3 w-full p-4">
+          {getFilteredData().map(row => (
+            <div key={row._id} className="bg-background border border-border/50 rounded-xl p-3 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+              <div className="flex flex-col gap-2 mb-3">
+                <img 
+                  src={row.posterUrl || "https://via.placeholder.com/150"} 
+                  alt={row.role} 
+                  className="w-full h-24 rounded-lg object-cover bg-muted border border-border" 
+                />
+                <div>
+                  <p className="font-black text-xs text-foreground leading-tight line-clamp-2">{row.role}</p>
+                  <p className="text-[9px] font-bold text-muted-foreground truncate uppercase">{row.company}</p>
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-1.5 mb-3">
+                <Badge variant="outline" className="text-[8px] font-bold px-1.5 py-0 rounded-md truncate max-w-full">{row.domain}</Badge>
+                <Badge variant="outline" className="text-[8px] font-bold px-1.5 py-0 rounded-md">{row.type}</Badge>
+                <Badge className={cn("rounded-md border-none px-1.5 py-0 text-[8px] font-bold uppercase tracking-widest", row.status === 'Active' ? "bg-emerald-500/10 text-emerald-600" : "bg-rose-500/10 text-rose-600")}>
+                  {row.status || 'Active'}
+                </Badge>
+              </div>
+              <div className="flex gap-2 mt-auto pt-2 border-t border-border/50">
+                <Button 
+                  variant="outline" 
+                  className="flex-1 h-7 text-[9px] font-black uppercase border-primary/20 text-primary hover:bg-primary/5 rounded-lg" 
+                  onClick={() => { setSelectedInternship(row); setDrawerOpen(true); }}
+                >
+                  <Edit className="w-3 h-3 mr-1" /> Edit
+                </Button>
+                <Button 
+                  variant="outline" 
+                  className="w-7 h-7 p-0 border-rose-500/20 text-rose-500 hover:bg-rose-500/10 rounded-lg shrink-0" 
+                  onClick={() => { setDeletingId(row._id); setDeleteModalOpen(true); }}
+                >
+                  <Trash2 className="w-3 h-3" />
+                </Button>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
 
       <InternshipForm

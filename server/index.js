@@ -9,8 +9,11 @@ import { ApiError } from './utils/ApiError.js';
 import userRouter from './routes/user.routes.js';
 import researchRouter from './routes/research.routes.js';
 import customProjectRouter from './routes/customProject.routes.js';
+import serviceInquiryRouter from './routes/serviceInquiry.routes.js';
+import studentProjectRouter from './routes/studentProject.routes.js';
 import courseRouter from './routes/course.routes.js';
 import internshipRouter from './routes/internship.routes.js';
+import adminRouter from './routes/admin.routes.js';
 
 const app = express();
 
@@ -21,19 +24,17 @@ const allowedOrigins = [
     process.env.FRONTEND_URL,
     process.env.CLIENT_URL,
     process.env.ADMIN_URL,
+    process.env.ADMIN_FRONTEND_URL,
     'http://localhost:5173',
     'http://localhost:5174',
+    'http://localhost:5175',
 ].filter(Boolean);
 
 app.use(
     cors({
         origin: (origin, callback) => {
-            // Allow requests with no origin (Postman, mobile apps, curl)
-            if (!origin) {
-                return callback(null, true);
-            }
-
-            if (allowedOrigins.includes(origin)) {
+            // Allow requests with no origin (Postman, mobile apps, curl) or during development
+            if (!origin || allowedOrigins.includes(origin) || process.env.NODE_ENV === 'development') {
                 return callback(null, true);
             }
 
@@ -42,6 +43,8 @@ app.use(
             );
         },
         credentials: true,
+        methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
+        allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Accept', 'Origin'],
     })
 );
 
@@ -61,8 +64,11 @@ app.get('/', (req, res) => {
 });
 
 app.use('/api/users', userRouter);
+app.use('/api/admin', adminRouter);
 app.use('/api/research', researchRouter);
 app.use('/api/custom-projects', customProjectRouter);
+app.use('/api/service-inquiries', serviceInquiryRouter);
+app.use('/api/projects', studentProjectRouter);
 app.use('/api/courses', courseRouter);
 app.use('/api/internships', internshipRouter);
 

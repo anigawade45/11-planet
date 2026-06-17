@@ -34,5 +34,4 @@ const internshipSchema = new Schema(
 );
 
 const Internship = mongoose.model('Internship', internshipSchema);
-
 export default Internship;

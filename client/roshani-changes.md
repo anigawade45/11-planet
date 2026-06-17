@@ -86,3 +86,32 @@
 
 **Global Routing Configuration (`client/src/App.jsx`)**
 - **Route Injection**: Integrated the new `/research` path directly into the top-level app router mapping to the `Research` page component.
+
+---
+### Date : 16/06/2026
+
+#### 6. SERVICES INTEGRATION, LIGHT/DARK MODE & MOBILE RESPONSIVENESS
+
+**Core Services Section Creation & Directory Architecture**
+- **Creation of 25 Portal & Details Pages**: Built a modular services section from scratch, consisting of:
+  - Main portal: [Services.jsx](file:///d:/11-planet/client/src/pages/services/Services.jsx) (the domain entry point).
+  - Category landings: [SoftwareServices.jsx](file:///d:/11-planet/client/src/pages/services/software/SoftwareServices.jsx), [HardwareServices.jsx](file:///d:/11-planet/client/src/pages/services/hardware/HardwareServices.jsx), and [BusinessServices.jsx](file:///d:/11-planet/client/src/pages/services/business/BusinessServices.jsx).
+  - 21 Individual Detail pages: Created a dedicated JSX component for each individual service under `client/src/pages/services/{software,hardware,business}/` (e.g. `ThreeDPrinting.jsx`, `Reelographic.jsx`, `WebDevelopment.jsx`, etc.).
+- **Global SPA Routing Integration (`client/src/App.jsx`)**: Registered 25 custom paths mapping each category and detail page in the main router, linking them smoothly without page reloads.
+- **Navbar & Footer Updates (`Navbar.jsx` / `Footer.jsx`)**: Connected interactive dropdown menus and footer links to the new SPA routes.
+
+**Centralized Services Database (`client/src/data/servicesData.js`)**
+- **Centralized Data Storage**: Created a comprehensive data repository containing detailed parameters (IDs, paths, taglines, overviews, features, technologies, FAQs, and pricing plans) for 21 services categorized into Software, Hardware, and Business domains.
+
+**Reusable Layout Template (`client/src/components/services/ServiceDetailPageLayout.jsx`)**
+- **Unified Section Layout**: Developed a layout engine that structures and renders detail pages dynamically with 6 key sections (Hero, Overview, Key Features, Tools/Technologies, Accordion FAQs, Call-to-Action, and Related Services).
+- **Legibility & Contrast Overhaul**: Refined text color classes to use responsive `text-foreground/80 dark:text-muted-foreground` and `text-foreground/70` options, preventing text readability issues on white backgrounds.
+- **Investment Card Theme Fix**: Configured the pricing card to dynamically inherit the dark-teal gradient background with white text in light mode, and translucent deep-space blue glass in dark mode, ensuring text readability.
+
+**Navigation Header & Theme Toggle (`client/src/components/layout/Navbar.jsx`)**
+- **Sticky Background Inversion Fix**: Swapped scrolled background classes (`nav-blur-light` and `nav-blur-dark`) to keep theme alignment consistent. Scrolling down in dark mode now renders a dark-translucent bar with light text, and scrolling in light mode renders a light-translucent bar with dark text.
+- **Icon and Button Harmony**: Swapped text colors, active tabs, and mobile menu button colors (`menuButtonColor`) on scroll, maintaining visibility.
+
+**Responsive Portal Pages (`client/src/pages/services/`)**
+- **Responsive Layout Breakpoints**: Integrated adaptive grid structures (`grid-cols-1 md:grid-cols-2 lg:grid-cols-3` and responsive flex flow) inside category landing pages (`SoftwareServices.jsx`, `HardwareServices.jsx`, `BusinessServices.jsx`) and detail components to ensure layout integrity down to `320px` width.
+- **Main Services List Readability**: Enhanced category cards inside `Services.jsx` by swapping low-contrast typography classes to highly legible alternatives.

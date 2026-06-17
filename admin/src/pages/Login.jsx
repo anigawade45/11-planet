@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Eye, EyeOff, Lock, Mail, Rocket, Loader2, ArrowRight } from 'lucide-react';
 import { useAdminAuth } from '@/context/AdminAuthContext';
+import adminApi from '@/lib/adminApi';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { toast } from 'sonner';
@@ -28,20 +29,22 @@ const Login = () => {
     setIsLoading(true);
 
     try {
-      await new Promise(resolve => setTimeout(resolve, 1500));
-
-      if (email === 'admin@11planet.com' && password === 'admin123') {
-        login('fake-jwt-token', { 
-          name: 'Raj Nikam', 
-          email: 'admin@11planet.com',
-          avatar: 'RN' 
+      const response = await adminApi.post('/admin/login', { email, password });
+      
+      if (response.data.success) {
+        const { token, admin } = response.data;
+        login(token, { 
+          name: admin.username, 
+          email: admin.email,
+          avatar: admin.username.substring(0, 2).toUpperCase() 
         });
-        toast.success('Welcome back, Admin!');
+        toast.success('Welcome back, Commander!');
       } else {
         toast.error('Invalid credentials. Please try again.');
       }
     } catch (error) {
-      toast.error('Something went wrong. Please try again later.');
+      console.error('Login error:', error);
+      toast.error(error.response?.data?.message || 'Something went wrong. Please try again later.');
     } finally {
       setIsLoading(false);
     }

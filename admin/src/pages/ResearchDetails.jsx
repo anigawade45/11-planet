@@ -28,7 +28,7 @@ const ResearchDetails = () => {
     const fetchDetails = async () => {
       try {
         setLoading(true);
-        const response = await adminApi.get(`/research/${id}`);
+        const response = await adminApi.get(`/admin/research/${id}`);
         if (response.data && response.data.success) {
           setSubmission(response.data.data);
         }
@@ -65,7 +65,7 @@ const ResearchDetails = () => {
 
   const handleStatusChange = async (newStatus) => {
     try {
-      const response = await adminApi.patch(`/research/${id}/status`, {
+      const response = await adminApi.patch(`/admin/research/${id}/status`, {
         contactStatus: newStatus
       });
       if (response.data && response.data.success) {
@@ -81,6 +81,7 @@ const ResearchDetails = () => {
       toast.error("Failed to update status");
     }
   };
+
 
   const formatDate = (dateStr) => {
     if (!dateStr) return 'N/A';

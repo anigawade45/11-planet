@@ -18,6 +18,7 @@ import {
   SelectTrigger, 
   SelectValue 
 } from '@/components/ui/select';
+import adminApi from '@/lib/adminApi';
 import { 
   FileText, 
   Download, 
@@ -38,18 +39,31 @@ const Applications = () => {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [statusFilter, setStatusFilter] = useState('All');
 
-  // Mock data fetching
   useEffect(() => {
     const fetchApplications = async () => {
       setLoading(true);
-      await new Promise(r => setTimeout(r, 1000));
-      setApplications([
-        { id: 1, name: 'Atharva Patil', title: 'Full Stack Developer', date: '2026-03-20', status: 'Pending', email: 'atharva@example.com', phone: '+91 9876543210' },
-        { id: 2, name: 'Sonal Verma', title: 'UI/UX Designer', date: '2026-03-18', status: 'Approved', email: 'sonal@example.com', phone: '+91 9876543211' },
-        { id: 3, name: 'Rahul K.', title: 'Data Scientist', date: '2026-03-15', status: 'Rejected', email: 'rahul@example.com', phone: '+91 9876543212' },
-        { id: 4, name: 'Neha S.', title: 'Backend Intern', date: '2026-03-12', status: 'Pending', email: 'neha@example.com', phone: '+91 9876543213' },
-      ]);
-      setLoading(false);
+      try {
+        const response = await adminApi.get('/admin/applications');
+        if (response.data.success) {
+          const mapped = response.data.applications.map(app => ({
+            id: app._id,
+            name: app.fullName,
+            title: app.internshipId?.title || 'Unknown Internship',
+            date: new Date(app.createdAt).toLocaleDateString(),
+            status: app.status,
+            email: app.email,
+            phone: app.phone,
+            motivationLetter: app.motivationLetter,
+            resumeUrl: app.resumeUrl
+          }));
+          setApplications(mapped);
+        }
+      } catch (error) {
+        console.error("Failed to fetch applications:", error);
+        toast.error("Failed to load applications");
+      } finally {
+        setLoading(false);
+      }
     };
     fetchApplications();
   }, [statusFilter]);
@@ -73,9 +87,14 @@ const Applications = () => {
     { 
       key: 'resume', 
       label: 'Resume',
-      render: () => (
-        <Button variant="ghost" size="sm" className="h-8 gap-2 text-primary hover:bg-primary/10 rounded-lg">
-          <Download className="w-3.5 h-3.5" /> Download
+      render: (row) => (
+        <Button 
+          variant="ghost" 
+          size="sm" 
+          className="h-8 gap-2 text-primary hover:bg-primary/10 rounded-lg"
+          onClick={() => window.open(row.resumeUrl, '_blank')}
+        >
+          <Download className="w-3.5 h-3.5" /> View
         </Button>
       )
     },
@@ -109,10 +128,18 @@ const Applications = () => {
     setIsDrawerOpen(true);
   };
 
-  const updateStatus = (id, newStatus) => {
-    setApplications(applications.map(app => app.id === id ? { ...app, status: newStatus } : app));
-    toast.success(`Application marked as ${newStatus}`);
-    setIsDrawerOpen(false);
+  const updateStatus = async (id, newStatus) => {
+    try {
+      const response = await adminApi.patch(`/admin/applications/${id}`, { status: newStatus });
+      if (response.data.success) {
+        setApplications(applications.map(app => app.id === id ? { ...app, status: newStatus } : app));
+        toast.success(`Application marked as ${newStatus}`);
+        setIsDrawerOpen(false);
+      }
+    } catch (error) {
+      console.error("Failed to update status:", error);
+      toast.error("Failed to update status");
+    }
   };
 
   return (

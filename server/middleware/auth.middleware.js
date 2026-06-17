@@ -1,4 +1,4 @@
-import { ClerkExpressRequireAuth } from '@clerk/clerk-sdk-node';
+import { ClerkExpressRequireAuth, ClerkExpressWithAuth } from '@clerk/clerk-sdk-node';
 
 /**
  * Middleware to verify Clerk JWT.
@@ -26,10 +26,15 @@ export const requireAuth = (req, res, next) => {
  * Optional: Middleware to attach user info if it exists, but don't block
  */
 export const looseAuth = (req, res, next) => {
-    // This could use ClerkExpressWithAuth if needed
-    if (req.auth && req.auth.userId) {
-        req.userId = req.auth.userId;
-    }
-    next();
+    return ClerkExpressWithAuth()(req, res, (err) => {
+        if (err) {
+            return next(err);
+        }
+        if (req.auth && req.auth.userId) {
+            req.userId = req.auth.userId;
+        }
+        next();
+    });
 };
+
 

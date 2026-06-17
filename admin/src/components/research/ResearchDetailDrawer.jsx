@@ -8,21 +8,32 @@ import {
 } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Download, FileText, User, Mail, Phone, Layers, Calendar, Ban, CheckCircle } from 'lucide-react';
+import { Download, FileText, User, Mail, Phone, Layers, Calendar, Ban, CheckCircle, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
+import adminApi from '@/lib/adminApi';
 import '../../styles/components/ResearchDetailDrawer.css';
 
 const ResearchDetailDrawer = ({ open, onClose, submission, onUpdateStatus }) => {
   if (!submission) return null;
 
-  const handleStatusChange = (newStatus) => {
-    if (onUpdateStatus) {
-      onUpdateStatus(submission.id, newStatus);
-      if (newStatus === 'contacted') {
-        toast.success("Inquiry successfully marked as Contacted");
-      } else if (newStatus === 'discarded') {
-        toast.info("Inquiry marked as Discarded");
+  const handleUpdate = async () => {
+    setLoading(true);
+    try {
+      const response = await adminApi.patch(`/admin/research/${submission.id}`, {
+        status: selectedStatus,
+        feedback: feedback
+      });
+      
+      if (response.data.success) {
+        toast.success('Research status updated successfully');
+        if (onSuccess) onSuccess(response.data.research);
+        onClose();
       }
+    } catch(err) {
+      console.error("Update failed:", err);
+      toast.error('Failed to update status');
+    } finally {
+      setLoading(false);
     }
   };
 

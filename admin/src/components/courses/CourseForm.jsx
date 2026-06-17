@@ -18,8 +18,8 @@ import {
 } from '@/components/ui/select';
 import { useDropzone } from 'react-dropzone';
 import { toast } from 'sonner';
-import { Loader2, Image as ImageIcon, X, Check, ArrowUp, ArrowDown, Plus, Trash2, ArrowLeft, ArrowRight } from 'lucide-react';
 import adminApi from '@/lib/adminApi';
+import { Loader2, Image as ImageIcon, X, Check, ArrowUp, ArrowDown, Plus, Trash2, ArrowLeft, ArrowRight } from 'lucide-react';
 import '../../styles/components/CourseForm.css';
 
 // Reusable Tag Input

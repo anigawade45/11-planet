@@ -104,46 +104,49 @@ const Navbar = () => {
     },
     {
       title: "Services",
-      href: "#services",
+      href: "/services",
       label: "SERVICES",
       subItems: [
         {
           label: "Software Services",
-          href: "#software-services",
+          href: "/services/software",
           icon: Monitor,
           subItems: [
-            { label: "Web Development", href: "#web-dev" },
-            { label: "App Development", href: "#app-dev" },
-            { label: "UI/UX Design", href: "#ui-ux" },
-            { label: "DevOps", href: "#devops" },
-            { label: "ARVR", href: "#arvr" },
-            { label: "ML Models", href: "#ml-models" },
+            { label: "Web Development", href: "/services/software/web-development" },
+            { label: "App Development", href: "/services/software/app-development" },
+            { label: "UI/UX Design", href: "/services/software/ui-ux-design" },
+            { label: "Deep Learning", href: "/services/software/deep-learning" },
+            { label: "AI Application", href: "/services/software/ai-application" },
+            { label: "AR/VR", href: "/services/software/ar-vr" },
+            { label: "ML Models", href: "/services/software/ml-models" },
           ],
         },
         {
           label: "Hardware Services",
-          href: "#hardware-services",
+          href: "/services/hardware",
           icon: HardDrive,
           subItems: [
-            { label: "Arduino Projects", href: "#arduino" },
-            { label: "Robotics Projects", href: "#robotics" },
-            { label: "IoT Projects", href: "#iot" },
-            { label: "Raspberry Pi Projects", href: "#raspberry-pi" },
-            { label: "PCB Design", href: "#pcb-design" },
-            { label: "Automation Projects", href: "#automation" },
+            { label: "Arduino Projects", href: "/services/hardware/arduino-projects" },
+            { label: "Robotics Projects", href: "/services/hardware/robotics-projects" },
+            { label: "IoT Projects", href: "/services/hardware/iot-projects" },
+            { label: "Raspberry Pi Projects", href: "/services/hardware/raspberry-pi-projects" },
+            { label: "PCB Design", href: "/services/hardware/pcb-design" },
+            { label: "Automation Projects", href: "/services/hardware/automation-projects" },
+            { label: "3D Printing", href: "/services/hardware/3d-printing" },
           ],
         },
         {
           label: "Business Services",
-          href: "#business-services",
+          href: "/services/business",
           icon: BarChart,
           subItems: [
-            { label: "Digital Marketing", href: "#digital-marketing" },
-            { label: "SEO Optimization", href: "#seo" },
-            { label: "Content Writing", href: "#content" },
-            { label: "Branding", href: "#branding" },
-            { label: "Business Analysis", href: "#analysis" },
-            { label: "Consulting", href: "#consulting" },
+            { label: "Digital Marketing", href: "/services/business/digital-marketing" },
+            { label: "SEO Optimization", href: "/services/business/seo-optimization" },
+            { label: "Content Writing", href: "/services/business/content-writing" },
+            { label: "Branding", href: "/services/business/branding" },
+            { label: "Business Analysis", href: "/services/business/business-analysis" },
+            { label: "Consulting", href: "/services/business/consulting" },
+            { label: "Reelographic", href: "/services/business/reelographic" },
           ],
         },
       ],
@@ -265,8 +268,8 @@ const Navbar = () => {
           "transition-all duration-700 flex items-center border",
           scrolled
             ? theme === "dark"
-              ? "min-h-14 sm:min-h-16 rounded-full px-4 sm:px-8 nav-blur-dark"
-              : "min-h-14 sm:min-h-16 rounded-full px-4 sm:px-8 nav-blur-light"
+              ? "min-h-14 sm:min-h-16 rounded-full px-4 sm:px-8 nav-blur-light"
+              : "min-h-14 sm:min-h-16 rounded-full px-4 sm:px-8 nav-blur-dark"
             : "min-h-16 sm:min-h-20 bg-background/90 dark:bg-background/30 border-border/10 backdrop-blur-2xl",
         )}
       >
@@ -284,8 +287,8 @@ const Navbar = () => {
                   "font-bold tracking-tight text-xl sm:text-2xl leading-none transition-colors",
                   scrolled
                     ? theme === "dark"
-                      ? "text-dsb-1"
-                      : "text-white"
+                      ? "text-white"
+                      : "text-dsb-1"
                     : "text-foreground",
                 )}
               >
@@ -346,20 +349,26 @@ const Navbar = () => {
                         href={link.href}
                         role="menuitem"
                         aria-current={activeTab === link.href ? "page" : undefined}
-                        onClick={() => setActiveTab(link.href)}
+                        onClick={(e) => {
+                          if (link.href.startsWith("/")) {
+                            e.preventDefault();
+                            navigate(link.href);
+                          }
+                          setActiveTab(link.href);
+                        }}
                         className={cn(
                           "nav-link-base",
                           scrolled ? "h-9" : "h-12",
                           activeTab === link.href
                             ? scrolled
                               ? theme === "dark"
-                                ? "text-dsb-1"
-                                : "text-white"
+                                ? "text-white"
+                                : "text-dsb-1"
                               : "text-foreground"
                             : scrolled
                               ? theme === "dark"
-                                ? "text-dsb-1/60 hover:text-dsb-1"
-                                : "text-white/60 hover:text-white"
+                                ? "text-white/60 hover:text-white"
+                                : "text-dsb-1/60 hover:text-dsb-1"
                               : "text-muted-foreground hover:text-foreground",
                         )}
                       >
@@ -405,17 +414,30 @@ const Navbar = () => {
                                   key={sub.label}
                                   className="flex flex-col gap-2"
                                 >
-                                  <div className="flex items-center gap-2 px-3 py-2 text-sm font-bold bg-muted/50 rounded-lg text-foreground/90 dark:text-gray-100 whitespace-nowrap border border-border/50">
+                                  <a
+                                    href={sub.href}
+                                    onClick={(e) => {
+                                      e.preventDefault();
+                                      navigate(sub.href);
+                                      setHoveredIndex(null);
+                                    }}
+                                    className="flex items-center gap-2 px-3 py-2 text-sm font-bold bg-muted/50 hover:bg-primary/10 hover:text-primary rounded-lg text-foreground/90 dark:text-gray-100 whitespace-nowrap border border-border/50 transition-colors"
+                                  >
                                     {sub.icon && (
                                       <sub.icon className="w-4 h-4" />
                                     )}
                                     {sub.label}
-                                  </div>
+                                  </a>
                                   <div className="bg-background/20 rounded-lg border border-primary/5 flex-col flex gap-1 p-2">
                                     {sub.subItems?.map((nested) => (
                                       <a
                                         key={nested.label}
                                         href={nested.href}
+                                        onClick={(e) => {
+                                          e.preventDefault();
+                                          navigate(nested.href);
+                                          setHoveredIndex(null);
+                                        }}
                                         className="block px-3 py-1.5 text-sm rounded-md hover:bg-primary/10 hover:text-primary transition-colors text-foreground/70 dark:text-gray-400 text-left"
                                       >
                                         {nested.label}
@@ -555,8 +577,8 @@ const Navbar = () => {
                       "transition-colors duration-500 group-hover:text-primary-foreground hidden sm:inline",
                       scrolled
                         ? theme === "dark"
-                          ? "text-dsb-1"
-                          : "text-white"
+                          ? "text-white"
+                          : "text-dsb-1"
                         : "text-foreground",
                     )}
                   >
@@ -599,8 +621,8 @@ const Navbar = () => {
                 menuButtonColor={
                   scrolled
                     ? theme === "dark"
-                      ? "#39687a"
-                      : "#FFFFFF"
+                      ? "#FFFFFF"
+                      : "#031F30"
                     : theme === "dark"
                       ? "#6C96A2"
                       : "#031F30"

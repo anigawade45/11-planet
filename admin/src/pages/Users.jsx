@@ -18,6 +18,7 @@ import {
   SelectTrigger, 
   SelectValue 
 } from '@/components/ui/select';
+import adminApi from '@/lib/adminApi';
 import { Eye, ShieldAlert, UserCheck, Trash2, Mail, Calendar, Briefcase } from 'lucide-react';
 import { toast } from 'sonner';
 
@@ -28,19 +29,30 @@ const Users = () => {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [filters, setFilters] = useState({ search: '', profession: 'All', page: 1 });
 
-  // Mock data fetching
   useEffect(() => {
     const fetchUsers = async () => {
       setLoading(true);
-      // simulate API: adminApi.get(`/admin/users`, { params: filters });
-      await new Promise(r => setTimeout(r, 1000));
-      setUsers([
-        { id: 1, name: 'Atharva Patil', email: 'atharva@example.com', profession: 'Student', degree: 'BE CS', joined: '2026-01-15', status: 'Active' },
-        { id: 2, name: 'Sonal Verma', email: 'sonal@example.com', profession: 'Researcher', degree: 'PhD Physics', joined: '2026-02-10', status: 'Active' },
-        { id: 3, name: 'Rajesh G.', email: 'rajesh@example.com', profession: 'Professional', degree: 'MBA', joined: '2026-03-05', status: 'Banned' },
-        { id: 4, name: 'Neha S.', email: 'neha@example.com', profession: 'Faculty', degree: 'MTech', joined: '2026-03-12', status: 'Active' },
-      ]);
-      setLoading(false);
+      try {
+        const response = await adminApi.get('/admin/users');
+        if (response.data.success) {
+          // Map backend fields to frontend expectations if necessary
+          const mappedUsers = response.data.users.map(u => ({
+            id: u._id,
+            name: u.username || 'N/A',
+            email: u.email || 'N/A',
+            profession: u.profession || 'Other',
+            degree: u.degreeLevel || '',
+            joined: new Date(u.createdAt).toLocaleDateString(),
+            status: u.status || 'Active'
+          }));
+          setUsers(mappedUsers);
+        }
+      } catch (error) {
+        console.error("Failed to fetch users:", error);
+        toast.error("Failed to load users");
+      } finally {
+        setLoading(false);
+      }
     };
     fetchUsers();
   }, [filters]);
@@ -132,7 +144,52 @@ const Users = () => {
         data={users} 
         loading={loading}
         onSearch={(val) => setFilters({ ...filters, search: val })}
+        className="hidden md:block"
       />
+
+      {/* Mobile Card Grid View */}
+      <div className="grid grid-cols-2 md:hidden gap-3 w-full">
+        {users.map(user => (
+          <div key={user.id} className="bg-card border border-border/50 rounded-2xl p-4 shadow-sm flex flex-col justify-between hover:shadow-xl hover:border-primary/30 transition-all">
+            <div>
+              <div className="flex flex-col gap-2 mb-3">
+                <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center font-bold text-[10px] text-primary shrink-0 mb-1">
+                  {user.name.split(' ').map(n => n[0]).join('')}
+                </div>
+                <div className="min-w-0 w-full">
+                  <p className="font-black text-foreground text-xs leading-tight break-words">{user.name}</p>
+                  <p className="text-[8px] text-muted-foreground uppercase font-black break-all leading-tight mt-0.5">{user.email}</p>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap gap-1.5 mb-4">
+                <Badge variant="outline" className="bg-primary/5 text-primary border-primary/20 rounded-md font-bold text-[8px] uppercase tracking-widest break-words max-w-full">
+                  {user.profession}
+                </Badge>
+                {user.status === 'Active' ? (
+                  <Badge className="bg-emerald-500/10 text-emerald-600 border-none font-black px-1.5 py-0.5 text-[8px] uppercase tracking-widest rounded-md shrink-0">
+                    Active
+                  </Badge>
+                ) : (
+                  <Badge className="bg-rose-500/10 text-rose-600 border-none font-black px-1.5 py-0.5 text-[8px] uppercase tracking-widest rounded-md shrink-0">
+                    {user.status}
+                  </Badge>
+                )}
+              </div>
+            </div>
+
+            <div className="pt-3 border-t border-border/50">
+              <Button 
+                variant="outline" 
+                onClick={() => handleView(user)}
+                className="w-full h-8 text-[9px] font-black uppercase tracking-[0.2em] border-primary/20 text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-200 rounded-lg"
+              >
+                Manage
+              </Button>
+            </div>
+          </div>
+        ))}
+      </div>
 
       {/* User Detail Drawer */}
       <Sheet open={isDrawerOpen} onOpenChange={setIsDrawerOpen}>

@@ -80,10 +80,12 @@ const Courses = () => {
       setCourses(courses.filter(c => c._id !== deletingId));
       toast.success('Course deleted successfully');
     } catch (error) {
+      console.error("Delete failed:", error);
       toast.error('Failed to delete course');
     } finally {
       setDeleteModalOpen(false);
       setDeletingId(null);
+      setLoading(false);
     }
   };
 
@@ -205,12 +207,59 @@ const Courses = () => {
       </div>
 
       <div className="bg-card rounded-2xl border border-border overflow-hidden">
-        <DataTable
-          columns={columns}
-          data={getFilteredData()}
-          loading={loading}
-          onSearch={(val) => setSearch(val)} // Data table internal search sync
-        />
+        <div className="hidden md:block">
+          <DataTable
+            columns={columns}
+            data={getFilteredData()}
+            loading={loading}
+            onSearch={(val) => setSearch(val)}
+          />
+        </div>
+
+        {/* Mobile Card Grid View */}
+        <div className="grid grid-cols-2 md:hidden gap-3 w-full p-4">
+          {getFilteredData().map(row => (
+            <div key={row._id} className="bg-background border border-border/50 rounded-xl p-3 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+              <div className="flex flex-col gap-2 mb-3">
+                <img 
+                  src={row.posterUrl || "https://via.placeholder.com/150"} 
+                  alt={row.title} 
+                  className="w-full h-24 rounded-lg object-cover bg-muted border border-border" 
+                />
+                <div>
+                  <p className="font-black text-xs text-foreground leading-tight line-clamp-2">{row.title}</p>
+                  <p className="text-[9px] font-bold text-muted-foreground truncate uppercase">{row.domain}</p>
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-1.5 mb-3">
+                <Badge variant="outline" className="text-[8px] font-bold px-1.5 py-0 rounded-md truncate max-w-full">{row.level}</Badge>
+                <Badge className={cn("rounded-md border-none px-1.5 py-0 text-[8px] font-bold uppercase tracking-widest", row.status === 'Published' ? "bg-emerald-500/10 text-emerald-600" : "bg-amber-500/10 text-amber-600")}>
+                  {row.status || 'Draft'}
+                </Badge>
+              </div>
+              <div className="flex items-center justify-between mb-3">
+                <span className="font-black text-[10px] text-foreground">{row.price == 0 ? 'Free' : `₹${row.price}`}</span>
+                <span className="font-bold text-[9px] text-muted-foreground">{row.enrolled || 0} enrolled</span>
+              </div>
+              <div className="flex gap-2 mt-auto pt-2 border-t border-border/50">
+                <Button 
+                  variant="outline" 
+                  className="flex-1 h-7 text-[9px] font-black uppercase border-primary/20 text-primary hover:bg-primary/5 rounded-lg p-0" 
+                  onClick={() => { setSelectedCourse(row); setDrawerOpen(true); }}
+                >
+                  <Edit className="w-3 h-3 mr-1" /> Edit
+                </Button>
+                <Button 
+                  variant="outline" 
+                  className="w-7 h-7 p-0 border-rose-500/20 text-rose-500 hover:bg-rose-500/10 rounded-lg shrink-0" 
+                  onClick={() => { setDeletingId(row._id); setDeleteModalOpen(true); }}
+                >
+                  <Trash2 className="w-3 h-3" />
+                </Button>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
 
       <CourseForm

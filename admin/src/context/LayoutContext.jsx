@@ -4,11 +4,20 @@ const LayoutContext = createContext();
 
 export const LayoutProvider = ({ children }) => {
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const toggleSidebar = () => setIsSidebarCollapsed(prev => !prev);
+  const toggleMobileMenu = () => setIsMobileMenuOpen(prev => !prev);
 
   return (
-    <LayoutContext.Provider value={{ isSidebarCollapsed, toggleSidebar, setIsSidebarCollapsed }}>
+    <LayoutContext.Provider value={{ 
+      isSidebarCollapsed, 
+      toggleSidebar, 
+      setIsSidebarCollapsed,
+      isMobileMenuOpen,
+      toggleMobileMenu,
+      setIsMobileMenuOpen
+    }}>
       {children}
     </LayoutContext.Provider>
   );
