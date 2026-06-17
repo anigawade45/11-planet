@@ -130,4 +130,10 @@ const startServer = async () => {
     }
 };
 
-startServer();
+if (!process.env.VERCEL) {
+    startServer();
+} else {
+    connectDB().catch(err => console.error("Database connection failed", err));
+}
+
+export default app;
