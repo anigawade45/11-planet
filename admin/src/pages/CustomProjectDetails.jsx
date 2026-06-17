@@ -126,6 +126,16 @@ const CustomProjectDetails = () => {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Left Side: Project details and file viewer */}
         <div className="lg:col-span-2 space-y-6">
+          {/* Project Name */}
+          <div className="bg-card border border-border rounded-2xl p-6 shadow-sm space-y-3">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block">
+              Project Name
+            </span>
+            <h2 className="text-2xl font-black text-slate-900 dark:text-slate-50 leading-tight">
+              {submission.projectName || "N/A"}
+            </h2>
+          </div>
+
           {/* Project Idea */}
           <div className="bg-card border border-border rounded-2xl p-6 shadow-sm space-y-3">
             <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block">

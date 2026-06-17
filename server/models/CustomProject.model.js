@@ -1,6 +1,7 @@
 import mongoose, { Schema } from 'mongoose';
 
 const customProjectSchema = new Schema({
+  projectName: { type: String, required: true, trim: true },
   student1Name: { type: String, required: true, trim: true },
   student1Email: { type: String, required: true, trim: true, lowercase: true },
   student1Contact: { type: String, required: true, trim: true },

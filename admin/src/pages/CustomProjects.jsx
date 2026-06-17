@@ -60,6 +60,7 @@ const CustomProjects = () => {
     // 1. Search Query
     const query = searchQuery.toLowerCase();
     const matchesSearch = (
+      (item.projectName || "").toLowerCase().includes(query) ||
       (item.student1Name || "").toLowerCase().includes(query) ||
       (item.student2Name || "").toLowerCase().includes(query) ||
       (item.student1Email || "").toLowerCase().includes(query) ||
@@ -168,6 +169,7 @@ const CustomProjects = () => {
                   <TableRow className="hover:bg-transparent border-border">
                     <TableHead className="font-semibold text-slate-900 dark:text-slate-50 py-4 h-auto">Student 1</TableHead>
                     <TableHead className="font-semibold text-slate-900 dark:text-slate-50">Student 2</TableHead>
+                    <TableHead className="font-semibold text-slate-900 dark:text-slate-50">Project Name</TableHead>
                     <TableHead className="font-semibold text-slate-900 dark:text-slate-50">Domain</TableHead>
                     <TableHead className="font-semibold text-slate-900 dark:text-slate-50">Project Idea</TableHead>
                     <TableHead className="font-semibold text-slate-900 dark:text-slate-50">Date of Request</TableHead>
@@ -183,6 +185,9 @@ const CustomProjects = () => {
                       </TableCell>
                       <TableCell className="font-bold text-slate-900 dark:text-slate-50 py-4">
                         {item.student2Name}
+                      </TableCell>
+                      <TableCell className="font-bold text-slate-900 dark:text-slate-50 py-4">
+                        {item.projectName || "N/A"}
                       </TableCell>
                       <TableCell>
                         <Badge variant="secondary" className="px-2 py-0.5 text-xs font-semibold bg-primary/10 text-primary border-0 rounded-md">
@@ -245,6 +250,13 @@ const CustomProjects = () => {
                       Not Contacted
                     </Badge>
                   )}
+                </div>
+
+                <div className="space-y-1">
+                  <span className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground block">Project Name</span>
+                  <p className="text-sm font-extrabold text-primary leading-tight">
+                    {item.projectName || "N/A"}
+                  </p>
                 </div>
 
                 <div className="space-y-1">
