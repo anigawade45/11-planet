@@ -14,7 +14,8 @@ import {
   Settings,
   ChevronLeft,
   ChevronRight,
-  Rocket
+  Rocket,
+  MessageSquare
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useAdminAuth } from '@/context/AdminAuthContext';
@@ -27,6 +28,7 @@ const navItems = [
   { label: 'Applications', href: '/applications', icon: FileText },
   { label: 'Courses', href: '/courses', icon: BookOpen },
   { label: 'Research', href: '/research', icon: FlaskConical },
+  { label: 'Service Inquiries', href: '/service-inquiries', icon: MessageSquare },
   { label: 'Custom Projects', href: '/custom-projects', icon: Layers },
   { label: 'Settings', href: '/settings', icon: Settings },
 ];
