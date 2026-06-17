@@ -21,6 +21,10 @@ const AdminLayout = () => {
 
   return (
     <div className="fixed inset-0 m-0 p-0 bg-background text-foreground overflow-hidden transition-colors duration-500">
+      {/* Ambient Premium Glows */}
+      <div className="fixed top-[-10%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-primary/20 dark:bg-primary/20 blur-[160px] pointer-events-none animate-float-ambient z-0" />
+      <div className="fixed bottom-[-10%] right-[-10%] w-[50vw] h-[50vw] rounded-full bg-neon-cyan/10 dark:bg-neon-cyan/15 blur-[160px] pointer-events-none animate-float-ambient-reverse z-0" />
+
       <AdminSidebar />
 
       <motion.div 
@@ -35,13 +39,23 @@ const AdminLayout = () => {
         <AdminTopbar />
 
         {/* Scrollable Section */}
-        <main className="flex-1 overflow-y-auto pt-8 px-6 md:px-10 relative custom-scrollbar">
+        <main className="flex-1 overflow-y-auto pt-8 px-6 md:px-10 pb-8 relative custom-scrollbar flex flex-col">
           {/* Background Grid */}
           <div className="absolute inset-0 bg-grid pointer-events-none opacity-30 dark:opacity-20 translate-y-20" />
 
-          <div className="relative z-10 mx-auto">
+          <div className="relative z-10 mx-auto flex-1 w-full max-w-[1600px]">
             <Outlet />
           </div>
+
+          {/* Admin Footer */}
+          <footer className="relative z-10 w-full max-w-[1600px] mx-auto mt-16 pt-6 border-t border-border/50 flex flex-col sm:flex-row items-center justify-between text-muted-foreground text-[10px] sm:text-xs font-black uppercase tracking-[0.2em] gap-4 pb-4">
+             <span className="opacity-60">&copy; 2026 11-Planet. All Systems Nominal.</span>
+             <div className="flex gap-6 opacity-60">
+                <a href="#" className="hover:text-primary hover:opacity-100 transition-all duration-300">Privacy Policy</a>
+                <a href="#" className="hover:text-primary hover:opacity-100 transition-all duration-300">System Logs</a>
+                <a href="#" className="hover:text-primary hover:opacity-100 transition-all duration-300">Support Center</a>
+             </div>
+          </footer>
         </main>
       </motion.div>
     </div>

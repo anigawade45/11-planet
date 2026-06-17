@@ -1,19 +1,19 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { 
-  Table, 
-  TableBody, 
-  TableCell, 
-  TableHead, 
-  TableHeader, 
-  TableRow 
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow
 } from '@/components/ui/table';
-import { 
-  Select, 
-  SelectContent, 
-  SelectItem, 
-  SelectTrigger, 
-  SelectValue 
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue
 } from '@/components/ui/select';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -31,7 +31,7 @@ const Research = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [filterPeriod, setFilterPeriod] = useState('All');
   const [filterStatus, setFilterStatus] = useState('All');
-  
+
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -117,12 +117,12 @@ const Research = () => {
           <h1 className="text-3xl font-black tracking-tight text-slate-900 dark:text-slate-50">Research Submissions</h1>
           <p className="text-muted-foreground mt-1">Review student research requests, outline submissions, and domain queries in real-time.</p>
         </div>
-        
+
         <div className="research-filters">
           <div className="relative w-full sm:w-64">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-            <Input 
-              placeholder="Search by name, topic..." 
+            <Input
+              placeholder="Search by name, topic..."
               className="pl-9 h-11 bg-background rounded-xl text-slate-900 dark:text-slate-50"
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
@@ -210,8 +210,8 @@ const Research = () => {
                         )}
                       </TableCell>
                       <TableCell className="text-right">
-                        <Button 
-                          variant="outline" 
+                        <Button
+                          variant="outline"
                           onClick={() => handleViewDetails(item)}
                           className="rounded-lg h-9 text-xs font-bold border-input bg-background hover:bg-primary hover:text-primary-foreground text-primary transition-all duration-200"
                         >
@@ -225,59 +225,63 @@ const Research = () => {
             </div>
           </div>
 
-          {/* 2. Mobile Card List view - visible only on mobile screens (Compact & Full-Width Expanded Layout) */}
-          <div className="block md:hidden space-y-4 w-full">
+          {/* 2. Mobile Card List view - visible only on mobile screens */}
+          <div className="grid grid-cols-2 md:hidden gap-3 w-full">
             {sortedData.map(item => (
-              <div key={item._id} className="bg-card border border-border rounded-2xl p-5 shadow-sm space-y-3">
-                <div className="flex justify-between items-center gap-2 border-b border-border pb-2">
-                  <span className="font-extrabold text-slate-900 dark:text-slate-50 text-base">{item.fullName}</span>
-                  {item.contactStatus === 'contacted' ? (
-                    <Badge className="bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-400 border-0 font-bold px-2 py-0.5 text-[10px] rounded-md">
-                      Contacted
-                    </Badge>
-                  ) : item.contactStatus === 'discarded' ? (
-                    <Badge className="bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-300 border-0 font-bold px-2 py-0.5 text-[10px] rounded-md">
-                      Discarded
-                    </Badge>
-                  ) : (
-                    <Badge className="bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-400 border-0 font-bold px-2 py-0.5 text-[10px] rounded-md">
-                      Not Contacted
-                    </Badge>
-                  )}
-                </div>
-
-                <div className="space-y-1">
-                  <span className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground block">Proposed Topic / Title</span>
-                  <p className="text-sm font-semibold text-slate-900 dark:text-slate-50 leading-relaxed">
-                    {item.researchTopic}
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-2 gap-3 pt-2 border-t border-border/50">
-                  <div className="flex items-center gap-2">
-                    <Phone className="w-3.5 h-3.5 text-primary shrink-0" />
-                    <div className="min-w-0">
-                      <span className="text-[8px] font-bold uppercase tracking-wider text-muted-foreground block">Contact</span>
-                      <span className="font-medium text-slate-700 dark:text-slate-300 text-xs truncate block">{item.contactNo || "N/A"}</span>
-                    </div>
+              <div key={item._id} className="bg-card border border-border rounded-2xl p-3 shadow-sm flex flex-col justify-between">
+                <div>
+                  <div className="flex flex-col items-start gap-2 border-b border-border/50 pb-2 mb-2">
+                    <span className="font-extrabold text-slate-900 dark:text-slate-50 text-xs leading-tight break-words">{item.fullName}</span>
+                    {item.contactStatus === 'contacted' ? (
+                      <Badge className="bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-400 border-0 font-bold px-1.5 py-0.5 text-[8px] rounded-md shrink-0 w-fit">
+                        Contacted
+                      </Badge>
+                    ) : item.contactStatus === 'discarded' ? (
+                      <Badge className="bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-300 border-0 font-bold px-1.5 py-0.5 text-[8px] rounded-md shrink-0 w-fit">
+                        Discarded
+                      </Badge>
+                    ) : (
+                      <Badge className="bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-400 border-0 font-bold px-1.5 py-0.5 text-[8px] rounded-md shrink-0 w-fit">
+                        Not Contacted
+                      </Badge>
+                    )}
                   </div>
-                  
-                  <div className="flex items-center gap-2">
-                    <Calendar className="w-3.5 h-3.5 text-primary shrink-0" />
-                    <div>
-                      <span className="text-[8px] font-bold uppercase tracking-wider text-muted-foreground block">Request Date</span>
-                      <span className="font-medium text-slate-700 dark:text-slate-300 text-xs block">{formatDate(item.createdAt)}</span>
-                    </div>
+
+                  <div className="space-y-1 mb-3">
+                    <span className="text-[8px] font-bold uppercase tracking-wider text-muted-foreground block">Topic</span>
+                    <p className="text-[10px] font-semibold text-slate-900 dark:text-slate-50 leading-relaxed line-clamp-3">
+                      {item.researchTopic}
+                    </p>
                   </div>
                 </div>
 
-                <Button 
-                  variant="outline" 
-                  onClick={() => handleViewDetails(item)}
-                  className="w-full h-10 text-xs font-bold border-input bg-background hover:bg-primary hover:text-primary-foreground text-primary transition-all duration-200 rounded-xl mt-1"
-                >
-                  View Details
-                </Button>
+                <div className="space-y-2 mt-auto">
+                  <div className="grid grid-cols-1 gap-2 pt-2 border-t border-border/50">
+                    <div className="flex items-center gap-1.5">
+                      <Phone className="w-3 h-3 text-primary shrink-0" />
+                      <div className="min-w-0">
+                        <span className="text-[8px] font-bold uppercase tracking-wider text-muted-foreground block">Contact</span>
+                        <span className="font-medium text-slate-700 dark:text-slate-300 text-[10px] break-all block leading-tight">{item.contactNo || "N/A"}</span>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-1.5">
+                      <Calendar className="w-3 h-3 text-primary shrink-0" />
+                      <div>
+                        <span className="text-[8px] font-bold uppercase tracking-wider text-muted-foreground block">Requested</span>
+                        <span className="font-medium text-slate-700 dark:text-slate-300 text-[10px] block leading-tight">{formatDate(item.createdAt)}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <Button
+                    variant="outline"
+                    onClick={() => handleViewDetails(item)}
+                    className="w-full h-8 text-[9px] font-bold border-input bg-background hover:bg-primary hover:text-primary-foreground text-primary transition-all duration-200 rounded-lg mt-1 p-0 uppercase tracking-widest"
+                  >
+                    Details
+                  </Button>
+                </div>
               </div>
             ))}
           </div>

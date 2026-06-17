@@ -11,7 +11,7 @@ import CustomProjectDetails from './pages/CustomProjectDetails';
 import Dashboard from './pages/Dashboard';
 import Login from './pages/Login';
 import Users from './pages/Users';
-import Applications from './pages/Applications';
+import Projects from './pages/Projects';
 import Settings from './pages/Settings';
 
 function App() {
@@ -22,7 +22,7 @@ function App() {
         <Route element={<AdminLayout />}>
           <Route path="/" element={<Dashboard />} />
           <Route path="/users" element={<Users />} />
-          <Route path="/applications" element={<Applications />} />
+          <Route path="/projects" element={<Projects />} />
           <Route path="/internships" element={<Internships />} />
           <Route path="/courses" element={<Courses />} />
           <Route path="/research" element={<Research />} />

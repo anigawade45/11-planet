@@ -24,7 +24,7 @@ const navItems = [
   { label: 'Dashboard', href: '/', icon: LayoutDashboard },
   { label: 'Users', href: '/users', icon: Users },
   { label: 'Internships', href: '/internships', icon: Briefcase },
-  { label: 'Applications', href: '/applications', icon: FileText },
+  { label: 'Student Projects', href: '/projects', icon: FileText },
   { label: 'Courses', href: '/courses', icon: BookOpen },
   { label: 'Research', href: '/research', icon: FlaskConical },
   { label: 'Custom Projects', href: '/custom-projects', icon: Layers },
@@ -46,7 +46,7 @@ const AdminSidebar = () => {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  const collapsed = isMobile ? true : isSidebarCollapsed;
+  const collapsed = isMobile ? false : isSidebarCollapsed;
 
   return (
     <>
@@ -70,7 +70,7 @@ const AdminSidebar = () => {
         }}
         transition={{ type: 'spring', stiffness: 300, damping: 35 }}
         className={cn(
-          "fixed top-0 bottom-0 left-0 z-[70] flex flex-col bg-white/95 dark:bg-dsb-1/95 backdrop-blur-2xl text-foreground dark:text-white border-r border-border dark:border-white/10 overflow-hidden rounded-none shadow-[4px_0_24px_rgba(0,0,0,0.05)] dark:shadow-[4px_0_24px_rgba(0,0,0,0.3)] sidebar-cosmic-light h-full transition-all duration-500 md:translate-x-0",
+          "fixed top-0 bottom-0 left-0 z-[70] flex flex-col bg-white/70 dark:bg-[#031525]/70 backdrop-blur-3xl text-foreground dark:text-white border-r border-white/20 dark:border-white/5 overflow-hidden rounded-none shadow-[8px_0_30px_rgba(0,0,0,0.05)] dark:shadow-[8px_0_30px_rgba(0,224,255,0.04)] sidebar-cosmic-light h-full transition-all duration-500 md:translate-x-0",
           isMobileMenuOpen ? "translate-x-0 w-[280px]" : "-translate-x-full"
         )}
       >

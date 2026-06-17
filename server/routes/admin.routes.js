@@ -3,8 +3,6 @@ import {
     loginAdmin, 
     getDashboardStats, 
     getAllUsers, 
-    getAllApplications, 
-    updateApplicationStatus,
     seedAdmin,
     getAllInternships,
     createInternship,
@@ -48,8 +46,6 @@ router.post("/seed", seedAdmin); // For dev purposes
 // Protected routes
 router.get("/stats", verifyAdmin, getDashboardStats);
 router.get("/users", verifyAdmin, getAllUsers);
-router.get("/applications", verifyAdmin, getAllApplications);
-router.patch("/applications/:id", verifyAdmin, updateApplicationStatus);
 
 // Internships
 router.get("/internships", verifyAdmin, getAllInternships);

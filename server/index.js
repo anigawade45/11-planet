@@ -9,6 +9,7 @@ import { ApiError } from './utils/ApiError.js';
 import userRouter from './routes/user.routes.js';
 import researchRouter from './routes/research.routes.js';
 import customProjectRouter from './routes/customProject.routes.js';
+import studentProjectRouter from './routes/studentProject.routes.js';
 import courseRouter from './routes/course.routes.js';
 import internshipRouter from './routes/internship.routes.js';
 import adminRouter from './routes/admin.routes.js';
@@ -65,6 +66,7 @@ app.use('/api/users', userRouter);
 app.use('/api/admin', adminRouter);
 app.use('/api/research', researchRouter);
 app.use('/api/custom-projects', customProjectRouter);
+app.use('/api/projects', studentProjectRouter);
 app.use('/api/courses', courseRouter);
 app.use('/api/internships', internshipRouter);
 
