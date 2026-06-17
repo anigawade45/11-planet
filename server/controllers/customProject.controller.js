@@ -8,6 +8,7 @@ import { uploadOnCloudinary } from "../utils/cloudinary.js";
 // @access  Public
 const submitCustomProjectInquiry = asyncHandler(async (req, res) => {
     const { 
+        projectName,
         student1Name, 
         student1Email, 
         student1Contact, 
@@ -20,8 +21,8 @@ const submitCustomProjectInquiry = asyncHandler(async (req, res) => {
     } = req.body;
 
     // Validate required text inputs
-    if (!student1Name || !student1Email || !student1Contact || !student2Name || !student2Email || !student2Contact || !domain || !projectIdea) {
-        throw new ApiError(400, "Please fill in all required details for both Student 1 and Student 2, as well as the Domain and Project Idea.");
+    if (!projectName || !student1Name || !student1Email || !student1Contact || !student2Name || !student2Email || !student2Contact || !domain || !projectIdea) {
+        throw new ApiError(400, "Please fill in all required details: Project Name, Student 1 and Student 2 details, Domain, and Project Idea.");
     }
 
     // Validate that Student 1 and Student 2 details are not identical
@@ -49,6 +50,7 @@ const submitCustomProjectInquiry = asyncHandler(async (req, res) => {
     const clerkUserId = req.userId || null;
 
     const inquiry = await CustomProject.create({
+        projectName,
         student1Name,
         student1Email,
         student1Contact,
