@@ -25,7 +25,7 @@ import {
   ArrowRight,
   ChevronDown,
   Sparkles,
-  DollarSign,
+  IndianRupee,
   Box,
   Film
 } from "lucide-react";
@@ -315,7 +315,7 @@ export default function ServiceDetailPageLayout({ service }) {
         >
           <div className="space-y-4 text-center md:text-left">
             <div className="flex items-center gap-2 justify-center md:justify-start text-primary">
-              <DollarSign className="w-6 h-6" />
+              <IndianRupee className="w-6 h-6" />
               <span className="font-black uppercase tracking-widest text-sm">Flexible Billing</span>
             </div>
             <h3 className="text-2xl md:text-3xl font-black uppercase">Project-Based Pricing</h3>
