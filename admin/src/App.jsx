@@ -8,6 +8,8 @@ import Research from './pages/Research';
 import ResearchDetails from './pages/ResearchDetails';
 import CustomProjects from './pages/CustomProjects';
 import CustomProjectDetails from './pages/CustomProjectDetails';
+import ServiceInquiries from './pages/ServiceInquiries';
+import ServiceInquiryDetails from './pages/ServiceInquiryDetails';
 import Dashboard from './pages/Dashboard';
 import Login from './pages/Login';
 import Users from './pages/Users';
@@ -29,6 +31,8 @@ function App() {
           <Route path="/research/:id/researchDetails" element={<ResearchDetails />} />
           <Route path="/custom-projects" element={<CustomProjects />} />
           <Route path="/custom-projects/:id/details" element={<CustomProjectDetails />} />
+          <Route path="/service-inquiries" element={<ServiceInquiries />} />
+          <Route path="/service-inquiries/:id/details" element={<ServiceInquiryDetails />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
