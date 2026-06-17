@@ -35,7 +35,7 @@ export const servicesData = [
       { question: "Do you offer post-launch maintenance?", answer: "Yes, we provide standard support packages covering performance monitoring, security updates, and feature additions." },
       { question: "Will the website be mobile-friendly?", answer: "Absolutely. Every web application we build is designed mobile-first and works flawlessly on all modern screen sizes." }
     ],
-    pricing: "Custom quote based on scope. Standard packages start from $1,500."
+    pricing: "Custom quote based on scope. Standard packages start from ₹1,500."
   },
   {
     id: "app-development",
@@ -69,7 +69,7 @@ export const servicesData = [
       { question: "Should I build in React Native or Native iOS/Android?", answer: "For 95% of businesses, React Native or Flutter is the best choice as it saves time and money while performing optimally. Native development is recommended for low-level system integrations." },
       { question: "How do updates work after publishing?", answer: "For minor updates, we use OTA (Over-The-Air) deployment to update users instantly. Major updates require a new App Store build submission." }
     ],
-    pricing: "Cross-platform MVPs start at $3,500. Detailed custom pricing provided after scoping."
+    pricing: "Cross-platform MVPs start at ₹3,500. Detailed custom pricing provided after scoping."
   },
   {
     id: "ui-ux-design",
@@ -103,7 +103,7 @@ export const servicesData = [
       { question: "What deliverables will I receive?", answer: "You will receive full access to Figma files, interactive prototypes, customized assets (SVGs/PNGs), and a comprehensive design system guidelines document." },
       { question: "Do you write HTML/CSS code as well?", answer: "This service focuses purely on design, layout, and UX strategy. However, we work closely with developers to ensure seamless execution." }
     ],
-    pricing: "Figma design packages range from $800 to $4,000 depending on screen counts and interactions."
+    pricing: "Figma design packages range from ₹800 to ₹4,000 depending on screen counts and interactions."
   },
   {
     id: "deep-learning",
@@ -137,7 +137,7 @@ export const servicesData = [
       { question: "What is the difference between Deep Learning and standard ML?", answer: "Deep learning uses multi-layered neural networks to automatically learn features from raw inputs (like images or audio) without manual feature engineering." },
       { question: "What hardware is required for training?", answer: "Training deep models requires high-end CUDA-enabled GPUs. However, once trained, the model can often run on standard servers or edge devices." }
     ],
-    pricing: "Custom model designs start from $3,500. Dataset prep is quoted separately."
+    pricing: "Custom model designs start from ₹3,500. Dataset prep is quoted separately."
   },
   {
     id: "ai-application",
@@ -171,7 +171,7 @@ export const servicesData = [
       { question: "Is our business data sent to public AI servers?", answer: "No. We utilize secure private APIs or host local open-source models (like Llama 3) inside your private cloud network." },
       { question: "What is RAG?", answer: "Retrieval-Augmented Generation. It checks your private database first to fetch relevant snippets, then sends only those snippets to the LLM to get a precise, fact-checked answer." }
     ],
-    pricing: "AI agent integrations start from $2,500 depending on APIs and databases."
+    pricing: "AI agent integrations start from ₹2,500 depending on APIs and databases."
   },
   {
     id: "ar-vr",
@@ -205,7 +205,7 @@ export const servicesData = [
       { question: "What platforms do you develop for?", answer: "We support Meta Quest 2/3/Pro, Apple Vision Pro, mobile AR (iOS ARKit, Android ARCore), and WebXR for zero-install browser-based experiences." },
       { question: "How do you prevent motion sickness in VR?", answer: "By optimizing assets to lock in steady frame rates (90fps+), implementing teleportation locomotion, and aligning spatial audio carefully." }
     ],
-    pricing: "Immersive project development starts at $4,000, depending on assets and target devices."
+    pricing: "Immersive project development starts at ₹4,000, depending on assets and target devices."
   },
   {
     id: "ml-models",
@@ -239,7 +239,7 @@ export const servicesData = [
       { question: "How much data is required to train a custom model?", answer: "This depends on the model. For deep learning, thousands of structured records are best. However, we can also use pre-trained systems and RAG with small documents." },
       { question: "How do you protect data privacy?", answer: "We implement local open-source models (like Llama 3) inside private VPC clouds so training logs never leave your network." }
     ],
-    pricing: "Consulting, dataset validation, and model deployments start from $3,000."
+    pricing: "Consulting, dataset validation, and model deployments start from ₹3,000."
   },
 
   // =========================================================================
@@ -277,7 +277,7 @@ export const servicesData = [
       { question: "Is Arduino suitable for mass production?", answer: "Arduino is perfect for prototypes. For mass production, we migrate the validated circuit to custom PCB layouts using standard microchips." },
       { question: "Can the device connect to the internet?", answer: "Yes, we use Wi-Fi and Bluetooth enabled microcontrollers (like the ESP32) to stream data directly to cloud systems." }
     ],
-    pricing: "Basic prototypes start at $600 (components included)."
+    pricing: "Basic prototypes start at ₹600 (components included)."
   },
   {
     id: "robotics-projects",
@@ -311,7 +311,7 @@ export const servicesData = [
       { question: "Do you build custom chassis frames?", answer: "Yes, we construct aluminum frames, 3D printed housings, and custom brackets tailored to your payload specifications." },
       { question: "Can the robots integrate with factory software?", answer: "Yes. Our systems use MQTT or HTTP APIs to log cycles and statuses directly to your management database." }
     ],
-    pricing: "Robotics projects depend on hardware selections. Standard builds start at $2,500."
+    pricing: "Robotics projects depend on hardware selections. Standard builds start at ₹2,500."
   },
   {
     id: "iot-projects",
@@ -345,7 +345,7 @@ export const servicesData = [
       { question: "What is the typical battery life of your remote nodes?", answer: "Depending on payload size and frequency of transmissions, low-power nodes can run up to 1-2 years on standard batteries." },
       { question: "How secure is the data transmission?", answer: "We use MQTTS (MQTT over SSL/TLS) and secure token keys, matching bank-grade internet security." }
     ],
-    pricing: "Full-stack IoT integrations starting from $1,800."
+    pricing: "Full-stack IoT integrations starting from ₹1,800."
   },
   {
     id: "raspberry-pi-projects",
@@ -379,7 +379,7 @@ export const servicesData = [
       { question: "Can Raspberry Pi run standard web servers?", answer: "Yes, it runs Linux and can host Node.js, Python, or PHP apps, making it an excellent local server platform." },
       { question: "How do you protect SD cards from corrupting?", answer: "By disabling unnecessary write logs, using high-quality cards, and mounting directories to read-only configurations." }
     ],
-    pricing: "Custom setups start at $900, including boards, storage, and software configuration."
+    pricing: "Custom setups start at ₹900, including boards, storage, and software configuration."
   },
   {
     id: "pcb-design",
@@ -413,7 +413,7 @@ export const servicesData = [
       { question: "What software do you use for routing?", answer: "We primarily use KiCad for open-source flexibility or Altium Designer for advanced enterprise projects." },
       { question: "Do you print and assemble the physical boards?", answer: "We provide all manufacturing files (Gerbers, BOM). We can also coordinate with fabrication services to deliver completed boards." }
     ],
-    pricing: "PCB designs start from $500 depending on complexity and layer count."
+    pricing: "PCB designs start from ₹500 depending on complexity and layer count."
   },
   {
     id: "automation-projects",
@@ -447,7 +447,7 @@ export const servicesData = [
       { question: "Do you support PLC systems?", answer: "Yes, we support both custom microcontroller boards and industrial PLCs like Siemens or Delta depending on the environment." },
       { question: "What safety features are included?", answer: "All designs feature isolated relays, high-amp fuses, emergency stop buttons, and auto-shutoff software limits." }
     ],
-    pricing: "Custom builds start at $1,200. Pricing varies with solenoid and mechanical sizes."
+    pricing: "Custom builds start at ₹1,200. Pricing varies with solenoid and mechanical sizes."
   },
   {
     id: "3d-printing",
@@ -481,7 +481,7 @@ export const servicesData = [
       { question: "What file formats do you accept for 3D printing?", answer: "We accept STL, OBJ, STEP, and solidworks file configurations. If you only have sketches, we can build the 3D model for you." },
       { question: "How large can you print?", answer: "Our standard FDM build volume is 300x300x350mm. Larger designs are split into multiple interlocking components." }
     ],
-    pricing: "Prints start at $20. Custom design work is quoted at $50/hour."
+    pricing: "Prints start at ₹20. Custom design work is quoted at ₹50/hour."
   },
 
   // =========================================================================
@@ -518,10 +518,10 @@ export const servicesData = [
       { step: "04", title: "Weekly Adjustments", description: "Removing underperforming words and testing new creatives." }
     ],
     faq: [
-      { question: "What budget do I need for Google Ads?", answer: "We recommend starting with at least $10-$20/day to collect actionable data. You can scale the budget as conversions increase." },
+      { question: "What budget do I need for Google Ads?", answer: "We recommend starting with at least ₹800-₹1,600/day to collect actionable data. You can scale the budget as conversions increase." },
       { question: "How long until I see results?", answer: "Paid ads bring traffic instantly. However, optimization stages usually take 2 to 4 weeks to stabilize conversion costs." }
     ],
-    pricing: "Campaign management starts from $500/month (ad budget managed separately)."
+    pricing: "Campaign management starts from ₹500/month (ad budget managed separately)."
   },
   {
     id: "seo-optimization",
@@ -555,7 +555,7 @@ export const servicesData = [
       { question: "How long does SEO take to show rankings?", answer: "SEO is a medium-term strategy. Significant shifts in search traffic typically appear after 3 to 6 months of active execution." },
       { question: "Do you guarantee #1 rankings?", answer: "Google algorithms change constantly. No agency can guarantee #1 positions honestly, but our methods strictly follow search safety guidelines." }
     ],
-    pricing: "Monthly retainer services start from $600/month. Standard audits from $400."
+    pricing: "Monthly retainer services start from ₹600/month. Standard audits from ₹400."
   },
   {
     id: "content-writing",
@@ -589,7 +589,7 @@ export const servicesData = [
       { question: "Who owns the copyright of the articles?", answer: "You do. All content we deliver is fully owned by you upon final invoice clearance." },
       { question: "Can you upload posts directly to our CMS?", answer: "Yes, we can format and publish drafts directly to WordPress, Shopify, or other headless CMS dashboards." }
     ],
-    pricing: "Blog articles starting from $0.10/word. Content strategy packages start at $800/month."
+    pricing: "Blog articles starting from ₹0.10/word. Content strategy packages start at ₹800/month."
   },
   {
     id: "branding",
@@ -623,7 +623,7 @@ export const servicesData = [
       { question: "What logo file formats will I receive?", answer: "We deliver full source files in AI/EPS formats, transparent SVGs for websites, and high-res PNG/JPG files for office documents." },
       { question: "Can you help update an existing logo?", answer: "Yes. We offer brand redesigns that modernize your existing brand elements while retaining visual heritage." }
     ],
-    pricing: "Brand identity design projects start from $1,200."
+    pricing: "Brand identity design projects start from ₹1,200."
   },
   {
     id: "business-analysis",
@@ -657,7 +657,7 @@ export const servicesData = [
       { question: "What is a Requirements Document?", answer: "A detailed blueprint explaining what features a software tool must have, how users will log in, and how data will process." },
       { question: "Can you help evaluate third-party CRM tools?", answer: "Yes, we compare Salesforce, HubSpot, and niche tools against your requirements to find the best fit." }
     ],
-    pricing: "Analysis projects start from $1,500, tailored to department sizes."
+    pricing: "Analysis projects start from ₹1,500, tailored to department sizes."
   },
   {
     id: "consulting",
@@ -691,7 +691,7 @@ export const servicesData = [
       { question: "Do you write code during consultations?", answer: "This service focuses on architecture reviews, roadmaps, and security standards. Implementation is handled by our dev services." },
       { question: "Can we hire you for a monthly advisory role?", answer: "Yes, we offer retainer packages for monthly advisory meetings with leadership teams." }
     ],
-    pricing: "Hourly rate is $150. Retainer packages starting from $1,000/month."
+    pricing: "Hourly rate is ₹150. Retainer packages starting from ₹1,000/month."
   },
   {
     id: "reelographic",
@@ -725,7 +725,7 @@ export const servicesData = [
       { question: "What do I need to provide for a video project?", answer: "Just raw smartphone recordings or basic ideas. We handle the scripting, editing, captioning, and sound design." },
       { question: "How fast do you deliver finished clips?", answer: "Batch deliveries (10 videos) are typically completed within 5-7 business days." }
     ],
-    pricing: "Monthly video batches start at $400 for 10 edited videos."
+    pricing: "Monthly video batches start at ₹400 for 10 edited videos."
   }
 ];
 
