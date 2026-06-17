@@ -8,26 +8,26 @@ import FilterBar from '../components/miniproject/FilterBar';
 // Mock Data for Mini Projects
 export const mockProjects = [
   {
-    _id: "mp-001",
-    title: "React Weather Dashboard",
-    description: "Build a beautiful, responsive weather dashboard using React, TailwindCSS, and the OpenWeather API. Learn state management and API integration.",
-    domain: "Web Development",
-    difficulty: "Beginner",
-    duration: "4 Hours",
-    techStack: ["React", "Tailwind", "API"],
-    posterUrl: "/images/mini-projects/weather.png", // User to copy image here
-    videoLink: "https://www.youtube.com/embed/RVFAyFWO4go", // Sample React weather app tutorial
-    accentColor: "#3b82f6", // blue
-    price: "₹499",
-    prerequisites: ["Basic React (Hooks)", "TailwindCSS basics", "Fetch/Axios"],
-    learnings: ["Handling asynchronous API calls", "Managing complex state", "Responsive UI design"],
-    features: [
+    "_id": "mp-001",
+    "title": "React Weather Dashboard",
+    "description": "Build a beautiful, responsive weather dashboard using React, TailwindCSS, and the OpenWeather API. Learn state management and API integration.",
+    "domain": "Web Development",
+    "difficulty": "Beginner",
+    "duration": "4 Hours",
+    "techStack": ["React", "Tailwind", "API"],
+    "posterUrl": "/images/mini-projects/react-weather-dashboard.png",
+    "videoLink": "https://www.youtube.com/embed/w7ei-MG3OMY",
+    "accentColor": "#3b82f6",
+    "price": "₹499",
+    "prerequisites": ["Basic React (Hooks)", "TailwindCSS basics", "Fetch/Axios"],
+    "learnings": ["Handling asynchronous API calls", "Managing complex state", "Responsive UI design"],
+    "features": [
       "Real-time weather data fetching",
       "Dynamic UI based on weather conditions",
       "City search with auto-suggestions",
       "Mobile-first responsive design"
     ],
-    deliverables: [
+    "deliverables": [
       "Complete Source Code (.zip)",
       "Step-by-step Setup Guide",
       "2 Hours Video Walkthrough",
@@ -35,26 +35,26 @@ export const mockProjects = [
     ]
   },
   {
-    _id: "mp-002",
-    title: "Task Management API",
-    description: "Develop a robust backend API for managing tasks, users, and authentication using Node.js, Express, and MongoDB. Learn RESTful practices.",
-    domain: "Backend",
-    difficulty: "Intermediate",
-    duration: "2 Days",
-    techStack: ["Node.js", "Express", "MongoDB"],
-    posterUrl: "/images/mini-projects/task-api.png",
-    videoLink: "https://www.youtube.com/embed/ENrzD9HAZK4", // Sample Node API tutorial
-    accentColor: "#10b981", // green
-    price: "₹799",
-    prerequisites: ["JavaScript ES6", "Basic Node.js understanding", "Postman / API testing"],
-    learnings: ["REST API Architecture", "JWT Authentication", "Mongoose ORM concepts"],
-    features: [
+    "_id": "mp-002",
+    "title": "Task Management API",
+    "description": "Develop a robust backend API for managing tasks, users, and authentication using Node.js, Express, and MongoDB. Learn RESTful practices.",
+    "domain": "Backend",
+    "difficulty": "Intermediate",
+    "duration": "2 Days",
+    "techStack": ["Node.js", "Express", "MongoDB"],
+    "posterUrl": "/images/mini-projects/task-management-api.png",
+    "videoLink": "https://www.youtube.com/embed/PW1iAtKRFnQ",
+    "accentColor": "#10b981",
+    "price": "₹799",
+    "prerequisites": ["JavaScript ES6", "Basic Node.js understanding", "Postman / API testing"],
+    "learnings": ["REST API Architecture", "JWT Authentication", "Mongoose ORM concepts"],
+    "features": [
       "Secure JWT-based Authentication",
       "CRUD operations for Tasks & Users",
       "Role-based access control (Admin/User)",
       "Error handling & Input validation"
     ],
-    deliverables: [
+    "deliverables": [
       "Production-ready Backend Code",
       "Postman Collection for API Testing",
       "Database Schema & Seed Scripts",
@@ -62,38 +62,77 @@ export const mockProjects = [
     ]
   },
   {
-    _id: "mp-003",
-    title: "Python Web Scraper",
-    description: "Create an automated script to scrape data from websites, parse HTML, and export it to CSV format. Learn BeautifulSoup and Pandas.",
-    domain: "Data Science",
-    difficulty: "Intermediate",
-    duration: "1 Day",
-    techStack: ["Python", "BS4", "Pandas"],
-    posterUrl: "/images/mini-projects/python-scraper.png",
-    videoLink: "https://www.youtube.com/embed/XVv6mJpFOb0", // Sample Web Scraper tutorial
-    accentColor: "#f59e0b", // yellow
-    price: "₹599",
-    prerequisites: ["Python fundamentals", "Basic HTML/CSS knowledge"],
-    learnings: ["DOM Parsing", "Handling HTTP Requests in Python", "Data manipulation with Pandas"],
-    features: [
+    "_id": "mp-003",
+    "title": "Python Web Scraper",
+    "description": "Create an automated script to scrape data from websites, parse HTML, and export it to CSV format. Learn BeautifulSoup and Pandas.",
+    "domain": "Data Science",
+    "difficulty": "Intermediate",
+    "duration": "1 Day",
+    "techStack": ["Python", "BS4", "Pandas"],
+    "posterUrl": "/images/mini-projects/python-web-scraper.png",
+    "videoLink": "https://www.youtube.com/embed/XQgXKtPSzUI",
+    "accentColor": "#f59e0b",
+    "price": "₹599",
+    "prerequisites": ["Python fundamentals", "Basic HTML/CSS knowledge"],
+    "learnings": ["DOM Parsing", "Handling HTTP Requests in Python", "Data manipulation with Pandas"],
+    "features": [
       "Automated extraction of product data",
       "Bypassing basic anti-bot protections",
       "Data cleaning & formatting with Pandas",
       "Exporting data to CSV & JSON formats"
     ],
-    deliverables: [
+    "deliverables": [
       "Python Script Source Code",
       "Detailed Code Comments",
       "Sample Dataset (CSV/JSON)",
       "Setup & Execution Instructions"
     ]
-  }
+  },
+{
+  _id: "mp-004",
+  title: "Smart Hostel Management System",
+  description: "A complete hostel management system for room allocation, student records, and fee management.",
+  domain: "Web Development",
+  difficulty: "Intermediate",
+  duration: "3 Days",
+  techStack: ["React", "Node.js", "MongoDB"],
+  posterUrl: "https://images.unsplash.com/photo-1556155092-490a1ba16284?q=80&w=1200&auto=format&fit=crop",
+  videoLink: "https://www.youtube.com/embed/ZxKM3DCV2kE",
+  accentColor: "#8b5cf6",
+  price: "₹999"
+},
+{
+  _id: "mp-005",
+  title: "Online Course Learning Platform",
+  description: "Build an online learning platform with course tracking and certificates.",
+  domain: "Web Development",
+  difficulty: "Intermediate",
+  duration: "4 Days",
+  techStack: ["React", "Express", "MongoDB"],
+  posterUrl: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop",
+  videoLink: "https://www.youtube.com/embed/Ke90Tje7VS0",
+  accentColor: "#ec4899",
+  price: "₹1299"
+},
+{
+  _id: "mp-006",
+  title: "IoT Smart Home Automation",
+  description: "Control lights and appliances remotely using ESP32 and sensors.",
+  domain: "IoT",
+  difficulty: "Advanced",
+  duration: "5 Days",
+  techStack: ["ESP32", "Firebase", "IoT"],
+  posterUrl: "https://images.unsplash.com/photo-1558002038-1055907df827?q=80&w=1200&auto=format&fit=crop",
+  videoLink: "https://www.youtube.com/embed/zJ-LqeX_fLU",
+  accentColor: "#14b8a6",
+  price: "₹1499"
+}
 ];
 
 
 
-// Mini Project Card Component
-const MiniProjectCard = ({ project, showFullDescription = false }) => {
+// Student Project Card Component
+const StudentProjectCard = ({ project, showFullDescription = false }) => {
   const navigate = useNavigate();
 
   const parsePrice = (priceStr) => {
@@ -107,7 +146,7 @@ const MiniProjectCard = ({ project, showFullDescription = false }) => {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       className="group bg-card border border-border rounded-3xl overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col cursor-pointer h-full"
-      onClick={() => navigate(`/mini-projects/${project._id}`)}
+      onClick={() => navigate(`/student-projects/${project._id}`)}
     >
       <div className="w-full relative overflow-hidden bg-muted">
         <img
@@ -136,7 +175,7 @@ const MiniProjectCard = ({ project, showFullDescription = false }) => {
   );
 };
 
-export default function MiniProjects() {
+export default function StudentProjects() {
   const [filter, setFilter] = useState({ domain: null, minPrice: 0 });
   const [search, setSearch] = useState('');
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
@@ -277,7 +316,7 @@ export default function MiniProjects() {
             {filtered.length > 0 ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {filtered.map((project) => (
-                  <MiniProjectCard
+                  <StudentProjectCard
                     key={project._id}
                     project={project}
                     showFullDescription={!isSidebarOpen}

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowLeft, Code, BookOpen, CheckCircle, MonitorPlay, Github, Youtube, ShoppingCart } from 'lucide-react';
-import { mockProjects } from './MiniProjects'; // Importing the mock data
+import { mockProjects } from './StudentProjects'; // Importing the mock data
 
 const HoverVideoPlayer = ({ url }) => {
   const [isPlaying, setIsPlaying] = useState(false);
@@ -31,7 +31,7 @@ const HoverVideoPlayer = ({ url }) => {
   );
 };
 
-export default function MiniProjectDetail() {
+export default function StudentProjectDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
   const [project, setProject] = useState(null);
@@ -58,7 +58,7 @@ export default function MiniProjectDetail() {
         
         {/* Back Button */}
         <button 
-          onClick={() => navigate('/mini-projects')}
+          onClick={() => navigate('/student-projects')}
           className="flex items-center gap-2 text-muted-foreground hover:text-foreground mb-8 transition-colors"
         >
           <ArrowLeft size={20} />

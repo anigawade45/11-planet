@@ -23,8 +23,8 @@ import BackButton from "./components/layout/BackButton";
 import Courses from "./pages/Courses";
 import InternshipDetail from "./pages/InternshipDetail";
 import ProtectedRoute from "./components/shared/ProtectedRoute";
-import MiniProjects from "./pages/MiniProjects";
-import MiniProjectDetail from "./pages/MiniProjectDetail";
+import StudentProjects from "./pages/StudentProjects";
+import StudentProjectDetail from "./pages/StudentProjectDetail";
 import { useAuth } from "./context/AuthContext";
 import MobileNumberModal from "./components/layout/MobileNumberModal";
 
@@ -81,8 +81,8 @@ const App = () => {
           <Route path="/courses/:id" element={<CourseDetail />} />
           <Route path="/internships" element={<Internships />} />
           <Route path="/internships/:id" element={<InternshipDetail />} />
-          <Route path="/mini-projects" element={<MiniProjects />} />
-          <Route path="/mini-projects/:id" element={<MiniProjectDetail />} />
+          <Route path="/student-projects" element={<StudentProjects />} />
+          <Route path="/student-projects/:id" element={<StudentProjectDetail />} />
           <Route path="/team" element={<Team />} />
           <Route path="/research" element={<Research />} />
           <Route path="/custom-projects" element={<CustomProjects />} />
