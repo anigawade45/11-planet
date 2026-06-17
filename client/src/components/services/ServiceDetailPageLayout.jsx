@@ -124,7 +124,7 @@ export default function ServiceDetailPageLayout({ service }) {
           {/* Service Category Badge */}
           <motion.div
             variants={itemVariants}
-            className="mb-6 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-xs font-black uppercase tracking-widest text-primary flex items-center gap-2"
+            className="mb-4 sm:mb-6 px-3 py-1 sm:px-4 sm:py-1.5 rounded-full bg-primary/10 border border-primary/20 text-[10px] sm:text-xs font-black uppercase tracking-widest text-primary flex items-center gap-2"
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span>{service.category} Service</span>
@@ -133,19 +133,19 @@ export default function ServiceDetailPageLayout({ service }) {
           {/* Hero Title */}
           <motion.h1
             variants={itemVariants}
-            className="text-4xl md:text-7xl font-black mb-6 tracking-tight text-foreground dark:text-white leading-tight uppercase"
+            className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-black mb-4 sm:mb-6 tracking-tight text-foreground dark:text-white leading-tight"
           >
             {service.title}
           </motion.h1>
 
           {/* Tagline / Subtitle */}
-          <motion.div variants={itemVariants} className="max-w-2xl mx-auto mb-10">
-            <p className="text-lg md:text-2xl text-muted-foreground leading-relaxed font-medium">
+          <motion.div variants={itemVariants} className="max-w-2xl mx-auto mb-6 sm:mb-10">
+            <p className="text-base sm:text-lg md:text-xl text-muted-foreground leading-relaxed font-medium">
               <ShinyText
                 text={service.tagline}
                 disabled={false}
                 speed={3.5}
-                className="inline-block text-lg md:text-2xl"
+                className="inline-block text-base sm:text-lg md:text-xl"
               />
             </p>
           </motion.div>
@@ -157,7 +157,7 @@ export default function ServiceDetailPageLayout({ service }) {
           >
             <button
               onClick={handleContactClick}
-              className="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-4 bg-primary text-primary-foreground text-base font-bold rounded-full shadow-lg hover:shadow-primary/30 hover:scale-105 active:scale-95 transition-all duration-300 border border-primary/20"
+              className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3.5 sm:px-8 sm:py-4 bg-primary text-primary-foreground text-sm sm:text-base font-bold rounded-full shadow-lg hover:shadow-primary/30 hover:scale-105 active:scale-95 transition-all duration-300 border border-primary/20"
             >
               Get Started
               <ArrowRight className="w-4 h-4" />
@@ -168,7 +168,7 @@ export default function ServiceDetailPageLayout({ service }) {
                 const element = document.getElementById("pricing-section");
                 element?.scrollIntoView({ behavior: "smooth" });
               }}
-              className="w-full sm:w-auto px-8 py-4 bg-transparent border border-border/60 hover:border-foreground rounded-full text-base font-bold transition-all duration-300"
+              className="w-full sm:w-auto px-6 py-3.5 sm:px-8 sm:py-4 bg-transparent border border-border/60 hover:border-foreground rounded-full text-sm sm:text-base font-bold transition-all duration-300"
             >
               View Pricing Details
             </button>
@@ -190,7 +190,7 @@ export default function ServiceDetailPageLayout({ service }) {
               <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
                 <ServiceIcon className="w-6 h-6" />
               </div>
-              <h2 className="text-2xl md:text-4xl font-black tracking-tight uppercase">
+              <h2 className="text-2xl md:text-4xl font-black tracking-tight">
                 Service Overview
               </h2>
             </div>
@@ -208,7 +208,7 @@ export default function ServiceDetailPageLayout({ service }) {
           >
             {/* Visual Overview Info Box (unified-card pattern) */}
             <div className="unified-card p-8 bg-card dark:bg-dsb-2/40 backdrop-blur-md border border-border/30 hover:border-primary/50 transition-colors shadow-lg">
-              <h4 className="text-xl font-bold mb-4 uppercase tracking-tight">Scope & Operations</h4>
+              <h4 className="text-xl font-bold mb-4 tracking-tight">Scope & Operations</h4>
               <div className="space-y-4">
                 <div className="flex items-center justify-between border-b border-border/10 pb-2">
                   <span className="text-muted-foreground text-sm font-semibold">Category</span>
@@ -231,7 +231,7 @@ export default function ServiceDetailPageLayout({ service }) {
       {/* 3. FEATURES SECTION */}
       <section className="relative z-10 max-w-7xl mx-auto px-6 py-12 md:py-20 border-t border-border/20">
         <div className="text-center mb-12 md:mb-16">
-          <h2 className="text-2xl md:text-5xl font-black uppercase tracking-tight mb-4">
+          <h2 className="text-2xl md:text-5xl font-black tracking-tight mb-4">
             Key Features & Capabilities
           </h2>
           <p className="text-muted-foreground max-w-xl mx-auto">
@@ -247,16 +247,16 @@ export default function ServiceDetailPageLayout({ service }) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.05 }}
-              className="group unified-card p-6 md:p-8 bg-card dark:bg-dsb-2/30 border border-border/30 hover:border-primary hover:scale-[1.02] hover:shadow-[0_15px_30px_rgba(0,0,0,0.1)] dark:hover:shadow-[0_15px_30px_rgba(0,224,255,0.05)] transition-all duration-300 flex flex-col justify-between"
+              className="group unified-card p-5 sm:p-6 md:p-8 bg-card dark:bg-dsb-2/30 border border-border/30 hover:border-primary hover:scale-[1.02] hover:shadow-[0_15px_30px_rgba(0,0,0,0.1)] dark:hover:shadow-[0_15px_30px_rgba(0,224,255,0.05)] transition-all duration-300 flex flex-col justify-between"
             >
               <div>
-                <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary mb-6 group-hover:scale-110 transition-transform">
-                  <CheckCircle className="w-5 h-5" />
+                <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary mb-4 sm:mb-6 group-hover:scale-110 transition-transform">
+                  <CheckCircle className="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
-                <h3 className="text-lg md:text-xl font-bold mb-3 text-foreground transition-colors group-hover:text-primary">
+                <h3 className="text-base sm:text-lg md:text-xl font-bold mb-2 sm:mb-3 text-foreground transition-colors group-hover:text-primary">
                   {feature.title}
                 </h3>
-                <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
+                <p className="text-xs sm:text-sm md:text-base text-muted-foreground leading-relaxed">
                   {feature.description}
                 </p>
               </div>
@@ -268,7 +268,7 @@ export default function ServiceDetailPageLayout({ service }) {
       {/* 4. TECHNOLOGIES SECTION */}
       <section className="relative z-10 max-w-7xl mx-auto px-6 py-12 md:py-20 border-t border-border/20 text-center">
         <div className="mb-12">
-          <h2 className="text-2xl md:text-5xl font-black uppercase tracking-tight mb-4">
+          <h2 className="text-2xl md:text-5xl font-black tracking-tight mb-4">
             Tools & Technologies
           </h2>
           <p className="text-muted-foreground max-w-xl mx-auto">
@@ -284,7 +284,7 @@ export default function ServiceDetailPageLayout({ service }) {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: i * 0.05 }}
-              className="px-6 py-3 rounded-full bg-card dark:bg-dsb-2/60 border border-border/50 hover:border-primary text-sm font-bold text-foreground dark:text-gray-200 transition-all shadow-sm flex items-center gap-2"
+              className="px-4 py-2 sm:px-6 sm:py-3 rounded-full bg-card dark:bg-dsb-2/60 border border-border/50 hover:border-primary text-xs sm:text-sm font-bold text-foreground dark:text-gray-200 transition-all shadow-sm flex items-center gap-2"
             >
               <span className="w-2 h-2 rounded-full bg-primary" />
               {tech}
@@ -298,7 +298,7 @@ export default function ServiceDetailPageLayout({ service }) {
       {/* 7. PRICING SECTION PLACEHOLDER */}
       <section id="pricing-section" className="relative z-10 max-w-7xl mx-auto px-6 py-12 md:py-20 border-t border-border/20">
         <div className="text-center mb-12">
-          <h2 className="text-2xl md:text-5xl font-black uppercase tracking-tight mb-4">
+          <h2 className="text-2xl md:text-5xl font-black tracking-tight mb-4">
             Investment Overview
           </h2>
           <p className="text-muted-foreground max-w-xl mx-auto">
@@ -318,7 +318,7 @@ export default function ServiceDetailPageLayout({ service }) {
               <IndianRupee className="w-6 h-6" />
               <span className="font-black uppercase tracking-widest text-sm">Flexible Billing</span>
             </div>
-            <h3 className="text-2xl md:text-3xl font-black uppercase">Project-Based Pricing</h3>
+            <h3 className="text-2xl md:text-3xl font-black">Project-Based Pricing</h3>
             <p className="text-sm md:text-base text-muted-foreground max-w-md">
               {service.pricing} Note: Final quotes are calculated during scoping based on database entities, sensor nodes, page counts, or consulting hours.
             </p>
@@ -336,9 +336,9 @@ export default function ServiceDetailPageLayout({ service }) {
       {/* 8. FAQ SECTION */}
       <section className="relative z-10 max-w-3xl mx-auto px-6 py-12 md:py-20 border-t border-border/20">
         <div className="text-center mb-12">
-          <h2 className="text-2xl md:text-4xl font-black uppercase tracking-tight mb-4 flex items-center justify-center gap-2">
-            <HelpCircle className="w-8 h-8 text-primary" />
-            Frequently Asked Questions
+          <h2 className="text-2xl md:text-4xl font-black tracking-tight mb-4 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <HelpCircle className="w-8 h-8 text-primary shrink-0" />
+            <span>Frequently Asked Questions</span>
           </h2>
         </div>
 
@@ -352,11 +352,11 @@ export default function ServiceDetailPageLayout({ service }) {
               >
                 <button
                   onClick={() => toggleFaq(i)}
-                  className="w-full flex items-center justify-between p-5 text-left text-base md:text-lg font-bold text-foreground hover:bg-primary/5 transition-colors focus:outline-none"
+                  className="w-full flex items-center justify-between gap-4 p-5 text-left text-base md:text-lg font-bold text-foreground hover:bg-primary/5 transition-colors focus:outline-none"
                 >
                   <span>{item.question}</span>
                   <ChevronDown
-                    className={`w-5 h-5 text-muted-foreground transition-transform duration-300 ${
+                    className={`w-5 h-5 text-muted-foreground shrink-0 transition-transform duration-300 ${
                       isOpen ? "rotate-180" : ""
                     }`}
                   />
@@ -388,7 +388,7 @@ export default function ServiceDetailPageLayout({ service }) {
           {/* Accent lighting effect */}
           <div className="absolute inset-0 bg-radial-gradient(circle_at_center,rgba(255,255,255,0.1),transparent_70%) pointer-events-none" />
 
-          <h2 className="text-3xl md:text-6xl font-black uppercase mb-6 tracking-tight relative z-10">
+          <h2 className="text-3xl md:text-6xl font-black mb-6 tracking-tight relative z-10">
             Ready to Build Your Project?
           </h2>
           <p className="text-base md:text-xl text-white/85 max-w-xl mx-auto mb-10 relative z-10 font-medium">
@@ -407,13 +407,13 @@ export default function ServiceDetailPageLayout({ service }) {
       {/* 10. RELATED SERVICES SECTION */}
       <section className="relative z-10 max-w-7xl mx-auto px-6 py-12 md:py-20 border-t border-border/20">
         <div className="mb-12">
-          <h2 className="text-2xl md:text-4xl font-black uppercase tracking-tight">
+          <h2 className="text-2xl md:text-4xl font-black tracking-tight">
             Related Services
           </h2>
           <p className="text-muted-foreground">Other solutions we offer in the {service.category} domain.</p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {relatedServices.map((related, i) => {
             const RelatedIcon = iconMap[related.id] || Sparkles;
             return (

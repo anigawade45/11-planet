@@ -1,3 +1,34 @@
+### Date : 17/06/2026
+
+#### 1. CUSTOM PROJECT INQUIRY FIELDS
+- **Database Schema**: Added a mandatory `projectName` field to `CustomProject` database model schema to allow students to name their prototype.
+- **API Controller**: Updated the inquiry submission controller to destructure, validate, and store the project name.
+- **Inquiry Form**: Updated `CustomProjects.jsx` step 3 with a required "Project Name" text input, validation checks, and automatic form resets.
+- **Admin Dashboard**: Integrated `projectName` into search filtering matching logic and added new display columns/layout blocks to both the admin project list view and the details viewer.
+
+#### 2. SERVICE DETAIL HEADINGS STYLING & COMPACTNESS
+- **Casing Standardisation**: Removed `uppercase` text transform utility classes from all page headings on the Service Details layout (Hero, Service Overview, Key Features & Capabilities, Tools & Technologies, Investment Overview, related services, FAQs, and CTA headings) to restore clean, readable Title Case.
+- **Mobile Sizing**: Scaled down Hero category badge padding, main title font sizes (`text-3xl sm:text-4xl md:text-5xl lg:text-7xl`), taglines, and buttons on mobile viewports for a cleaner hierarchy.
+- **Key Features Cards**: Reduced padding (`p-5 sm:p-6 md:p-8`), icon box sizing (`w-8 h-8 sm:w-10 sm:h-10`), titles, text margins, and descriptions (`text-xs sm:text-sm md:text-base`) for compact mobile presentation.
+
+#### 3. UX & PERFORMANCE OPTIMIZATIONS
+- **Bottom CTA Arrow**: Fixed the bottom white "Get Started" button's nested `ArrowRight` icon being invisible in light mode by adding a CSS specificity exception in `index.css` to prevent SVGs inside buttons from being forced to white.
+- **StarField Scroll Freeze Fix**: Optimized `StarField.jsx` layout logic to skip canvas re-scaling and star re-seeding on height changes less than `120px` (such as mobile browser URL bar toggles), completely resolving scroll lag.
+
+#### 4. FILE OPERATIONS
+- **Updated**:
+    - `server/models/CustomProject.model.js`
+    - `server/controllers/customProject.controller.js`
+    - `client/src/pages/CustomProjects.jsx`
+    - `client/src/components/services/ServiceDetailPageLayout.jsx`
+    - `client/src/components/shared/StarField.jsx`
+    - `client/src/index.css`
+    - `admin/src/pages/CustomProjects.jsx`
+    - `admin/src/pages/CustomProjectDetails.jsx`
+    - `client/aniket-changes.md`
+
+---
+
 ### Date : 16/06/2026
 
 #### 1. CLIENT-SIDE ERROR HANDLING FIXES
