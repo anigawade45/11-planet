@@ -2,6 +2,7 @@ import express from 'express';
 import {
     createProject,
     getProjects,
+    getProjectById,
     updateProject,
     deleteProject
 } from '../controllers/studentProject.controller.js';
@@ -32,6 +33,7 @@ router.route("/")
     ]), createProject);
 
 router.route("/:id")
+    .get(getProjectById)
     .patch(verifyAdmin, upload.fields([
         { name: "poster", maxCount: 1 },
         { name: "document", maxCount: 1 }

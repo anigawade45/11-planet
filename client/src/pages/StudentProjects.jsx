@@ -1,172 +1,105 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, Filter, Menu, X, Frown } from 'lucide-react';
-import { Link, useNavigate } from 'react-router-dom';
-import SplitText from '../components/SplitText';
-import FilterBar from '../components/miniproject/FilterBar';
+import { Search, Filter, Menu, X, Frown, BookText } from 'lucide-react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { cn } from '@/lib/utils';
+import { Badge } from '@/components/ui/badge';
+import api from '../lib/api';
+import StudentProjectFilterBar from '../components/miniproject/StudentProjectFilterBar';
 
-// Mock Data for Mini Projects
-export const mockProjects = [
-  {
-    "_id": "mp-001",
-    "title": "React Weather Dashboard",
-    "description": "Build a beautiful, responsive weather dashboard using React, TailwindCSS, and the OpenWeather API. Learn state management and API integration.",
-    "domain": "Web Development",
-    "difficulty": "Beginner",
-    "duration": "4 Hours",
-    "techStack": ["React", "Tailwind", "API"],
-    "posterUrl": "/images/mini-projects/react-weather-dashboard.png",
-    "videoLink": "https://www.youtube.com/embed/w7ei-MG3OMY",
-    "accentColor": "#3b82f6",
-    "price": "₹499",
-    "prerequisites": ["Basic React (Hooks)", "TailwindCSS basics", "Fetch/Axios"],
-    "learnings": ["Handling asynchronous API calls", "Managing complex state", "Responsive UI design"],
-    "features": [
-      "Real-time weather data fetching",
-      "Dynamic UI based on weather conditions",
-      "City search with auto-suggestions",
-      "Mobile-first responsive design"
-    ],
-    "deliverables": [
-      "Complete Source Code (.zip)",
-      "Step-by-step Setup Guide",
-      "2 Hours Video Walkthrough",
-      "Lifetime Access & Updates"
-    ]
-  },
-  {
-    "_id": "mp-002",
-    "title": "Task Management API",
-    "description": "Develop a robust backend API for managing tasks, users, and authentication using Node.js, Express, and MongoDB. Learn RESTful practices.",
-    "domain": "Backend",
-    "difficulty": "Intermediate",
-    "duration": "2 Days",
-    "techStack": ["Node.js", "Express", "MongoDB"],
-    "posterUrl": "/images/mini-projects/task-management-api.png",
-    "videoLink": "https://www.youtube.com/embed/PW1iAtKRFnQ",
-    "accentColor": "#10b981",
-    "price": "₹799",
-    "prerequisites": ["JavaScript ES6", "Basic Node.js understanding", "Postman / API testing"],
-    "learnings": ["REST API Architecture", "JWT Authentication", "Mongoose ORM concepts"],
-    "features": [
-      "Secure JWT-based Authentication",
-      "CRUD operations for Tasks & Users",
-      "Role-based access control (Admin/User)",
-      "Error handling & Input validation"
-    ],
-    "deliverables": [
-      "Production-ready Backend Code",
-      "Postman Collection for API Testing",
-      "Database Schema & Seed Scripts",
-      "Integration Guide for Frontend"
-    ]
-  },
-  {
-    "_id": "mp-003",
-    "title": "Python Web Scraper",
-    "description": "Create an automated script to scrape data from websites, parse HTML, and export it to CSV format. Learn BeautifulSoup and Pandas.",
-    "domain": "Data Science",
-    "difficulty": "Intermediate",
-    "duration": "1 Day",
-    "techStack": ["Python", "BS4", "Pandas"],
-    "posterUrl": "/images/mini-projects/python-web-scraper.png",
-    "videoLink": "https://www.youtube.com/embed/XQgXKtPSzUI",
-    "accentColor": "#f59e0b",
-    "price": "₹599",
-    "prerequisites": ["Python fundamentals", "Basic HTML/CSS knowledge"],
-    "learnings": ["DOM Parsing", "Handling HTTP Requests in Python", "Data manipulation with Pandas"],
-    "features": [
-      "Automated extraction of product data",
-      "Bypassing basic anti-bot protections",
-      "Data cleaning & formatting with Pandas",
-      "Exporting data to CSV & JSON formats"
-    ],
-    "deliverables": [
-      "Python Script Source Code",
-      "Detailed Code Comments",
-      "Sample Dataset (CSV/JSON)",
-      "Setup & Execution Instructions"
-    ]
-  },
-{
-  _id: "mp-004",
-  title: "Smart Hostel Management System",
-  description: "A complete hostel management system for room allocation, student records, and fee management.",
-  domain: "Web Development",
-  difficulty: "Intermediate",
-  duration: "3 Days",
-  techStack: ["React", "Node.js", "MongoDB"],
-  posterUrl: "https://images.unsplash.com/photo-1556155092-490a1ba16284?q=80&w=1200&auto=format&fit=crop",
-  videoLink: "https://www.youtube.com/embed/ZxKM3DCV2kE",
-  accentColor: "#8b5cf6",
-  price: "₹999"
-},
-{
-  _id: "mp-005",
-  title: "Online Course Learning Platform",
-  description: "Build an online learning platform with course tracking and certificates.",
-  domain: "Web Development",
-  difficulty: "Intermediate",
-  duration: "4 Days",
-  techStack: ["React", "Express", "MongoDB"],
-  posterUrl: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop",
-  videoLink: "https://www.youtube.com/embed/Ke90Tje7VS0",
-  accentColor: "#ec4899",
-  price: "₹1299"
-},
-{
-  _id: "mp-006",
-  title: "IoT Smart Home Automation",
-  description: "Control lights and appliances remotely using ESP32 and sensors.",
-  domain: "IoT",
-  difficulty: "Advanced",
-  duration: "5 Days",
-  techStack: ["ESP32", "Firebase", "IoT"],
-  posterUrl: "https://images.unsplash.com/photo-1558002038-1055907df827?q=80&w=1200&auto=format&fit=crop",
-  videoLink: "https://www.youtube.com/embed/zJ-LqeX_fLU",
-  accentColor: "#14b8a6",
-  price: "₹1499"
-}
-];
+const categoriesConfig = {
+  "School Projects": ["Physics Projects", "Chemistry Projects", "Biology / Life Science", "Environmental Science", "Mathematics Models", "Robotics & Automation", "Electronics & IoT", "Renewable Energy", "Computer Science & Coding", "DIY Working Models"],
+  "Diploma Projects": ["Computer Engineering", "IT", "Electrical", "Mechanical", "Civil", "Electronics", "AI & Data Science", "IoT", "Final Year Projects"],
+  "UG Degree Projects": ["BE / BTech Projects", "BCA Projects", "BBA Projects"],
+  "PG Degree Projects": ["ME / MTech Projects", "MBA Projects", "MCA Projects"]
+};
 
-
+const getCategoryColor = (category) => {
+  if (category?.includes('School')) return "bg-rose-500/10 text-rose-600 border-none";
+  if (category?.includes('Diploma')) return "bg-amber-500/10 text-amber-600 border-none";
+  if (category?.includes('UG')) return "bg-emerald-500/10 text-emerald-600 border-none";
+  if (category?.includes('PG')) return "bg-violet-500/10 text-violet-600 border-none";
+  return "bg-blue-500/10 text-blue-600 border-none";
+};
 
 // Student Project Card Component
-const StudentProjectCard = ({ project, showFullDescription = false }) => {
+const StudentProjectCard = ({ project }) => {
   const navigate = useNavigate();
-
-  const parsePrice = (priceStr) => {
-    if (!priceStr) return 0;
-    const numericValue = parseInt(priceStr.replace(/[^\d]/g, ''), 10);
-    return isNaN(numericValue) ? 0 : numericValue;
-  };
+  const [searchParams] = useSearchParams();
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      className="group bg-card border border-border rounded-3xl overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col cursor-pointer h-full"
-      onClick={() => navigate(`/student-projects/${project._id}`)}
+      initial={{ opacity: 0, scale: 0.9 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={{ opacity: 0, scale: 0.9 }}
+      key={project._id}
+      className="group bg-card hover:bg-card/80 transition-colors border border-border/50 rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col hover:shadow-xl hover:shadow-primary/5 cursor-pointer"
+      onClick={() => navigate(`/student-projects/${project._id}`, { state: { search: searchParams.toString() } })}
     >
-      <div className="w-full relative overflow-hidden bg-muted">
+      <div className="relative h-28 sm:h-48 w-full overflow-hidden bg-muted/20">
         <img
-          src={project.posterUrl}
-          alt={project.title}
-          className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500"
+          src={project.posterPath}
+          alt={project.name}
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out"
           onError={(e) => {
             e.target.src = "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1000&auto=format&fit=crop";
           }}
         />
-      </div>
-      <div className="p-7 flex-1 flex flex-col justify-between">
-        <div>
-          <h3 className="text-2xl font-bold text-foreground mb-4 group-hover:text-blue-500 transition-colors">
-            {project.title}
-          </h3>
+        <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/30 to-transparent" />
+
+        <Badge className={cn("absolute top-2 left-2 sm:top-4 sm:left-4 font-bold tracking-widest text-[8px] sm:text-[10px] uppercase border border-white/10 backdrop-blur-md shadow-xl", getCategoryColor(project.category))}>
+          {project.category}
+        </Badge>
+
+        <div className="absolute bottom-2 left-2 right-2 sm:bottom-4 sm:left-4 sm:right-4 flex justify-between items-end">
+          <div className="w-full">
+            <p className="text-[8px] sm:text-[10px] text-primary font-black uppercase tracking-[0.2em] mb-0.5 sm:mb-1 drop-shadow-md break-words">{project.domain || "Project"}</p>
+            <h3 className="text-sm sm:text-lg font-black text-white leading-tight drop-shadow-lg break-words line-clamp-3">{project.name}</h3>
+          </div>
         </div>
-        <div className="flex items-center justify-between mt-4">
-          <div className="text-lg font-bold text-foreground">{project.price}</div>
-          <button className="text-sm font-bold bg-foreground text-background px-5 py-2 rounded-xl group-hover:bg-blue-600 group-hover:text-white transition-colors">
+      </div>
+
+      <div className="p-3 sm:p-5 flex-1 flex flex-col justify-between gap-3 sm:gap-6">
+        <div>
+          <div className="flex items-start justify-between gap-2 sm:gap-4 mb-2 sm:mb-4">
+            <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+              <Badge variant="outline" className="bg-primary/5 text-primary border-primary/20 rounded-md sm:rounded-lg font-bold text-[8px] sm:text-[10px] uppercase tracking-widest">{project.subcategory}</Badge>
+              {project.tags?.slice(0, 2).map((tag, i) => (
+                <span key={i} className="text-[8px] sm:text-[10px] font-black uppercase tracking-widest text-muted-foreground flex items-center before:content-['•'] before:mr-1 before:text-primary/50">{tag}</span>
+              ))}
+              {project.tags?.length > 2 && (
+                <span className="text-[8px] sm:text-[10px] font-black text-muted-foreground bg-muted px-1.5 py-0.5 rounded-md">+{project.tags.length - 2}</span>
+              )}
+            </div>
+          </div>
+
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between bg-muted/30 p-2 sm:p-3 rounded-xl sm:rounded-2xl border border-border/50 gap-2">
+            <div>
+              <p className="text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-muted-foreground mb-0.5 sm:mb-1">Base Price</p>
+              <div className="flex items-baseline gap-1.5 sm:gap-2 flex-wrap">
+                {project.discountedPrice < project.basePrice ? (
+                  <>
+                    <span className="text-sm sm:text-xl font-black text-foreground">₹{project.discountedPrice}</span>
+                    <span className="text-[10px] sm:text-xs font-bold text-rose-500/50 line-through">₹{project.basePrice}</span>
+                  </>
+                ) : (
+                  <span className="text-sm sm:text-xl font-black text-foreground">{project.basePrice === 0 ? 'Free' : `₹${project.basePrice}`}</span>
+                )}
+              </div>
+            </div>
+            {project.documentPrice > 0 && (
+              <div className="sm:text-right">
+                <p className="text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-emerald-500 mb-0.5 sm:mb-1">Add Docs</p>
+                <span className="text-[10px] sm:text-sm font-black text-emerald-600 bg-emerald-500/10 px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-md sm:rounded-lg inline-block">+ ₹{project.documentPrice}</span>
+              </div>
+            )}
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <button
+            className="flex-1 px-5 py-2.5 bg-[#39687a] hover:bg-[#39687a]/90 text-white text-xs sm:text-sm font-bold uppercase tracking-widest rounded-xl shadow-sm hover:shadow transition-all active:scale-95 dark:bg-white dark:hover:bg-gray-100 dark:text-black cursor-pointer whitespace-nowrap"
+          >
             View Details
           </button>
         </div>
@@ -176,168 +109,197 @@ const StudentProjectCard = ({ project, showFullDescription = false }) => {
 };
 
 export default function StudentProjects() {
-  const [filter, setFilter] = useState({ domain: null, minPrice: 0 });
+  const [searchParams] = useSearchParams();
+  const [projects, setProjects] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
-  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const [filter, setFilter] = useState({ domain: null, tag: null, minPrice: 0 });
+  const [showFilters, setShowFilters] = useState(true); // Now visible by default
+
+  // Get category/subcategory from query params
+  const category = searchParams.get('category');
+  const subcategory = searchParams.get('subcategory');
+
+  // Extract available domains and tags from projects
+  const availableDomains = useMemo(() => {
+    const domains = new Set();
+    projects.forEach(p => {
+      if (p.domain) domains.add(p.domain);
+    });
+    return Array.from(domains).sort();
+  }, [projects]);
+
+  const availableTags = useMemo(() => {
+    const tags = new Set();
+    projects.forEach(p => {
+      if (p.tags) p.tags.forEach(t => tags.add(t));
+    });
+    return Array.from(tags).sort();
+  }, [projects]);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
-    if (window.innerWidth < 1024) {
-      setIsSidebarOpen(false);
-    }
-  }, []);
+    const fetchProjects = async () => {
+      try {
+        setLoading(true);
+        const params = new URLSearchParams();
+        if (category) params.append('category', category);
+        if (subcategory) params.append('subcategory', subcategory);
 
-  const parsePrice = (priceStr) => {
-    if (!priceStr) return 0;
-    const numericValue = parseInt(priceStr.replace(/[^\d]/g, ''), 10);
-    return isNaN(numericValue) ? 0 : numericValue;
-  };
+        const { data } = await api.get(`/projects?${params.toString()}`);
+        setProjects(data.data || []);
+      } catch (error) {
+        console.error('Failed to fetch projects:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchProjects();
+  }, [category, subcategory]);
 
-  const filtered = useMemo(() => {
-    return mockProjects.filter(p => {
-      const matchDomain = !filter.domain || p.domain === filter.domain;
-      const matchPrice = parsePrice(p.price) >= (filter.minPrice || 0);
-      const matchSearch = p.title.toLowerCase().includes(search.toLowerCase());
-      return matchDomain && matchPrice && matchSearch;
+  const filteredProjects = useMemo(() => {
+    return projects.filter(p => {
+      // Search filter
+      const matchesSearch = !search ||
+        p.name.toLowerCase().includes(search.toLowerCase()) ||
+        p.domain?.toLowerCase().includes(search.toLowerCase()) ||
+        p.tags?.some(t => t.toLowerCase().includes(search.toLowerCase()));
+
+      // Domain filter
+      const matchesDomain = !filter.domain || p.domain === filter.domain;
+
+      // Tag filter
+      const matchesTag = !filter.tag || p.tags?.includes(filter.tag);
+
+      // Price filter
+      const price = p.discountedPrice < p.basePrice ? p.discountedPrice : p.basePrice;
+      const matchesPrice = price >= filter.minPrice;
+
+      return matchesSearch && matchesDomain && matchesTag && matchesPrice;
     });
-  }, [filter, search]);
+  }, [projects, search, filter]);
 
   const resetFilters = () => {
-    setFilter({ domain: null, minPrice: 0 });
+    setFilter({ domain: null, tag: null, minPrice: 0 });
     setSearch('');
   };
 
   return (
     <div className="min-h-screen bg-background pt-28 sm:pt-24 pb-20 px-4 sm:px-12 lg:px-16 overflow-visible font-sans">
-      <div className="max-w-[1530px] mx-auto flex flex-col overflow-visible">
-        {/* Page Hero */}
-        {/* <div className="text-center mb-8">
-          <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6">
-            <SplitText
-              text="Mini Projects"
-              className="text-center font-bold"
-              textAlign="center"
-            />
-          </h1>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Kickstart your learning with hands-on mini projects. Search by domain, price range, and find the perfect project to boost your resume.
-          </p>
-        </div> */}
+      <div className="max-w-[1530px] mx-auto flex flex-col overflow-visible space-y-6">
 
-        {/* Unified Search & Filter Bar */}
-        <div className="flex items-center gap-4 w-full max-w-3xl mx-auto mb-16 px-2 sm:px-0">
-          <button
-            onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-            className="lg:hidden p-3 bg-card border border-border rounded-2xl shadow-sm hover:bg-secondary transition-all active:scale-95 text-blue-500"
-            title={isSidebarOpen ? "Close Filters" : "Open Filters"}
-          >
-            <Menu size={20} />
-          </button>
-          <div className="relative flex-1">
-            <div className="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none">
-              <Search className="h-5 w-5 text-muted-foreground" />
+        {/* Search + Filter Toggle */}
+        <div className="flex items-center justify-center gap-4 mb-8">
+          <div className="relative w-full max-w-xl">
+            <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+              <Search className="w-4 h-4 text-muted-foreground" />
             </div>
             <input
-              id="project-search-input"
               type="search"
               autoComplete="off"
-              placeholder="Search mini projects..."
+              placeholder="Search projects..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-12 pr-4 py-3 md:py-4 bg-card border border-border rounded-full text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-blue-500/50 shadow-sm transition-all text-base md:text-lg"
+              className="w-full pl-10 pr-4 py-3 bg-card border border-border rounded-full text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[#39687a]/50 shadow-sm transition-all text-sm"
             />
           </div>
+          <button
+            onClick={() => setShowFilters(!showFilters)}
+            className="px-5 py-3 bg-[#39687a] hover:bg-[#39687a]/90 text-white rounded-full font-medium flex items-center gap-2 shadow-sm transition-all active:scale-95 whitespace-nowrap dark:bg-white dark:text-[#031f30]"
+          >
+            <Filter size={18} />
+            {showFilters ? "Hide Filters" : "Show Filters"}
+          </button>
         </div>
 
         {/* Results Count */}
-        <div className="flex items-center justify-center mb-8 w-full">
-          <p className="text-muted-foreground text-sm font-medium bg-secondary/50 px-4 py-2 rounded-full border border-border/50">
-            Showing <span className="text-foreground font-bold">{filtered.length}</span> projects
-          </p>
+        <div className="flex items-center justify-center mb-6 w-full">
+          <div className="text-muted-foreground text-xs font-medium bg-secondary/50 px-4 py-1.5 rounded-full border border-border/50">
+            Showing {filteredProjects.length} projects
+          </div>
         </div>
 
         {/* Main Content Area */}
-        <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-start relative min-h-[600px]">
-          
-          {/* Mobile Overlay Filter Drawer (lg:hidden) */}
-          <AnimatePresence>
-            {(isSidebarOpen && window.innerWidth < 1024) && (
-              <>
-                <motion.div 
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  onClick={() => setIsSidebarOpen(false)}
-                  className="lg:hidden fixed inset-0 bg-black/40 z-[60]"
+        <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-start relative overflow-hidden">
+
+          {/* Filter Sidebar */}
+          {showFilters && (
+            <div className="shrink-0 overflow-hidden hidden lg:block sticky top-28">
+              <div className="w-[300px] pr-4">
+                <StudentProjectFilterBar
+                  filter={filter}
+                  onFilterChange={setFilter}
+                  onReset={resetFilters}
+                  availableDomains={availableDomains}
+                  availableTags={availableTags}
                 />
-                <motion.div
-                  initial={{ x: "-100%" }}
-                  animate={{ x: 0 }}
-                  exit={{ x: "-100%" }}
-                  transition={{ type: "spring", damping: 30, stiffness: 300 }}
-                  className="lg:hidden fixed left-0 top-0 bottom-0 w-[75%] max-w-[300px] bg-background z-[70] p-6 shadow-2xl overflow-y-auto border-r border-border"
-                >
-                  <div className="flex items-center justify-between mb-8 sticky top-0 bg-background/95 py-2 z-10">
-                    <h2 className="text-2xl font-bold flex items-center gap-2 text-foreground uppercase tracking-tight">
-                      <Filter className="text-blue-500" size={24} /> Filters
-                    </h2>
-                    <button 
-                      onClick={() => setIsSidebarOpen(false)}
-                      className="p-2 bg-secondary rounded-xl text-muted-foreground hover:text-foreground transition-all active:scale-95"
-                    >
-                      <X size={20} />
-                    </button>
-                  </div>
-                  <div className="pb-10">
-                    <FilterBar
-                      filter={filter}
-                      onFilterChange={setFilter}
-                      onReset={() => setFilter({ domain: null, minPrice: 0 })}
-                    />
-                  </div>
-                </motion.div>
-              </>
+              </div>
+            </div>
+          )}
+
+          {/* Mobile Filter Drawer */}
+          <AnimatePresence>
+            {showFilters && (
+              <motion.div
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: 'auto', opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                className="w-full lg:hidden overflow-hidden mb-8"
+              >
+                <div className="bg-card border border-border rounded-3xl p-6 shadow-sm">
+                  <StudentProjectFilterBar
+                    filter={filter}
+                    onFilterChange={setFilter}
+                    onReset={resetFilters}
+                    availableDomains={availableDomains}
+                    availableTags={availableTags}
+                  />
+                </div>
+              </motion.div>
             )}
           </AnimatePresence>
 
-          {/* Desktop Sidebar (always visible on lg+) */}
-          <div className="hidden lg:block shrink-0 sticky top-32 z-20 h-fit">
-            <div className="w-[300px] pr-4">
-              <FilterBar
-                filter={filter}
-                onFilterChange={setFilter}
-                onReset={() => setFilter({ domain: null, minPrice: 0 })}
-              />
-            </div>
-          </div>
-
-          {/* Cards Area - Takes remaining space, compacting when sidebar opens */}
-          <div className="flex-1 w-full min-h-[70vh] md:min-h-0">
-            {filtered.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                {filtered.map((project) => (
-                  <StudentProjectCard
-                    key={project._id}
-                    project={project}
-                    showFullDescription={!isSidebarOpen}
-                  />
-                ))}
-              </div>
-            ) : (
-              <div className="flex flex-col items-center justify-center py-20 md:py-32 bg-card border border-border rounded-[2.5rem] text-center shadow-sm px-6 mx-auto w-full max-w-2xl">
-                <div className="bg-blue-600/5 p-8 md:p-10 rounded-full mb-8 animate-pulse text-blue-500">
-                  <Filter size={48} className="md:w-16 md:h-16 opacity-80" />
+          {/* Project Grid */}
+          <div className="flex-1 w-full relative">
+            {loading ? (
+              <div className="flex items-center justify-center min-h-[400px]">
+                <div className="relative w-16 h-16">
+                  <div className="absolute inset-0 border-4 border-primary/20 rounded-full animate-pulse" />
+                  <div className="absolute inset-0 border-4 border-t-primary rounded-full animate-spin" />
                 </div>
-                <h3 className="text-xl md:text-3xl font-bold text-foreground mb-4 leading-tight">No Matching Projects</h3>
+              </div>
+            ) : filteredProjects.length === 0 ? (
+              <div className="flex flex-col items-center justify-center py-20 md:py-32 bg-card border border-border rounded-[2.5rem] text-center shadow-sm px-6 mx-auto w-full max-w-2xl">
+                <div className="bg-[#39687a]/10 p-8 md:p-10 rounded-full mb-8 animate-pulse text-[#39687a]">
+                  <BookText size={48} className="md:w-16 md:h-16 opacity-80" />
+                </div>
+                <h3 className="text-xl md:text-3xl font-bold text-foreground mb-4 leading-tight">
+                  No Projects Found
+                </h3>
                 <p className="text-muted-foreground text-sm md:text-lg mb-10 max-w-md leading-relaxed">
-                  We couldn't find any projects matching your current filters. Tap the button below to start over.
+                  We couldn't find any projects matching your current filters.
                 </p>
                 <button
                   onClick={resetFilters}
-                  className="w-full sm:w-auto px-10 py-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-2xl shadow-xl shadow-blue-500/20 transition-all active:scale-95 text-lg"
+                  className="w-full sm:w-auto px-10 py-4 bg-[#39687a] text-white font-bold rounded-2xl shadow-xl shadow-[#39687a]/20 transition-all active:scale-95 text-lg dark:bg-white dark:text-[#031f30]"
                 >
-                  Reset All Filters
+                  Reset Filters
                 </button>
+              </div>
+            ) : (
+              <div
+                className={cn(
+                  "grid gap-4 sm:gap-6 transition-all duration-500",
+                  showFilters ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-2" : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
+                )}
+              >
+                <AnimatePresence>
+                  {filteredProjects.map((project) => (
+                    <StudentProjectCard
+                      key={project._id}
+                      project={project}
+                    />
+                  ))}
+                </AnimatePresence>
               </div>
             )}
           </div>

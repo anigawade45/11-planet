@@ -1,64 +1,93 @@
-import React, { useEffect, useState } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { ArrowLeft, Code, BookOpen, CheckCircle, MonitorPlay, Github, Youtube, ShoppingCart } from 'lucide-react';
-import { mockProjects } from './StudentProjects'; // Importing the mock data
+import React, { useState, useEffect } from 'react';
+import { useParams, useNavigate, useLocation } from 'react-router-dom';
+import {
+  ArrowLeft,
+  Code,
+  BookOpen,
+  CheckCircle,
+  MonitorPlay,
+  Github,
+  Youtube,
+  ShoppingCart,
+  FileText,
+  Tag,
+  Home
+} from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
+import api from '../lib/api';
 
-const HoverVideoPlayer = ({ url }) => {
-  const [isPlaying, setIsPlaying] = useState(false);
-  const src = isPlaying ? `${url}?autoplay=1&mute=1&controls=0` : url;
-  
-  return (
-    <div 
-      className="relative w-full aspect-video rounded-2xl overflow-hidden border border-border shadow-md"
-      onMouseEnter={() => setIsPlaying(true)}
-      onMouseLeave={() => setIsPlaying(false)}
-    >
-      <iframe
-        src={src}
-        title="Project Demo Video"
-        frameBorder="0"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        allowFullScreen
-        className="w-full h-full pointer-events-none" 
-      ></iframe>
-      <div className={`absolute inset-0 bg-black/30 flex items-center justify-center transition-opacity pointer-events-none ${isPlaying ? 'opacity-0' : 'opacity-100'}`}>
-        <div className="bg-red-600 text-white rounded-full p-4 shadow-lg backdrop-blur-md">
-          <Youtube size={36} fill="currentColor" />
-        </div>
-      </div>
-    </div>
-  );
+const getCategoryColor = (category) => {
+  if (category?.includes('School')) return 'bg-rose-500/10 text-rose-600 border-none';
+  if (category?.includes('Diploma')) return 'bg-amber-500/10 text-amber-600 border-none';
+  if (category?.includes('UG')) return 'bg-emerald-500/10 text-emerald-600 border-none';
+  if (category?.includes('PG')) return 'bg-violet-500/10 text-violet-600 border-none';
+  return 'bg-blue-500/10 text-blue-600 border-none';
 };
 
 export default function StudentProjectDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const location = useLocation();
   const [project, setProject] = useState(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
-    const foundProject = mockProjects.find(p => p._id === id);
-    if (foundProject) {
-      setProject(foundProject);
-    }
+    const fetchProject = async () => {
+      try {
+        setLoading(true);
+        const { data } = await api.get(`/projects/${id}`);
+        setProject(data.data);
+      } catch (error) {
+        console.error('Failed to fetch project:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    if (id) fetchProject();
   }, [id]);
 
-  if (!project) {
+  if (loading) {
     return (
       <div className="min-h-screen bg-background pt-32 pb-20 px-4 flex justify-center items-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500"></div>
+        <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-[#39687a]"></div>
       </div>
     );
   }
 
+  if (!project) {
+    return (
+      <div className="min-h-screen bg-background pt-32 pb-20 px-4 flex flex-col justify-center items-center">
+        <h2 className="text-3xl font-bold text-foreground mb-4">Project Not Found</h2>
+        <button
+          onClick={() => {
+            const backUrl = location.state?.search 
+              ? `/student-projects?${location.state.search}` 
+              : '/student-projects';
+            navigate(backUrl);
+          }}
+          className="px-6 py-3 bg-[#39687a] text-white rounded-xl font-bold dark:bg-white dark:text-[#031f30]"
+        >
+          Back to Projects
+        </button>
+      </div>
+    );
+  }
+
+  const finalPrice = project.discountedPrice < project.basePrice ? project.discountedPrice : project.basePrice;
+  const hasDiscount = project.discountedPrice < project.basePrice;
+
   return (
-    <div className="min-h-screen bg-background pt-24 sm:pt-32 pb-20 px-4 sm:px-12 lg:px-16 font-sans">
+    <div className="min-h-screen bg-background pt-28 sm:pt-32 pb-20 px-4 sm:px-12 lg:px-16 font-sans">
       <div className="max-w-[1530px] mx-auto">
         
         {/* Back Button */}
         <button 
-          onClick={() => navigate('/student-projects')}
+          onClick={() => {
+            const backUrl = location.state?.search 
+              ? `/student-projects?${location.state.search}` 
+              : '/student-projects';
+            navigate(backUrl);
+          }}
           className="flex items-center gap-2 text-muted-foreground hover:text-foreground mb-8 transition-colors"
         >
           <ArrowLeft size={20} />
@@ -68,99 +97,171 @@ export default function StudentProjectDetail() {
         {/* Hero Banner Area */}
         <div className="relative w-full h-[300px] sm:h-[400px] lg:h-[500px] rounded-[2.5rem] overflow-hidden mb-12 shadow-2xl group">
           <img 
-            src={project.posterUrl} 
-            alt={project.title} 
+            src={project.posterPath} 
+            alt={project.name} 
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
             onError={(e) => {
               e.target.src = "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1000&auto=format&fit=crop";
             }}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
           
-          <div className="absolute bottom-0 left-0 w-full p-8 sm:p-12">
-            <div className="flex gap-3 mb-4">
-              <span className="bg-white/20 backdrop-blur-md px-4 py-1.5 rounded-full text-white text-sm font-bold border border-white/30">
-                {project.domain}
-              </span>
-              <span 
-                className="px-4 py-1.5 rounded-full text-white text-sm font-bold border border-white/30"
-                style={{ backgroundColor: project.accentColor }}
-              >
-                {project.price}
-              </span>
+          <div className="absolute bottom-0 left-0 w-full p-6 sm:p-10">
+            <div className="flex flex-wrap gap-3 mb-4">
+              <Badge className={getCategoryColor(project.category)}>
+                {project.category}
+              </Badge>
+              <Badge variant="outline" className="bg-white/20 text-white border-white/30 backdrop-blur-md">
+                {project.subcategory}
+              </Badge>
+              {project.domain && (
+                <Badge variant="outline" className="bg-white/20 text-white border-white/30 backdrop-blur-md">
+                  {project.domain}
+                </Badge>
+              )}
             </div>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-4 leading-tight">
-              {project.title}
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4 leading-tight">
+              {project.name}
             </h1>
-            <div className="flex items-center gap-6 text-white/80 font-medium">
-              {/* Duration removed as requested */}
-            </div>
+            {project.tags && project.tags.length > 0 && (
+              <div className="flex flex-wrap gap-2">
+                {project.tags.map((tag, i) => (
+                  <span key={i} className="text-white/90 bg-white/10 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold border border-white/20">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            )}
           </div>
         </div>
 
         {/* Content Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
           
           {/* Main Content (Left side, 2 columns) */}
           <div className="lg:col-span-2 space-y-8">
-            {/* Project Details box (from cards) */}
-            <section className="bg-card border border-border rounded-3xl p-6">
-              <div className="flex flex-col gap-3">
-                <h2 className="text-2xl font-bold text-foreground">{project.title}</h2>
-                <p className="text-muted-foreground">{project.description}</p>
+            
+            {/* Project Details */}
+            <section className="bg-card border border-border rounded-3xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 mb-4">
+                <BookOpen size={24} className="text-[#39687a]" />
+                <h2 className="text-2xl font-bold text-foreground">Project Details</h2>
+              </div>
+              <div className="prose prose-slate dark:prose-invert max-w-none text-muted-foreground">
+                <p className="text-base leading-relaxed whitespace-pre-wrap">{project.details}</p>
               </div>
             </section>
 
             {/* Video Demo Section */}
-            {project.videoLink && (
-              <section>
-                <h2 className="text-2xl font-bold text-foreground mb-4 flex items-center gap-2">
-                  <Youtube className="text-red-500" /> Project Demo
+            {project.videoDemoLink && (
+              <section className="bg-card border border-border rounded-3xl p-6 sm:p-8">
+                <h2 className="text-2xl font-bold text-foreground mb-6 flex items-center gap-2">
+                  <Youtube size={24} className="text-red-500" /> Video Demonstration
                 </h2>
-                <HoverVideoPlayer url={project.videoLink} />
+                <div className="aspect-video rounded-2xl overflow-hidden border border-border bg-black">
+                  <iframe
+                    src={project.videoDemoLink}
+                    title="Project Demo"
+                    frameBorder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                    className="w-full h-full"
+                  />
+                </div>
               </section>
             )}
-
           </div>
 
           {/* Sticky Sidebar (Right side, 1 column) */}
-          <div className="space-y-8">
+          <div className="space-y-6">
             <div className="sticky top-32">
               
-              {/* Tech Stack Card */}
-              <div className="bg-card border border-border rounded-3xl p-8 shadow-sm mb-8">
-                <h3 className="text-xl font-bold text-foreground mb-6 flex items-center gap-2">
-                  <Code className="text-blue-500" /> Technology Stack
-                </h3>
-                <div className="flex flex-wrap gap-2">
-                  {project.techStack.map((tech, i) => (
-                    <span key={i} className="bg-secondary text-foreground font-medium px-4 py-2 rounded-xl text-sm border border-border">
-                      {tech}
+              {/* Pricing Card */}
+              <div className="bg-card border border-border rounded-3xl p-6 sm:p-8 shadow-sm mb-6">
+                <h3 className="text-xl font-bold text-foreground mb-6">Pricing</h3>
+                
+                <div className="flex items-baseline gap-2 mb-2">
+                  {hasDiscount && (
+                    <span className="text-lg font-bold text-muted-foreground line-through">
+                      ₹{project.basePrice}
                     </span>
-                  ))}
+                  )}
+                  <span className="text-4xl font-black text-foreground">
+                    {finalPrice === 0 ? 'Free' : `₹${finalPrice}`}
+                  </span>
                 </div>
-              </div>
+                
+                {hasDiscount && (
+                  <Badge className="bg-emerald-500/10 text-emerald-600 mb-4">
+                    You save: ₹{project.basePrice - project.discountedPrice}
+                  </Badge>
+                )}
 
-              {/* Prerequisites removed per request */}
+                {project.documentPrice > 0 && (
+                  <div className="mb-6 pt-4 border-t border-border">
+                    <p className="text-sm font-bold text-muted-foreground mb-2">
+                      Add Project Documents: <span className="text-emerald-600 font-black text-lg">+₹{project.documentPrice}</span>
+                    </p>
+                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                      <FileText size={16} />
+                      <span>Includes full project documentation</span>
+                    </div>
+                  </div>
+                )}
 
-              {/* Action Buttons */}
-              <div className="bg-card border border-border rounded-3xl p-8 shadow-sm flex flex-col gap-4">
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-muted-foreground font-medium text-lg">Price</span>
-                  <span className="text-3xl font-black text-foreground">{project.price}</span>
-                </div>
-                <button className="w-full bg-blue-600 text-white hover:bg-blue-700 font-bold py-4 rounded-2xl flex items-center justify-center gap-2 transition-all shadow-lg hover:shadow-blue-500/25 active:scale-95 text-lg">
+                <button className="w-full bg-[#39687a] hover:bg-[#39687a]/90 text-white text-base font-bold py-4 rounded-2xl flex items-center justify-center gap-2 shadow-xl transition-all active:scale-95 dark:bg-white dark:hover:bg-gray-100 dark:text-black">
                   <ShoppingCart size={22} /> Buy Now
                 </button>
-                <p className="text-xs text-center text-muted-foreground mt-2">
-                  Instant access to source code and complete video tutorial
+                <p className="text-xs text-center text-muted-foreground mt-3">
+                  Instant delivery after payment
                 </p>
               </div>
 
+              {/* Quick Info Card */}
+              <div className="bg-card border border-border rounded-3xl p-6 sm:p-8 shadow-sm">
+                <h3 className="text-xl font-bold text-foreground mb-6">Quick Info</h3>
+                
+                <div className="space-y-4">
+                  <div className="flex items-start gap-3">
+                    <Home size={20} className="text-[#39687a] shrink-0 mt-0.5" />
+                    <div>
+                      <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Category</p>
+                      <p className="text-sm font-semibold text-foreground">{project.category}</p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <FileText size={20} className="text-[#39687a] shrink-0 mt-0.5" />
+                    <div>
+                      <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Subcategory</p>
+                      <p className="text-sm font-semibold text-foreground">{project.subcategory}</p>
+                    </div>
+                  </div>
+
+                  {project.domain && (
+                    <div className="flex items-start gap-3">
+                      <Code size={20} className="text-[#39687a] shrink-0 mt-0.5" />
+                      <div>
+                        <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Domain</p>
+                        <p className="text-sm font-semibold text-foreground">{project.domain}</p>
+                      </div>
+                    </div>
+                  )}
+
+                  {project.documentPath && (
+                    <div className="flex items-start gap-3">
+                      <FileText size={20} className="text-emerald-500 shrink-0 mt-0.5" />
+                      <div>
+                        <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Documents</p>
+                        <p className="text-sm font-semibold text-emerald-600">Available</p>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
             </div>
           </div>
         </div>
-
       </div>
     </div>
   );
