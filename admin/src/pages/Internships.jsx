@@ -33,18 +33,18 @@ const Internships = () => {
     const fetchInitialData = async () => {
       setLoading(true);
       try {
-        const response = await adminApi.get('/admin/internships');
+        const response = await adminApi.get('/internships');
         if (response.data.success) {
-          const mapped = response.data.internships.map(i => ({
+          const mapped = response.data.data.map(i => ({
             id: i._id,
-            role: i.title,
+            role: i.role || i.title,
             company: i.company || "11-Planet",
             type: i.type || "Online",
-            domain: i.category || i.domain || "Research",
-            poster: i.thumbnail || i.poster,
+            domain: i.domain || i.category || "Research",
+            poster: i.posterUrl || i.thumbnail || i.poster,
             mentor: i.mentor || { name: "N/A" },
             postedAt: i.createdAt,
-            status: i.status === 'open' ? 'Active' : 'Closed',
+            status: i.status === 'open' || i.status === 'Active' ? 'Active' : 'Closed',
             ...i
           }));
           setInternships(mapped);
@@ -84,7 +84,7 @@ const Internships = () => {
       label: 'Poster',
       render: (row) => (
         <img
-          src={row.posterUrl || "https://via.placeholder.com/150"}
+          src={row.posterUrl || row.poster || "https://via.placeholder.com/150"}
           alt={row.role}
           className="w-10 h-10 rounded-lg object-cover bg-muted border border-border"
         />
@@ -169,7 +169,7 @@ const Internships = () => {
   const handleDelete = async () => {
     try {
       setLoading(true);
-      const response = await adminApi.delete(`/admin/internships/${deletingId}`);
+      const response = await adminApi.delete(`/internships/${deletingId}`);
       if (response.data.success) {
         setInternships(internships.filter(i => i.id !== deletingId));
         toast.success('Internship deleted successfully');
@@ -185,10 +185,22 @@ const Internships = () => {
   };
 
   const handleFormSuccess = (newData) => {
+    const mapped = {
+      id: newData._id,
+      role: newData.role || newData.title,
+      company: newData.company || "11-Planet",
+      type: newData.type || "Online",
+      domain: newData.domain || newData.category || "Research",
+      poster: newData.posterUrl || newData.thumbnail || newData.poster,
+      mentor: newData.mentor || { name: "N/A" },
+      postedAt: newData.createdAt,
+      status: newData.status === 'open' || newData.status === 'Active' ? 'Active' : 'Closed',
+      ...newData
+    };
     if (selectedInternship) {
-      setInternships(internships.map(i => i._id === newData._id ? newData : i));
+      setInternships(internships.map(i => i._id === newData._id ? mapped : i));
     } else {
-      setInternships([newData, ...internships]);
+      setInternships([mapped, ...internships]);
     }
   };
 

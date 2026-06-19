@@ -9,10 +9,18 @@ import {
 import { Check, Filter } from 'lucide-react';
 import { INTERNSHIP_DOMAINS, INTERNSHIP_DURATIONS, INTERNSHIP_TYPES } from '../../data/internship';
 
-export default function FilterBar({ filter, onFilterChange, onReset }) {
+export default function FilterBar({ filter, onFilterChange, onReset, internships = [] }) {
   const handleDomain = (val) => onFilterChange({ ...filter, domain: val === 'All' ? null : val });
   const handleType = (val) => onFilterChange({ ...filter, type: val === 'All' ? null : val });
   const handleDuration = (val) => onFilterChange({ ...filter, duration: val === 'All' ? null : val });
+
+  const uniqueDomains = internships.length > 0
+    ? [...new Set(internships.map(i => i.domain))].filter(Boolean)
+    : INTERNSHIP_DOMAINS;
+
+  const uniqueDurations = internships.length > 0
+    ? [...new Set(internships.map(i => i.duration))].filter(Boolean).sort()
+    : INTERNSHIP_DURATIONS;
 
   return (
     <div className="w-full flex flex-col gap-8">
@@ -42,7 +50,7 @@ export default function FilterBar({ filter, onFilterChange, onReset }) {
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="All">All Domains</SelectItem>
-            {INTERNSHIP_DOMAINS.map(d => (
+            {uniqueDomains.map(d => (
               <SelectItem key={d} value={d}>{d}</SelectItem>
             ))}
           </SelectContent>
@@ -75,7 +83,7 @@ export default function FilterBar({ filter, onFilterChange, onReset }) {
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="All">All Durations</SelectItem>
-            {INTERNSHIP_DURATIONS.map(d => (
+            {uniqueDurations.map(d => (
               <SelectItem key={d} value={d}>{d}</SelectItem>
             ))}
           </SelectContent>

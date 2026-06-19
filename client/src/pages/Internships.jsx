@@ -60,7 +60,7 @@ export default function Internships() {
   const filtered = useMemo(() => {
     return internships.filter(i => {
       const matchDomain = !filter.domain || i.domain === filter.domain;
-      const matchType = !filter.type || i.type === filter.type;
+      const matchType = !filter.type || i.type?.toLowerCase() === filter.type?.toLowerCase();
       const matchDuration = !filter.duration || i.duration === filter.duration;
       const matchStipend = parseStipend(i.stipend) >= (filter.minStipend || 0);
       const matchSearch = i.role?.toLowerCase().includes(debouncedSearch.toLowerCase()) ||
@@ -161,6 +161,7 @@ export default function Internships() {
                       filter={filter}
                       onFilterChange={setFilter}
                       onReset={() => setFilter({ domain: null, type: null, duration: null, minStipend: 0 })}
+                      internships={internships}
                     />
                    </div>
                  </motion.div>
@@ -184,6 +185,7 @@ export default function Internships() {
                       filter={filter}
                       onFilterChange={setFilter}
                       onReset={() => setFilter({ domain: null, type: null, duration: null, minStipend: 0 })}
+                      internships={internships}
                     />
                   </div>
                 </motion.div>
