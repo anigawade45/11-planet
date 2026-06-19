@@ -1,22 +1,23 @@
 import React, { useState, useEffect } from 'react';
 import DataTable from '@/components/shared/DataTable';
-import { cn } from '@/lib/utils';
+import { cn, getUserInitials } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
+import StatusBadge from '@/components/shared/StatusBadge';
 import { Button } from '@/components/ui/button';
-import { 
-  Sheet, 
-  SheetContent, 
-  SheetHeader, 
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
   SheetTitle,
   SheetDescription,
   SheetFooter
 } from '@/components/ui/sheet';
-import { 
-  Select, 
-  SelectContent, 
-  SelectItem, 
-  SelectTrigger, 
-  SelectValue 
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue
 } from '@/components/ui/select';
 import adminApi from '@/lib/adminApi';
 import { Eye, ShieldAlert, UserCheck, Trash2, Mail, Calendar, Briefcase } from 'lucide-react';
@@ -58,14 +59,14 @@ const Users = () => {
   }, [filters]);
 
   const columns = [
-    { 
-      key: 'name', 
-      label: 'User', 
+    {
+      key: 'name',
+      label: 'User',
       sortable: true,
       render: (row) => (
         <div className="flex items-center gap-3">
           <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center font-bold text-[10px] text-primary">
-            {row.name ? row.name.trim().split(/\s+/).map(n => n[0]).join('').toUpperCase().substring(0, 2) : 'U'}
+            {getUserInitials(row.name)}
           </div>
           <div>
             <p className="text-sm font-bold">{row.name}</p>
@@ -77,17 +78,13 @@ const Users = () => {
     { key: 'profession', label: 'Profession', render: (row) => <Badge variant="outline" className="rounded-full">{row.profession}</Badge> },
     { key: 'degree', label: 'Degree' },
     { key: 'joined', label: 'Joined Date', sortable: true },
-    { 
-      key: 'status', 
+    {
+      key: 'status',
       label: 'Status',
-      render: (row) => (
-        <Badge className={cn("rounded-full", row.status === 'Active' ? "bg-emerald-500/10 text-emerald-600 border-none" : "bg-rose-500/10 text-rose-600 border-none")}>
-          {row.status}
-        </Badge>
-      )
+      render: (row) => <StatusBadge status={row.status || 'Active'} />
     },
-    { 
-      key: 'actions', 
+    {
+      key: 'actions',
       label: 'Actions',
       render: (row) => (
         <div className="flex items-center gap-2">
@@ -121,8 +118,8 @@ const Users = () => {
           <p className="text-muted-foreground italic">Monitor and moderate registered users.</p>
         </div>
         <div className="flex items-center gap-3">
-          <Select 
-            value={filters.profession} 
+          <Select
+            value={filters.profession}
             onValueChange={(val) => setFilters({ ...filters, profession: val })}
           >
             <SelectTrigger className="w-[180px] h-11 rounded-xl bg-card">
@@ -139,9 +136,9 @@ const Users = () => {
         </div>
       </div>
 
-      <DataTable 
-        columns={columns} 
-        data={users} 
+      <DataTable
+        columns={columns}
+        data={users}
         loading={loading}
         onSearch={(val) => setFilters({ ...filters, search: val })}
         className="hidden md:block"
@@ -154,33 +151,25 @@ const Users = () => {
             <div>
               <div className="flex flex-col gap-2 mb-3">
                 <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center font-bold text-[10px] text-primary shrink-0 mb-1">
-                  {user.name ? user.name.trim().split(/\s+/).map(n => n[0]).join('').toUpperCase().substring(0, 2) : 'U'}
+                  {getUserInitials(user.name)}
                 </div>
                 <div className="min-w-0 w-full">
-                  <p className="font-black text-foreground text-xs leading-tight break-words">{user.name}</p>
+                  <p className="font-black text-foreground text-xs leading-tight wrap-break-word">{user.name}</p>
                   <p className="text-[8px] text-muted-foreground uppercase font-black break-all leading-tight mt-0.5">{user.email}</p>
                 </div>
               </div>
 
               <div className="flex flex-wrap gap-1.5 mb-4">
-                <Badge variant="outline" className="bg-primary/5 text-primary border-primary/20 rounded-md font-bold text-[8px] uppercase tracking-widest break-words max-w-full">
+                <Badge variant="outline" className="bg-primary/5 text-primary border-primary/20 rounded-md font-bold text-[8px] uppercase tracking-widest wrap-break-word max-w-full">
                   {user.profession}
                 </Badge>
-                {user.status === 'Active' ? (
-                  <Badge className="bg-emerald-500/10 text-emerald-600 border-none font-black px-1.5 py-0.5 text-[8px] uppercase tracking-widest rounded-md shrink-0">
-                    Active
-                  </Badge>
-                ) : (
-                  <Badge className="bg-rose-500/10 text-rose-600 border-none font-black px-1.5 py-0.5 text-[8px] uppercase tracking-widest rounded-md shrink-0">
-                    {user.status}
-                  </Badge>
-                )}
+                <StatusBadge status={user.status || 'Active'} variant="mobile" />
               </div>
             </div>
 
             <div className="pt-3 border-t border-border/50">
-              <Button 
-                variant="outline" 
+              <Button
+                variant="outline"
                 onClick={() => handleView(user)}
                 className="w-full h-8 text-[9px] font-black uppercase tracking-[0.2em] border-primary/20 text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-200 rounded-lg"
               >
@@ -197,7 +186,7 @@ const Users = () => {
           <SheetHeader className="space-y-4 mb-8">
             <div className="w-20 h-20 rounded-3xl bg-linear-to-br from-primary to-bs flex items-center justify-center mx-auto shadow-xl shadow-primary/20">
               <span className="text-2xl font-bold text-white uppercase">
-                {selectedUser?.name ? selectedUser.name.trim().split(/\s+/).map(n => n[0]).join('').toUpperCase().substring(0, 2) : 'U'}
+                {getUserInitials(selectedUser?.name)}
               </span>
             </div>
             <div className="text-center">
@@ -227,23 +216,23 @@ const Users = () => {
             <div className="space-y-4">
               <h4 className="text-sm font-black uppercase tracking-widest text-muted-foreground">Admin Actions</h4>
               <div className="grid gap-2">
-                <Button 
-                  variant="outline" 
+                <Button
+                  variant="outline"
                   className="w-full justify-start h-12 rounded-xl hover:bg-primary/5 hover:text-primary transition-all"
                   onClick={() => toast.info('Promotion pending...')}
                 >
                   <ShieldAlert className="w-4 h-4 mr-3" /> Make Administrator
                 </Button>
                 {selectedUser?.status === 'Active' ? (
-                  <Button 
-                    variant="destructive" 
+                  <Button
+                    variant="destructive"
                     className="w-full justify-start h-12 rounded-xl bg-rose-500/10 text-rose-600 hover:bg-rose-600 hover:text-white border-none transition-all shadow-none"
                     onClick={() => handleStatusChange('Banned')}
                   >
                     <Trash2 className="w-4 h-4 mr-3" /> Ban Account
                   </Button>
                 ) : (
-                  <Button 
+                  <Button
                     className="w-full justify-start h-12 rounded-xl bg-emerald-500 text-white hover:bg-emerald-600 transition-all shadow-lg shadow-emerald-500/20"
                     onClick={() => handleStatusChange('Active')}
                   >

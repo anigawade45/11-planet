@@ -3,7 +3,7 @@ import { Outlet } from 'react-router-dom';
 import AdminSidebar from './AdminSidebar';
 import AdminTopbar from './AdminTopbar';
 import { useLayout } from '@/context/LayoutContext';
-import '@/styles/layout/AdminLayout.css';
+import './AdminLayout.css';
 import { motion } from 'framer-motion';
 
 const AdminLayout = () => {

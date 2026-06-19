@@ -1,5 +1,5 @@
 import React from 'react';
-import '@/styles/shared/StatCard.css';
+import './StatCard.css';
 import { motion } from 'framer-motion';
 import { TrendingUp, TrendingDown } from 'lucide-react';
 import { cn } from '@/lib/utils';

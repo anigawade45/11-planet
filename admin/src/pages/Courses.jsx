@@ -3,32 +3,25 @@ import DataTable from '@/components/shared/DataTable';
 import { cn } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue
+} from '@/components/ui/select';
 import { Plus, Edit, Trash2, Eye, EyeOff } from 'lucide-react';
 import { toast } from 'sonner';
 import CourseForm from '@/components/courses/CourseForm';
 import ConfirmDialog from '@/components/shared/ConfirmDialog';
 import adminApi from '@/lib/adminApi';
-import '../styles/pages/Courses.css';
-
-const StatusBadge = ({ status }) => {
-  return (
-    <Badge
-      className={cn(
-        "rounded-full border-none px-3 tracking-wide",
-        status === 'Published'
-          ? "bg-emerald-500/10 text-emerald-600"
-          : "bg-amber-500/10 text-amber-600"
-      )}
-    >
-      {status}
-    </Badge>
-  );
-};
+import StatusBadge from '@/components/shared/StatusBadge';
+import './Courses.css';
 
 const Courses = () => {
   const [courses, setCourses] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [search, setSearch] = useState('');
+  const [filters, setFilters] = useState({ search: '', domain: 'All', level: 'All', status: 'All' });
 
   // Modals specific states
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -53,8 +46,21 @@ const Courses = () => {
 
   const getFilteredData = () => {
     let data = [...courses];
-    if (search) {
-      const q = search.toLowerCase();
+    
+    if (filters.domain !== 'All') {
+      data = data.filter(item => item.domain === filters.domain);
+    }
+    
+    if (filters.level !== 'All') {
+      data = data.filter(item => item.level === filters.level);
+    }
+    
+    if (filters.status !== 'All') {
+      data = data.filter(item => item.status === filters.status);
+    }
+    
+    if (filters.search) {
+      const q = filters.search.toLowerCase();
       data = data.filter(item =>
         item.title?.toLowerCase().includes(q) ||
         item.domain?.toLowerCase().includes(q)
@@ -206,13 +212,65 @@ const Courses = () => {
         </Button>
       </div>
 
+      <div className="bg-card p-4 rounded-2xl border border-border flex items-center gap-4">
+        <div className="flex flex-col sm:flex-row items-center gap-3 w-full">
+          <span className="text-sm font-semibold text-muted-foreground hidden sm:block whitespace-nowrap">Filters:</span>
+
+          <Select
+            value={filters.domain}
+            onValueChange={(val) => setFilters({ ...filters, domain: val })}
+          >
+            <SelectTrigger className="w-full sm:w-40 h-10 rounded-xl bg-background border-border text-slate-900 dark:text-slate-50">
+              <SelectValue placeholder="Domain" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="All">All Domains</SelectItem>
+              <SelectItem value="IT">IT</SelectItem>
+              <SelectItem value="Hardware">Hardware</SelectItem>
+              <SelectItem value="Research">Research</SelectItem>
+              <SelectItem value="Design">Design</SelectItem>
+              <SelectItem value="Business">Business</SelectItem>
+            </SelectContent>
+          </Select>
+
+          <Select
+            value={filters.level}
+            onValueChange={(val) => setFilters({ ...filters, level: val })}
+          >
+            <SelectTrigger className="w-full sm:w-40 h-10 rounded-xl bg-background border-border text-slate-900 dark:text-slate-50">
+              <SelectValue placeholder="Level" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="All">All Levels</SelectItem>
+              <SelectItem value="Beginner">Beginner</SelectItem>
+              <SelectItem value="Intermediate">Intermediate</SelectItem>
+              <SelectItem value="Advanced">Advanced</SelectItem>
+            </SelectContent>
+          </Select>
+
+          <Select
+            value={filters.status}
+            onValueChange={(val) => setFilters({ ...filters, status: val })}
+          >
+            <SelectTrigger className="w-full sm:w-40 h-10 rounded-xl bg-background border-border text-slate-900 dark:text-slate-50">
+              <SelectValue placeholder="Status" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="All">All Status</SelectItem>
+              <SelectItem value="Published">Published</SelectItem>
+              <SelectItem value="Draft">Draft</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+      </div>
+
       <div className="bg-card rounded-2xl border border-border overflow-hidden">
         <div className="hidden md:block">
           <DataTable
             columns={columns}
             data={getFilteredData()}
             loading={loading}
-            onSearch={(val) => setSearch(val)}
+            onSearch={(val) => setFilters({ ...filters, search: val })}
           />
         </div>
 
@@ -233,9 +291,7 @@ const Courses = () => {
               </div>
               <div className="flex flex-wrap gap-1.5 mb-3">
                 <Badge variant="outline" className="text-[8px] font-bold px-1.5 py-0 rounded-md truncate max-w-full">{row.level}</Badge>
-                <Badge className={cn("rounded-md border-none px-1.5 py-0 text-[8px] font-bold uppercase tracking-widest", row.status === 'Published' ? "bg-emerald-500/10 text-emerald-600" : "bg-amber-500/10 text-amber-600")}>
-                  {row.status || 'Draft'}
-                </Badge>
+                <StatusBadge status={row.status || 'Draft'} variant="mobile" />
               </div>
               <div className="flex items-center justify-between mb-3">
                 <span className="font-black text-[10px] text-foreground">{row.price == 0 ? 'Free' : `₹${row.price}`}</span>

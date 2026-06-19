@@ -10,9 +10,9 @@ export const LayoutProvider = ({ children }) => {
   const toggleMobileMenu = () => setIsMobileMenuOpen(prev => !prev);
 
   return (
-    <LayoutContext.Provider value={{ 
-      isSidebarCollapsed, 
-      toggleSidebar, 
+    <LayoutContext.Provider value={{
+      isSidebarCollapsed,
+      toggleSidebar,
       setIsSidebarCollapsed,
       isMobileMenuOpen,
       toggleMobileMenu,

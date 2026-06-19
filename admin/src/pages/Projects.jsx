@@ -9,13 +9,8 @@ import ProjectForm from '@/components/projects/ProjectForm';
 import ConfirmDialog from '@/components/shared/ConfirmDialog';
 import adminApi from '@/lib/adminApi';
 import { motion, AnimatePresence } from 'framer-motion';
-
-const categoriesConfig = {
-  "School Projects": ["Physics Projects", "Chemistry Projects", "Biology / Life Science", "Environmental Science", "Mathematics Models", "Robotics & Automation", "Electronics & IoT", "Renewable Energy", "Computer Science & Coding", "DIY Working Models"],
-  "Diploma Projects": ["Computer Engineering", "IT", "Electrical", "Mechanical", "Civil", "Electronics", "AI & Data Science", "IoT", "Final Year Projects"],
-  "UG Degree Projects": ["BE / BTech Projects", "BCA Projects", "BBA Projects"],
-  "PG Degree Projects": ["ME / MTech Projects", "MBA Projects", "MCA Projects"]
-};
+import LoadingSpinner from '@/components/shared/LoadingSpinner';
+import { categoriesConfig } from '@/lib/constants';
 
 const getCategoryColor = (category) => {
   if (category?.includes('School')) return 'bg-rose-500/10 text-rose-600 border-none';
@@ -325,12 +320,7 @@ const Projects = () => {
         {/* Project Grid (Right Column - dynamically resizes) */}
         <div className="flex-1 w-full relative">
             {loading ? (
-                <div className="flex items-center justify-center min-h-[400px]">
-                    <div className="relative w-16 h-16">
-                        <div className="absolute inset-0 border-4 border-primary/20 rounded-full animate-pulse" />
-                        <div className="absolute inset-0 border-4 border-t-primary rounded-full animate-spin" />
-                    </div>
-                </div>
+                <LoadingSpinner />
             ) : filteredProjects.length === 0 ? (
                 <div className="flex flex-col items-center justify-center min-h-[400px] bg-card/20 rounded-3xl border border-dashed border-border/50 text-center p-8">
                     <BookText className="w-16 h-16 text-muted-foreground/30 mb-4" />

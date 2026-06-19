@@ -15,22 +15,8 @@ import { toast } from 'sonner';
 import InternshipForm from '@/components/internships/InternshipForm';
 import ConfirmDialog from '@/components/shared/ConfirmDialog';
 import adminApi from '@/lib/adminApi';
-import '../styles/pages/Internships.css';
-
-const StatusBadge = ({ status }) => {
-  return (
-    <Badge
-      className={cn(
-        "rounded-full border-none px-3 tracking-wide",
-        status === 'Active'
-          ? "bg-emerald-500/10 text-emerald-600"
-          : "bg-rose-500/10 text-rose-600"
-      )}
-    >
-      {status}
-    </Badge>
-  );
-};
+import StatusBadge from '@/components/shared/StatusBadge';
+import './Internships.css';
 
 const Internships = () => {
   const [internships, setInternships] = useState([]);
@@ -289,9 +275,7 @@ const Internships = () => {
               <div className="flex flex-wrap gap-1.5 mb-3">
                 <Badge variant="outline" className="text-[8px] font-bold px-1.5 py-0 rounded-md truncate max-w-full">{row.domain}</Badge>
                 <Badge variant="outline" className="text-[8px] font-bold px-1.5 py-0 rounded-md">{row.type}</Badge>
-                <Badge className={cn("rounded-md border-none px-1.5 py-0 text-[8px] font-bold uppercase tracking-widest", row.status === 'Active' ? "bg-emerald-500/10 text-emerald-600" : "bg-rose-500/10 text-rose-600")}>
-                  {row.status || 'Active'}
-                </Badge>
+                <StatusBadge status={row.status || 'Active'} variant="mobile" />
               </div>
               <div className="flex gap-2 mt-auto pt-2 border-t border-border/50">
                 <Button 

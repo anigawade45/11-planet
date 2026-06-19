@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import '@/styles/pages/Dashboard.css';
+import './Dashboard.css';
 
 import { motion } from 'framer-motion';
 import { 
@@ -8,18 +8,17 @@ import {
   FileText, 
   IndianRupee, 
   ArrowRight,
-  UserPlus,
   Rocket,
   ShieldCheck,
-  ChevronRight,
   Database
 } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { cn, getUserInitials } from '@/lib/utils';
 import StatCard from '@/components/shared/StatCard';
 import adminApi from '@/lib/adminApi';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Link, useNavigate } from 'react-router-dom';
+import LoadingSpinner from '@/components/shared/LoadingSpinner';
 import {
   ResponsiveContainer,
   AreaChart,
@@ -148,15 +147,7 @@ const Dashboard = () => {
   };
 
   if (isLoading) {
-    return (
-      <div className="flex flex-col items-center justify-center h-full min-h-[60vh] gap-4">
-        <div className="relative w-20 h-20">
-          <div className="absolute inset-0 border-4 border-primary/10 rounded-full" />
-          <div className="absolute inset-0 border-4 border-t-primary rounded-full animate-spin" />
-        </div>
-        <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground animate-pulse">Initializing Dashboard...</p>
-      </div>
-    );
+    return <LoadingSpinner />;
   }
 
   return (
@@ -308,7 +299,7 @@ const Dashboard = () => {
               <div key={i} className="group/item flex items-center justify-between p-3 md:p-4 rounded-2xl bg-muted/30 border border-border/30 hover:bg-muted/60 hover:border-border/60 transition-all cursor-default">
                 <div className="flex items-center gap-3 md:gap-4 overflow-hidden">
                   <div className="w-10 h-10 md:w-12 md:h-12 rounded-xl flex items-center justify-center bg-primary/10 text-primary font-black text-sm md:text-base shrink-0 group-hover/item:scale-105 transition-transform shadow-inner">
-                    {user.username?.charAt(0).toUpperCase() || 'U'}
+                    {getUserInitials(user.username)}
                   </div>
                   <div className="flex flex-col min-w-0">
                     <span className="text-sm font-black text-foreground truncate break-words">{user.username || 'N/A'}</span>

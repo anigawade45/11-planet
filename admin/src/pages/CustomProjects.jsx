@@ -17,11 +17,13 @@ import {
 } from '@/components/ui/select';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Loader2, Search, FileText, Phone, Calendar, Layers } from 'lucide-react';
+import { Search, FileText, Phone, Calendar } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { toast } from 'sonner';
 import adminApi from '@/lib/adminApi';
-import '../styles/pages/Research.css';
+import { formatDate } from '@/lib/utils';
+import LoadingSpinner from '@/components/shared/LoadingSpinner';
+import ContactStatusBadge from '@/components/shared/ContactStatusBadge';
 
 const CustomProjects = () => {
   const [data, setData] = useState([]);
@@ -50,10 +52,7 @@ const CustomProjects = () => {
     fetchData();
   }, []);
 
-  const formatDate = (dateStr) => {
-    if (!dateStr) return 'N/A';
-    return dateStr.substring(0, 10);
-  };
+  // formatDate is now imported from '@/lib/utils'
 
   const filteredData = data.filter(item => {
     // 1. Search Query
@@ -148,12 +147,7 @@ const CustomProjects = () => {
       </div>
 
       {loading ? (
-        <div className="flex items-center justify-center min-h-[400px]">
-          <div className="relative w-16 h-16">
-            <div className="absolute inset-0 border-4 border-primary/20 rounded-full animate-pulse" />
-            <div className="absolute inset-0 border-4 border-t-primary rounded-full animate-spin" />
-          </div>
-        </div>
+        <LoadingSpinner />
       ) : sortedData.length === 0 ? (
         <div className="flex flex-col items-center justify-center min-h-[400px] bg-card/20 rounded-3xl border border-dashed border-border/50 text-center p-8">
           <FileText className="w-16 h-16 text-muted-foreground/30 mb-4" />
@@ -221,19 +215,7 @@ const CustomProjects = () => {
                         </div>
                       </TableCell>
                       <TableCell className="py-4 px-6">
-                        {item.contactStatus === 'contacted' ? (
-                          <Badge className="bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400 border-none font-black px-2.5 py-1 text-[10px] uppercase tracking-[0.2em] rounded-lg">
-                            Contacted
-                          </Badge>
-                        ) : item.contactStatus === 'discarded' ? (
-                          <Badge className="bg-slate-500/10 text-slate-600 dark:bg-slate-500/20 dark:text-slate-400 border-none font-black px-2.5 py-1 text-[10px] uppercase tracking-[0.2em] rounded-lg">
-                            Discarded
-                          </Badge>
-                        ) : (
-                          <Badge className="bg-amber-500/10 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400 border-none font-black px-2.5 py-1 text-[10px] uppercase tracking-[0.2em] rounded-lg shadow-[0_0_15px_rgba(245,158,11,0.2)]">
-                            Pending
-                          </Badge>
-                        )}
+                        <ContactStatusBadge status={item.contactStatus} />
                       </TableCell>
                       <TableCell className="py-4 px-6 text-right">
                         <Button 
@@ -258,19 +240,7 @@ const CustomProjects = () => {
                 <div>
                   <div className="flex flex-col items-start gap-2 mb-2">
                     <span className="font-black text-foreground text-xs leading-tight break-words">{item.student1Name}</span>
-                    {item.contactStatus === 'contacted' ? (
-                      <Badge className="bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400 border-none font-black px-1.5 py-0.5 text-[8px] uppercase tracking-widest rounded-md shrink-0 w-fit">
-                        Contacted
-                      </Badge>
-                    ) : item.contactStatus === 'discarded' ? (
-                      <Badge className="bg-slate-500/10 text-slate-600 dark:bg-slate-500/20 dark:text-slate-400 border-none font-black px-1.5 py-0.5 text-[8px] uppercase tracking-widest rounded-md shrink-0 w-fit">
-                        Discarded
-                      </Badge>
-                    ) : (
-                      <Badge className="bg-amber-500/10 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400 border-none font-black px-1.5 py-0.5 text-[8px] uppercase tracking-widest rounded-md shrink-0 w-fit">
-                        Pending
-                      </Badge>
-                    )}
+                    <ContactStatusBadge status={item.contactStatus} variant="mobile" />
                   </div>
 
                   <Badge variant="outline" className="bg-primary/5 text-primary border-primary/20 rounded-md font-bold text-[8px] uppercase tracking-widest mb-2 block w-fit break-words max-w-full">

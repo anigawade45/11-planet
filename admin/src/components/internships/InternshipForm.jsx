@@ -22,40 +22,9 @@ import { useDropzone } from 'react-dropzone';
 import { toast } from 'sonner';
 import { Loader2, Image as ImageIcon, X } from 'lucide-react';
 import adminApi from '@/lib/adminApi';
-import '../../styles/components/InternshipForm.css';
+import './InternshipForm.css';
+import TagInput from '@/components/shared/TagInput';
 
-// Simple tag input component
-function TagInput({ tags, setTags, placeholder }) {
-  const [input, setInput] = useState('');
-  const handleKey = (e) => {
-    if (e.key === 'Enter') {
-      e.preventDefault(); 
-      if (input.trim() && !tags.includes(input.trim())) {
-        setTags([...tags, input.trim()]);
-        setInput('');
-      } else if (tags.includes(input.trim())) {
-        toast.error("Tag already exists");
-      }
-    }
-  };
-  return (
-    <div className='flex flex-wrap gap-2 border border-input rounded-xl p-3 bg-background focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 transition-all min-h-[50px]'>
-      {tags.map((t, i) => (
-        <span key={i} className='chip'>
-          {t} 
-          <button type="button" onClick={() => setTags(tags.filter((_, j) => j !== i))}>×</button>
-        </span>
-      ))}
-      <input 
-        className="flex-1 min-w-[120px] bg-transparent outline-none text-slate-900 dark:text-slate-50 text-sm placeholder:text-muted-foreground"
-        value={input} 
-        onChange={e => setInput(e.target.value)} 
-        onKeyDown={handleKey} 
-        placeholder={placeholder}
-      />
-    </div>
-  );
-}
 
 const InternshipForm = ({ open, onClose, internship = null, onSuccess }) => {
   const [loading, setLoading] = useState(false);

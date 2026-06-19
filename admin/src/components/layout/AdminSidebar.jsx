@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import '@/styles/layout/AdminSidebar.css';
+import './AdminSidebar.css';
 
 import { NavLink } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
