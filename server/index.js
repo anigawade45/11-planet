@@ -97,9 +97,17 @@ app.use((req, res) => {
    Global Error Handler
 ---------------------------------- */
 app.use((err, req, res, next) => {
-    console.error('❌ Error:', err);
+    const isApiError = err instanceof ApiError;
+    const statusCode = err.statusCode || err.status || 500;
+    const isClientError = (isApiError && err.statusCode < 500) || (statusCode < 500);
 
-    if (err instanceof ApiError) {
+    if (isClientError) {
+        console.warn(`⚠️  Client Error: [${statusCode}] ${err.message}`);
+    } else {
+        console.error('❌ Server Error:', err);
+    }
+
+    if (isApiError) {
         return res.status(err.statusCode).json({
             success: false,
             message: err.message,
@@ -107,7 +115,7 @@ app.use((err, req, res, next) => {
         });
     }
 
-    return res.status(err.statusCode || 500).json({
+    return res.status(statusCode).json({
         success: false,
         message: err.message || 'Internal Server Error',
         ...(process.env.NODE_ENV === 'development' && {
