@@ -119,29 +119,7 @@ export const deleteInternship = async (req, res, next) => {
     } catch (error) { next(error); }
 };
 
-// --- Course Management ---
-import Course from "../models/Course.model.js";
-export const getAllCourses = async (req, res, next) => {
-    try {
-        const courses = await Course.find().sort({ createdAt: -1 });
-        res.status(200).json({ success: true, courses });
-    } catch (error) { next(error); }
-};
 
-export const createCourse = async (req, res, next) => {
-    try {
-        const course = await Course.create(req.body);
-        res.status(201).json({ success: true, course });
-    } catch (error) { next(error); }
-};
-
-export const deleteCourse = async (req, res, next) => {
-    try {
-        const course = await Course.findByIdAndDelete(req.params.id);
-        if (!course) throw new ApiError(404, "Course not found");
-        res.status(200).json({ success: true, message: "Course deleted" });
-    } catch (error) { next(error); }
-};
 
 // --- Research Management ---
 import Research from "../models/Research.model.js";
