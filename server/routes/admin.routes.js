@@ -38,20 +38,25 @@ const router = express.Router();
 
 // Middleware to verify Admin JWT
 const verifyAdmin = (req, res, next) => {
-    const token = req.headers.authorization?.split(" ")[1];
+    const authHeader = req.headers.authorization;
+    if (!authHeader || !authHeader.startsWith("Bearer ")) {
+        return next(new ApiError(401, "Unauthorized: No token provided"));
+    }
+
+    const token = authHeader.split(" ")[1];
     if (!token) {
-        throw new ApiError(401, "Unauthorized: No token provided");
+        return next(new ApiError(401, "Unauthorized: No token provided"));
     }
 
     try {
         const decoded = jwt.verify(token, process.env.JWT_SECRET);
         if (decoded.role !== 'admin') {
-            throw new ApiError(403, "Forbidden: Admin access only");
+            return next(new ApiError(403, "Forbidden: Admin access only"));
         }
         req.adminId = decoded.id;
         next();
     } catch (error) {
-        throw new ApiError(401, "Unauthorized: Invalid token");
+        return next(new ApiError(401, "Unauthorized: Invalid token"));
     }
 };
 
