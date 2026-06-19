@@ -61,14 +61,46 @@ const createProject = asyncHandler(async (req, res) => {
     });
 });
 
-// @desc    Get all student projects
-// @route   GET /api/admin/student-projects
-// @access  Private/Admin
+// @desc    Get student project list, optionally filtered by category/subcategory/domain/search
+// @route   GET /api/projects
+// @access  Public
 const getProjects = asyncHandler(async (req, res) => {
-    const projects = await StudentProject.find().sort({ createdAt: -1 });
+    const { category, subcategory, domain, search } = req.query;
+    const filter = {};
+
+    if (category) filter.category = new RegExp(`^${category}$`, 'i');
+    if (subcategory) filter.subcategory = new RegExp(`^${subcategory}$`, 'i');
+    if (domain) filter.domain = new RegExp(`^${domain}$`, 'i');
+    if (search) {
+        const text = new RegExp(search, 'i');
+        filter.$or = [
+            { name: text },
+            { details: text },
+            { domain: text },
+        ];
+    }
+
+    const projects = await StudentProject.find(filter).sort({ createdAt: -1 });
     return res.status(200).json({
         success: true,
         data: projects
+    });
+});
+
+// @desc    Get a single student project by id
+// @route   GET /api/projects/:id
+// @access  Public
+const getProjectById = asyncHandler(async (req, res) => {
+    const { id } = req.params;
+    const project = await StudentProject.findById(id);
+
+    if (!project) {
+        throw new ApiError(404, 'Project not found');
+    }
+
+    return res.status(200).json({
+        success: true,
+        data: project
     });
 });
 
@@ -143,6 +175,7 @@ const deleteProject = asyncHandler(async (req, res) => {
 export {
     createProject,
     getProjects,
+    getProjectById,
     updateProject,
     deleteProject
 };

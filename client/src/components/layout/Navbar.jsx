@@ -36,6 +36,9 @@ const Navbar = () => {
   const activeTweenRefs = useRef([]);
   const timeoutRef = useRef(null);
 
+  const studentProjectLink = (subcategory) =>
+    `/student-projects?subcategory=${encodeURIComponent(subcategory)}`;
+
   const navLinks = [
     {
       title: "For Student",
@@ -44,56 +47,56 @@ const Navbar = () => {
       subItems: [
         {
           label: "Student Projects",
-          href: "#student-projects",
+          href: "/student-projects",
           icon: GraduationCap,
           subItems: [
             {
               label: "School Projects",
-              href: "#school",
+              href: "/student-projects",
               subItems: [
-                { label: "Physics Projects", href: "#school-physics" },
-                { label: "Chemistry Projects", href: "#school-chemistry" },
-                { label: "Biology / Life Science", href: "#school-biology" },
-                { label: "Environmental Science", href: "#school-environmental" },
-                { label: "Mathematics Models", href: "#school-maths" },
-                { label: "Robotics & Automation", href: "#school-robotics" },
-                { label: "Electronics & IoT", href: "#school-electronics" },
-                { label: "Renewable Energy", href: "#school-energy" },
-                { label: "Computer Science & Coding", href: "#school-cs" },
-                { label: "DIY Working Models", href: "#school-diy" },
+                { label: "Physics Projects", href: studentProjectLink("Physics Projects") },
+                { label: "Chemistry Projects", href: studentProjectLink("Chemistry Projects") },
+                { label: "Biology / Life Science", href: studentProjectLink("Biology / Life Science") },
+                { label: "Environmental Science", href: studentProjectLink("Environmental Science") },
+                { label: "Mathematics Models", href: studentProjectLink("Mathematics Models") },
+                { label: "Robotics & Automation", href: studentProjectLink("Robotics & Automation") },
+                { label: "Electronics & IoT", href: studentProjectLink("Electronics & IoT") },
+                { label: "Renewable Energy", href: studentProjectLink("Renewable Energy") },
+                { label: "Computer Science & Coding", href: studentProjectLink("Computer Science & Coding") },
+                { label: "DIY Working Models", href: studentProjectLink("DIY Working Models") },
               ],
             },
             {
               label: "Diploma Projects",
-              href: "#diploma",
+              href: "/student-projects",
               subItems: [
-                { label: "Computer Engineering", href: "#diploma-computer" },
-                { label: "IT", href: "#diploma-it" },
-                { label: "Electrical", href: "#diploma-electrical" },
-                { label: "Mechanical", href: "#diploma-mechanical" },
-                { label: "Civil", href: "#diploma-civil" },
-                { label: "Electronics", href: "#diploma-electronics" },
-                { label: "AI & Data Science", href: "#diploma-ai-ds" },
-                { label: "IoT", href: "#diploma-iot" },
-                { label: "Final Year Projects", href: "#diploma-final" },
+                { label: "Computer Engineering", href: studentProjectLink("Computer Engineering") },
+                { label: "IT", href: studentProjectLink("IT") },
+                { label: "Electrical", href: studentProjectLink("Electrical") },
+                { label: "Mechanical", href: studentProjectLink("Mechanical") },
+                { label: "Civil", href: studentProjectLink("Civil") },
+                { label: "Electronics", href: studentProjectLink("Electronics") },
+                { label: "AI & Data Science", href: studentProjectLink("AI & Data Science") },
+                { label: "IoT", href: studentProjectLink("IoT") },
+                { label: "Final Year Projects", href: studentProjectLink("Final Year Projects") },
               ],
             },
             {
               label: "UG Degree Projects",
-              href: "#ug-degree",
+              href: "/student-projects",
               subItems: [
-                { label: "BE / BTech Projects", href: "#be-projects" },
-                { label: "BCA Projects", href: "#bca-projects" },
-                { label: "BBA Projects", href: "#bba-projects" },
+                { label: "BE / BTech Projects", href: studentProjectLink("BE / BTech Projects") },
+                { label: "BCA Projects", href: studentProjectLink("BCA Projects") },
+                { label: "BBA Projects", href: studentProjectLink("BBA Projects") },
               ],
             },
             {
               label: "PG Degree Projects",
-              href: "#pg-degree",
+              href: "/student-projects",
               subItems: [
-                { label: "ME / MTech Projects", href: "#me-mtech" },
-                { label: "MBA Projects", href: "#mba-projects" },
-                { label: "MCA Projects", href: "#mca-projects" },
+                { label: "ME / MTech Projects", href: studentProjectLink("ME / MTech Projects") },
+                { label: "MBA Projects", href: studentProjectLink("MBA Projects") },
+                { label: "MCA Projects", href: studentProjectLink("MCA Projects") },
               ],
             },
           ],
