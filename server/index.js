@@ -21,7 +21,7 @@ const app = express();
 /* ---------------------------------
    CORS Configuration
 ---------------------------------- */
-const allowedOrigins = [
+const allowedOrigins = [  
     process.env.FRONTEND_URL,
     process.env.CLIENT_URL,
     process.env.ADMIN_URL,
