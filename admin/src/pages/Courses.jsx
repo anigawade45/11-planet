@@ -40,7 +40,7 @@ const Courses = () => {
     const fetchCourses = async () => {
       try {
         setLoading(true);
-        const { data } = await adminApi.get('/courses');
+        const { data } = await adminApi.get('/admin/courses');
         setCourses(data.data || []);
       } catch (error) {
         toast.error("Failed to fetch courses");
@@ -66,7 +66,7 @@ const Courses = () => {
   const togglePublishStatus = async (course) => {
     try {
       const newStatus = course.status === 'Published' ? 'Draft' : 'Published';
-      const { data } = await adminApi.patch(`/courses/${course._id}/status`, { status: newStatus });
+      const { data } = await adminApi.patch(`/admin/courses/${course._id}/status`, { status: newStatus });
       setCourses(courses.map(c => c._id === course._id ? data.data : c));
       toast.success(`Course successfully marked as ${newStatus}`);
     } catch (error) {
@@ -76,7 +76,7 @@ const Courses = () => {
 
   const handleDelete = async () => {
     try {
-      await adminApi.delete(`/courses/${deletingId}`);
+      await adminApi.delete(`/admin/courses/${deletingId}`);
       setCourses(courses.filter(c => c._id !== deletingId));
       toast.success('Course deleted successfully');
     } catch (error) {

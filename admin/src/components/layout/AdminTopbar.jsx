@@ -29,7 +29,7 @@ const AdminTopbar = () => {
   const currentPath = pathName.split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
 
   return (
-    <header className="h-20 bg-background/50 dark:bg-dsb-1/50 backdrop-blur-3xl border-b border-white/10 dark:border-white/5 shadow-[0_8px_30px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgba(0,224,255,0.03)] sticky top-0 z-40 w-full flex items-center justify-between px-8 transition-colors duration-500 whitespace-nowrap">
+    <header className="h-16 bg-white/85 dark:bg-dsb-1/80 backdrop-blur-md border-b border-slate-200 dark:border-white/5 shadow-[0_4px_20px_rgba(0,0,0,0.02)] sticky top-0 z-40 w-full flex items-center justify-between px-8 transition-colors duration-500 whitespace-nowrap">
       <div className="flex items-center gap-6">
         <Button 
           variant="ghost" 

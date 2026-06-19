@@ -283,7 +283,7 @@ const CourseForm = ({ open, onClose, course = null, onSuccess }) => {
 
       let savedCourse;
       if (course) {
-        const { data } = await adminApi.put(`/courses/${course._id}`, form, {
+        const { data } = await adminApi.put(`/admin/courses/${course._id}`, form, {
           headers: { 'Content-Type': 'multipart/form-data' }
         });
         savedCourse = data.data;
@@ -291,7 +291,7 @@ const CourseForm = ({ open, onClose, course = null, onSuccess }) => {
       } else {
         // Explicitly set status to Published for new courses
         form.append('status', 'Published');
-        const { data } = await adminApi.post('/courses', form, {
+        const { data } = await adminApi.post('/admin/courses', form, {
           headers: { 'Content-Type': 'multipart/form-data' }
         });
         savedCourse = data.data;

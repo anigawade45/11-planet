@@ -76,7 +76,7 @@ const Applications = () => {
       render: (row) => (
         <div className="flex items-center gap-3">
           <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center font-bold text-[10px] text-primary">
-            {row.name.split(' ').map(n => n[0]).join('')}
+            {row.name ? row.name.trim().split(/\s+/).map(n => n[0]).join('').toUpperCase().substring(0, 2) : 'U'}
           </div>
           <span className="text-sm font-bold">{row.name}</span>
         </div>

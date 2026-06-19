@@ -20,6 +20,52 @@ import adminApi from '@/lib/adminApi';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Link, useNavigate } from 'react-router-dom';
+import {
+  ResponsiveContainer,
+  AreaChart,
+  Area,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  PieChart,
+  Pie,
+  Cell
+} from 'recharts';
+
+const activityData = [
+  { day: 'Mon', Users: 12, Projects: 3 },
+  { day: 'Tue', Users: 19, Projects: 5 },
+  { day: 'Wed', Users: 32, Projects: 8 },
+  { day: 'Thu', Users: 24, Projects: 6 },
+  { day: 'Fri', Users: 35, Projects: 11 },
+  { day: 'Sat', Users: 48, Projects: 15 },
+  { day: 'Sun', Users: 55, Projects: 21 },
+];
+
+const professionData = [
+  { name: 'Students', value: 580, color: '#00E0FF' },
+  { name: 'Researchers', value: 320, color: '#a855f7' },
+  { name: 'Professionals', value: 240, color: '#10b981' },
+  { name: 'Institutions', value: 90, color: '#f59e0b' },
+];
+
+const CustomTooltip = ({ active, payload, label }) => {
+  if (active && payload && payload.length) {
+    return (
+      <div className="bg-slate-900/90 dark:bg-dsb-2/95 backdrop-blur-md border border-border/40 rounded-2xl p-4 shadow-2xl text-[10px] font-black uppercase tracking-wider text-slate-100">
+        <p className="border-b border-white/10 pb-1.5 mb-1.5 text-slate-400 font-bold">{label}</p>
+        {payload.map((entry, index) => (
+          <p key={index} style={{ color: entry.color }} className="flex items-center gap-2 mt-1">
+            <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: entry.color }} />
+            {entry.name}: <span className="font-extrabold text-white ml-auto">{entry.value}</span>
+          </p>
+        ))}
+      </div>
+    );
+  }
+  return null;
+};
 
 const Dashboard = () => {
   const [isLoading, setIsLoading] = useState(true);
@@ -42,11 +88,20 @@ const Dashboard = () => {
         const statsRes = await adminApi.get('/admin/stats');
         if (statsRes.data.success) {
           const { totalUsers, activeInternships, totalProjects, totalRevenue } = statsRes.data.stats;
+          
+          const formatRevenue = (rev) => {
+            if (!rev) return '₹0';
+            if (typeof rev === 'string') {
+              return rev.startsWith('₹') ? rev : `₹${rev}`;
+            }
+            return `₹${rev.toLocaleString()}`;
+          };
+
           setStats([
             { title: 'Total Users', value: totalUsers?.toLocaleString() || '0', icon: Users, trend: 'up', trendValue: 12, iconColor: "text-neon-cyan" },
             { title: 'Active Internships', value: (activeInternships || 0).toString(), icon: Briefcase, trend: 'up', trendValue: 8, iconColor: "text-emerald-400" },
             { title: 'Total Projects', value: (totalProjects || 0).toString(), icon: FileText, trend: 'up', trendValue: 3, iconColor: "text-rose-400" },
-            { title: 'Total Revenue', value: `₹${totalRevenue?.toLocaleString() || 0}`, icon: IndianRupee, trend: 'up', trendValue: 15, iconColor: "text-amber-400" },
+            { title: 'Total Revenue', value: formatRevenue(totalRevenue), icon: IndianRupee, trend: 'up', trendValue: 15, iconColor: "text-amber-400" },
           ]);
         }
 
@@ -137,6 +192,96 @@ const Dashboard = () => {
         {stats.map((stat) => (
           <StatCard key={stat.title} {...stat} />
         ))}
+      </motion.div>
+
+      {/* Analytics Visualizations Section */}
+      <motion.div variants={itemVariants} className="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8">
+        {/* Activity Telemetry Chart Card */}
+        <div className="lg:col-span-2 bg-card border border-border/50 rounded-3xl p-5 md:p-8 shadow-2xl shadow-primary/5 flex flex-col h-[400px] relative overflow-hidden group">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-neon-cyan/5 rounded-full blur-[100px] pointer-events-none" />
+          <div className="flex items-center justify-between mb-6">
+            <div className="space-y-1">
+              <h2 className="text-xl font-black tracking-tighter text-foreground uppercase">System Telemetry</h2>
+              <p className="text-[9px] uppercase tracking-widest text-muted-foreground font-bold">Daily user registrations & projects</p>
+            </div>
+            <div className="flex gap-2">
+              <span className="flex items-center gap-1.5 text-[8px] font-black uppercase tracking-wider text-neon-cyan bg-neon-cyan/10 px-2.5 py-1 rounded-md">
+                <span className="w-1.5 h-1.5 rounded-full bg-neon-cyan" /> Users
+              </span>
+              <span className="flex items-center gap-1.5 text-[8px] font-black uppercase tracking-wider text-rose-400 bg-rose-400/10 px-2.5 py-1 rounded-md">
+                <span className="w-1.5 h-1.5 rounded-full bg-rose-400" /> Projects
+              </span>
+            </div>
+          </div>
+          <div className="flex-1 w-full min-h-0">
+            <ResponsiveContainer width="100%" height="100%">
+              <AreaChart data={activityData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+                <defs>
+                  <linearGradient id="colorUsers" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#00E0FF" stopOpacity={0.2}/>
+                    <stop offset="95%" stopColor="#00E0FF" stopOpacity={0}/>
+                  </linearGradient>
+                  <linearGradient id="colorProjects" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#f43f5e" stopOpacity={0.2}/>
+                    <stop offset="95%" stopColor="#f43f5e" stopOpacity={0}/>
+                  </linearGradient>
+                </defs>
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(108, 150, 162, 0.08)" />
+                <XAxis dataKey="day" stroke="rgba(108, 150, 162, 0.4)" fontSize={9} tickLine={false} />
+                <YAxis stroke="rgba(108, 150, 162, 0.4)" fontSize={9} tickLine={false} />
+                <Tooltip content={<CustomTooltip />} />
+                <Area type="monotone" dataKey="Users" stroke="#00E0FF" strokeWidth={3} fillOpacity={1} fill="url(#colorUsers)" />
+                <Area type="monotone" dataKey="Projects" stroke="#f43f5e" strokeWidth={3} fillOpacity={1} fill="url(#colorProjects)" />
+              </AreaChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+
+        {/* User Base Distribution Card */}
+        <div className="bg-card border border-border/50 rounded-3xl p-5 md:p-8 shadow-2xl shadow-primary/5 flex flex-col h-[400px] relative overflow-hidden group">
+          <div className="absolute bottom-0 right-0 w-48 h-48 bg-purple-500/5 rounded-full blur-[80px] pointer-events-none" />
+          <div className="space-y-1 mb-6">
+            <h2 className="text-xl font-black tracking-tighter text-foreground uppercase">Sector Allocation</h2>
+            <p className="text-[9px] uppercase tracking-widest text-muted-foreground font-bold">User demographic categorization</p>
+          </div>
+          <div className="flex-grow flex items-center justify-center min-h-0 relative">
+            <ResponsiveContainer width="100%" height="100%">
+              <PieChart>
+                <Pie
+                  data={professionData}
+                  cx="50%"
+                  cy="45%"
+                  innerRadius={65}
+                  outerRadius={90}
+                  paddingAngle={5}
+                  dataKey="value"
+                >
+                  {professionData.map((entry, index) => (
+                    <Cell key={`cell-${index}`} fill={entry.color} />
+                  ))}
+                </Pie>
+                <Tooltip content={<CustomTooltip />} />
+              </PieChart>
+            </ResponsiveContainer>
+            {/* Center Label inside Donut */}
+            <div className="absolute top-[45%] left-1/2 -translate-x-1/2 -translate-y-1/2 text-center pointer-events-none">
+              <span className="text-[8px] font-black uppercase tracking-[0.2em] text-muted-foreground block leading-none mb-1">Total Initiates</span>
+              <span className="text-2xl font-black text-foreground dark:text-white leading-tight">1,230</span>
+            </div>
+          </div>
+          {/* Legend Grid */}
+          <div className="grid grid-cols-2 gap-2 mt-auto pt-4 border-t border-border/30">
+            {professionData.map((entry, idx) => (
+              <div key={idx} className="flex items-center gap-2">
+                <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: entry.color }} />
+                <div className="flex flex-col leading-none">
+                  <span className="text-[8px] font-bold uppercase tracking-wider text-muted-foreground">{entry.name}</span>
+                  <span className="text-[11px] font-black text-foreground dark:text-white">{entry.value}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
       </motion.div>
 
       {/* Dynamic Data Widgets */}

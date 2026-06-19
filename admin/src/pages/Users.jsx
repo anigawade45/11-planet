@@ -65,7 +65,7 @@ const Users = () => {
       render: (row) => (
         <div className="flex items-center gap-3">
           <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center font-bold text-[10px] text-primary">
-            {row.name.split(' ').map(n => n[0]).join('')}
+            {row.name ? row.name.trim().split(/\s+/).map(n => n[0]).join('').toUpperCase().substring(0, 2) : 'U'}
           </div>
           <div>
             <p className="text-sm font-bold">{row.name}</p>
@@ -154,7 +154,7 @@ const Users = () => {
             <div>
               <div className="flex flex-col gap-2 mb-3">
                 <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center font-bold text-[10px] text-primary shrink-0 mb-1">
-                  {user.name.split(' ').map(n => n[0]).join('')}
+                  {user.name ? user.name.trim().split(/\s+/).map(n => n[0]).join('').toUpperCase().substring(0, 2) : 'U'}
                 </div>
                 <div className="min-w-0 w-full">
                   <p className="font-black text-foreground text-xs leading-tight break-words">{user.name}</p>
@@ -197,7 +197,7 @@ const Users = () => {
           <SheetHeader className="space-y-4 mb-8">
             <div className="w-20 h-20 rounded-3xl bg-linear-to-br from-primary to-bs flex items-center justify-center mx-auto shadow-xl shadow-primary/20">
               <span className="text-2xl font-bold text-white uppercase">
-                {selectedUser?.name?.split(' ').map(n => n[0]).join('')}
+                {selectedUser?.name ? selectedUser.name.trim().split(/\s+/).map(n => n[0]).join('').toUpperCase().substring(0, 2) : 'U'}
               </span>
             </div>
             <div className="text-center">

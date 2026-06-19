@@ -43,11 +43,8 @@ export function AuthProvider({ children }) {
 
     // User initials — fallback avatar when no image
     const initials = displayName
-        .split(' ')
-        .map(w => w[0])
-        .join('')
-        .toUpperCase()
-        .slice(0, 2)
+        ? displayName.trim().split(/\s+/).map(w => w[0]).join('').toUpperCase().slice(0, 2)
+        : 'U'
 
     useEffect(() => {
         const fetchProfile = async () => {

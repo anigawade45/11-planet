@@ -24,6 +24,27 @@ const getCategoryColor = (category) => {
   return 'bg-blue-500/10 text-blue-600 border-none';
 };
 
+const getEmbedUrl = (url) => {
+  if (!url) return '';
+  if (url.includes('/embed/')) return url;
+  
+  let videoId = '';
+  try {
+    if (url.includes('youtu.be/')) {
+      videoId = url.split('youtu.be/')[1]?.split(/[?#]/)[0];
+    } else if (url.includes('youtube.com/watch')) {
+      const urlParams = new URLSearchParams(url.split('?')[1]);
+      videoId = urlParams.get('v');
+    } else if (url.includes('youtube.com/shorts/')) {
+      videoId = url.split('youtube.com/shorts/')[1]?.split(/[?#]/)[0];
+    }
+  } catch (e) {
+    console.error('Error parsing video URL:', e);
+  }
+  
+  return videoId ? `https://www.youtube.com/embed/${videoId}` : url;
+};
+
 export default function StudentProjectDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -153,14 +174,14 @@ export default function StudentProjectDetail() {
             </section>
 
             {/* Video Demo Section */}
-            {project.videoDemoLink && (
-              <section className="bg-card border border-border rounded-3xl p-6 sm:p-8">
-                <h2 className="text-2xl font-bold text-foreground mb-6 flex items-center gap-2">
-                  <Youtube size={24} className="text-red-500" /> Video Demonstration
-                </h2>
+            <section className="bg-card border border-border rounded-3xl p-6 sm:p-8">
+              <h2 className="text-2xl font-bold text-foreground mb-6 flex items-center gap-2">
+                <Youtube size={24} className="text-red-500" /> Video Demonstration
+              </h2>
+              {project.videoDemoLink ? (
                 <div className="aspect-video rounded-2xl overflow-hidden border border-border bg-black">
                   <iframe
-                    src={project.videoDemoLink}
+                    src={getEmbedUrl(project.videoDemoLink)}
                     title="Project Demo"
                     frameBorder="0"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -168,8 +189,13 @@ export default function StudentProjectDetail() {
                     className="w-full h-full"
                   />
                 </div>
-              </section>
-            )}
+              ) : (
+                <div className="aspect-video rounded-2xl border-2 border-dashed border-border flex flex-col justify-center items-center p-8 bg-muted/10 text-muted-foreground text-center">
+                  <Youtube size={48} className="text-muted-foreground/30 mb-3" />
+                  <span className="text-sm font-bold uppercase tracking-wider">Video demonstration is not provided for this project</span>
+                </div>
+              )}
+            </section>
           </div>
 
           {/* Sticky Sidebar (Right side, 1 column) */}
