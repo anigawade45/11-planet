@@ -1,6 +1,5 @@
 import React, { useState, useMemo, useCallback, useEffect } from 'react';
 import api from '../lib/api';
-import { courses as initialCourses } from '../data/courses';
 import '../css/courses/Courses.css';
 import useCoursesFilter from '../hooks/useCoursesFilter';
 import useDebounce from '../hooks/useDebounce';
@@ -19,20 +18,22 @@ const Courses = () => {
   useEffect(() => {
     const fetchCourses = async () => {
       try {
-        const res = await api.get('/admin/courses');
+        const res = await api.get('/courses?status=Published');
         if (res.data.success) {
-          const dbCourses = res.data.courses.map(c => ({
+          const dbCourses = res.data.data.map(c => ({
             ...c,
             posterUrl: c.thumbnail || c.posterUrl,
-            domain: c.category || c.domain
+            domain: c.category || c.domain,
+            studentsEnrolled: c.enrolled ?? c.studentsEnrolled,
+            rating: c.rating ?? 4.8,
           }));
-          setCourses([...dbCourses, ...initialCourses]);
+          setCourses(dbCourses);
         } else {
-          setCourses(initialCourses);
+          setCourses([]);
         }
       } catch (err) {
         console.error("Failed to fetch courses:", err);
-        setCourses(initialCourses);
+        setCourses([]);
       } finally {
         setLoading(false);
       }

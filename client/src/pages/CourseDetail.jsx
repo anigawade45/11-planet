@@ -6,6 +6,7 @@ import Testimonials from '../components/home/Testimonials';
 import CourseSyllabus from '../components/course-detail/CourseSyllabus';
 import CourseInstructor from '../components/course-detail/CourseInstructor';
 import '../css/courses/CourseDetail.css';
+import { ArrowLeft } from 'lucide-react';
 
 import CourseHero from '../components/course-detail/CourseHero';
 import CourseTabs from '../components/course-detail/CourseTabs';
