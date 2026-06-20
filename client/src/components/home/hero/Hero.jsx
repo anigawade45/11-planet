@@ -1,26 +1,24 @@
 import React, { useRef, useState, useEffect } from "react";
 import { MoveRight } from "lucide-react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion"; // eslint-disable-line no-unused-vars
-import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import OrbitImages from "@/components/OrbitImages";
 import SplitText from "@/components/SplitText";
 import ShinyText from "@/components/ShinyText";
 import RotatingText from "@/components/RotatingText";
-import StarField from '@/components/shared/StarField'
 import "./hero.css";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 import { planets } from "@/data/planets";
 
 const Hero = () => {
     const mouseX = useMotionValue(0);
     const mouseY = useMotionValue(0);
-    const navigate = useNavigate();
 
     const [isReady, setIsReady] = useState(false);
 
     useEffect(() => {
+        document.title = "11-Planet Ecosystem | Transforming Ideas Into Tech";
         const t = setTimeout(() => setIsReady(true), 1000);
         return () => clearTimeout(t);
     }, []);
@@ -67,32 +65,37 @@ const Hero = () => {
                         transition={{ duration: 0.8, ease: "easeOut" }}
                     >
                         <h1 className="text-5xl sm:text-7xl md:text-8xl lg:text-[100px] font-black leading-[0.9] sm:leading-[0.85] tracking-tighter dark:text-white text-black">
-                            <SplitText
-                                text="Transforming"
-                                className="block"
-                                delay={30}
-                                from={{ opacity: 0, y: 40 }}
-                                to={{ opacity: 1, y: 0 }}
-                            />
-                            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-3 md:gap-x-6">
+                            <span className="sr-only">
+                                Transforming Ideas Into Technology, Excellence, Innovation, and Solutions
+                            </span>
+                            <span aria-hidden="true">
                                 <SplitText
-                                    text="Ideas Into"
-                                    className="inline"
-                                    delay={50}
+                                    text="Transforming"
+                                    className="block"
+                                    delay={30}
                                     from={{ opacity: 0, y: 40 }}
                                     to={{ opacity: 1, y: 0 }}
                                 />
-                                <RotatingText
-                                    texts={["Technology", "Excellence", "Innovation", "Solution"]}
-                                    mainClassName="dark:text-white text-black inline-flex"
-                                    staggerDuration={0.03}
-                                    splitBy="characters"
-                                    rotationInterval={2000}
-                                    animate={{ y: 0, opacity: 1 }}
-                                    initial={{ y: "100%", opacity: 0 }}
-                                    exit={{ y: "-100%", opacity: 0 }}
-                                />
-                            </div>
+                                <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-3 md:gap-x-6">
+                                    <SplitText
+                                        text="Ideas Into"
+                                        className="inline"
+                                        delay={50}
+                                        from={{ opacity: 0, y: 40 }}
+                                        to={{ opacity: 1, y: 0 }}
+                                    />
+                                    <RotatingText
+                                        texts={["Technology", "Excellence", "Innovation", "Solution"]}
+                                        mainClassName="dark:text-white text-black inline-flex"
+                                        staggerDuration={0.03}
+                                        splitBy="characters"
+                                        rotationInterval={2000}
+                                        animate={{ y: 0, opacity: 1 }}
+                                        initial={{ y: "100%", opacity: 0 }}
+                                        exit={{ y: "-100%", opacity: 0 }}
+                                    />
+                                </div>
+                            </span>
                         </h1>
                     </motion.div>
 
@@ -122,34 +125,28 @@ const Hero = () => {
                             whileTap={{ scale: 0.98 }}
                             className="relative group w-full sm:w-auto"
                         >
-                            <Button
-                                size="lg"
-                                onClick={() => navigate('/courses')}
-                                className="relative w-full px-6 sm:px-8 py-4 sm:py-6 h-auto rounded-full bg-white/5 dark:bg-[#39687a]/40 text-black dark:text-white font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-3 border border-white/10 overflow-hidden btn-reveal-fill shadow-xl"
-                                aria-label="Explore Courses"
+                            <Link
+                                to="/courses"
+                                aria-label="Explore Technical and Industry Courses"
+                                className="relative w-full px-6 sm:px-8 py-4 sm:py-6 h-auto rounded-full bg-white/5 dark:bg-[#39687a]/40 text-black dark:text-white font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-3 border border-white/10 overflow-hidden btn-reveal-fill shadow-xl z-10"
                             >
-                                <span className="relative z-10 flex items-center gap-2">
-                                    Explore Courses
-                                    <MoveRight className="w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1.5 transition-transform duration-300" />
-                                </span>
-                            </Button>
+                                Explore Courses
+                                <MoveRight className="w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1.5 transition-transform duration-300" />
+                            </Link>
                         </motion.div>
                         <motion.div
                             whileHover={{ scale: 1.02 }}
                             whileTap={{ scale: 0.98 }}
                             className="relative group w-full sm:w-auto"
                         >
-                            <Button
-                                size="lg"
-                                onClick={() => navigate('/internships')}
-                                className="relative w-full px-6 sm:px-8 py-4 sm:py-6 h-auto rounded-full bg-white/5 dark:bg-[#39687a]/40 text-black dark:text-white font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-3 border border-white/10 overflow-hidden btn-reveal-fill shadow-xl"
-                                aria-label="Get Internship"
+                            <Link
+                                to="/internships"
+                                aria-label="Apply for Professional Internships"
+                                className="relative w-full px-6 sm:px-8 py-4 sm:py-6 h-auto rounded-full bg-white/5 dark:bg-[#39687a]/40 text-black dark:text-white font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-3 border border-white/10 overflow-hidden btn-reveal-fill shadow-xl z-10"
                             >
-                                <span className="relative z-10 flex items-center gap-2">
-                                    Get Internship
-                                    <MoveRight className="w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1.5 transition-transform duration-300" />
-                                </span>
-                            </Button>
+                                Get Internship
+                                <MoveRight className="w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1.5 transition-transform duration-300" />
+                            </Link>
                         </motion.div>
                     </motion.div>
                 </div>
@@ -178,8 +175,10 @@ const Hero = () => {
                                 >
                                     <img
                                         src={planet.url}
-                                        alt={`Planet representing ${planet.name}`}
-                                        loading="lazy"
+                                        alt={`${planet.name} Technology Planet - 11-Planet Ecosystem`}
+                                        width={80}
+                                        height={80}
+                                        loading="eager"
                                         decoding="async"
                                         className="w-full h-full object-cover rounded-full grayscale-[0.5] hover:grayscale-0 transition-all duration-500"
                                     />

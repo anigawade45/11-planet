@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react'
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '@clerk/clerk-react';
 import api from '../lib/api';
-import Testimonials from '../components/home/Testimonials';
+import { Testimonials } from '@/components/home';
 import CourseSyllabus from '@/features/courses/components/CourseSyllabus';
 import CourseInstructor from '@/features/courses/components/CourseInstructor';
 import '@/features/courses/styles/CourseDetail.css';

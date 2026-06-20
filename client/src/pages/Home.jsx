@@ -1,12 +1,5 @@
 import React from 'react'
-import Hero from '@/components/home/Hero'
-import Counter from '@/components/home/Counter'
-import Expertise from '@/components/home/Expertise'
-import WhyChooseUs from '@/components/home/WhyChooseUs'
-import Testimonials from '@/components/home/Testimonials'
-import InstaUpdates from '@/components/home/InstaUpdates'
-// import Contact from '@/components/home/Contact'
-// import Projects from '@/components/home/Projects'
+import { Hero, Counter, Expertise, WhyChooseUs, Testimonials, InstaUpdates } from '@/components/home'
 import StarField from '@/components/shared/StarField'
 
 const Home = () => {

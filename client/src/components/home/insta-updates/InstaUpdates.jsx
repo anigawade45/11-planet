@@ -7,42 +7,42 @@ import ShinyText from "@/components/ShinyText";
 const posts = [
   {
     id: 1,
-    image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1000",
+    image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=400&fit=crop&auto=format&q=80",
     likes: 428,
     comments: 35,
     title: "Dark mode coding spree"
   },
   {
     id: 2,
-    image: "https://images.unsplash.com/photo-1587620962725-abab7fe55159?q=80&w=1000",
+    image: "https://images.unsplash.com/photo-1587620962725-abab7fe55159?w=400&fit=crop&auto=format&q=80",
     likes: 312,
     comments: 21,
     title: "Optimizing the core engine"
   },
   {
     id: 3,
-    image: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?q=80&w=1000",
+    image: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400&fit=crop&auto=format&q=80",
     likes: 500,
     comments: 48,
     title: "AI/ML project success story"
   },
   {
     id: 4,
-    image: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1000",
+    image: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=400&fit=crop&auto=format&q=80",
     likes: 290,
     comments: 19,
     title: "Hardware acceleration in progress"
   },
   {
     id: 5,
-    image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1000",
+    image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=400&fit=crop&auto=format&q=80",
     likes: 210,
     comments: 15,
     title: "Testing on the go"
   },
   {
     id: 6,
-    image: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?q=80&w=1000",
+    image: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=400&fit=crop&auto=format&q=80",
     likes: 345,
     comments: 28,
     title: "Late night refinements"
@@ -84,7 +84,14 @@ const PostCard = ({ post, scrollX }) => {
       style={{ rotateY, scale }}
     >
       <div className="insta-card-img-wrapper">
-        <img src={post.image} alt={post.title} loading="lazy" />
+        <img 
+          src={post.image} 
+          alt={`${post.title} - 11-Planet Instagram Post`} 
+          width={300}
+          height={300}
+          loading="lazy"
+          decoding="async"
+        />
 
         <div className="insta-card-overlay">
           <div className="insta-card-info">
@@ -139,9 +146,9 @@ const InstaUpdates = () => {
     <section className="relative bg-transparent pt-10 md:pt-12 pb-16 px-6 text-foreground overflow-hidden">
       <div className="max-w-7xl mx-auto text-center relative z-10">
         {/* Main Heading */}
-        <h1 className="text-4xl md:text-8xl font-black mb-4 dark:text-white text-black leading-tight">
+        <h2 className="text-4xl md:text-8xl font-black mb-4 dark:text-white text-black leading-tight">
           Latest Updates
-        </h1>
+        </h2>
 
         <div className="max-w-xl mx-auto mb-16">
           <p className="section-subtitle">
@@ -173,18 +180,22 @@ const InstaUpdates = () => {
 
         {/* 🌌 Instagram Button */}
         <div className="mt-16 md:mt-3">
-          <motion.button
+          <motion.a
+            href="https://instagram.com/11planet"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Join our journey on Instagram @11planet"
             whileHover={{ scale: 1.05, rotate: [-1, 1, -1] }}
             whileTap={{ scale: 0.95 }}
             className="px-12 py-6 rounded-full
                        bg-[linear-gradient(to_top_right,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)]
                        text-white font-bold text-lg tracking-widest
                        shadow-[0_20px_40px_rgba(220,39,67,0.3)]
-                       flex items-center gap-3 mx-auto transition-all duration-300"
+                       flex items-center gap-3 mx-auto transition-all duration-300 w-fit"
           >
-            <FaInstagram className="text-2xl" />
+            <FaInstagram className="text-2xl" aria-hidden="true" />
             JOIN THE JOURNEY @11PLANET
-          </motion.button>
+          </motion.a>
         </div>
       </div>
     </section>

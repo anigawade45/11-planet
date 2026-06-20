@@ -1,56 +1,29 @@
-import React from "react";
 import { Users, Zap, Code2 } from "lucide-react";
-import { motion, useInView, animate } from "framer-motion"; // eslint-disable-line no-unused-vars
+import { motion } from "framer-motion";
+import AnimatedNumber from "./AnimatedNumber";
 
-const AnimatedNumber = ({ value, suffix = "", prefix = "" }) => {
-  const [count, setCount] = React.useState(0);
-  const ref = React.useRef(null);
-  const isInView = useInView(ref, { once: false, amount: 0.5 });
-
-  React.useEffect(() => {
-    if (isInView) {
-      const controls = animate(0, value, {
-        duration: 2,
-        ease: "easeOut",
-        onUpdate: (latest) => setCount(Math.floor(latest)),
-      });
-      return () => controls.stop();
-    } else {
-      setCount(0); // Reset to 0 when out of view so it repeats from start
-    }
-  }, [isInView, value]);
-
-  return (
-    <span ref={ref} className="tabular-nums" aria-live="polite">
-      {prefix}
-      {count.toLocaleString()}
-      {suffix}
-    </span>
-  );
-};
+const stats = [
+  {
+    Icon: Zap,
+    value: 150,
+    suffix: "+",
+    label: "Projects Delivered",
+  },
+  {
+    Icon: Users,
+    value: 80,
+    suffix: "+",
+    label: "Happy Clients",
+  },
+  {
+    Icon: Code2,
+    value: 25,
+    suffix: "+",
+    label: "Technologies",
+  },
+];
 
 const Counter = () => {
-  const stats = [
-    {
-      Icon: Zap,
-      value: 150,
-      suffix: "+",
-      label: "PROJECTS DELIVERED",
-    },
-    {
-      Icon: Users,
-      value: 80,
-      suffix: "+",
-      label: "HAPPY CLIENTS",
-    },
-    {
-      Icon: Code2,
-      value: 25,
-      suffix: "+",
-      label: "TECHNOLOGIES",
-    },
-  ];
-
   return (
     <section className="counter-section">
       {/* Background Decorative Wave/Gradient */}
@@ -59,6 +32,7 @@ const Counter = () => {
 
         {/* SVG Curve for same-to-same look */}
         <motion.svg
+          aria-hidden="true"
           className="absolute -bottom-1 left-0 w-full h-32 md:h-48 opacity-20 dark:opacity-10"
           viewBox="0 0 1440 320"
           preserveAspectRatio="none"
@@ -84,9 +58,9 @@ const Counter = () => {
           initial={{ opacity: 0, y: -20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center text-white dark:text-[#031F30] text-base sm:text-lg md:text-xl lg:text-2xl font-black mb-10 md:mb-12 tracking-widest flex items-center justify-center gap-2 drop-shadow-sm transition-colors duration-500"
+          className="text-center text-white dark:text-[#031F30] text-base sm:text-lg md:text-xl lg:text-2xl font-black mb-10 md:mb-12 tracking-widest flex items-center justify-center gap-2 drop-shadow-sm transition-colors duration-500 uppercase"
         >
-          OUR GLOBAL IMPACT & REACH{" "}
+          Our Global Impact & Reach{" "}
           <span className="text-bs dark:text-afb animate-pulse drop-shadow-[0_0_8px_rgba(57,104,122,0.5)]">
             ✨
           </span>
@@ -106,9 +80,13 @@ const Counter = () => {
                 stiffness: 200
               }}
               className="stat-card-base group w-full max-w-[280px] sm:max-w-none"
-              aria-label={`${stat.value}+ ${stat.label}`}
             >
-              <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 mb-2 md:mb-3 pointer-events-none">
+              {/* Screen-reader and crawler accessible static content */}
+              <span className="sr-only">
+                {stat.value}{stat.suffix} {stat.label}
+              </span>
+
+              <div aria-hidden="true" className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 mb-2 md:mb-3 pointer-events-none">
                 <div className="stat-icon-wrapper">
                   <div className="text-white/90 dark:text-[#031F30]/80">
                     <stat.Icon className="w-6 h-6 sm:w-7 sm:h-7 md:w-9 md:h-9" />
@@ -118,7 +96,7 @@ const Counter = () => {
                   <AnimatedNumber value={stat.value} suffix={stat.suffix} />
                 </div>
               </div>
-              <div className="stat-label text-[#8E9CAB] dark:text-[#39687A] mt-1">
+              <div aria-hidden="true" className="stat-label text-[#8E9CAB] dark:text-[#39687A] mt-1">
                 {stat.label}
               </div>
             </motion.div>

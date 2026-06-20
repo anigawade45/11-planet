@@ -1,0 +1,9 @@
+export { default as Hero } from './hero/Hero';
+export { default as Counter } from './counter/Counter';
+export { default as Expertise } from './expertise/Expertise';
+export { default as WhyChooseUs } from './why-choose-us/WhyChooseUs';
+export { default as Projects } from './projects/Projects';
+export { default as Testimonials } from './testimonials/Testimonials';
+export { default as CircularGallery } from './circular-gallery/CircularGallery';
+export { default as InstaUpdates } from './insta-updates/InstaUpdates';
+export { default as Contact } from './contact/Contact';

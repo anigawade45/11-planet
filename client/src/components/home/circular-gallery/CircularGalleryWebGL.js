@@ -1,9 +1,6 @@
 import { Camera, Mesh, Plane, Program, Renderer, Texture, Transform } from 'ogl';
-import { useEffect, useRef } from 'react';
 
-import './CircularGallery.css';
-
-function debounce(func, wait) {
+export function debounce(func, wait) {
     let timeout;
     return function (...args) {
         clearTimeout(timeout);
@@ -11,11 +8,11 @@ function debounce(func, wait) {
     };
 }
 
-function lerp(p1, p2, t) {
+export function lerp(p1, p2, t) {
     return p1 + (p2 - p1) * t;
 }
 
-function autoBind(instance) {
+export function autoBind(instance) {
     const proto = Object.getPrototypeOf(instance);
     Object.getOwnPropertyNames(proto).forEach(key => {
         if (key !== 'constructor' && typeof instance[key] === 'function') {
@@ -24,7 +21,7 @@ function autoBind(instance) {
     });
 }
 
-function createTextTexture(gl, text, font = 'bold 30px monospace', color = 'black', bgColor = 'rgba(0,0,0,0.6)') {
+export function createTextTexture(gl, text, font = 'bold 30px monospace', color = 'black', bgColor = 'rgba(0,0,0,0.6)') {
     const canvas = document.createElement('canvas');
     const context = canvas.getContext('2d');
     context.font = font;
@@ -50,7 +47,7 @@ function createTextTexture(gl, text, font = 'bold 30px monospace', color = 'blac
     return { texture, width: canvas.width, height: canvas.height };
 }
 
-class Title {
+export class Title {
     constructor({ gl, plane, renderer, text, textColor = '#545050', font = '30px sans-serif' }) {
         autoBind(this);
         this.gl = gl;
@@ -97,9 +94,18 @@ class Title {
         this.mesh.position.y = -this.plane.scale.y * 0.5 - textHeight * 0.5 - 0.05;
         this.mesh.setParent(this.plane);
     }
+    destroy() {
+        if (this.mesh) {
+            this.mesh.setParent(null);
+            const texture = this.mesh.program.uniforms.tMap.value;
+            if (texture) {
+                this.gl.deleteTexture(texture.texture);
+            }
+        }
+    }
 }
 
-class Media {
+export class Media {
     constructor({
         geometry,
         gl,
@@ -354,9 +360,43 @@ class Media {
         this.widthTotal = this.width * this.length;
         this.x = this.width * this.index;
     }
+    destroy() {
+        if (this.title) {
+            this.title.destroy();
+        }
+        if (this.overlay) {
+            this.overlay.setParent(null);
+            const texture = this.overlay.program.uniforms.tMap.value;
+            if (texture) {
+                this.gl.deleteTexture(texture.texture);
+            }
+        }
+        if (this.plane) {
+            this.plane.setParent(null);
+            const texture = this.program.uniforms.tMap.value;
+            if (texture) {
+                this.gl.deleteTexture(texture.texture);
+            }
+        }
+    }
 }
 
-class App {
+export const defaultItems = [
+    { image: "https://images.unsplash.com/photo-1454496522488-7a8e488e8606?w=800&h=600&fit=crop&auto=format&q=80", text: "Mountain Range" },
+    { image: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800&h=600&fit=crop&auto=format&q=80", text: "Forest Mist" },
+    { image: "https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=800&h=600&fit=crop&auto=format&q=80", text: "Woodland Path" },
+    { image: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&h=600&fit=crop&auto=format&q=80", text: "Sunlight Trees" },
+    { image: "https://images.unsplash.com/photo-1472214222541-d510753a4907?w=800&h=600&fit=crop&auto=format&q=80", text: "Green Meadow" },
+    { image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=800&h=600&fit=crop&auto=format&q=80", text: "Mountain Valley" },
+    { image: "https://images.unsplash.com/photo-1501854140801-50d01698950b?w=800&h=600&fit=crop&auto=format&q=80", text: "Scenic Hills" },
+    { image: "https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?w=800&h=600&fit=crop&auto=format&q=80", text: "Ocean Sunset" },
+    { image: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=800&h=600&fit=crop&auto=format&q=80", text: "Athletic Field" },
+    { image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800&h=600&fit=crop&auto=format&q=80", text: "Yosemite Valley" },
+    { image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&h=600&fit=crop&auto=format&q=80", text: "Alpine Peaks" },
+    { image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800&h=600&fit=crop&auto=format&q=80", text: "Desert Highway" }
+];
+
+export class App {
     constructor(
         container,
         {
@@ -411,20 +451,6 @@ class App {
         });
     }
     createMedias(items, bend = 1, textColor, borderRadius, font) {
-        const defaultItems = [
-            { image: `https://picsum.photos/seed/1/800/600?grayscale`, text: 'Bridge' },
-            { image: `https://picsum.photos/seed/2/800/600?grayscale`, text: 'Desk Setup' },
-            { image: `https://picsum.photos/seed/3/800/600?grayscale`, text: 'Waterfall' },
-            { image: `https://picsum.photos/seed/4/800/600?grayscale`, text: 'Strawberries' },
-            { image: `https://picsum.photos/seed/5/800/600?grayscale`, text: 'Deep Diving' },
-            { image: `https://picsum.photos/seed/16/800/600?grayscale`, text: 'Train Track' },
-            { image: `https://picsum.photos/seed/17/800/600?grayscale`, text: 'Santorini' },
-            { image: `https://picsum.photos/seed/8/800/600?grayscale`, text: 'Blurry Lights' },
-            { image: `https://picsum.photos/seed/9/800/600?grayscale`, text: 'New York' },
-            { image: `https://picsum.photos/seed/10/800/600?grayscale`, text: 'Good Boy' },
-            { image: `https://picsum.photos/seed/21/800/600?grayscale`, text: 'Coastline' },
-            { image: `https://picsum.photos/seed/12/800/600?grayscale`, text: 'Palm Trees' }
-        ];
         const galleryItems = items && items.length ? items : defaultItems;
         this.mediasImages = galleryItems.concat(galleryItems);
         this.medias = this.mediasImages.map((data, index) => {
@@ -545,28 +571,14 @@ class App {
         window.removeEventListener('touchstart', this.boundOnTouchDown);
         window.removeEventListener('touchmove', this.boundOnTouchMove);
         window.removeEventListener('touchend', this.boundOnTouchUp);
+        if (this.medias) {
+            this.medias.forEach(media => media.destroy());
+        }
+        if (this.planeGeometry) {
+            this.planeGeometry.remove();
+        }
         if (this.renderer && this.renderer.gl && this.renderer.gl.canvas.parentNode) {
             this.renderer.gl.canvas.parentNode.removeChild(this.renderer.gl.canvas);
         }
     }
-}
-
-export default function CircularGallery({
-    items,
-    bend = 3,
-    textColor = '#ffffff',
-    borderRadius = 0.05,
-    font = 'bold 30px Figtree',
-    scrollSpeed = 5,
-    scrollEase = 1,
-    autoScrollSpeed = 0.2
-}) {
-    const containerRef = useRef(null);
-    useEffect(() => {
-        const app = new App(containerRef.current, { items, bend, textColor, borderRadius, font, scrollSpeed, scrollEase, autoScrollSpeed });
-        return () => {
-            app.destroy();
-        };
-    }, [items, bend, textColor, borderRadius, font, scrollSpeed, scrollEase, autoScrollSpeed]);
-    return <div className="circular-gallery" ref={containerRef} />;
 }
