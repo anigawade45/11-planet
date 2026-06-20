@@ -19,12 +19,7 @@ const parseStipend = (stipendStr) => {
   return numericValue;
 };
 
-import api from '../lib/api';
-
 export default function Internships() {
-  const [dbInternships, setDbInternships] = useState([]);
-  const [loading, setLoading] = useState(true);
-
   const [filter, setFilter] = useState({
     domain: null,
     type: null,
@@ -37,40 +32,7 @@ export default function Internships() {
   const [debouncedSearch, setDebouncedSearch] = useState('');
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
 
-  // Fetch from DB
-  useEffect(() => {
-    const fetchInternships = async () => {
-      try {
-        const res = await api.get('/admin/internships'); // Using admin endpoint for now or we can create a public one
-        if (res.data.success) {
-          const mapped = res.data.internships.map(i => ({
-            id: i._id,
-            role: i.title,
-            company: i.company || "11-Planet",
-            type: i.type,
-            domain: i.category || i.domain,
-            stipend: i.stipend,
-            duration: i.duration,
-            skills: i.skills || [],
-            poster: i.thumbnail || i.poster,
-            description: i.description
-          }));
-          setDbInternships(mapped);
-        }
-      } catch (err) {
-        console.error("Client fetch failed:", err);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchInternships();
-  }, []);
-
-  // Merge dummy and DB
-  const allInternships = useMemo(() => {
-    return [...dbInternships, ...internships];
-  }, [dbInternships]);
-
+  // Fetch active internships from backend
   useEffect(() => {
     const fetchInternships = async () => {
       try {
@@ -85,6 +47,8 @@ export default function Internships() {
     };
     fetchInternships();
   }, []);
+
+  const allInternships = internships;
 
   // Debounce search
   useEffect(() => {
