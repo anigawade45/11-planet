@@ -10,9 +10,10 @@ import {
   SelectTrigger,
   SelectValue
 } from '@/components/ui/select';
-import { Plus, Edit, Trash2, Eye, EyeOff } from 'lucide-react';
+import { Plus, Edit, Trash2, Eye, EyeOff, BookOpen } from 'lucide-react';
 import { toast } from 'sonner';
 import CourseForm from '@/components/courses/CourseForm';
+import CoursePreview from '@/components/courses/CoursePreview';
 import ConfirmDialog from '@/components/shared/ConfirmDialog';
 import adminApi from '@/lib/adminApi';
 import StatusBadge from '@/components/shared/StatusBadge';
@@ -28,6 +29,8 @@ const Courses = () => {
   const [selectedCourse, setSelectedCourse] = useState(null);
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
   const [deletingId, setDeletingId] = useState(null);
+  const [previewOpen, setPreviewOpen] = useState(false);
+  const [previewCourse, setPreviewCourse] = useState(null);
 
   useEffect(() => {
     const fetchCourses = async () => {
@@ -143,7 +146,14 @@ const Courses = () => {
       key: 'price',
       label: 'Price',
       sortable: true,
-      render: (row) => <span className="font-semibold text-slate-900 dark:text-slate-50">{row.price == 0 ? 'Free' : `₹${row.price}`}</span>
+      render: (row) => (
+        <div className="flex flex-col">
+          <span className="font-semibold text-slate-900 dark:text-slate-50">{row.basePrice == 0 ? 'Free' : `₹${row.discountedPrice}`}</span>
+          {row.basePrice > 0 && row.discountedPrice !== row.basePrice && (
+            <span className="text-[10px] text-muted-foreground line-through">₹{row.basePrice}</span>
+          )}
+        </div>
+      )
     },
     { key: 'enrolled', label: 'Enrolled', sortable: true },
     {
@@ -156,6 +166,18 @@ const Courses = () => {
       label: 'Actions',
       render: (row) => (
         <div className="flex items-center gap-2">
+          <Button
+            variant="ghost"
+            size="icon"
+            title="Preview Course"
+            className="h-8 w-8 rounded-lg hover:bg-emerald-500/10 hover:text-emerald-600 transition-all text-slate-900 dark:text-slate-50"
+            onClick={() => {
+              setPreviewCourse(row);
+              setPreviewOpen(true);
+            }}
+          >
+            <BookOpen className="w-4 h-4" />
+          </Button>
           <Button
             variant="ghost"
             size="icon"
@@ -294,10 +316,23 @@ const Courses = () => {
                 <StatusBadge status={row.status || 'Draft'} variant="mobile" />
               </div>
               <div className="flex items-center justify-between mb-3">
-                <span className="font-black text-[10px] text-foreground">{row.price == 0 ? 'Free' : `₹${row.price}`}</span>
+                <div className="flex flex-col">
+                  <span className="font-black text-[10px] text-foreground">{row.basePrice == 0 ? 'Free' : `₹${row.discountedPrice}`}</span>
+                  {row.basePrice > 0 && row.discountedPrice !== row.basePrice && (
+                    <span className="text-[8px] text-muted-foreground line-through">₹{row.basePrice}</span>
+                  )}
+                </div>
                 <span className="font-bold text-[9px] text-muted-foreground">{row.enrolled || 0} enrolled</span>
               </div>
               <div className="flex gap-2 mt-auto pt-2 border-t border-border/50">
+                <Button 
+                  variant="outline" 
+                  className="w-7 h-7 p-0 border-emerald-500/20 text-emerald-600 hover:bg-emerald-500/10 rounded-lg shrink-0" 
+                  onClick={() => { setPreviewCourse(row); setPreviewOpen(true); }}
+                  title="Preview"
+                >
+                  <BookOpen className="w-3 h-3" />
+                </Button>
                 <Button 
                   variant="outline" 
                   className="flex-1 h-7 text-[9px] font-black uppercase border-primary/20 text-primary hover:bg-primary/5 rounded-lg p-0" 
@@ -323,6 +358,17 @@ const Courses = () => {
         onClose={() => setDrawerOpen(false)}
         course={selectedCourse}
         onSuccess={handleFormSuccess}
+      />
+
+      <CoursePreview
+        open={previewOpen}
+        onClose={() => setPreviewOpen(false)}
+        course={previewCourse}
+        onEdit={(courseToEdit) => {
+          setPreviewOpen(false);
+          setSelectedCourse(courseToEdit);
+          setDrawerOpen(true);
+        }}
       />
 
       <ConfirmDialog

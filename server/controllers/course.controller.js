@@ -16,6 +16,7 @@ export const createCourse = async (req, res, next) => {
     const parsedInstructor = typeof instructor === 'string' ? JSON.parse(instructor) : instructor;
     const parsedSyllabus = typeof syllabus === 'string' ? JSON.parse(syllabus) : syllabus;
     const parsedLearnings = typeof learnings === 'string' ? JSON.parse(learnings) : learnings;
+    const parsedObjectives = typeof rest.objectives === 'string' ? JSON.parse(rest.objectives) : rest.objectives;
 
     let posterUrl = rest.posterUrl;
     let instructorPhotoUrl = parsedInstructor?.photoUrl;
@@ -44,6 +45,7 @@ export const createCourse = async (req, res, next) => {
 
     const courseData = {
       ...rest,
+      objectives: parsedObjectives,
       learnings: parsedLearnings,
       syllabus: parsedSyllabus,
       posterUrl: posterUrl || undefined,
@@ -103,6 +105,7 @@ export const updateCourse = async (req, res, next) => {
     const parsedInstructor = typeof instructor === 'string' ? JSON.parse(instructor) : instructor;
     const parsedSyllabus = typeof syllabus === 'string' ? JSON.parse(syllabus) : syllabus;
     const parsedLearnings = typeof learnings === 'string' ? JSON.parse(learnings) : learnings;
+    const parsedObjectives = typeof rest.objectives === 'string' ? JSON.parse(rest.objectives) : rest.objectives;
 
     // Get existing course to preserve URLs if not provided
     const existingCourse = await Course.findById(req.params.id);
@@ -137,6 +140,7 @@ export const updateCourse = async (req, res, next) => {
 
     const updateData = {
       ...rest,
+      objectives: parsedObjectives,
       learnings: parsedLearnings,
       syllabus: parsedSyllabus,
       posterUrl,

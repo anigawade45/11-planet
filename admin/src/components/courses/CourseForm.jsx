@@ -38,17 +38,18 @@ const CourseForm = ({ open, onClose, course = null, onSuccess }) => {
 
   const [formData, setFormData] = useState({
     title: '',
-    tagline: '',
+    objectives: [],
     domain: '',
     level: '',
-    price: '',
+    basePrice: '',
+    discountedPrice: '',
     duration: '',
     posterUrl: null,
     posterFile: null,
     description: '',
     learnings: [],
     syllabus: [
-      { week: 1, title: '', topics: [] }
+      { order: 1, title: '', subtopics: [''] }
     ],
     instructor: {
       name: '',
@@ -59,14 +60,37 @@ const CourseForm = ({ open, onClose, course = null, onSuccess }) => {
     }
   });
 
+  const [discountInput, setDiscountInput] = useState('');
+  const [discountType, setDiscountType] = useState('flat');
+
+  useEffect(() => {
+      const base = Number(formData.basePrice);
+      const disc = Number(discountInput);
+      
+      if (!isNaN(base) && base >= 0) {
+          if (!isNaN(disc) && disc > 0 && discountInput !== '') {
+              let calculatedPrice = base;
+              if (discountType === 'flat') {
+                  calculatedPrice = Math.max(0, base - disc);
+              } else if (discountType === 'percent') {
+                  calculatedPrice = Math.max(0, base - (base * (disc / 100)));
+              }
+              setFormData(prev => ({ ...prev, discountedPrice: calculatedPrice }));
+          } else {
+              setFormData(prev => ({ ...prev, discountedPrice: base }));
+          }
+      }
+  }, [formData.basePrice, discountInput, discountType]);
+
   useEffect(() => {
     if (open) {
       setCurrentStep(1);
       if (course) {
         setFormData({
           ...course,
+          objectives: course.objectives && course.objectives.length > 0 ? course.objectives : [],
           posterUrl: (course.posterUrl && !course.posterUrl.startsWith('blob:')) ? course.posterUrl : null,
-          syllabus: course.syllabus?.length > 0 ? course.syllabus : [{ week: 1, title: '', topics: [] }],
+          syllabus: course.syllabus?.length > 0 ? course.syllabus.map((s, i) => ({ ...s, order: s.order || s.week || i + 1, subtopics: s.subtopics || s.topics || [''] })) : [{ order: 1, title: '', subtopics: [''] }],
           instructor: course.instructor ? {
             ...course.instructor,
             photoUrl: (course.instructor.photoUrl && !course.instructor.photoUrl.startsWith('blob:')) ? course.instructor.photoUrl : null,
@@ -74,13 +98,21 @@ const CourseForm = ({ open, onClose, course = null, onSuccess }) => {
           } : { name: '', title: '', bio: '', photoUrl: null, photoFile: null },
           posterFile: null
         });
+
+        if (course.basePrice && course.discountedPrice !== undefined && course.discountedPrice < course.basePrice) {
+            setDiscountType('flat');
+            setDiscountInput(String(course.basePrice - course.discountedPrice));
+        } else {
+            setDiscountInput('');
+        }
       } else {
         setFormData({
-          title: '', tagline: '', domain: '', level: '', price: '', duration: '',
+          title: '', objectives: [], domain: '', level: '', basePrice: '', discountedPrice: '', duration: '',
           posterUrl: null, posterFile: null, description: '', learnings: [],
-          syllabus: [{ week: 1, title: '', topics: [] }],
+          syllabus: [{ order: 1, title: '', subtopics: [''] }],
           instructor: { name: '', title: '', bio: '', photoUrl: null, photoFile: null }
         });
+        setDiscountInput('');
       }
     }
   }, [open, course]);
@@ -92,23 +124,23 @@ const CourseForm = ({ open, onClose, course = null, onSuccess }) => {
   };
 
   // Syllabus Builders
-  const addWeek = () => {
+  const addTopic = () => {
     setFormData(prev => ({
       ...prev,
-      syllabus: [...prev.syllabus, { week: prev.syllabus.length + 1, title: '', topics: [] }]
+      syllabus: [...prev.syllabus, { order: prev.syllabus.length + 1, title: '', subtopics: [''] }]
     }));
   };
 
-  const removeWeek = (index) => {
+  const removeTopic = (index) => {
     setFormData(prev => {
       const updated = prev.syllabus.filter((_, i) => i !== index);
-      // Re-assign week numbers
-      updated.forEach((w, i) => w.week = i + 1);
+      // Re-assign order numbers
+      updated.forEach((w, i) => w.order = i + 1);
       return { ...prev, syllabus: updated };
     });
   };
 
-  const updateWeek = (index, field, value) => {
+  const updateTopic = (index, field, value) => {
     setFormData(prev => {
       const updated = [...prev.syllabus];
       updated[index][field] = value;
@@ -116,21 +148,47 @@ const CourseForm = ({ open, onClose, course = null, onSuccess }) => {
     });
   };
 
-  const moveWeek = (index, direction) => {
+  const moveTopic = (index, direction) => {
     setFormData(prev => {
       if (direction === 'up' && index > 0) {
         const updated = [...prev.syllabus];
         [updated[index], updated[index - 1]] = [updated[index - 1], updated[index]];
-        updated.forEach((w, i) => w.week = i + 1);
+        updated.forEach((w, i) => w.order = i + 1);
         return { ...prev, syllabus: updated };
       }
       if (direction === 'down' && index < prev.syllabus.length - 1) {
         const updated = [...prev.syllabus];
         [updated[index], updated[index + 1]] = [updated[index + 1], updated[index]];
-        updated.forEach((w, i) => w.week = i + 1);
+        updated.forEach((w, i) => w.order = i + 1);
         return { ...prev, syllabus: updated };
       }
       return prev;
+    });
+  };
+
+  const addSubtopic = (topicIndex) => {
+    setFormData(prev => {
+      const updated = [...prev.syllabus];
+      updated[topicIndex].subtopics = [...(updated[topicIndex].subtopics || []), ''];
+      return { ...prev, syllabus: updated };
+    });
+  };
+
+  const updateSubtopic = (topicIndex, subtopicIndex, value) => {
+    setFormData(prev => {
+      const updated = [...prev.syllabus];
+      const newSubtopics = [...updated[topicIndex].subtopics];
+      newSubtopics[subtopicIndex] = value;
+      updated[topicIndex].subtopics = newSubtopics;
+      return { ...prev, syllabus: updated };
+    });
+  };
+
+  const removeSubtopic = (topicIndex, subtopicIndex) => {
+    setFormData(prev => {
+      const updated = [...prev.syllabus];
+      updated[topicIndex].subtopics = updated[topicIndex].subtopics.filter((_, i) => i !== subtopicIndex);
+      return { ...prev, syllabus: updated };
     });
   };
 
@@ -158,13 +216,13 @@ const CourseForm = ({ open, onClose, course = null, onSuccess }) => {
   // Validations per step
   const validateStep = (step) => {
     if (step === 1) {
-      return formData.title && formData.tagline && formData.domain && formData.level && formData.duration && formData.price !== '';
+      return formData.title && formData.objectives && formData.objectives.length > 0 && formData.domain && formData.level && formData.duration && formData.basePrice !== '';
     }
     if (step === 2) {
       return formData.description?.length >= 150;
     }
     if (step === 3) {
-      return formData.syllabus.every(w => w.title.trim() !== '' && w.topics.length > 0);
+      return formData.syllabus.every(w => w.title.trim() !== '' && w.subtopics && w.subtopics.length > 0 && w.subtopics.every(st => st.trim() !== ''));
     }
     if (step === 4) {
       return formData.instructor.name && formData.instructor.title && formData.instructor.bio;
@@ -198,10 +256,11 @@ const CourseForm = ({ open, onClose, course = null, onSuccess }) => {
       
       // Basic info
       form.append('title', formData.title);
-      form.append('tagline', formData.tagline);
+      form.append('objectives', JSON.stringify(formData.objectives));
       form.append('domain', formData.domain);
       form.append('level', formData.level);
-      form.append('price', formData.price);
+      form.append('basePrice', formData.basePrice);
+      form.append('discountedPrice', formData.discountedPrice);
       form.append('duration', formData.duration);
       form.append('description', formData.description);
       
@@ -298,8 +357,8 @@ const CourseForm = ({ open, onClose, course = null, onSuccess }) => {
               </div>
 
               <div className="form-group md:col-span-2">
-                <label className="form-label text-slate-900 dark:text-slate-50">Tagline <span className="text-destructive">*</span></label>
-                <Input value={formData.tagline} onChange={e => handleChange('tagline', e.target.value)} placeholder="A short, catchy description (1 line)" className="h-11 rounded-xl text-slate-900 dark:text-slate-50 placeholder:text-muted-foreground" />
+                <label className="form-label text-slate-900 dark:text-slate-50">Course Objectives <span className="text-muted-foreground font-normal">(Add multiple points)</span> <span className="text-destructive">*</span></label>
+                <TagInput tags={formData.objectives} setTags={tags => handleChange('objectives', tags)} placeholder="Type an objective and press Enter..." />
               </div>
 
               <div className="form-group">
@@ -329,13 +388,32 @@ const CourseForm = ({ open, onClose, course = null, onSuccess }) => {
               </div>
 
               <div className="form-group">
-                <label className="form-label text-slate-900 dark:text-slate-50">Price (₹) <span className="text-destructive">*</span></label>
-                <Input type="number" min="0" value={formData.price} onChange={e => handleChange('price', e.target.value)} placeholder="0 for Free" className="h-11 rounded-xl bg-transparent text-slate-900 dark:text-slate-50 placeholder:text-muted-foreground" />
+                <label className="form-label text-slate-900 dark:text-slate-50">Base Price (₹) <span className="text-destructive">*</span></label>
+                <Input type="number" min="0" value={formData.basePrice} onChange={e => handleChange('basePrice', e.target.value)} placeholder="0 for Free" className="h-11 rounded-xl bg-transparent text-slate-900 dark:text-slate-50 placeholder:text-muted-foreground" />
               </div>
 
               <div className="form-group">
                 <label className="form-label text-slate-900 dark:text-slate-50">Duration <span className="text-destructive">*</span></label>
                 <Input value={formData.duration} onChange={e => handleChange('duration', e.target.value)} placeholder="e.g. 6 Months" className="h-11 rounded-xl bg-transparent text-slate-900 dark:text-slate-50 placeholder:text-muted-foreground" />
+              </div>
+
+              <div className="form-group md:col-span-2 bg-muted/30 p-4 rounded-xl border border-border">
+                <label className="form-label text-slate-900 dark:text-slate-50 block font-semibold mb-2">Discount (Optional)</label>
+                <div className="flex gap-2">
+                    <div className="flex-1">
+                        <Input type="number" min="0" value={discountInput} onChange={e => setDiscountInput(e.target.value)} placeholder="Enter discount..." className="h-11 rounded-xl bg-background text-slate-900 dark:text-slate-50" />
+                    </div>
+                    <Select value={discountType} onValueChange={setDiscountType}>
+                        <SelectTrigger className="w-[120px] h-11 rounded-xl bg-background text-slate-900 dark:text-slate-50"><SelectValue /></SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="flat">Flat (₹)</SelectItem>
+                            <SelectItem value="percent">% Off</SelectItem>
+                        </SelectContent>
+                    </Select>
+                </div>
+                {formData.basePrice > 0 && formData.discountedPrice !== formData.basePrice && (
+                    <p className="text-xs text-emerald-600 mt-2 font-semibold">Final Price will be: ₹{formData.discountedPrice}</p>
+                )}
               </div>
 
               <div className="form-group md:col-span-2">
@@ -390,47 +468,63 @@ const CourseForm = ({ open, onClose, course = null, onSuccess }) => {
           {/* STEP 3 */}
           {currentStep === 3 && (
             <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-              <div className="flex justify-between items-center bg-muted/40 p-4 rounded-xl border border-border">
+              <div className="flex justify-between items-center bg-muted/40 p-4 rounded-xl border border-border bg-gradient-to-r from-primary/5 to-transparent">
                 <div>
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-slate-50">Syllabus Builder</h3>
-                  <p className="text-sm text-muted-foreground">Add weeks and respective topics to define the course journey.</p>
+                  <h3 className="text-lg font-bold text-slate-900 dark:text-slate-50">Topic & Subtopic Builder</h3>
+                  <p className="text-sm text-muted-foreground">Add main topics and their subtopics.</p>
                 </div>
-                <Button type="button" onClick={addWeek} className="bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg shadow-primary/20 h-10 px-4 rounded-xl font-medium transition-all gap-2">
-                  <Plus className="w-4 h-4" /> Add Week
+                <Button type="button" onClick={addTopic} className="bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg shadow-primary/20 h-10 px-4 rounded-xl font-medium transition-all gap-2">
+                  <Plus className="w-4 h-4" /> Add Topic
                 </Button>
               </div>
 
               <div className="space-y-4">
-                {formData.syllabus.map((weekData, index) => (
-                  <div key={index} className="week-container bg-background">
+                {formData.syllabus.map((topicData, index) => (
+                  <div key={index} className="week-container bg-background border border-border hover:border-primary/50 transition-colors shadow-sm rounded-xl p-4">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
                       <div className="flex items-center gap-3 w-full sm:w-auto">
-                        <span className={`font-bold w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${!weekData.title.trim() || weekData.topics.length === 0 ? 'bg-rose-500/10 text-rose-500' : 'bg-primary/10 text-primary'}`}>W{weekData.week}</span>
+                        <span className={`font-bold w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${!topicData.title.trim() || !topicData.subtopics || topicData.subtopics.length === 0 ? 'bg-rose-500/10 text-rose-500' : 'bg-primary/10 text-primary'}`}>T{topicData.order || index + 1}</span>
                         <div className="flex-1 sm:w-auto flex flex-col gap-1">
                           <Input
-                            value={weekData.title}
-                            onChange={e => updateWeek(index, 'title', e.target.value)}
-                            placeholder="e.g. Introduction to HTML"
-                            className={`h-10 rounded-lg border-input bg-transparent text-slate-900 dark:text-slate-50 font-medium sm:min-w-[300px] ${!weekData.title.trim() ? 'border-rose-500 focus-visible:ring-rose-500' : ''}`}
+                            value={topicData.title}
+                            onChange={e => updateTopic(index, 'title', e.target.value)}
+                            placeholder="Main Topic (e.g. Basics of C)"
+                            className={`h-10 rounded-lg border-input bg-transparent text-slate-900 dark:text-slate-50 font-medium sm:min-w-[300px] ${!topicData.title.trim() ? 'border-rose-500 focus-visible:ring-rose-500' : ''}`}
                           />
-                          {!weekData.title.trim() && <span className="text-[10px] text-rose-500 font-bold uppercase ml-1">Title is required</span>}
+                          {!topicData.title.trim() && <span className="text-[10px] text-rose-500 font-bold uppercase ml-1">Title is required</span>}
                         </div>
                       </div>
-                      <div className="syllabus-controls shrink-0">
-                        <Button type="button" variant="ghost" size="icon" className="h-8 w-8 text-slate-900 dark:text-slate-50" disabled={index === 0} onClick={() => moveWeek(index, 'up')}><ArrowUp className="w-4 h-4" /></Button>
-                        <Button type="button" variant="ghost" size="icon" className="h-8 w-8 text-slate-900 dark:text-slate-50" disabled={index === formData.syllabus.length - 1} onClick={() => moveWeek(index, 'down')}><ArrowDown className="w-4 h-4" /></Button>
-                        <Button type="button" variant="ghost" size="icon" className="h-8 w-8 text-rose-500 hover:text-rose-600 hover:bg-rose-500/10 ml-2" onClick={() => removeWeek(index)}><Trash2 className="w-4 h-4" /></Button>
+                      <div className="syllabus-controls shrink-0 bg-muted/50 p-1 rounded-lg">
+                        <Button type="button" variant="ghost" size="icon" className="h-8 w-8 text-slate-900 dark:text-slate-50" disabled={index === 0} onClick={() => moveTopic(index, 'up')}><ArrowUp className="w-4 h-4" /></Button>
+                        <Button type="button" variant="ghost" size="icon" className="h-8 w-8 text-slate-900 dark:text-slate-50" disabled={index === formData.syllabus.length - 1} onClick={() => moveTopic(index, 'down')}><ArrowDown className="w-4 h-4" /></Button>
+                        <Button type="button" variant="ghost" size="icon" className="h-8 w-8 text-rose-500 hover:text-rose-600 hover:bg-rose-500/10 ml-2" onClick={() => removeTopic(index)}><Trash2 className="w-4 h-4" /></Button>
                       </div>
                     </div>
                     <div className="pl-0 sm:pl-14">
-                      <p className={`text-[10px] font-black uppercase mb-1 ml-1 ${weekData.topics.length === 0 ? 'text-rose-500' : 'text-muted-foreground'}`}>
-                        Topics {weekData.topics.length === 0 && <span className="lowercase font-bold">(Add at least one)</span>}
-                      </p>
-                      <TagInput
-                        tags={weekData.topics}
-                        setTags={tags => updateWeek(index, 'topics', tags)}
-                        placeholder="Type a topic and hit Enter..."
-                      />
+                      <div className="flex items-center justify-between mb-2">
+                        <p className={`text-[10px] font-black uppercase ml-1 ${(!topicData.subtopics || topicData.subtopics.length === 0) ? 'text-rose-500' : 'text-muted-foreground'}`}>
+                          Subtopics {(!topicData.subtopics || topicData.subtopics.length === 0) && <span className="lowercase font-bold">(Add at least one)</span>}
+                        </p>
+                        <Button type="button" variant="outline" size="sm" onClick={() => addSubtopic(index)} className="h-6 text-xs px-2 py-0 border-primary/20 text-primary hover:bg-primary/10">
+                          <Plus className="w-3 h-3 mr-1" /> Add Subtopic
+                        </Button>
+                      </div>
+                      <div className="space-y-2">
+                        {topicData.subtopics && topicData.subtopics.map((subtopic, sIdx) => (
+                          <div key={sIdx} className="flex items-center gap-2">
+                            <div className="w-1.5 h-1.5 rounded-full bg-muted-foreground/40 shrink-0 ml-2" />
+                            <Input
+                              value={subtopic}
+                              onChange={e => updateSubtopic(index, sIdx, e.target.value)}
+                              placeholder="e.g. History of C"
+                              className={`h-8 rounded-lg text-sm bg-transparent border-input text-slate-900 dark:text-slate-50 ${!subtopic.trim() ? 'border-rose-500 focus-visible:ring-rose-500' : ''}`}
+                            />
+                            <Button type="button" variant="ghost" size="icon" className="h-8 w-8 text-rose-500 hover:text-rose-600 hover:bg-rose-500/10 shrink-0" onClick={() => removeSubtopic(index, sIdx)}>
+                              <X className="w-4 h-4" />
+                            </Button>
+                          </div>
+                        ))}
+                      </div>
                     </div>
                   </div>
                 ))}
@@ -490,14 +584,14 @@ const CourseForm = ({ open, onClose, course = null, onSuccess }) => {
                 <h3 className="text-xl font-bold text-primary mb-2">Ready to Publish!</h3>
                 <p className="text-sm text-slate-900 dark:text-slate-50">Review the short summary before submitting and going live.</p>
               </div>
-              <div className="grid grid-cols-2 gap-4 text-sm mt-4 text-slate-900 dark:text-slate-50 bg-card p-6 rounded-2xl border border-border">
+              <div className="grid grid-cols-2 gap-4 text-sm mt-4 text-slate-900 dark:text-slate-50 bg-card p-6 rounded-2xl border border-border shadow-sm">
                 <div className="col-span-2"><span className="font-bold uppercase text-[10px] tracking-wider text-muted-foreground">Course Title</span> <br /><span className="text-base font-medium">{formData.title}</span></div>
-                <div className="col-span-2"><span className="font-bold uppercase text-[10px] tracking-wider text-muted-foreground">Tagline</span> <br /><span className="text-muted-foreground">{formData.tagline}</span></div>
+                <div className="col-span-2"><span className="font-bold uppercase text-[10px] tracking-wider text-muted-foreground">Objectives</span> <br /><span className="text-muted-foreground">{formData.objectives.length} Objectives Configured</span></div>
                 <div><span className="font-bold uppercase text-[10px] tracking-wider text-muted-foreground">Domain</span> <br />{formData.domain}</div>
                 <div><span className="font-bold uppercase text-[10px] tracking-wider text-muted-foreground">Level</span> <br />{formData.level}</div>
-                <div><span className="font-bold uppercase text-[10px] tracking-wider text-muted-foreground">Price</span> <br />{formData.price == 0 ? 'Free' : `₹${formData.price}`}</div>
+                <div><span className="font-bold uppercase text-[10px] tracking-wider text-muted-foreground">Price</span> <br />{formData.basePrice == 0 ? 'Free' : (formData.basePrice === formData.discountedPrice ? `₹${formData.basePrice}` : `₹${formData.discountedPrice} (Base: ₹${formData.basePrice})`)}</div>
                 <div><span className="font-bold uppercase text-[10px] tracking-wider text-muted-foreground">Duration</span> <br />{formData.duration}</div>
-                <div><span className="font-bold uppercase text-[10px] tracking-wider text-muted-foreground">Syllabus</span> <br />{formData.syllabus.length} Weeks Configured</div>
+                <div><span className="font-bold uppercase text-[10px] tracking-wider text-muted-foreground">Syllabus</span> <br />{formData.syllabus.length} Topics Configured</div>
                 <div><span className="font-bold uppercase text-[10px] tracking-wider text-muted-foreground">Instructor</span> <br />{formData.instructor.name}</div>
               </div>
             </div>

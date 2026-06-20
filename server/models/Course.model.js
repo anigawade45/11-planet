@@ -3,19 +3,20 @@ import mongoose, { Schema } from 'mongoose';
 const courseSchema = new Schema(
   {
     title: { type: String, required: true, trim: true },
-    tagline: { type: String, trim: true },
+    objectives: [{ type: String }],
     domain: { type: String, trim: true },
     level: { type: String, trim: true },
-    price: { type: Number, default: 0 },
+    basePrice: { type: Number, required: true, default: 0 },
+    discountedPrice: { type: Number, required: true, default: 0 },
     duration: { type: String, trim: true },
     posterUrl: { type: String, trim: true },
     description: { type: String, required: true },
     learnings: [{ type: String }],
     syllabus: [
       {
-        week: { type: Number },
+        order: { type: Number },
         title: { type: String },
-        topics: [{ type: String }],
+        subtopics: [{ type: String }],
       },
     ],
     instructor: {

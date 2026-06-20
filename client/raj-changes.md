@@ -2,6 +2,31 @@
 
 ---
 
+### **Date : 20/06/2026**
+
+#### 1. COURSES MODULE OVERHAUL
+**Database Schema Restructuring**
+- **Objectives Array**: Dropped the single string `tagline` field in favor of an `objectives` array to support multiple course objectives.
+- **Syllabus Hierarchy**: Replaced the legacy `week` & `topics` structure with a more robust `order`, `title`, and `subtopics` (array of strings) hierarchy.
+- **Advanced Pricing**: Added `basePrice` and `discountedPrice` fields to replace the single `price` field, aligning the course pricing model with student projects.
+- **Data Integrity**: Executed a Node script to delete all legacy course entries to ensure strict adherence to the new schema.
+
+**Course Form Redesign (`CourseForm.jsx`)**
+- **Dynamic Objectives Input**: Replaced the single "objective" text box with a `TagInput` interface, allowing admins to add multiple objectives dynamically.
+- **Granular Syllabus Builder**: Completely refactored the subtopic entry system; replaced the generic tag input with a dedicated "Add Subtopic" button that generates individual, manageable text input fields for each subtopic.
+- **Pricing Configuration Engine**: Integrated the advanced pricing UI featuring a Base Price input, a Discount configuration tool (Flat/Percent Off), and real-time calculation of the final price.
+
+**Admin UI Enhancements (`Courses.jsx`)**
+- **Action Clarity**: Updated the Course "Preview" button icon to a `BookOpen` icon, clearly distinguishing it from the `Eye`/`EyeOff` Publish toggle.
+- **Pricing Display**: Updated the desktop Data Table and mobile Card Views to prominently show the `discountedPrice` with the `basePrice` neatly crossed out alongside it when discounts are active.
+
+**Course Preview Polish (`CoursePreview.jsx`)**
+- **Objectives Layout**: Rendered the new `objectives` array as a clean, bulleted list exactly matching the "What You'll Learn" section.
+- **Responsive Descriptions**: Fixed horizontal scrolling bugs in the course description container by applying proper text-wrapping utilities (`whitespace-pre-wrap break-words`).
+- **Discount Presentation**: Implemented the dual-pricing display (discounted price + strikethrough base price) within the preview modal.
+
+---
+
 ### **Date : 17/06/2026**
 
 #### 1. NEW FEATURES
