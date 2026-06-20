@@ -1,9 +1,19 @@
 import React, { memo } from 'react';
-import { Star, Users, Clock } from 'lucide-react';
+import { Star, Users, Clock, ArrowLeft } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const CourseHero = memo(({ course, shortDescription, formattedStudents, handleEnrollClick }) => {
   return (
-    <div className="w-full bg-muted/30 dark:bg-background pt-24 pb-12 md:pt-36 md:pb-24 border-b border-border">
+    <div className="w-full bg-muted/30 dark:bg-background pt-24 pb-12 md:pt-32 md:pb-24 border-b border-border">
+      <div className="max-w-7xl mx-auto px-4 md:px-8 mb-6 md:mb-8 flex">
+        <Link
+          to="/courses"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-primary transition-colors bg-background/50 backdrop-blur-sm px-4 py-2 rounded-lg border border-border/50"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          Back to courses
+        </Link>
+      </div>
       <div className="max-w-7xl mx-auto px-4 md:px-8 flex flex-col-reverse lg:flex-row gap-8 lg:gap-12 items-center lg:items-start">
 
         {/* Hero Content (Left side, ~60%) */}
