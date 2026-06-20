@@ -136,43 +136,58 @@ const InternshipForm = ({ open, onClose, internship = null, onSuccess }) => {
 
     setLoading(true);
     try {
-      const payload = {
-        title: formData.role,
-        company: formData.company,
-        type: formData.type,
-        category: formData.domain,
-        duration: formData.duration,
-        stipend: formData.stipend,
-        maxStudents: formData.maxStudents,
-        description: formData.description,
-        skills: formData.skills,
-        requirements: formData.requirements,
-        whatYouLearn: formData.whatYouLearn,
-        thumbnail: formData.posterUrl,
-        mentor: {
-          name: formData.mentor.name,
-          title: formData.mentor.title,
-          photo: formData.mentor.photoUrl
-        },
-        status: formData.status === 'Active' ? 'open' : 'closed'
+      const form = new FormData();
+      
+      form.append('role', formData.role);
+      form.append('company', formData.company);
+      form.append('type', formData.type);
+      form.append('domain', formData.domain);
+      form.append('duration', formData.duration);
+      form.append('stipend', formData.stipend || '');
+      form.append('maxStudents', formData.maxStudents);
+      form.append('deadline', formData.deadline);
+      form.append('description', formData.description);
+      form.append('status', formData.status || 'Active');
+      
+      form.append('skills', JSON.stringify(formData.skills));
+      form.append('requirements', JSON.stringify(formData.requirements));
+      form.append('whatYouLearn', JSON.stringify(formData.whatYouLearn));
+      
+      if (formData.posterUrl && !formData.posterUrl.startsWith('blob:')) {
+        form.append('posterUrl', formData.posterUrl);
+      }
+      
+      const mentorData = {
+        name: formData.mentor.name,
+        title: formData.mentor.title,
+        photoUrl: (formData.mentor.photoUrl && !formData.mentor.photoUrl.startsWith('blob:'))
+          ? formData.mentor.photoUrl
+          : undefined
       };
+      form.append('mentor', JSON.stringify(mentorData));
+
+      if (formData.posterFile) {
+        form.append('posterFile', formData.posterFile);
+      }
+      if (formData.mentor.photoFile) {
+        form.append('mentorPhoto', formData.mentor.photoFile);
+      }
 
       let response;
       if (internship) {
-        response = await adminApi.patch(`/admin/internships/${internship.id}`, payload);
+        response = await adminApi.put(`/internships/${internship._id || internship.id}`, form, {
+          headers: { 'Content-Type': 'multipart/form-data' }
+        });
       } else {
-        response = await adminApi.post('/admin/internships', payload);
+        response = await adminApi.post('/internships', form, {
+          headers: { 'Content-Type': 'multipart/form-data' }
+        });
       }
 
       if (response.data.success) {
         toast.success(internship ? 'Internship updated successfully!' : 'Internship created successfully!');
-        const saved = response.data.internship;
-        onSuccess({
-          id: saved._id,
-          role: saved.title,
-          ...saved,
-          status: saved.status === 'open' ? 'Active' : 'Closed'
-        });
+        const saved = response.data.data;
+        onSuccess(saved);
         onClose();
       }
     } catch (error) {
