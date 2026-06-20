@@ -22,40 +22,9 @@ import { useDropzone } from 'react-dropzone';
 import { toast } from 'sonner';
 import { Loader2, Image as ImageIcon, X } from 'lucide-react';
 import adminApi from '@/lib/adminApi';
-import '../../styles/components/InternshipForm.css';
+import './InternshipForm.css';
+import TagInput from '@/components/shared/TagInput';
 
-// Simple tag input component
-function TagInput({ tags, setTags, placeholder }) {
-  const [input, setInput] = useState('');
-  const handleKey = (e) => {
-    if (e.key === 'Enter') {
-      e.preventDefault(); 
-      if (input.trim() && !tags.includes(input.trim())) {
-        setTags([...tags, input.trim()]);
-        setInput('');
-      } else if (tags.includes(input.trim())) {
-        toast.error("Tag already exists");
-      }
-    }
-  };
-  return (
-    <div className='flex flex-wrap gap-2 border border-input rounded-xl p-3 bg-background focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 transition-all min-h-[50px]'>
-      {tags.map((t, i) => (
-        <span key={i} className='chip'>
-          {t} 
-          <button type="button" onClick={() => setTags(tags.filter((_, j) => j !== i))}>×</button>
-        </span>
-      ))}
-      <input 
-        className="flex-1 min-w-[120px] bg-transparent outline-none text-slate-900 dark:text-slate-50 text-sm placeholder:text-muted-foreground"
-        value={input} 
-        onChange={e => setInput(e.target.value)} 
-        onKeyDown={handleKey} 
-        placeholder={placeholder}
-      />
-    </div>
-  );
-}
 
 const InternshipForm = ({ open, onClose, internship = null, onSuccess }) => {
   const [loading, setLoading] = useState(false);
@@ -167,43 +136,58 @@ const InternshipForm = ({ open, onClose, internship = null, onSuccess }) => {
 
     setLoading(true);
     try {
-      const payload = {
-        title: formData.role,
-        company: formData.company,
-        type: formData.type,
-        category: formData.domain,
-        duration: formData.duration,
-        stipend: formData.stipend,
-        maxStudents: formData.maxStudents,
-        description: formData.description,
-        skills: formData.skills,
-        requirements: formData.requirements,
-        whatYouLearn: formData.whatYouLearn,
-        thumbnail: formData.posterUrl,
-        mentor: {
-          name: formData.mentor.name,
-          title: formData.mentor.title,
-          photo: formData.mentor.photoUrl
-        },
-        status: formData.status === 'Active' ? 'open' : 'closed'
+      const form = new FormData();
+      
+      form.append('role', formData.role);
+      form.append('company', formData.company);
+      form.append('type', formData.type);
+      form.append('domain', formData.domain);
+      form.append('duration', formData.duration);
+      form.append('stipend', formData.stipend || '');
+      form.append('maxStudents', formData.maxStudents);
+      form.append('deadline', formData.deadline);
+      form.append('description', formData.description);
+      form.append('status', formData.status || 'Active');
+      
+      form.append('skills', JSON.stringify(formData.skills));
+      form.append('requirements', JSON.stringify(formData.requirements));
+      form.append('whatYouLearn', JSON.stringify(formData.whatYouLearn));
+      
+      if (formData.posterUrl && !formData.posterUrl.startsWith('blob:')) {
+        form.append('posterUrl', formData.posterUrl);
+      }
+      
+      const mentorData = {
+        name: formData.mentor.name,
+        title: formData.mentor.title,
+        photoUrl: (formData.mentor.photoUrl && !formData.mentor.photoUrl.startsWith('blob:'))
+          ? formData.mentor.photoUrl
+          : undefined
       };
+      form.append('mentor', JSON.stringify(mentorData));
+
+      if (formData.posterFile) {
+        form.append('posterFile', formData.posterFile);
+      }
+      if (formData.mentor.photoFile) {
+        form.append('mentorPhoto', formData.mentor.photoFile);
+      }
 
       let response;
       if (internship) {
-        response = await adminApi.patch(`/admin/internships/${internship.id}`, payload);
+        response = await adminApi.put(`/internships/${internship._id || internship.id}`, form, {
+          headers: { 'Content-Type': 'multipart/form-data' }
+        });
       } else {
-        response = await adminApi.post('/admin/internships', payload);
+        response = await adminApi.post('/internships', form, {
+          headers: { 'Content-Type': 'multipart/form-data' }
+        });
       }
 
       if (response.data.success) {
         toast.success(internship ? 'Internship updated successfully!' : 'Internship created successfully!');
-        const saved = response.data.internship;
-        onSuccess({
-          id: saved._id,
-          role: saved.title,
-          ...saved,
-          status: saved.status === 'open' ? 'Active' : 'Closed'
-        });
+        const saved = response.data.data;
+        onSuccess(saved);
         onClose();
       }
     } catch (error) {

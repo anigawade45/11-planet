@@ -108,3 +108,28 @@
 **Features Added:**
 - **Axios Relative Path Correction**: Changed the API relative request endpoints in `Research.jsx` and `ResearchDetails.jsx` from `/api/research` to `/research`. This resolves a 404 lookup bug that appended `/api` twice (resulting in `/api/api/research`), successfully enabling the admin panel to retrieve and display the MongoDB database records.
 - **CORS Origin Support**: Configured the backend server CORS policy in `server/index.js` to allow origins `['http://localhost:5173', 'http://localhost:5174']`. This resolves the browser CORS blocking issue that prevented the admin dashboard running on port 5174 from connecting to the server. The admin page can now successfully fetch real-time MongoDB database records.
+
+### Date: 2026-06-17 (Service Inquiries Module)
+
+**Features Added:**
+- **Service Inquiries Page**: Created `/service-inquiries` page (`ServiceInquiries.jsx`) to list client service request submissions with columns: Client Name, Service Needed, Contact, Date of Request, Action Status, and Actions (View Details).
+- **Responsive Table & Mobile Card List Layout**: Configured a scrollable horizontal table on desktop viewports and transformed it to a stacked, compact full-screen card list layout on mobile viewports.
+- **Advanced Filtering**: Added search input to query client requests by name, service, company, or project brief, alongside dropdown selects for period range (All Time, Today, This Week, This Month) and action status (All, Not Contacted, Contacted, Discarded).
+- **Separate Details Page (`ServiceInquiryDetails`)**: Developed a separate page `/service-inquiries/:id/details` to display service specs, budget estimates, timeline, client info, and an embedded PDF outline brief viewer.
+- **Admin Status Actions**: Configured **Discard Idea** and **Mark Contacted** action buttons to update the status in the MongoDB database, showing success and info toast notifications.
+- **Sidebar Integration**: Added a "Service Inquiries" item with a `MessageSquare` icon to the dashboard sidebar.
+
+### Date: 2026-06-19 (Internship Management, File Uploads & Client Filter Fixes)
+
+**Features Added:**
+- **Payload Schema Correction**: Resolved "failed to save internship" errors by aligning the form fields in `InternshipForm.jsx` to perfectly match the backend Mongoose model `Internship`: mapping `role` (for title), `domain` (for category), `posterUrl` (for thumbnail), `mentor` (`{ name, title, photoUrl }`), and added the missing `deadline` field.
+- **Multer Image Upload Support**: Refactored the form submit handler in `InternshipForm.jsx` to use `FormData` multipart encoding. Enables binary upload of `posterFile` and `mentorPhoto` to Cloudinary.
+- **Router Correction**: Switched frontend request paths in `Internships.jsx` and `InternshipForm.jsx` from `/admin/internships` to `/internships` to map requests to the correct backend router that includes file-parsing middleware.
+- **Status Persistence**: Enabled active/closed status updating ('Active' and 'Closed' enums) which are successfully written to MongoDB and fetched/displayed on both admin and client websites.
+- **Client-Side Filters Fix**: Fixed the client-side filters on the internship listing page. Adjusted the work `type` filtering comparison logic to be case-insensitive, correcting the mismatch where `filter.type` was lowercase (e.g. `'online'`) while the database records were capitalized (e.g. `'Online'`).
+- **Dynamic Filter Dropdowns**: Modified `FilterBar.jsx` to accept the fetched internships list and dynamically extract unique domains and durations directly from the database entries, eliminating mismatches between admin-configured custom domains/durations and the client filters.
+
+
+
+
+

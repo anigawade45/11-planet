@@ -64,7 +64,7 @@ export const createCourse = async (req, res, next) => {
 // Get all courses (with optional status filter)
 export const getAllCourses = async (req, res, next) => {
   try {
-    const filter = {};
+    const filter = { status: 'Published' };
     if (req.query.status) {
       filter.status = req.query.status;
     }

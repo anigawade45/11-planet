@@ -1,5 +1,21 @@
-### **Date : 15/06/2026**
+### **Date : 19/06/2026**
+- Course component and its details page updated with dynamic data fetching, instead dummy data.
+- View details page updated
 
+### **Date : 18/06/2026**
+- Updated StudentProjects component to fetch projects from the API with filtering options for category, subcategory, and search.
+- Introduced StudentProjectFilterBar component for better filter management.
+- Enhanced StudentProjectCard component for improved UI and UX.
+- Added loading state and handling for no matching projects.
+- Updated server-side logic to support filtering and searching of projects.
+- Created new route for fetching a single project by ID.
+
+### **Date : 17/06/2026**
+enhance student projects functionality with dynamic routing and API integration
+
+
+
+### **Date : 15/06/2026**
 #### 1. MiniProject Implementation
 - **Created using dummy data of mini projects for now, with images and other details,
 also added filter bars, to search for specific projects based on different filters.

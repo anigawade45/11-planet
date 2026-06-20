@@ -276,6 +276,11 @@ html.lenis body {
     color: #fbbf24 !important;
   }
 
+  /* Exception: Allow SVGs inside buttons to inherit the button's text color */
+  :root:not(.dark) .unified-card button svg {
+    color: inherit !important;
+  }
+
   /* Dark Mode: Dark Glass (Matching WhyChooseUs base) */
   .dark .unified-card {
     @apply bg-(--dsb-2)/80 backdrop-blur-xl border-primary/60;

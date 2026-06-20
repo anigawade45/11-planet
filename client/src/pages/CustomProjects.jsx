@@ -25,6 +25,7 @@ const CustomProjects = () => {
   const [loading, setLoading] = useState(false);
   const [step, setStep] = useState(1);
   const [formData, setFormData] = useState({
+    projectName: "",
     student1Name: "",
     student1Email: "",
     student1Contact: "",
@@ -90,6 +91,7 @@ const CustomProjects = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (
+      !formData.projectName ||
       !formData.student1Name || 
       !formData.student1Email || 
       !formData.student1Contact || 
@@ -120,6 +122,7 @@ const CustomProjects = () => {
     setLoading(true);
     try {
       const submitData = new FormData();
+      submitData.append("projectName", formData.projectName);
       submitData.append("student1Name", formData.student1Name);
       submitData.append("student1Email", formData.student1Email);
       submitData.append("student1Contact", formData.student1Contact);
@@ -139,6 +142,7 @@ const CustomProjects = () => {
       toast.success("Custom project inquiry submitted successfully! Our engineering team will contact you shortly.");
       setFormData(prev => ({
         ...prev,
+        projectName: "",
         student2Name: "",
         student2Email: "",
         student2Contact: "",
@@ -151,24 +155,12 @@ const CustomProjects = () => {
       const fileInput = document.getElementById("document-upload-input");
       if (fileInput) fileInput.value = "";
     } catch (err) {
-      console.warn("Backend not active, simulating successful inquiry submission");
-      toast.success("Custom project inquiry submitted successfully!");
-      setFormData(prev => ({
-        ...prev,
-        student2Name: "",
-        student2Email: "",
-        student2Contact: "",
-        domain: "",
-        techStack: "",
-        projectIdea: ""
-      }));
-      setDocumentFile(null);
-      setStep(1);
-      const fileInput = document.getElementById("document-upload-input");
-      if (fileInput) fileInput.value = "";
+      console.error("Custom project inquiry submission failed:", err);
+      toast.error(err.response?.data?.message || "Failed to submit custom project inquiry. Please try again later.");
     } finally {
       setLoading(false);
     }
+
   };
 
   const stages = [
@@ -513,6 +505,17 @@ const CustomProjects = () => {
                       {/* Section 3: Project Specifications */}
                       <div className="space-y-4">
                         <h3 className="text-sm font-bold uppercase tracking-wider text-primary border-b border-border pb-2">Project Specifications</h3>
+                        <div className="space-y-2">
+                          <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Project Name</Label>
+                          <Input 
+                            name="projectName"
+                            placeholder="Enter a descriptive project name" 
+                            value={formData.projectName}
+                            onChange={handleInputChange}
+                            required
+                            className="h-12 bg-background border-border rounded-xl focus:border-primary/50 text-foreground"
+                          />
+                        </div>
                         <div className="space-y-2">
                           <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Tech Stack (Optional)</Label>
                           <Input 

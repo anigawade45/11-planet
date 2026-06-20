@@ -15,22 +15,8 @@ import { toast } from 'sonner';
 import InternshipForm from '@/components/internships/InternshipForm';
 import ConfirmDialog from '@/components/shared/ConfirmDialog';
 import adminApi from '@/lib/adminApi';
-import '../styles/pages/Internships.css';
-
-const StatusBadge = ({ status }) => {
-  return (
-    <Badge
-      className={cn(
-        "rounded-full border-none px-3 tracking-wide",
-        status === 'Active'
-          ? "bg-emerald-500/10 text-emerald-600"
-          : "bg-rose-500/10 text-rose-600"
-      )}
-    >
-      {status}
-    </Badge>
-  );
-};
+import StatusBadge from '@/components/shared/StatusBadge';
+import './Internships.css';
 
 const Internships = () => {
   const [internships, setInternships] = useState([]);
@@ -47,18 +33,18 @@ const Internships = () => {
     const fetchInitialData = async () => {
       setLoading(true);
       try {
-        const response = await adminApi.get('/admin/internships');
+        const response = await adminApi.get('/internships');
         if (response.data.success) {
-          const mapped = response.data.internships.map(i => ({
+          const mapped = response.data.data.map(i => ({
             id: i._id,
-            role: i.title,
+            role: i.role || i.title,
             company: i.company || "11-Planet",
             type: i.type || "Online",
-            domain: i.category || i.domain || "Research",
-            poster: i.thumbnail || i.poster,
+            domain: i.domain || i.category || "Research",
+            poster: i.posterUrl || i.thumbnail || i.poster,
             mentor: i.mentor || { name: "N/A" },
             postedAt: i.createdAt,
-            status: i.status === 'open' ? 'Active' : 'Closed',
+            status: i.status === 'open' || i.status === 'Active' ? 'Active' : 'Closed',
             ...i
           }));
           setInternships(mapped);
@@ -98,7 +84,7 @@ const Internships = () => {
       label: 'Poster',
       render: (row) => (
         <img
-          src={row.posterUrl || "https://via.placeholder.com/150"}
+          src={row.posterUrl || row.poster || "https://via.placeholder.com/150"}
           alt={row.role}
           className="w-10 h-10 rounded-lg object-cover bg-muted border border-border"
         />
@@ -183,7 +169,7 @@ const Internships = () => {
   const handleDelete = async () => {
     try {
       setLoading(true);
-      const response = await adminApi.delete(`/admin/internships/${deletingId}`);
+      const response = await adminApi.delete(`/internships/${deletingId}`);
       if (response.data.success) {
         setInternships(internships.filter(i => i.id !== deletingId));
         toast.success('Internship deleted successfully');
@@ -199,10 +185,22 @@ const Internships = () => {
   };
 
   const handleFormSuccess = (newData) => {
+    const mapped = {
+      id: newData._id,
+      role: newData.role || newData.title,
+      company: newData.company || "11-Planet",
+      type: newData.type || "Online",
+      domain: newData.domain || newData.category || "Research",
+      poster: newData.posterUrl || newData.thumbnail || newData.poster,
+      mentor: newData.mentor || { name: "N/A" },
+      postedAt: newData.createdAt,
+      status: newData.status === 'open' || newData.status === 'Active' ? 'Active' : 'Closed',
+      ...newData
+    };
     if (selectedInternship) {
-      setInternships(internships.map(i => i._id === newData._id ? newData : i));
+      setInternships(internships.map(i => i._id === newData._id ? mapped : i));
     } else {
-      setInternships([newData, ...internships]);
+      setInternships([mapped, ...internships]);
     }
   };
 
@@ -289,9 +287,7 @@ const Internships = () => {
               <div className="flex flex-wrap gap-1.5 mb-3">
                 <Badge variant="outline" className="text-[8px] font-bold px-1.5 py-0 rounded-md truncate max-w-full">{row.domain}</Badge>
                 <Badge variant="outline" className="text-[8px] font-bold px-1.5 py-0 rounded-md">{row.type}</Badge>
-                <Badge className={cn("rounded-md border-none px-1.5 py-0 text-[8px] font-bold uppercase tracking-widest", row.status === 'Active' ? "bg-emerald-500/10 text-emerald-600" : "bg-rose-500/10 text-rose-600")}>
-                  {row.status || 'Active'}
-                </Badge>
+                <StatusBadge status={row.status || 'Active'} variant="mobile" />
               </div>
               <div className="flex gap-2 mt-auto pt-2 border-t border-border/50">
                 <Button 

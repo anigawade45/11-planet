@@ -1,5 +1,5 @@
 import React from 'react';
-import '@/styles/layout/AdminTopbar.css';
+import './AdminTopbar.css';
 
 import { Bell, LogOut, Menu, User, Settings } from 'lucide-react';
 import { useAdminAuth } from '@/context/AdminAuthContext';
@@ -15,8 +15,8 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import ThemeToggle from '@/components/ui/ThemeToggle';
 import { useLayout } from '@/context/LayoutContext';
-
 import { useLocation } from 'react-router-dom';
+import { getUserInitials } from '@/lib/utils';
 
 const AdminTopbar = () => {
   const { adminUser, logout } = useAdminAuth();
@@ -29,7 +29,7 @@ const AdminTopbar = () => {
   const currentPath = pathName.split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
 
   return (
-    <header className="h-20 bg-background/50 dark:bg-dsb-1/50 backdrop-blur-3xl border-b border-white/10 dark:border-white/5 shadow-[0_8px_30px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgba(0,224,255,0.03)] sticky top-0 z-40 w-full flex items-center justify-between px-8 transition-colors duration-500 whitespace-nowrap">
+    <header className="h-16 bg-white/85 dark:bg-dsb-1/80 backdrop-blur-md border-b border-slate-200 dark:border-white/5 shadow-[0_4px_20px_rgba(0,0,0,0.02)] sticky top-0 z-40 w-full flex items-center justify-between px-8 transition-colors duration-500 whitespace-nowrap">
       <div className="flex items-center gap-6">
         <Button 
           variant="ghost" 
@@ -69,7 +69,7 @@ const AdminTopbar = () => {
                 <div className="w-10 h-10 rounded-full bg-linear-to-br from-dsb-2 via-primary to-neon-cyan p-[2px] shadow-[0_0_15px_rgba(0,224,255,0.2)] group-hover:shadow-[0_0_20px_rgba(0,224,255,0.4)] transition-all">
                   <div className="w-full h-full rounded-full bg-background flex items-center justify-center overflow-hidden">
                     <span className="text-xs font-black text-foreground uppercase tracking-widest text-gradient-white">
-                      {adminUser?.name?.substring(0, 2) || 'AD'}
+                      {getUserInitials(adminUser?.name)}
                     </span>
                   </div>
                 </div>
@@ -93,7 +93,7 @@ const AdminTopbar = () => {
               <div className="absolute inset-0 bg-grid opacity-10 pointer-events-none" />
               <div className="w-14 h-14 rounded-full bg-linear-to-br from-dsb-2 to-primary flex items-center justify-center shadow-lg mb-3">
                  <span className="text-lg font-black text-white uppercase tracking-widest">
-                  {adminUser?.name?.substring(0, 2) || 'AD'}
+                  {getUserInitials(adminUser?.name)}
                 </span>
               </div>
               <p className="text-base font-black text-foreground uppercase tracking-tight relative z-10">{adminUser?.name || 'System Admin'}</p>

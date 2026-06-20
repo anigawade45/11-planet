@@ -1,5 +1,5 @@
 import React from 'react';
-import { Check, Filter } from 'lucide-react';
+import { Check, Filter, CheckCircle2 } from 'lucide-react';
 
 export default function FilterBar({ filter, onFilterChange, onReset }) {
   const domains = ["Web Development", "Backend", "Data Science", "Mobile Apps"];
@@ -11,8 +11,8 @@ export default function FilterBar({ filter, onFilterChange, onReset }) {
   };
 
   return (
-    <div className="w-full flex flex-col gap-8">
-      <div className="flex items-center justify-between pb-4 border-b border-border">
+    <div className="w-full flex flex-col gap-6">
+      <div className="flex items-center justify-between pb-3 border-b border-border">
         <div className="flex items-center gap-2">
           <div className="relative">
             <Filter className="text-blue-500 fill-blue-500/10" size={20} />
@@ -39,9 +39,14 @@ export default function FilterBar({ filter, onFilterChange, onReset }) {
               <button
                 key={d}
                 onClick={() => onFilterChange({ ...filter, domain: d === 'All' ? null : d })}
-                className={`w-full text-left px-4 py-2.5 text-sm font-medium rounded-lg transition-colors border ${isActive ? 'bg-blue-600/10 border-blue-500/50 text-blue-500' : 'bg-secondary border-transparent text-muted-foreground hover:bg-secondary/80 hover:text-foreground'}`}
+                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors border ${isActive ? 'bg-blue-600/10 border-blue-500/50' : 'bg-secondary border-transparent hover:bg-secondary/80'}`}
               >
-                {d === 'All' ? 'All Domains' : d}
+                <div className={`flex-shrink-0 ${isActive ? 'text-blue-500' : 'text-muted-foreground'}`}>
+                  {isActive ? <CheckCircle2 size={18} /> : <div className="w-[18px] h-[18px] border-2 border-muted-foreground rounded-md"></div>}
+                </div>
+                <span className={`text-sm font-semibold ${isActive ? 'text-blue-500' : 'text-foreground'}`}>
+                  {d === 'All' ? 'All Domains' : d}
+                </span>
               </button>
             );
           })}
@@ -50,7 +55,7 @@ export default function FilterBar({ filter, onFilterChange, onReset }) {
 
       <div className="space-y-6 pt-4 border-t border-border">
         <label className="text-sm font-bold text-foreground">Desired minimum price (₹)</label>
-        <div className="space-y-4">
+        <div className="space-y-3">
           <input
             type="range"
             min="0"

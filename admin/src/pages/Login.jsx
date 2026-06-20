@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import '@/styles/pages/Login.css';
+import './Login.css';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Eye, EyeOff, Lock, Mail, Rocket, Loader2, ArrowRight } from 'lucide-react';
@@ -8,6 +8,7 @@ import adminApi from '@/lib/adminApi';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { toast } from 'sonner';
+import { getUserInitials } from '@/lib/utils';
 
 const Login = () => {
   const [email, setEmail] = useState('');
@@ -36,7 +37,7 @@ const Login = () => {
         login(token, { 
           name: admin.username, 
           email: admin.email,
-          avatar: admin.username.substring(0, 2).toUpperCase() 
+          avatar: getUserInitials(admin.username) 
         });
         toast.success('Welcome back, Commander!');
       } else {

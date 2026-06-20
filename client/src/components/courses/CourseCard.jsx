@@ -65,18 +65,13 @@ const CourseCard = memo(({ course }) => {
           </p>
 
           <div className="mt-auto md:pt-6 md:border-t md:border-border flex items-center justify-between">
-            <div className="flex items-center gap-3 md:gap-4 text-[10px] md:text-xs font-semibold text-muted-foreground overflow-hidden">
-              <div className="flex items-center gap-1 md:gap-1.5 shrink-0">
-                <Clock className="w-3 md:w-3.5 h-3 md:h-3.5" />
-                {duration}
-              </div>
-              <div className="hidden sm:flex items-center gap-1.5 shrink-0">
-                <Users className="w-3 md:w-3.5 h-3 md:h-3.5" />
-                {formattedStudents}
-              </div>
-            </div>
-            <div className="text-sm md:text-lg font-black text-foreground ml-2">
+            <div className="text-sm md:text-lg font-black text-foreground">
               {formattedPrice}
+            </div>
+            <div className="ml-2">
+              <span className="inline-flex items-center justify-center px-3 py-1.5 md:px-4 md:py-2 bg-primary text-primary-foreground hover:bg-primary/90 dark:bg-white dark:text-black dark:hover:bg-slate-200 text-[10px] md:text-xs font-bold rounded-lg transition-colors">
+                View Details
+              </span>
             </div>
           </div>
         </div>

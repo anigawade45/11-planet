@@ -67,8 +67,17 @@ export default function StarField() {
     // ── Resize handler ────────────────────────────────────────
     const resize = () => {
       const dpr = window.devicePixelRatio || 1;
-      W = canvas.offsetWidth;
-      H = canvas.offsetHeight;
+      const nextW = canvas.offsetWidth;
+      const nextH = canvas.offsetHeight;
+
+      // Prevent expensive canvas re-scaling and star re-seeding on minor height adjustments
+      // (e.g. mobile URL bar expanding/collapsing during scroll)
+      if (W !== 0 && H !== 0 && nextW === W && Math.abs(nextH - H) < 120) {
+        return;
+      }
+
+      W = nextW;
+      H = nextH;
       canvas.width = W * dpr;
       canvas.height = H * dpr;
       ctx.scale(dpr, dpr);

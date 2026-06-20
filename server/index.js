@@ -2,6 +2,7 @@ import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
+import mongoose from 'mongoose';
 
 import connectDB from './config/db.js';
 import { ApiError } from './utils/ApiError.js';
@@ -9,6 +10,7 @@ import { ApiError } from './utils/ApiError.js';
 import userRouter from './routes/user.routes.js';
 import researchRouter from './routes/research.routes.js';
 import customProjectRouter from './routes/customProject.routes.js';
+import serviceInquiryRouter from './routes/serviceInquiry.routes.js';
 import studentProjectRouter from './routes/studentProject.routes.js';
 import courseRouter from './routes/course.routes.js';
 import internshipRouter from './routes/internship.routes.js';
@@ -19,7 +21,7 @@ const app = express();
 /* ---------------------------------
    CORS Configuration
 ---------------------------------- */
-const allowedOrigins = [
+const allowedOrigins = [  
     process.env.FRONTEND_URL,
     process.env.CLIENT_URL,
     process.env.ADMIN_URL,
@@ -55,6 +57,16 @@ app.use(express.urlencoded({ extended: true, limit: '16kb' }));
 app.use(cookieParser());
 app.use(express.static('public'));
 
+// Database connection middleware for serverless environment
+app.use(async (req, res, next) => {
+    try {
+        await connectDB();
+        next();
+    } catch (error) {
+        next(new ApiError(500, `Database connection failed: ${error.message}`));
+    }
+});
+
 /* ---------------------------------
    Routes
 ---------------------------------- */
@@ -66,6 +78,7 @@ app.use('/api/users', userRouter);
 app.use('/api/admin', adminRouter);
 app.use('/api/research', researchRouter);
 app.use('/api/custom-projects', customProjectRouter);
+app.use('/api/service-inquiries', serviceInquiryRouter);
 app.use('/api/projects', studentProjectRouter);
 app.use('/api/courses', courseRouter);
 app.use('/api/internships', internshipRouter);
@@ -84,9 +97,17 @@ app.use((req, res) => {
    Global Error Handler
 ---------------------------------- */
 app.use((err, req, res, next) => {
-    console.error('❌ Error:', err);
+    const isApiError = err instanceof ApiError;
+    const statusCode = err.statusCode || err.status || 500;
+    const isClientError = (isApiError && err.statusCode < 500) || (statusCode < 500);
 
-    if (err instanceof ApiError) {
+    if (isClientError) {
+        console.warn(`⚠️  Client Error: [${statusCode}] ${err.message}`);
+    } else {
+        console.error('❌ Server Error:', err);
+    }
+
+    if (isApiError) {
         return res.status(err.statusCode).json({
             success: false,
             message: err.message,
@@ -94,7 +115,7 @@ app.use((err, req, res, next) => {
         });
     }
 
-    return res.status(err.statusCode || 500).json({
+    return res.status(statusCode).json({
         success: false,
         message: err.message || 'Internal Server Error',
         ...(process.env.NODE_ENV === 'development' && {
@@ -128,4 +149,8 @@ const startServer = async () => {
     }
 };
 
-startServer();
+if (!process.env.VERCEL) {
+    startServer();
+}
+
+export default app;

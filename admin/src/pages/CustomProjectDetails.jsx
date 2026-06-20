@@ -10,14 +10,15 @@ import {
   Phone, 
   Layers, 
   Calendar, 
-  Ban, 
-  CheckCircle, 
   Download, 
   FileText,
-  Loader2,
   Code
 } from 'lucide-react';
-import adminApi from '../lib/adminApi';
+import adminApi from '@/lib/adminApi';
+import { formatDate } from '@/lib/utils';
+import LoadingSpinner from '@/components/shared/LoadingSpinner';
+import ContactStatusBadge from '@/components/shared/ContactStatusBadge';
+import SubmissionActionsCard from '@/components/shared/SubmissionActionsCard';
 
 const CustomProjectDetails = () => {
   const { id } = useParams();
@@ -29,7 +30,7 @@ const CustomProjectDetails = () => {
     const fetchDetails = async () => {
       try {
         setLoading(true);
-        const response = await adminApi.get(`/custom-projects/${id}`);
+        const response = await adminApi.get(`/admin/custom-projects/${id}`);
         if (response.data && response.data.success) {
           setSubmission(response.data.data);
         }
@@ -44,12 +45,7 @@ const CustomProjectDetails = () => {
   }, [id]);
 
   if (loading) {
-    return (
-      <div className="flex flex-col items-center justify-center min-h-[400px] text-muted-foreground p-6">
-        <Loader2 className="w-10 h-10 animate-spin mb-3 text-primary" />
-        <span>Loading details from server...</span>
-      </div>
-    );
+    return <LoadingSpinner />;
   }
 
   if (!submission) {
@@ -66,7 +62,7 @@ const CustomProjectDetails = () => {
 
   const handleStatusChange = async (newStatus) => {
     try {
-      const response = await adminApi.patch(`/custom-projects/${id}/status`, {
+      const response = await adminApi.patch(`/admin/custom-projects/${id}/status`, {
         contactStatus: newStatus
       });
       if (response.data && response.data.success) {
@@ -83,10 +79,7 @@ const CustomProjectDetails = () => {
     }
   };
 
-  const formatDate = (dateStr) => {
-    if (!dateStr) return 'N/A';
-    return dateStr.substring(0, 10);
-  };
+
 
   return (
     <div className="p-4 md:p-6 w-full max-w-none space-y-6">
@@ -105,19 +98,7 @@ const CustomProjectDetails = () => {
           </h1>
         </div>
         <div>
-          {submission.contactStatus === 'contacted' ? (
-            <Badge className="bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-400 border-0 font-bold px-3 py-1 text-sm rounded-lg">
-              Status: Contacted
-            </Badge>
-          ) : submission.contactStatus === 'discarded' ? (
-            <Badge className="bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-300 border-0 font-bold px-3 py-1 text-sm rounded-lg">
-              Status: Discarded
-            </Badge>
-          ) : (
-            <Badge className="bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-400 border-0 font-bold px-3 py-1 text-sm rounded-lg">
-              Status: Not Contacted
-            </Badge>
-          )}
+          <ContactStatusBadge status={submission.contactStatus} />
         </div>
       </div>
 
@@ -125,6 +106,16 @@ const CustomProjectDetails = () => {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Left Side: Project details and file viewer */}
         <div className="lg:col-span-2 space-y-6">
+          {/* Project Name */}
+          <div className="bg-card border border-border rounded-2xl p-6 shadow-sm space-y-3">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block">
+              Project Name
+            </span>
+            <h2 className="text-2xl font-black text-slate-900 dark:text-slate-50 leading-tight">
+              {submission.projectName || "N/A"}
+            </h2>
+          </div>
+
           {/* Project Idea */}
           <div className="bg-card border border-border rounded-2xl p-6 shadow-sm space-y-3">
             <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block">
@@ -309,39 +300,10 @@ const CustomProjectDetails = () => {
           </div>
 
           {/* Admin Action Control Card */}
-          <div className="bg-card border border-border rounded-2xl p-6 space-y-4 shadow-sm">
-            <h3 className="text-base font-black tracking-tight text-slate-900 dark:text-slate-50 border-b border-border pb-3">
-              Admin Actions
-            </h3>
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              Use these buttons to update the status of this request in the database.
-            </p>
-            
-            <div className="flex flex-col gap-3 pt-2">
-              <Button
-                variant="outline"
-                className={`w-full h-11 rounded-xl font-bold border-rose-200 text-rose-600 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-300 flex items-center justify-center gap-2 transition-all duration-200 ${
-                  submission.contactStatus === 'discarded' 
-                    ? 'bg-rose-100 text-rose-700 border-rose-300 ring-2 ring-rose-200/50' 
-                    : ''
-                }`}
-                onClick={() => handleStatusChange('discarded')}
-              >
-                <Ban className="w-4 h-4" /> Discard Idea
-              </Button>
-              <Button
-                variant="outline"
-                className={`w-full h-11 rounded-xl font-bold border-emerald-200 text-emerald-600 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-300 flex items-center justify-center gap-2 transition-all duration-200 ${
-                  submission.contactStatus === 'contacted' 
-                    ? 'bg-emerald-100 text-emerald-700 border-emerald-300 ring-2 ring-emerald-200/50' 
-                    : ''
-                }`}
-                onClick={() => handleStatusChange('contacted')}
-              >
-                <CheckCircle className="w-4 h-4" /> Mark Contacted
-              </Button>
-            </div>
-          </div>
+          <SubmissionActionsCard 
+            contactStatus={submission.contactStatus} 
+            onStatusChange={handleStatusChange} 
+          />
         </div>
       </div>
     </div>

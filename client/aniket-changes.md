@@ -1,3 +1,69 @@
+### Date : 17/06/2026
+
+#### 1. CUSTOM PROJECT INQUIRY FIELDS
+- **Database Schema**: Added a mandatory `projectName` field to `CustomProject` database model schema to allow students to name their prototype.
+- **API Controller**: Updated the inquiry submission controller to destructure, validate, and store the project name.
+- **Inquiry Form**: Updated `CustomProjects.jsx` step 3 with a required "Project Name" text input, validation checks, and automatic form resets.
+- **Admin Dashboard**: Integrated `projectName` into search filtering matching logic and added new display columns/layout blocks to both the admin project list view and the details viewer.
+
+#### 2. SERVICES LISTING & DETAIL HEADINGS CASING
+- **Casing Standardisation**: Removed `uppercase` text transform utility classes from the main page title, domain titles (Software, Hardware, Business Services), taglines, and capabilities heading on the main [Services.jsx](file:///c:/Users/Admin/Desktop/11-planet/client/src/pages/services/Services.jsx) listing page, the domain-specific listing pages ([SoftwareServices.jsx](file:///c:/Users/Admin/Desktop/11-planet/client/src/pages/services/software/SoftwareServices.jsx), [HardwareServices.jsx](file:///c:/Users/Admin/Desktop/11-planet/client/src/pages/services/hardware/HardwareServices.jsx), and [BusinessServices.jsx](file:///c:/Users/Admin/Desktop/11-planet/client/src/pages/services/business/BusinessServices.jsx)), as well as all service details page layouts to restore readable Title Case.
+- **Mobile Sizing**: Scaled down Hero category badge padding, main title font sizes (`text-3xl sm:text-4xl md:text-5xl lg:text-7xl`), taglines, and buttons on mobile viewports for a cleaner hierarchy.
+- **Key Features Cards**: Reduced padding (`p-5 sm:p-6 md:p-8`), icon box sizing (`w-8 h-8 sm:w-10 sm:h-10`), titles, text margins, and descriptions (`text-xs sm:text-sm md:text-base`) for compact mobile presentation.
+
+#### 3. CLIENT SERVICE INQUIRY FORM
+- **Form Interface**: Created `ServiceInquiry.jsx` featuring a premium cosmic dark theme 3-step wizard (Contact Details, Service Specifications, and Project Brief with optional attachment).
+- **Service Integration**: Pre-populates selected services automatically from the URL query parameter (e.g. `?service=web-development`).
+- **Route Registration**: Connected the `/service-inquiry` route path inside `App.jsx`.
+- **Details Redirection**: Updated `ServiceDetailPageLayout.jsx` to navigate to the new Service Inquiry form when "Get Started" is clicked instead of the Custom Projects page.
+
+#### 4. UX & PERFORMANCE OPTIMIZATIONS
+- **Bottom CTA Arrow**: Fixed the bottom white "Get Started" button's nested `ArrowRight` icon being invisible in light mode by adding a CSS specificity exception in `index.css` to prevent SVGs inside buttons from being forced to white.
+- **StarField Scroll Freeze Fix**: Optimized `StarField.jsx` layout logic to skip canvas re-scaling and star re-seeding on height changes less than `120px` (such as mobile browser URL bar toggles), completely resolving scroll lag.
+
+#### 5. FILE OPERATIONS
+- **Created**:
+    - `client/src/pages/ServiceInquiry.jsx`
+- **Updated**:
+    - `server/models/CustomProject.model.js`
+    - `server/controllers/customProject.controller.js`
+    - `client/src/pages/CustomProjects.jsx`
+    - `client/src/pages/services/Services.jsx`
+    - `client/src/pages/services/software/SoftwareServices.jsx`
+    - `client/src/pages/services/hardware/HardwareServices.jsx`
+    - `client/src/pages/services/business/BusinessServices.jsx`
+    - `client/src/components/services/ServiceDetailPageLayout.jsx`
+    - `client/src/components/shared/StarField.jsx`
+    - `client/src/index.css`
+    - `client/src/App.jsx`
+    - `admin/src/pages/CustomProjects.jsx`
+    - `admin/src/pages/CustomProjectDetails.jsx`
+    - `client/aniket-changes.md`
+
+---
+
+### Date : 16/06/2026
+
+#### 1. CLIENT-SIDE ERROR HANDLING FIXES
+- **Research Inquiry Submission**: Replaced error swallowing in `Research.jsx` with active error reporting using `toast.error`, logging the actual backend error response instead of showing a simulated success message.
+- **Custom Projects Form Submission**: Updated `CustomProjects.jsx` to toast real backend error messages rather than a simulated success notice on submission failures.
+
+#### 2. ADMIN DASHBOARD ROUTING SECURITY
+- **Research Details Page**: Updated `ResearchDetails.jsx` to request protected backend endpoints (`/admin/research/${id}` and `/admin/research/${id}/status`) under the admin namespace.
+- **Custom Projects Listing & Details**: Aligned `CustomProjects.jsx` and `CustomProjectDetails.jsx` to fetch data from the protected `/admin/custom-projects` namespace.
+
+#### 3. ENVIRONMENT CONFIGURATION
+- **Correct Client Base API URL**: Added `VITE_API_BASE_URL=http://localhost:5000/api` to `client/.env` to point the frontend to the correct backend server port rather than defaulting to port 8000.
+
+#### 4. FILE OPERATIONS
+- **Updated**:
+    - `client/.env`
+    - `client/src/pages/Research.jsx`
+    - `client/src/pages/CustomProjects.jsx`
+    - `client/aniket-changes.md`
+
+---
+
 ### Date : 15/06/2026
 
 #### 1. RESEARCH UI THEME ADAPTATIONS

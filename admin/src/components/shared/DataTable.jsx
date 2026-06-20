@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import '@/styles/shared/DataTable.css';
+import './DataTable.css';
 
 import {
   Table,
