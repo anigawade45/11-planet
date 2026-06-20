@@ -3,10 +3,10 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "./pages/auth/auth.css";
-@import "./pages/Research.css";
-@import "./pages/Profile.css";
+@import "./pages/for-students/research/Research.css";
+@import "./pages/general/Profile.css";
 @import "./components/layout/navbar.css";
-@import "./pages/NotFound.css";
+@import "./pages/general/NotFound.css";
 @import "./components/home/counter/counter.css";
 
 @custom-variant dark (&:is(.dark *));

@@ -4,7 +4,7 @@ import { motion } from "framer-motion"; // eslint-disable-line no-unused-vars
 import { BarChart, ArrowRight, Megaphone, Search, FileText, Award, BarChart2, Users, Film } from "lucide-react";
 import StarField from "../../../components/shared/StarField";
 import ShinyText from "../../../components/ShinyText";
-import { getServicesByCategory } from '@/features/services/data/servicesData';
+import { getServicesByCategory } from '@/components/services/data/servicesData';
 
 const iconMap = {
   "digital-marketing": Megaphone,

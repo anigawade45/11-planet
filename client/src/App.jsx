@@ -4,28 +4,28 @@ import "./App.css";
 import { Routes, Route } from "react-router-dom";
 import { AuthenticateWithRedirectCallback } from "@clerk/clerk-react";
 import { Toaster } from "sonner";
-import Home from "./pages/Home";
-import NotFound from "./pages/NotFound";
+import Home from "./pages/home/Home";
+import NotFound from "./pages/general/NotFound";
 import SignInPage from "./pages/auth/SignInPage";
 import SignUpPage from "./pages/auth/SignUpPage";
 import Navbar from "./components/layout/Navbar";
 import CustomCursor from "./components/layout/CustomCursor";
 import Footer from "./components/layout/Footer";
 import PageLoader from "./components/layout/PageLoader";
-import About from "./pages/About";
-import Profile from "./pages/Profile";
-import Team from "./pages/Team";
-import Research from "./pages/Research";
-import CustomProjects from "./pages/CustomProjects";
-import ServiceInquiry from "./pages/ServiceInquiry";
-import CourseDetail from "./pages/CourseDetail";
-import Internships from "./pages/Internships";
+import About from "./pages/about/About";
+import Profile from "./pages/general/Profile";
+import Team from "./pages/about/Team";
+import Research from "./pages/for-students/research/Research";
+import CustomProjects from "./pages/for-students/custom-projects/CustomProjects";
+import ServiceInquiry from "./pages/services/ServiceInquiry";
+import CourseDetail from "./pages/courses/CourseDetail";
+import Internships from "./pages/internships/Internships";
 import BackButton from "./components/layout/BackButton";
-import Courses from "./pages/Courses";
-import InternshipDetail from "./pages/InternshipDetail";
+import Courses from "./pages/courses/Courses";
+import InternshipDetail from "./pages/internships/InternshipDetail";
 import ProtectedRoute from "./components/shared/ProtectedRoute";
-import StudentProjects from "./pages/StudentProjects";
-import StudentProjectDetail from "./pages/StudentProjectDetail";
+import StudentProjects from "./pages/for-students/student-projects/StudentProjects";
+import StudentProjectDetail from "./pages/for-students/student-projects/StudentProjectDetail";
 import { useAuth } from "./context/AuthContext";
 import MobileNumberModal from "./components/layout/MobileNumberModal";
 
@@ -121,7 +121,7 @@ const App = () => {
           <Route path="/research" element={<Research />} />
           <Route path="/custom-projects" element={<CustomProjects />} />
           <Route path="/service-inquiry" element={<ServiceInquiry />} />
-          
+
           {/* Services Routes */}
           <Route path="/services" element={<Services />} />
           <Route path="/services/software" element={<SoftwareServices />} />
@@ -155,7 +155,7 @@ const App = () => {
           <Route path="/services/business/consulting" element={<Consulting />} />
           <Route path="/services/business/reelographic" element={<Reelographic />} />
 
-          <Route path="*" element={<NotFound />} /> 
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
       <Footer />

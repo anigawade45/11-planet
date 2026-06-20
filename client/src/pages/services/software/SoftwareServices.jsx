@@ -3,7 +3,7 @@ import { motion } from "framer-motion"; // eslint-disable-line no-unused-vars
 import { Monitor, ArrowRight, Code, Smartphone, Palette, Compass, Brain, Cpu } from "lucide-react";
 import StarField from "../../../components/shared/StarField";
 import ShinyText from "../../../components/ShinyText";
-import { getServicesByCategory } from '@/features/services/data/servicesData';
+import { getServicesByCategory } from '@/components/services/data/servicesData';
 
 const iconMap = {
   "web-development": Code,
