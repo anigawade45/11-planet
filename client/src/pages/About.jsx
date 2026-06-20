@@ -5,7 +5,7 @@
 
 import { lazy, Suspense } from "react";
 import StarField from "../components/shared/StarField";
-import "../css/about.css";
+import './about.css';
 
 // ── Shared Sections ───────────────────────────────────────────────────────────
 const AboutHero = lazy(() => import("../components/about/AboutHero"));

@@ -20,7 +20,7 @@ import {
 } from "@/components/ui/sheet";
 import { Eye, Trash2, Download, FileText, AlertCircle } from "lucide-react";
 import StatusBadge from "./StatusBadge";
-import { cn } from "@/lib/utils";
+
 
 const ResearchTable = ({ submissions, loading, onDelete, onDownload, onSwitchTab }) => {
   const formatDate = (dateString) => {

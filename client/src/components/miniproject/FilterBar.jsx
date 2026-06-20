@@ -1,14 +1,7 @@
-import React from 'react';
 import { Check, Filter, CheckCircle2 } from 'lucide-react';
 
 export default function FilterBar({ filter, onFilterChange, onReset }) {
   const domains = ["Web Development", "Backend", "Data Science", "Mobile Apps"];
-
-  const parsePrice = (priceStr) => {
-    if (!priceStr) return 0;
-    const numericValue = parseInt(priceStr.replace(/[^\d]/g, ''), 10);
-    return isNaN(numericValue) ? 0 : numericValue;
-  };
 
   return (
     <div className="w-full flex flex-col gap-6">

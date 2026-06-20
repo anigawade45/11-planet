@@ -5,7 +5,6 @@ import { submitServiceInquiry } from '../controllers/serviceInquiry.controller.j
 
 const router = express.Router();
 
-// Public route to submit a service inquiry along with an optional reference document
-router.post('/inquiry', looseAuth, upload.single('document'), submitServiceInquiry);
+router.post('/inquiry',looseAuth, upload.single('document'), submitServiceInquiry);
 
 export default router;

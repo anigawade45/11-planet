@@ -1,24 +1,8 @@
-// client/src/components/team/TeamCard.jsx
-//
-// Path layout:
-//   this file  →  src/components/team/TeamCard.jsx
-//   data       →  src/data/team.js          (go up 2 levels: ../../data/team)
-//   css        →  src/css/teamCard.css      (go up 2 levels: ../../css/teamCard.css)
-
-import { motion } from "framer-motion";
+import { motion } from "framer-motion"; // eslint-disable-line no-unused-vars
 import { ExternalLink, MapPin } from "lucide-react";
 import { sectionMeta } from "../../data/team";
-import "../../css/teamCard.css";
+import './TeamCard.css';
 
-// ── Stagger variant — exported so Team.jsx parent grid can use it ─────────────
-export const cardItem = {
-  hidden: { opacity: 0, y: 28 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.48, ease: [0.25, 0.46, 0.45, 0.94] },
-  },
-};
 
 // ── Component ─────────────────────────────────────────────────────────────────
 export default function TeamCard({

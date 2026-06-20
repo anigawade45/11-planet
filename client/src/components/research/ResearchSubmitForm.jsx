@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion"; // eslint-disable-line no-unused-vars
 import { useDropzone } from "react-dropzone";
 import {
   X,
@@ -111,7 +111,7 @@ const ResearchSubmitForm = ({ onSubmitSuccess, onCancel }) => {
         description: "Your paper is under review by our team."
       });
       onSubmitSuccess();
-    } catch (error) {
+    } catch {
       toast.error("Submission failed. Please try again.");
     } finally {
       setLoading(false);

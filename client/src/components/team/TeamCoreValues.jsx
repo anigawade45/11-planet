@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion } from "framer-motion"; // eslint-disable-line no-unused-vars
 import { Rocket, MapPin, Gem } from "lucide-react";
 import { stagger, fadeUp } from "../../animations/teamAnimations";
 

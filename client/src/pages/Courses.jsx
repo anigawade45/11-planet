@@ -1,13 +1,13 @@
 import React, { useState, useMemo, useCallback, useEffect } from 'react';
 import api from '../lib/api';
-import '../css/courses/Courses.css';
-import useCoursesFilter from '../hooks/useCoursesFilter';
+import '@/features/courses/styles/Courses.css';
+import useCoursesFilter from '@/features/courses/hooks/useCoursesFilter';
 import useDebounce from '../hooks/useDebounce';
-import CoursesHeader from '../components/courses/CoursesHeader';
-import CoursesFilters from '../components/courses/CoursesFilters';
-import CoursesGrid from '../components/courses/CoursesGrid';
-import CoursesEmptyState from '../components/courses/CoursesEmptyState';
-import CoursesLoading from '../components/courses/CoursesLoading';
+import CoursesHeader from '@/features/courses/components/CoursesHeader';
+import CoursesFilters from '@/features/courses/components/CoursesFilters';
+import CoursesGrid from '@/features/courses/components/CoursesGrid';
+import CoursesEmptyState from '@/features/courses/components/CoursesEmptyState';
+import CoursesLoading from '@/features/courses/components/CoursesLoading';
 
 
 const Courses = () => {

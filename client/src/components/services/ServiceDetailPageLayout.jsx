@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion"; // eslint-disable-line no-unused-vars
 import {
   Globe,
   Smartphone,
@@ -31,7 +31,7 @@ import {
 } from "lucide-react";
 import StarField from "../shared/StarField";
 import ShinyText from "../ShinyText";
-import { getServicesByCategory } from "../../data/servicesData";
+import { getServicesByCategory } from '@/features/services/data/servicesData';
 
 // Icon mapping dictionary to render correct Lucide icons dynamically
 const iconMap = {
@@ -414,7 +414,7 @@ export default function ServiceDetailPageLayout({ service }) {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {relatedServices.map((related, i) => {
+          {relatedServices.map((related) => {
             const RelatedIcon = iconMap[related.id] || Sparkles;
             return (
               <div

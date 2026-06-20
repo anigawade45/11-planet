@@ -12,15 +12,12 @@ const CourseCard = memo(({ course }) => {
     tagline,
     posterUrl,
     rating,
-    duration,
-    studentsEnrolled,
     price,
     domain,
     level,
   } = course;
 
   const formattedPrice = price === 0 ? "Free" : `₹${price}`;
-  const formattedStudents = studentsEnrolled?.toLocaleString() || '0';
 
   const courseId = originalId || _id;
 

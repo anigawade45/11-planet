@@ -1,8 +1,8 @@
-import React, { useState } from "react";
-import '@/css/contact.css';
+import { useState } from "react";
+import './contact.css';
 import { FaEnvelope, FaPhoneAlt, FaMapMarkerAlt } from 'react-icons/fa';
 import { User, Mail, MessageSquare, FileText, Send, CheckCircle2, Cpu, Globe, Zap, Code } from "lucide-react";
-import { motion, useMotionValue, useSpring } from "framer-motion";
+import { motion, useMotionValue, useSpring } from "framer-motion"; // eslint-disable-line no-unused-vars
 import ShinyText from "@/components/ShinyText";
 
 const Contact = () => {

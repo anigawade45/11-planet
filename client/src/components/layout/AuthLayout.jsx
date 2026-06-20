@@ -1,5 +1,4 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import { motion } from 'framer-motion'; // eslint-disable-line no-unused-vars
 import Lottie from 'lottie-react';
 import { useTheme } from "@/context/ThemeContext";
 import { cn } from "@/lib/utils";

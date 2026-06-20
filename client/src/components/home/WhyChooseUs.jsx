@@ -1,5 +1,5 @@
 import React from 'react'
-import "@/css/why-choose-us.css";
+import "./why-choose-us.css";
 import ShinyText from "@/components/ShinyText";
 
 // Feature data with simplified structure

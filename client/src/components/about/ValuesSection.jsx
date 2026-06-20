@@ -1,5 +1,5 @@
-import { motion } from "framer-motion";
-import { Lightbulb, Star, Users, Zap } from "lucide-react";
+import { motion } from "framer-motion"; // eslint-disable-line no-unused-vars
+import { Lightbulb, Star, Users } from "lucide-react";
 import { fadeUp, inViewAnimation } from "../../animations/aboutAnimations";
 
 const VALUES_DATA = [

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion"; // eslint-disable-line no-unused-vars
 import { useLocation } from "react-router-dom";
 
 // ─── Planet ring config ───────────────────────────────────────────
@@ -336,10 +336,15 @@ export default function PageLoader({ children }) {
     if (location.pathname === prevPath.current) return;
 
     prevPath.current = location.pathname;
-    setShow(true);
+    const animationFrame = requestAnimationFrame(() => {
+      setShow(true);
+    });
 
     const timer = setTimeout(() => setShow(false), 750);
-    return () => clearTimeout(timer);
+    return () => {
+      cancelAnimationFrame(animationFrame);
+      clearTimeout(timer);
+    };
   }, [location.pathname, prefersReduced]);
 
   return (

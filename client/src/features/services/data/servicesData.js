@@ -490,8 +490,6 @@ export const servicesData = [
   {
     id: "digital-marketing",
     title: "Digital Marketing",
-    category: "software", // Wait, category in request is "business", path is "/services/business/..."
-    category_group: "business", // Let's use category: "business" to match folder structure services/business/
     category: "business",
     path: "/services/business/digital-marketing",
     tagline: "Data-Driven Marketing Campaigns That Generate Leads and Sales",

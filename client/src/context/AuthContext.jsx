@@ -1,16 +1,4 @@
-// ─────────────────────────────────────────────────────────────────
-//  AuthContext — Clerk only (no backend yet)
-//
-//  Wraps Clerk's useUser and useAuth into one clean hook
-//  so every component imports from ONE place.
-//
-//  When backend is ready — ADD profile fetching here.
-//  Components that use useAuth() need ZERO changes.
-//
-//  Usage:
-//    import { useAuth } from '@/context/AuthContext'
-//    const { user, isSignedIn, displayName, avatarUrl } = useAuth()
-// ─────────────────────────────────────────────────────────────────
+/* eslint-disable react-refresh/only-export-components */
 import { createContext, useContext, useCallback, useState, useEffect } from 'react'
 import { useUser, useAuth as useClerkAuth } from '@clerk/clerk-react'
 import api from '../lib/api'

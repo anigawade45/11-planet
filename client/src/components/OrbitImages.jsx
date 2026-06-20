@@ -1,5 +1,5 @@
-import React, { useMemo, useEffect, useRef, useState } from 'react';
-import { motion, useMotionValue, useTransform, animate } from 'motion/react';
+import React, { useMemo, useEffect, useRef, useState, useCallback } from 'react';
+import { motion, useMotionValue, useTransform, animate } from 'motion/react'; // eslint-disable-line no-unused-vars
 import { cn } from "@/lib/utils";
 
 function generateEllipsePath(cx, cy, rx, ry) {
@@ -140,7 +140,7 @@ export default function OrbitImages({
   const designCenterX = baseWidth / 2;
   const designCenterY = baseWidth / 2;
 
-  const getPath = (sh, rx, ry, r) => {
+  const getPath = useCallback((sh, rx, ry, r) => {
     switch (sh) {
       case 'circle':
         return generateCirclePath(designCenterX, designCenterY, r);
@@ -165,16 +165,16 @@ export default function OrbitImages({
       default:
         return generateEllipsePath(designCenterX, designCenterY, rx, ry);
     }
-  };
+  }, [designCenterX, designCenterY, starInnerRatio, starPoints, customPath]);
 
   const path = useMemo(() => getPath(shape, radiusX, radiusY, radius),
-    [shape, customPath, designCenterX, designCenterY, radiusX, radiusY, radius, starPoints, starInnerRatio]);
+    [getPath, shape, radiusX, radiusY, radius]);
 
   const pathInner = useMemo(() => getPath(shape, radiusXInner, radiusYInner, radiusInner),
-    [shape, customPath, designCenterX, designCenterY, radiusXInner, radiusYInner, radiusInner, starPoints, starInnerRatio]);
+    [getPath, shape, radiusXInner, radiusYInner, radiusInner]);
 
   const pathMid = useMemo(() => getPath(shape, radiusXMid, radiusYMid, radiusMid),
-    [shape, customPath, designCenterX, designCenterY, radiusXMid, radiusYMid, radiusMid, starPoints, starInnerRatio]);
+    [getPath, shape, radiusXMid, radiusYMid, radiusMid]);
 
   useEffect(() => {
     if (!responsive || !containerRef.current) return;

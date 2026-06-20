@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useUser } from '@clerk/clerk-react';
 import {
@@ -10,14 +10,14 @@ import {
   Briefcase
 } from 'lucide-react';
 import api from '../lib/api';
-import InternshipCard from '../components/internship/InternshipCard';
+import InternshipCard from '@/features/internships/components/InternshipCard';
 import ApplyModal from '../components/ApplyModal';
 import NotFound from './NotFound';
 
 // New Modular Components
-import InternshipDetailHero from '../components/internship-detail/InternshipDetailHero';
-import InternshipDetailContent from '../components/internship-detail/InternshipDetailContent';
-import InternshipDetailApplyCard from '../components/internship-detail/InternshipDetailApplyCard';
+import InternshipDetailHero from '@/features/internships/components/InternshipDetailHero';
+import InternshipDetailContent from '@/features/internships/components/InternshipDetailContent';
+import InternshipDetailApplyCard from '@/features/internships/components/InternshipDetailApplyCard';
 
 const domainIcons = {
   "Software": Monitor,
@@ -30,7 +30,7 @@ const domainIcons = {
 export default function InternshipDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { user, isSignedIn } = useUser();
+  const { isSignedIn } = useUser();
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
 
   const [internship, setInternship] = useState(null);

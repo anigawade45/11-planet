@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useUser } from "@clerk/clerk-react";
 import { useSearchParams, useNavigate } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion"; // eslint-disable-line no-unused-vars
 import { 
   Sparkles, 
   Send, 
@@ -9,9 +9,6 @@ import {
   Upload, 
   Briefcase, 
   User, 
-  Mail, 
-  Phone, 
-  Building2,
   DollarSign,
   CalendarDays
 } from "lucide-react";
@@ -29,7 +26,7 @@ import {
 import StarField from "@/components/shared/StarField";
 import { toast } from "sonner";
 import api from "@/lib/api";
-import { servicesData } from "../data/servicesData";
+import { servicesData } from '@/features/services/data/servicesData';
 
 const ServiceInquiry = () => {
   const { user } = useUser();
@@ -419,8 +416,8 @@ const ServiceInquiry = () => {
                             <SelectContent className="bg-card border border-border">
                               <SelectItem value="Below ₹25,000">Below ₹25,000</SelectItem>
                               <SelectItem value="₹25,000 - ₹50,000">₹25,000 - ₹50,000</SelectItem>
-                              <SelectItem value="₹50,000 - ₹1,00,000">₹50,000 - ₹1,00,00,00</SelectItem>
-                              <SelectItem value="₹1,00,000 - ₹3,00,000">₹1,00,000 - ₹3,00,00,00</SelectItem>
+                              <SelectItem value="₹50,000 - ₹1,00,000">₹50,000 - ₹1,00,000</SelectItem>
+                              <SelectItem value="₹1,00,000 - ₹3,00,000">₹1,00,000 - ₹3,00,000</SelectItem>
                               <SelectItem value="Above ₹3,00,000">Above ₹3,00,000</SelectItem>
                             </SelectContent>
                           </Select>

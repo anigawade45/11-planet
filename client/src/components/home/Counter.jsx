@@ -1,6 +1,6 @@
 import React from "react";
 import { Users, Zap, Code2 } from "lucide-react";
-import { motion, useInView, animate, useReducedMotion } from "framer-motion";
+import { motion, useInView, animate } from "framer-motion"; // eslint-disable-line no-unused-vars
 
 const AnimatedNumber = ({ value, suffix = "", prefix = "" }) => {
   const [count, setCount] = React.useState(0);

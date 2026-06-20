@@ -10,7 +10,7 @@ const domainGradients = {
   "Business": "from-orange-500/20 to-amber-500/20",
 };
 
-export default function InternshipDetailHero({ internship, Icon }) {
+export default function InternshipDetailHero({ internship, Icon }) { // eslint-disable-line no-unused-vars
   return (
     <div className="w-full bg-muted/30 dark:bg-background pt-28 pb-16 md:pt-36 md:pb-24 border-b border-border relative">
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative flex flex-col-reverse lg:flex-row gap-12 items-center lg:items-start text-center lg:text-left">

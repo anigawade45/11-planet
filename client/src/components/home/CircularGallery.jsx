@@ -1,7 +1,7 @@
 import { Camera, Mesh, Plane, Program, Renderer, Texture, Transform } from 'ogl';
 import { useEffect, useRef } from 'react';
 
-import '@/css/CircularGallery.css';
+import './CircularGallery.css';
 
 function debounce(func, wait) {
     let timeout;

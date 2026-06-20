@@ -3,18 +3,18 @@ import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '@clerk/clerk-react';
 import api from '../lib/api';
 import Testimonials from '../components/home/Testimonials';
-import CourseSyllabus from '../components/course-detail/CourseSyllabus';
-import CourseInstructor from '../components/course-detail/CourseInstructor';
-import '../css/courses/CourseDetail.css';
+import CourseSyllabus from '@/features/courses/components/CourseSyllabus';
+import CourseInstructor from '@/features/courses/components/CourseInstructor';
+import '@/features/courses/styles/CourseDetail.css';
 import { ArrowLeft } from 'lucide-react';
 
-import CourseHero from '../components/course-detail/CourseHero';
-import CourseTabs from '../components/course-detail/CourseTabs';
-import CourseAbout from '../components/course-detail/CourseAbout';
-import CourseSidebar from '../components/course-detail/CourseSidebar';
-import CourseMobileCTA from '../components/course-detail/CourseMobileCTA';
-import EnrollSheet from '../components/course-detail/EnrollSheet';
-import CourseDetailLoading from '../components/course-detail/CourseDetailLoading';
+import CourseHero from '@/features/courses/components/CourseHero';
+import CourseTabs from '@/features/courses/components/CourseTabs';
+import CourseAbout from '@/features/courses/components/CourseAbout';
+import CourseSidebar from '@/features/courses/components/CourseSidebar';
+import CourseMobileCTA from '@/features/courses/components/CourseMobileCTA';
+import EnrollSheet from '@/features/courses/components/EnrollSheet';
+import CourseDetailLoading from '@/features/courses/components/CourseDetailLoading';
 
 const HEADER_OFFSET = 130;
 
@@ -59,7 +59,7 @@ const CourseDetail = () => {
     // Handle ?enroll=true auto-trigger from CourseCard button
     if (course && searchParams.get('enroll') === 'true') {
       if (!isSignedIn) {
-        navigate('/sign-in');
+        navigate(`/sign-in?redirect=/courses/${id}?enroll=true`);
       } else {
         setIsEnrollSheetOpen(true);
         // Clear param so sheet doesn't instantly re-open if manully closed
@@ -67,7 +67,7 @@ const CourseDetail = () => {
         setSearchParams(searchParams, { replace: true });
       }
     }
-  }, [course, searchParams, isSignedIn, navigate, setSearchParams]);
+  }, [course, id, searchParams, isSignedIn, navigate, setSearchParams]);
 
   // Hooks must be at the top level
   const scrollToSection = useCallback((ref, tabName) => {
@@ -105,11 +105,11 @@ const CourseDetail = () => {
   // Memoized handlers
   const handleEnrollClick = useCallback(() => {
     if (!isSignedIn) {
-      navigate('/sign-in');
+      navigate(`/sign-in?redirect=/courses/${id}?enroll=true`);
     } else {
       setIsEnrollSheetOpen(true);
     }
-  }, [isSignedIn, navigate]);
+  }, [isSignedIn, navigate, id]);
 
   const handleConfirmEnrollment = useCallback(async () => {
     setEnrollLoading(true);

@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion"; // eslint-disable-line no-unused-vars
 import ShinyText from "@/components/ShinyText";
 
 export default function Projects() {
@@ -109,7 +109,7 @@ export default function Projects() {
                 layout: { duration: 0.9, ease: [0.16, 1, 0.3, 1] }
               }}
               className={`relative cursor-pointer group overflow-hidden
-                ${hovered === index ? "flex-3" : hovered !== null ? "flex-[0.8]" : "flex-1"}`}
+                ${hovered === index ? "flex-[3]" : hovered !== null ? "flex-[0.8]" : "flex-1"}`}
             >
               <div
                 className={`absolute inset-0 transition-all duration-1000 ease-out overflow-hidden

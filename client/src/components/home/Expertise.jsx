@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { motion } from 'motion/react'
+import { motion } from 'motion/react' // eslint-disable-line no-unused-vars
 import { useNavigate } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 

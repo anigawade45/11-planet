@@ -1,18 +1,11 @@
-import React, { useState, useEffect, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Search, Filter, Menu, X, Frown, BookText } from 'lucide-react';
+import { useState, useEffect, useMemo } from 'react';
+import { motion, AnimatePresence } from 'framer-motion'; // eslint-disable-line no-unused-vars
+import { Search, Filter, Menu, X, BookText } from 'lucide-react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
 import api from '../lib/api';
 import StudentProjectFilterBar from '../components/miniproject/StudentProjectFilterBar';
-
-const categoriesConfig = {
-  "School Projects": ["Physics Projects", "Chemistry Projects", "Biology / Life Science", "Environmental Science", "Mathematics Models", "Robotics & Automation", "Electronics & IoT", "Renewable Energy", "Computer Science & Coding", "DIY Working Models"],
-  "Diploma Projects": ["Computer Engineering", "IT", "Electrical", "Mechanical", "Civil", "Electronics", "AI & Data Science", "IoT", "Final Year Projects"],
-  "UG Degree Projects": ["BE / BTech Projects", "BCA Projects", "BBA Projects"],
-  "PG Degree Projects": ["ME / MTech Projects", "MBA Projects", "MCA Projects"]
-};
 
 const getCategoryColor = (category) => {
   if (category?.includes('School')) return "bg-rose-500/10 text-rose-600 border-none";

@@ -1,11 +1,11 @@
-import React, { useState, useMemo, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import InternshipCard from '../components/internship/InternshipCard';
-import FilterBar from '../components/internship/FilterBar';
+import { useState, useMemo, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion'; // eslint-disable-line no-unused-vars
+import InternshipCard from '@/features/internships/components/InternshipCard';
+import FilterBar from '@/features/internships/components/FilterBar';
 import SplitText from '../components/SplitText';
 import api from '../lib/api';
-import { Search, MapPin, Clock, Wallet, Filter, PanelLeftClose, PanelLeftOpen, Frown, Menu, X } from 'lucide-react';
-import '../css/internships/Internships.css';
+import { Search, Filter, Menu, X } from 'lucide-react';
+import '@/features/internships/styles/Internships.css';
 
 const parseStipend = (stipendStr) => {
   if (!stipendStr || stipendStr === "Unpaid") return 0;

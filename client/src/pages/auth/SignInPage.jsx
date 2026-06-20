@@ -1,13 +1,12 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useSignIn } from "@clerk/clerk-react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, Link, useSearchParams } from "react-router-dom";
 import AuthLayout from "@/components/layout/AuthLayout";
-import { motion } from "framer-motion";
+import { motion } from "framer-motion"; // eslint-disable-line no-unused-vars
 import { z } from "zod";
 import { Mail, Lock, ArrowRight, Loader2, AlertCircle } from "lucide-react";
 import { FcGoogle } from "react-icons/fc";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -23,6 +22,7 @@ import registrationAnimation from "@/assets/lotties-animations/animations/12345.
 const SignInPage = () => {
     const { isLoaded, signIn, setActive } = useSignIn();
     const navigate = useNavigate();
+    const [searchParams] = useSearchParams();
 
     const [emailAddress, setEmailAddress] = useState("");
     const [password, setPassword] = useState("");
@@ -55,7 +55,8 @@ const SignInPage = () => {
 
             if (result.status === "complete") {
                 await setActive({ session: result.createdSessionId });
-                navigate("/");
+                const redirectUrl = searchParams.get("redirect") || "/";
+                navigate(redirectUrl);
             }
         } catch (err) {
             setError(err.errors[0]?.longMessage || "Invalid email or password.");
@@ -66,10 +67,11 @@ const SignInPage = () => {
 
     const oAuth = (strategy) => {
         if (!isLoaded) return;
+        const redirectUrl = searchParams.get("redirect") || "/";
         signIn.authenticateWithRedirect({
             strategy,
             redirectUrl: "/sso-callback",
-            redirectUrlComplete: "/"
+            redirectUrlComplete: redirectUrl
         });
     };
 

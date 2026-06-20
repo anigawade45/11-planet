@@ -1,9 +1,9 @@
-import fullStackPoster from '../assets/course/full_stack_dev_1774242907777.png';
-import dataSciencePoster from '../assets/course/data_science_1774242954174.png';
-import uiUxPoster from '../assets/course/ui_ux_design_1774242972356.png';
-import cloudComputingPoster from '../assets/course/cloud_computing_1774243015482.png';
-import mobileDevPoster from '../assets/course/mobile_dev_1774243039380.png';
-import cybersecurityPoster from '../assets/course/cybersecurity_1774243235245.png';
+import fullStackPoster from '@/assets/course/full_stack_dev_1774242907777.png';
+import dataSciencePoster from '@/assets/course/data_science_1774242954174.png';
+import uiUxPoster from '@/assets/course/ui_ux_design_1774242972356.png';
+import cloudComputingPoster from '@/assets/course/cloud_computing_1774243015482.png';
+import mobileDevPoster from '@/assets/course/mobile_dev_1774243039380.png';
+import cybersecurityPoster from '@/assets/course/cybersecurity_1774243235245.png';
 
 export const courses = [
     {

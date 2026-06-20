@@ -1,6 +1,6 @@
 import React, { useRef, useState, useEffect } from "react";
 import { MoveRight } from "lucide-react";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion"; // eslint-disable-line no-unused-vars
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import OrbitImages from "@/components/OrbitImages";
@@ -8,7 +8,7 @@ import SplitText from "@/components/SplitText";
 import ShinyText from "@/components/ShinyText";
 import RotatingText from "@/components/RotatingText";
 import StarField from '@/components/shared/StarField'
-import "@/css/hero.css";
+import "./hero.css";
 import { useNavigate } from "react-router-dom";
 
 import { planets } from "@/data/planets";
@@ -48,13 +48,6 @@ const Hero = () => {
     };
 
     const isDesktop = typeof window !== "undefined" && window.innerWidth > 1024;
-
-    const scrollToSection = (id) => {
-        const element = document.getElementById(id);
-        if (element) {
-            element.scrollIntoView({ behavior: "smooth" });
-        }
-    };
 
     return (
         <main

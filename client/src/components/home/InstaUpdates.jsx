@@ -1,6 +1,6 @@
-import { useRef, useState, useEffect } from "react";
-import '@/css/instaupdates.css';
-import { motion, useTransform, useMotionValue, useAnimation } from "framer-motion";
+import { useRef, useState, useEffect, useCallback } from "react";
+import './instaupdates.css';
+import { motion, useTransform, useMotionValue, useAnimation } from "framer-motion"; // eslint-disable-line no-unused-vars
 import { FaInstagram, FaHeart, FaComment } from "react-icons/fa6";
 import ShinyText from "@/components/ShinyText";
 
@@ -55,7 +55,7 @@ const PostCard = ({ post, scrollX }) => {
   // 3D Tilt Effect based on horizontal scroll position
   const rotateY = useTransform(
     scrollX,
-    (value) => {
+    () => {
       if (!cardRef.current) return 0;
       const rect = cardRef.current.getBoundingClientRect();
       const centerX = window.innerWidth / 2;
@@ -67,7 +67,7 @@ const PostCard = ({ post, scrollX }) => {
 
   const scale = useTransform(
     scrollX,
-    (value) => {
+    () => {
       if (!cardRef.current) return 1;
       const rect = cardRef.current.getBoundingClientRect();
       const centerX = window.innerWidth / 2;
@@ -108,7 +108,7 @@ const InstaUpdates = () => {
   // High-inertia infinite scroll logic
   const extendedPosts = [...posts, ...posts, ...posts];
 
-  const startAnimation = async (currentX = x.get()) => {
+  const startAnimation = useCallback(async (currentX = x.get()) => {
     // Left to Right movement: move x from negative offset towards 0
     let startX = currentX;
     if (startX >= 0) startX = -3500;
@@ -124,7 +124,7 @@ const InstaUpdates = () => {
     // Loop reset
     x.set(-3500);
     startAnimation(-3500);
-  };
+  }, [x, controls]);
 
   useEffect(() => {
     if (!isDragging) {
@@ -133,7 +133,7 @@ const InstaUpdates = () => {
       controls.stop();
     }
     return () => controls.stop();
-  }, [isDragging]);
+  }, [isDragging, startAnimation, controls]);
 
   return (
     <section className="relative bg-transparent pt-10 md:pt-12 pb-16 px-6 text-foreground overflow-hidden">

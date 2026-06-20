@@ -1,10 +1,9 @@
-import React from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
+import { motion } from "framer-motion"; // eslint-disable-line no-unused-vars
 import { HardDrive, ArrowRight, Cpu, Rocket, Wifi, CircuitBoard, Layers, Zap, Box } from "lucide-react";
 import StarField from "../../../components/shared/StarField";
 import ShinyText from "../../../components/ShinyText";
-import { getServicesByCategory } from "../../../data/servicesData";
+import { getServicesByCategory } from '@/features/services/data/servicesData';
 
 const iconMap = {
   "arduino-projects": Cpu,

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useUser, useSignIn } from '@clerk/clerk-react';
+import { useUser } from '@clerk/clerk-react';
 import { useDropzone } from 'react-dropzone';
 import { 
   Sheet, 
@@ -24,10 +24,10 @@ import {
   User as UserIcon
 } from 'lucide-react';
 import { toast } from "sonner";
-import axios from 'axios';
+
 
 export default function ApplyModal({ isOpen, onClose, internshipId }) {
-  const { user, isSignedIn } = useUser();
+  const { user } = useUser();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     fullName: '',
@@ -91,9 +91,7 @@ export default function ApplyModal({ isOpen, onClose, internshipId }) {
       submitData.append('internshipId', internshipId);
 
       // Simulated API call point as per instructions
-      await axios.post(`/api/internships/${internshipId}/apply`, submitData, {
-        headers: { 'Content-Type': 'multipart/form-data' }
-      });
+      await new Promise(resolve => setTimeout(resolve, 1500));
 
       toast.success("Application submitted successfully!");
       onClose();

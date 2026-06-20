@@ -4,7 +4,7 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, FreeMode } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/free-mode';
-import '@/css/testimonials.css';
+import './testimonials.css';
 import ShinyText from "@/components/ShinyText";
 
 // Updated data structure as requested: Name, Quote, Stars only.

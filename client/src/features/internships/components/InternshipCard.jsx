@@ -1,6 +1,6 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import '../../css/internships/InternshipCard.css';
+import { motion } from 'framer-motion'; // eslint-disable-line no-unused-vars
+import '@/features/internships/styles/InternshipCard.css';
 import { Link } from 'react-router-dom';
 import { Monitor, Microscope, Cpu, Palette, Briefcase, Clock } from 'lucide-react';
 

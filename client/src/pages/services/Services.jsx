@@ -1,12 +1,10 @@
-import React from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { motion } from "framer-motion";
-import { Monitor, HardDrive, BarChart, ArrowRight, ShieldCheck, Cpu, Briefcase } from "lucide-react";
+import { Link } from "react-router-dom";
+import { motion } from "framer-motion"; // eslint-disable-line no-unused-vars
+import { Monitor, HardDrive, BarChart, ArrowRight } from "lucide-react";
 import StarField from "../../components/shared/StarField";
 import ShinyText from "../../components/ShinyText";
 
 export default function Services() {
-  const navigate = useNavigate();
 
   const categories = [
     {

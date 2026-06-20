@@ -1,7 +1,7 @@
-import { useState, useMemo, useEffect } from "react";
+import { useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import { team, teamSections, getTeamBySection } from "../data/team";
-import "../css/team.css";
+import './Team.css';
 
 // Components
 import TeamHero from "../components/team/TeamHero";
@@ -11,15 +11,12 @@ import TeamCoreValues from "../components/team/TeamCoreValues";
 import TeamCTA from "../components/team/TeamCTA";
 
 export default function Team() {
-  const [searchParams] = useSearchParams();
-  const filter = searchParams.get("filter");
-  const [activeTab, setActiveTab] = useState(filter || "ALL");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const activeTab = searchParams.get("filter") || "ALL";
 
-  useEffect(() => {
-    if (filter) {
-      setActiveTab(filter);
-    }
-  }, [filter]);
+  const setActiveTab = (tab) => {
+    setSearchParams(tab === "ALL" ? {} : { filter: tab });
+  };
 
   const allTabs = useMemo(() => ["ALL", ...teamSections], []);
 

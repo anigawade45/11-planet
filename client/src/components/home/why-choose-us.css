@@ -1,0 +1,58 @@
+.card-reveal-fill {
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    isolation: isolate;
+}
+
+.card-reveal-fill::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--afb), var(--bs));
+    clip-path: circle(0% at 50% 50%);
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: -1;
+}
+
+/* Base style for cards (Light Mode is default or explicit) */
+:root:not(.dark) .card-reveal-fill {
+    background: linear-gradient(135deg, var(--afb), var(--bs));
+    border-color: rgba(255, 255, 255, 0.6) !important;
+    border-width: 2px;
+}
+
+:root:not(.dark) .card-reveal-fill h3,
+:root:not(.dark) .card-reveal-fill p,
+:root:not(.dark) .card-reveal-fill .icon-container {
+    color: white !important;
+}
+
+:root:not(.dark) .card-reveal-fill .icon-container {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.card-reveal-fill {
+    border-color: var(--primary) !important;
+    border-width: 2px !important;
+}
+
+.card-reveal-fill:hover::after {
+    clip-path: circle(120% at 50% 50%);
+}
+
+.card-reveal-fill:hover h3,
+.card-reveal-fill:hover p {
+    color: white !important;
+}
+
+.card-reveal-fill:hover .icon-container {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.4);
+    color: white !important;
+}
+
+.card-reveal-fill:hover .icon-container svg {
+    color: white !important;
+}

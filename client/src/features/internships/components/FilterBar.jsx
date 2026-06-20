@@ -5,9 +5,9 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "../ui/select";
+} from "@/components/ui/select";
 import { Check, Filter } from 'lucide-react';
-import { INTERNSHIP_DOMAINS, INTERNSHIP_DURATIONS, INTERNSHIP_TYPES } from '../../data/internship';
+import { INTERNSHIP_DOMAINS, INTERNSHIP_DURATIONS, INTERNSHIP_TYPES } from '@/features/internships/data/internship';
 
 export default function FilterBar({ filter, onFilterChange, onReset, internships = [] }) {
   const handleDomain = (val) => onFilterChange({ ...filter, domain: val === 'All' ? null : val });

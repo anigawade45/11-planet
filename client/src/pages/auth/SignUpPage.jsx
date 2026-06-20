@@ -1,8 +1,8 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState, Fragment } from "react";
 import { useSignUp, useAuth } from "@clerk/clerk-react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, Link, useSearchParams } from "react-router-dom";
 import AuthLayout from "@/components/layout/AuthLayout";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion"; // eslint-disable-line no-unused-vars
 import { z } from "zod";
 import {
   Mail,
@@ -22,7 +22,7 @@ import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 
 import api from "@/lib/api";
-import { cn } from "@/lib/utils";
+
 import registrationAnimation from "@/assets/lotties-animations/animations/12345.json";
 
 // ─── Step indicator ────────────────────────────────────────────────
@@ -35,7 +35,7 @@ function StepIndicator({ current }) {
         const done = i < current;
         const active = i === current;
         return (
-          <React.Fragment key={i}>
+          <Fragment key={i}>
             <div className="flex flex-col items-center gap-1">
               <motion.div
                 animate={{
@@ -80,7 +80,7 @@ function StepIndicator({ current }) {
                 className="h-[1.5px] w-10 mb-4 mx-1 rounded-full"
               />
             )}
-          </React.Fragment>
+          </Fragment>
         );
       })}
     </div>
@@ -106,6 +106,7 @@ const SignUpPage = () => {
   const { isLoaded, signUp, setActive } = useSignUp();
   const { getToken } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
 
   const [step, setStep] = useState(0);
   const [direction, setDirection] = useState(1);
@@ -115,7 +116,7 @@ const SignUpPage = () => {
   const [emailAddress, setEmailAddress] = useState("");
   const [password, setPassword] = useState("");
   const [contactNo, setContactNo] = useState("");
-  const [countryCode, setCountryCode] = useState("+91");
+
 
 
   const [code, setCode] = useState("");
@@ -191,7 +192,8 @@ const SignUpPage = () => {
           console.warn("Profile API not reachable — saved locally for now");
         });
 
-        navigate("/");
+        const redirectUrl = searchParams.get("redirect") || "/";
+        navigate(redirectUrl);
       }
     } catch (err) {
       setError(err.errors?.[0]?.longMessage || "Invalid code.");
@@ -202,10 +204,11 @@ const SignUpPage = () => {
 
   const oAuth = (strategy) => {
     if (!isLoaded) return;
+    const redirectUrl = searchParams.get("redirect") || "/";
     signUp.authenticateWithRedirect({
       strategy,
       redirectUrl: "/sso-callback",
-      redirectUrlComplete: "/",
+      redirectUrlComplete: redirectUrl,
     });
   };
 

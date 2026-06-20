@@ -1,6 +1,6 @@
 import React from 'react';
-import { Skeleton } from "../ui/skeleton";
-
+import { Skeleton } from "@/components/ui/skeleton";
+    
 const CourseSkeleton = () => {
     return (
         <div className="flex flex-row md:flex-col gap-4 md:gap-0 bg-card border border-border rounded-2xl md:rounded-3xl overflow-hidden p-4 md:p-0">

@@ -1,5 +1,4 @@
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion"; // eslint-disable-line no-unused-vars
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
 import { useTheme } from "@/context/ThemeContext";
@@ -9,8 +8,6 @@ import {
   Briefcase,
   Layers,
   ChevronRight,
-  Mail,
-  Clock,
   BookOpen
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -19,7 +16,7 @@ import { LoaderOverlay } from "@/components/layout/PageLoader";
 
 // ─── Custom Platform Overview ────────────────────────────────────
 function PlatformOverview() {
-  const { displayName, email, user } = useAuth();
+  const { email, user } = useAuth();
   const navigate = useNavigate();
 
   const joinedDate = user?.createdAt
@@ -102,12 +99,12 @@ function PlatformOverview() {
 
 // ─── Profile Page Main ────────────────────────────────────────────
 export default function ProfilePage() {
-  const { isLoaded, isSignedIn, user, avatarUrl, displayName, email } = useAuth();
+  const { isLoaded, isSignedIn, avatarUrl, displayName, email } = useAuth();
   const { theme } = useTheme();
   const navigate = useNavigate();
 
   if (isLoaded && !isSignedIn) {
-    navigate("/sign-in");
+    navigate("/sign-in?redirect=/profile");
     return null;
   }
 

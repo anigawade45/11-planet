@@ -1,8 +1,7 @@
-import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Star, Users, Clock } from 'lucide-react';
-import { motion } from 'framer-motion';
-import '../../css/courses/CourseCard.css';
+import { motion } from 'framer-motion'; // eslint-disable-line no-unused-vars
+import '@/features/courses/styles/CourseCard.css';
 
 const CourseCard = ({
   id,
