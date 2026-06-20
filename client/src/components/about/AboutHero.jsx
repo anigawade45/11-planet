@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion } from "framer-motion"; // eslint-disable-line no-unused-vars
 import { lazy, Suspense } from "react";
 import { fadeUp, stagger } from "../../animations/aboutAnimations";
 import ShinyText from "../ShinyText";

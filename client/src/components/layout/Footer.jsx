@@ -1,5 +1,5 @@
 import React from 'react';
-import '@/css/footer.css';
+import './footer.css';
 import { FaTwitter, FaLinkedinIn, FaGithub, FaInstagram } from 'react-icons/fa';
 import { FiMail, FiMapPin, FiArrowRight } from 'react-icons/fi';
 import { Button } from "@/components/ui/button";

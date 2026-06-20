@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { gsap } from "gsap";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion"; // eslint-disable-line no-unused-vars
 import { cn } from "@/lib/utils";
 import { useTheme } from "../../context/ThemeContext";
 import { StaggeredMenu } from "../StaggeredMenu";
@@ -160,6 +160,7 @@ const Navbar = () => {
   ];
 
   useEffect(() => {
+    const currentTlRefs = tlRefs.current;
     const onScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", onScroll);
 
@@ -219,7 +220,7 @@ const Navbar = () => {
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", layout);
-      tlRefs.current.forEach((tl) => tl?.kill());
+      currentTlRefs.forEach((tl) => tl?.kill());
       if (timeoutRef.current) clearTimeout(timeoutRef.current);
     };
   }, []);
@@ -453,7 +454,7 @@ const Navbar = () => {
                           ) : (
                             /* Default Dropdown Layout (e.g. For Student) */
                             <div className="flex flex-col gap-1">
-                              {link.subItems.map((sub, idx) => (
+                              {link.subItems.map((sub) => (
                                 <div
                                   key={sub.label}
                                   className="relative group/sub"
@@ -555,7 +556,7 @@ const Navbar = () => {
 
             <SignedOut>
               <Button
-                onClick={() => navigate("/sign-in")}
+                onClick={() => navigate(`/sign-in?redirect=${encodeURIComponent(window.location.pathname + window.location.search)}`)}
                 size="lg"
                 className={cn(
                   "relative overflow-hidden rounded-full font-black bg-transparent transition-all duration-500 hidden sm:flex group active:scale-95 tracking-widest uppercase items-center justify-center border-2",
@@ -663,7 +664,7 @@ const Navbar = () => {
                       <Button
                         onClick={() => {
                           setIsMenuOpen(false);
-                          navigate("/sign-in");
+                          navigate(`/sign-in?redirect=${encodeURIComponent(window.location.pathname + window.location.search)}`);
                         }}
                         className="w-full rounded-xl py-8 text-xl font-bold bg-linear-to-br from-primary to-bs shadow-lg shadow-primary/20 text-white active:scale-95 transition-all"
                       >

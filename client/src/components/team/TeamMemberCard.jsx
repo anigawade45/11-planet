@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion } from "framer-motion"; // eslint-disable-line no-unused-vars
 import { Linkedin } from "lucide-react";
 import { sectionMeta } from "../../data/team";
 import { fadeUp } from "../../animations/teamAnimations";

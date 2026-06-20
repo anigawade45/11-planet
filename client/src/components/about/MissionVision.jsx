@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion } from "framer-motion"; // eslint-disable-line no-unused-vars
 import { Rocket, Target } from "lucide-react";
 import { fadeUp, inViewAnimation } from "../../animations/aboutAnimations";
 import ShinyText from "../ShinyText";
@@ -45,28 +45,31 @@ export default function MissionVision() {
         </motion.div>
 
         <div className="about-mv__side-by-side">
-          {MISSION_VISION_DATA.map(({ id, icon: Icon, title, label, content, color, accent }, i) => (
-            <motion.div
-              key={id}
-              className={`about-mv__block about-mv__block--${id}`}
-              variants={fadeUp}
-              {...inViewAnimation}
-              transition={{ delay: i * 0.15 }}
-            >
-              <div className="about-mv__block-header">
-                <span className="about-mv__block-label">{label}</span>
-                <Icon size={20} strokeWidth={2} style={{ color }} />
-              </div>
-              
-              <h3 className="about-mv__block-title">{title}</h3>
-              <p className="about-mv__block-text">{content}</p>
-              
-              <div className="about-mv__block-footer">
-                <span className="about-mv__block-accent">{accent}</span>
-                <div className="about-mv__block-line" style={{ background: color }} />
-              </div>
-            </motion.div>
-          ))}
+          {MISSION_VISION_DATA.map(({ id, icon: Icon, title, label, content, color, accent }, i) => {
+            Icon;
+            return (
+              <motion.div
+                key={id}
+                className={`about-mv__block about-mv__block--${id}`}
+                variants={fadeUp}
+                {...inViewAnimation}
+                transition={{ delay: i * 0.15 }}
+              >
+                <div className="about-mv__block-header">
+                  <span className="about-mv__block-label">{label}</span>
+                  <Icon size={20} strokeWidth={2} style={{ color }} />
+                </div>
+                
+                <h3 className="about-mv__block-title">{title}</h3>
+                <p className="about-mv__block-text">{content}</p>
+                
+                <div className="about-mv__block-footer">
+                  <span className="about-mv__block-accent">{accent}</span>
+                  <div className="about-mv__block-line" style={{ background: color }} />
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>

@@ -1,7 +1,6 @@
-import { motion } from "framer-motion";
+import { motion } from "framer-motion"; // eslint-disable-line no-unused-vars
 import { Link } from "react-router-dom";
 import { Users } from "lucide-react";
-import { inViewAnimation } from "../../animations/aboutAnimations";
 
 const TEAM_CHIPS = [
   { label: "Software Solutions", tag: "Dev", color: "#4f9cf9" },

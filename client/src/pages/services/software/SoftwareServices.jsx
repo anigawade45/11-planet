@@ -1,10 +1,9 @@
-import React from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { Monitor, ArrowRight, Code, Smartphone, Palette, GitBranch, Compass, Brain, Cpu } from "lucide-react";
+import { motion } from "framer-motion"; // eslint-disable-line no-unused-vars
+import { Monitor, ArrowRight, Code, Smartphone, Palette, Compass, Brain, Cpu } from "lucide-react";
 import StarField from "../../../components/shared/StarField";
 import ShinyText from "../../../components/ShinyText";
-import { getServicesByCategory } from "../../../data/servicesData";
+import { getServicesByCategory } from '@/components/services/data/servicesData';
 
 const iconMap = {
   "web-development": Code,

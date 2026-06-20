@@ -1,11 +1,11 @@
 import React from 'react';
-import { Skeleton } from "../ui/skeleton";
-
+import { Skeleton } from "@/components/ui/skeleton";
+    
 const CourseSkeleton = () => {
     return (
         <div className="flex flex-row md:flex-col gap-4 md:gap-0 bg-card border border-border rounded-2xl md:rounded-3xl overflow-hidden p-4 md:p-0">
             {/* Image Skeleton */}
-            <div className="w-[35%] md:w-full aspect-square md:aspect-16/9 shrink-0">
+            <div className="w-[35%] md:w-full aspect-square md:aspect-video shrink-0">
                 <Skeleton className="w-full h-full rounded-xl md:rounded-none" />
             </div>
 
