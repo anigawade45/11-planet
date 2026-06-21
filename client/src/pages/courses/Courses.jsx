@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useCallback, useEffect } from 'react';
-import api from '@/lib/api';
+import { useCourses } from '@/hooks/useCourses';
 import '@/components/courses/styles/Courses.css';
 import useCoursesFilter from '@/components/courses/hooks/useCoursesFilter';
 import useDebounce from '@/hooks/useDebounce';
@@ -10,35 +10,7 @@ import CoursesEmptyState from '@/components/courses/CoursesEmptyState';
 import CoursesLoading from '@/components/courses/CoursesLoading';
 
 const Courses = () => {
-  // Main data states
-  const [courses, setCourses] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const fetchCourses = async () => {
-      try {
-        const res = await api.get('/courses?status=Published');
-        if (res.data.success) {
-          const dbCourses = res.data.data.map(c => ({
-            ...c,
-            posterUrl: c.thumbnail || c.posterUrl,
-            domain: c.category || c.domain,
-            studentsEnrolled: c.enrolled ?? c.studentsEnrolled,
-            rating: c.rating ?? 4.8,
-          }));
-          setCourses(dbCourses);
-        } else {
-          setCourses([]);
-        }
-      } catch (err) {
-        console.error("Failed to fetch courses:", err);
-        setCourses([]);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchCourses();
-  }, []);
+  const { courses, loading } = useCourses();
 
   // Filter & Search State
   const [searchQuery, setSearchQuery] = useState('');

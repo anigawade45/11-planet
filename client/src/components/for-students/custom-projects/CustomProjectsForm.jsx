@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'; // eslint-disable-line 
 import { Send, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
-import api from '@/lib/api';
+import { ProjectService } from '@/services/projectService';
 
 import CustomProjectsStepProgress from './CustomProjectsStepProgress';
 import CustomProjectsFormStep1 from './CustomProjectsFormStep1';
@@ -69,7 +69,7 @@ const CustomProjectsForm = ({ initialFormData }) => {
       const submitData = new FormData();
       Object.entries(formData).forEach(([k, v]) => submitData.append(k, v));
       submitData.append('document', documentFile);
-      await api.post('/custom-projects/inquiry', submitData, { headers: { 'Content-Type': 'multipart/form-data' } });
+      await ProjectService.submitCustomProjectInquiry(submitData, { headers: { 'Content-Type': 'multipart/form-data' } });
       toast.success('Custom project inquiry submitted! Our team will contact you shortly.');
       setFormData(prev => ({ ...prev, projectName: '', student2Name: '', student2Email: '', student2Contact: '', domain: '', techStack: '', projectIdea: '' }));
       setDocumentFile(null);

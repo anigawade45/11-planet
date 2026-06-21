@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '@clerk/clerk-react';
-import api from '@/lib/api';
+import { CourseService } from '@/services/courseService';
 import { Testimonials } from '@/components/home';
 import CourseSyllabus from '@/components/courses/CourseSyllabus';
 import CourseInstructor from '@/components/courses/CourseInstructor';
@@ -32,7 +32,7 @@ const CourseDetail = () => {
     const fetchCourse = async () => {
       try {
         setLoading(true);
-        const { data } = await api.get(`/courses/${id}`);
+        const data = await CourseService.getCourseById(id);
         setCourse(data.data);
       } catch (error) {
         console.error("Failed to fetch course details", error);

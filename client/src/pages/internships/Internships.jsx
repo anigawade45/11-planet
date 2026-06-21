@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'; // eslint-disable-line 
 import InternshipCard from '@/components/internships/InternshipCard';
 import FilterBar from '@/components/internships/FilterBar';
 import SplitText from '@/components/SplitText';
-import api from '@/lib/api';
+import { useInternships } from '@/hooks/useInternships';
 import { Search, Filter, Menu, X } from 'lucide-react';
 import '@/components/internships/styles/Internships.css';
 
@@ -26,8 +26,7 @@ export default function Internships() {
     duration: null,
     minStipend: 0
   });
-  const [internships, setInternships] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const { internships, loading } = useInternships();
   const [search, setSearch] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);

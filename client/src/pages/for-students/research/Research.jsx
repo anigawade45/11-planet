@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useUser } from '@clerk/clerk-react';
 import { toast } from 'sonner';
-import api from '@/lib/api';
+import { ProjectService } from '@/services/projectService';
 import StarField from '@/components/shared/StarField';
 
 import ResearchHero from '@/components/for-students/research/ResearchHero';
@@ -46,7 +46,7 @@ const Research = () => {
       const submitData = new FormData();
       Object.entries(formData).forEach(([key, val]) => submitData.append(key, val));
       submitData.append('document', documentFile);
-      await api.post('/research/inquiry', submitData, { headers: { 'Content-Type': 'multipart/form-data' } });
+      await ProjectService.submitResearchInquiry(submitData, { headers: { 'Content-Type': 'multipart/form-data' } });
       toast.success('Inquiry submitted successfully! Our research team will contact you shortly.');
       setFormData(prev => ({ ...prev, researchTopic: '', domain: '', message: '' }));
       setDocumentFile(null);

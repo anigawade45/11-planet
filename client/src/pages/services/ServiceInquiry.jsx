@@ -6,7 +6,7 @@ import { Sparkles, Send, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import StarField from "@/components/shared/StarField";
 import { toast } from "sonner";
-import api from "@/lib/api";
+import { ServiceInquiryService } from "@/services/serviceInquiryService";
 import { servicesData } from '@/components/services/data/servicesData';
 
 // Import split inquiry step components
@@ -145,7 +145,7 @@ const ServiceInquiry = () => {
         submitData.append("document", documentFile);
       }
 
-      await api.post("/service-inquiries/inquiry", submitData, {
+      await ServiceInquiryService.submitServiceInquiry(submitData, {
         headers: {
           "Content-Type": "multipart/form-data"
         }

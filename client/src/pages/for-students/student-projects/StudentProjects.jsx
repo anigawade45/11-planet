@@ -3,7 +3,7 @@ import { AnimatePresence } from 'framer-motion'; // eslint-disable-line no-unuse
 import { Search, Filter } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
 import { cn } from '@/lib/utils';
-import api from '@/lib/api';
+import { ProjectService } from '@/services/projectService';
 
 import StudentProjectCard from '@/components/for-students/student-projects/StudentProjectCard';
 import StudentProjectFilterBar from '@/components/for-students/student-projects/StudentProjectFilterBar';
@@ -44,10 +44,10 @@ export default function StudentProjects() {
     const fetchProjects = async () => {
       try {
         setLoading(true);
-        const params = new URLSearchParams();
-        if (category) params.append('category', category);
-        if (subcategory) params.append('subcategory', subcategory);
-        const { data } = await api.get(`/projects?${params.toString()}`);
+        const params = {};
+        if (category) params.category = category;
+        if (subcategory) params.subcategory = subcategory;
+        const data = await ProjectService.getProjects(params);
         setProjects(data.data || []);
       } catch (error) {
         console.error('Failed to fetch projects:', error);
