@@ -1,7 +1,7 @@
 /* eslint-disable react-refresh/only-export-components */
 import { createContext, useContext, useCallback, useState, useEffect } from 'react'
 import { useUser, useAuth as useClerkAuth } from '@clerk/clerk-react'
-import api from '../lib/api'
+import { AuthService } from '../services/authService'
 
 const AuthContext = createContext(null)
 
@@ -44,20 +44,20 @@ export function AuthProvider({ children }) {
             }
             try {
                 setProfileLoading(true)
-                const res = await api.get('/users/me')
-                setProfile(res.data.user)
-                setNeedsMobileNumber(!res.data.user.contactNo)
+                const data = await AuthService.getProfile()
+                setProfile(data.user)
+                setNeedsMobileNumber(!data.user.contactNo)
             } catch (err) {
                 if (err.response?.status === 404) {
                     // Create skeleton profile for Google OAuth / newly registered users
                     try {
-                        const createRes = await api.post('/users/profile', {
+                        const createData = await AuthService.createProfile({
                             clerkUserId: user.id,
                             email: user.primaryEmailAddress?.emailAddress || '',
                             fullName: user.fullName || user.username || ''
                         })
-                        setProfile(createRes.data.user)
-                        setNeedsMobileNumber(!createRes.data.user.contactNo)
+                        setProfile(createData.user)
+                        setNeedsMobileNumber(!createData.user.contactNo)
                     } catch (createErr) {
                         console.error('Failed to create skeleton profile:', createErr)
                     }
@@ -88,12 +88,12 @@ export function AuthProvider({ children }) {
 
     const updateProfile = async (updates) => {
         try {
-            const res = await api.patch('/users/me', updates)
-            setProfile(res.data.user)
+            const data = await AuthService.updateProfile(updates)
+            setProfile(data.user)
             if (updates.contactNo) {
                 setNeedsMobileNumber(false)
             }
-            return { success: true, user: res.data.user }
+            return { success: true, user: data.user }
         } catch (err) {
             console.error('Failed to update profile:', err)
             return { success: false, error: err.response?.data?.message || err.message }

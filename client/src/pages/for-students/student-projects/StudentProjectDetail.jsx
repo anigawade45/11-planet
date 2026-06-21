@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
-import api from '@/lib/api';
+import { ProjectService } from '@/services/projectService';
 
 import StudentProjectDetailHero from '@/components/for-students/student-projects/StudentProjectDetailHero';
 import StudentProjectDetailContent from '@/components/for-students/student-projects/StudentProjectDetailContent';
@@ -18,7 +18,7 @@ export default function StudentProjectDetail() {
     const fetchProject = async () => {
       try {
         setLoading(true);
-        const { data } = await api.get(`/projects/${id}`);
+        const data = await ProjectService.getProjectById(id);
         setProject(data.data);
       } catch (error) {
         console.error('Failed to fetch project:', error);

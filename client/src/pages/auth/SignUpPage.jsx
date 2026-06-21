@@ -7,7 +7,7 @@ import { z } from "zod";
 import { CheckCircle2 } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
 
-import api from "@/lib/api";
+import { AuthService } from "@/services/authService";
 
 // Modular Subcomponents
 import StepIndicator from "@/components/auth/StepIndicator";
@@ -117,7 +117,7 @@ const SignUpPage = () => {
         };
 
         const token = await getToken();
-        await api.post(`/users/profile`, payload, {
+        await AuthService.createProfile(payload, {
           headers: token ? { Authorization: `Bearer ${token}` } : {}
         }).catch(() => {
           console.warn("Profile API not reachable — saved locally for now");

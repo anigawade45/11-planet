@@ -9,7 +9,7 @@ import {
   Palette,
   Briefcase
 } from 'lucide-react';
-import api from '@/lib/api';
+import { InternshipService } from '@/services/internshipService';
 import InternshipCard from '@/components/internships/InternshipCard';
 import ApplyModal from '@/components/ApplyModal';
 import NotFound from '@/pages/general/NotFound';
@@ -42,12 +42,12 @@ export default function InternshipDetail() {
     const fetchInternship = async () => {
       try {
         setLoading(true);
-        const [detailRes, allRes] = await Promise.all([
-          api.get(`/internships/${id}`),
-          api.get('/internships?status=Active')
+        const [detailData, allData] = await Promise.all([
+          InternshipService.getInternshipById(id),
+          InternshipService.getInternships()
         ]);
-        setInternship(detailRes.data.data);
-        setAllInternships(allRes.data.data || []);
+        setInternship(detailData.data);
+        setAllInternships(allData.internships || []);
       } catch (error) {
         console.error("Failed to fetch internship details", error);
       } finally {
