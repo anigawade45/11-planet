@@ -26,26 +26,10 @@ export default function Internships() {
     duration: null,
     minStipend: 0
   });
-  const { internships, loading } = useInternships();
+  const { internships, loading } = useInternships({ status: 'Active' });
   const [search, setSearch] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
-
-  // Fetch active internships from backend
-  useEffect(() => {
-    const fetchInternships = async () => {
-      try {
-        setLoading(true);
-        const { data } = await api.get('/internships?status=Active');
-        setInternships(data.data || []);
-      } catch (error) {
-        console.error("Failed to fetch internships", error);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchInternships();
-  }, []);
 
   const allInternships = internships;
 

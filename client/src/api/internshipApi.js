@@ -1,6 +1,6 @@
 import api from '../lib/api';
 import { API_ENDPOINTS } from '../constants/apiEndpoints';
 
-export const getInternships = () => api.get(API_ENDPOINTS.INTERNSHIPS);
+export const getInternships = (params = {}) => api.get(API_ENDPOINTS.INTERNSHIPS, { params });
 
 export const getInternshipById = (id) => api.get(`${API_ENDPOINTS.INTERNSHIPS}/${id}`);

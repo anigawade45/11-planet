@@ -1,8 +1,8 @@
 import * as internshipApi from '../api/internshipApi';
 
 export const InternshipService = {
-  async getInternships() {
-    const response = await internshipApi.getInternships();
+  async getInternships(params = {}) {
+    const response = await internshipApi.getInternships(params);
     return response.data;
   },
 
