@@ -62,8 +62,15 @@ const CourseCard = memo(({ course }) => {
           </p>
 
           <div className="mt-auto md:pt-6 md:border-t md:border-border flex items-center justify-between">
-            <div className="text-sm md:text-lg font-black text-foreground">
-              {formattedPrice}
+            <div className="flex flex-col">
+              <span className="text-sm md:text-lg font-black text-foreground">
+                {formattedPrice}
+              </span>
+              {course.basePrice > 0 && course.discountedPrice < course.basePrice && (
+                <span className="text-[10px] md:text-xs font-bold text-muted-foreground line-through">
+                  ₹{course.basePrice}
+                </span>
+              )}
             </div>
             <div className="ml-2">
               <span className="inline-flex items-center justify-center px-3 py-1.5 md:px-4 md:py-2 bg-primary text-primary-foreground hover:bg-primary/90 dark:bg-white dark:text-black dark:hover:bg-slate-200 text-[10px] md:text-xs font-bold rounded-lg transition-colors">

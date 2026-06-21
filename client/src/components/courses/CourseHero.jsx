@@ -51,14 +51,8 @@ const CourseHero = memo(({ course, shortDescription, formattedStudents, handleEn
             </div>
           </div>
 
-          {/* Desktop Enroll CTA */}
-          <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-4 lg:mb-0">
-            <button
-              onClick={handleEnrollClick}
-              className="w-full sm:w-auto px-10 py-4 bg-primary hover:bg-primary/90 text-primary-foreground text-lg font-bold rounded-xl shadow-lg hover:shadow-primary/30 dark:bg-white dark:hover:bg-gray-100 dark:text-black transition-all active:scale-95 text-center"
-            >
-              Enroll Now
-            </button>
+          {/* Extra Info */}
+          <div className="flex items-center justify-center lg:justify-start gap-4">
             <p className="text-xs sm:text-sm font-medium text-muted-foreground">
               <span className="font-bold text-foreground">Starts today.</span> Financial aid available
             </p>

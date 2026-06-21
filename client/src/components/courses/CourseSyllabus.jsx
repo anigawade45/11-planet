@@ -15,18 +15,18 @@ export default function CourseSyllabus({ syllabus }) {
       <h3 className="text-3xl font-extrabold text-foreground mb-8 inline-block border-b-4 border-primary pb-2 rounded-sm">Modules</h3>
       <Accordion type="single" collapsible className="w-full space-y-4 bg-muted/20 p-2 rounded-2xl border border-border">
         {modules.map((weekData, idx) => {
-          const weekNumber = weekData.week || weekData.order || (idx + 1);
+          const topicNumber = weekData.week || weekData.order || (idx + 1);
           const topics = weekData.subtopics || weekData.topics || [];
           
           return (
             <AccordionItem
-              key={weekNumber}
-              value={`week-${weekNumber}`}
+              key={topicNumber}
+              value={`topic-${topicNumber}`}
               className="bg-card border border-border rounded-xl px-4 shadow-sm"
             >
               <AccordionTrigger className="text-left py-5 px-2 hover:no-underline">
                 <div>
-                  <span className="text-primary font-bold text-sm uppercase tracking-wider block mb-1">Week {weekNumber}</span>
+                  <span className="text-primary font-bold text-sm uppercase tracking-wider block mb-1">Topic {topicNumber}</span>
                   <span className="font-bold text-xl text-foreground group-hover:text-primary transition-colors">{weekData.title}</span>
                 </div>
               </AccordionTrigger>

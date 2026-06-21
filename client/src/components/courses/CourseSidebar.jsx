@@ -1,15 +1,24 @@
 import React, { memo } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 
-const CourseSidebar = memo(({ formattedPrice, handleEnrollClick }) => {
+const CourseSidebar = memo(({ course, formattedPrice, handleEnrollClick }) => {
+  if (!course) return null;
+
   return (
-    <div className="hidden lg:block sticky top-[160px]">
+    <div className="hidden lg:block w-full">
       <div className="bg-card border border-border p-8 rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.1)] flex flex-col space-y-8 animate-in fade-in slide-in-from-bottom-8 duration-700">
         <div>
           <p className="text-muted-foreground font-bold mb-2 uppercase tracking-wider text-sm">Professional Certificate</p>
-          <h3 className="text-4xl font-extrabold text-foreground flex items-baseline gap-2">
-            {formattedPrice}
-          </h3>
+          <div className="flex items-baseline gap-2.5 flex-wrap">
+            <h3 className="text-4xl font-extrabold text-foreground">
+              {formattedPrice}
+            </h3>
+            {course.basePrice > 0 && course.discountedPrice < course.basePrice && (
+              <span className="text-base font-medium text-muted-foreground line-through">
+                ₹{course.basePrice}
+              </span>
+            )}
+          </div>
         </div>
 
         <button
@@ -25,7 +34,7 @@ const CourseSidebar = memo(({ formattedPrice, handleEnrollClick }) => {
         <ul className="space-y-5 text-sm font-medium text-muted-foreground">
           <li className="flex items-start gap-4">
             <CheckCircle2 className="w-5 h-5 text-primary shrink-0" />
-            <span>Full lifetime access</span>
+            <span>{course.duration ? `Time-limited access (${course.duration})` : 'Time-limited access'}</span>
           </li>
           <li className="flex items-start gap-4">
             <CheckCircle2 className="w-5 h-5 text-primary shrink-0" />
@@ -34,10 +43,6 @@ const CourseSidebar = memo(({ formattedPrice, handleEnrollClick }) => {
           <li className="flex items-start gap-4">
             <CheckCircle2 className="w-5 h-5 text-primary shrink-0" />
             <span>Shareable certificate of completion</span>
-          </li>
-          <li className="flex items-start gap-4">
-            <CheckCircle2 className="w-5 h-5 text-primary shrink-0" />
-            <span>Downloadable resources</span>
           </li>
         </ul>
       </div>

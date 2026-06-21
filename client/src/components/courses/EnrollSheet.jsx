@@ -33,9 +33,16 @@ const EnrollSheet = ({
             <div className="space-y-4">
               <div className="flex justify-between items-center bg-muted p-4 rounded-xl border border-border">
                 <span className="font-semibold text-foreground">Total Payable</span>
-                <span className="text-xl font-black">
-                  {course.price === 0 ? <span className="text-emerald-500">Free</span> : formattedPrice}
-                </span>
+                <div className="flex flex-col items-end">
+                  <span className="text-xl font-black">
+                    {course.price === 0 ? <span className="text-emerald-500">Free</span> : formattedPrice}
+                  </span>
+                  {course.basePrice > 0 && course.discountedPrice < course.basePrice && (
+                    <span className="text-xs text-muted-foreground line-through font-semibold">
+                      Original: ₹{course.basePrice}
+                    </span>
+                  )}
+                </div>
               </div>
             </div>
           )}

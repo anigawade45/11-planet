@@ -18,6 +18,7 @@ export function useCourses() {
           domain: c.category || c.domain,
           studentsEnrolled: c.enrolled ?? c.studentsEnrolled,
           rating: c.rating ?? 4.8,
+          price: c.discountedPrice ?? c.price ?? c.basePrice ?? 0,
         }));
         setCourses(mappedCourses);
         setError(null);

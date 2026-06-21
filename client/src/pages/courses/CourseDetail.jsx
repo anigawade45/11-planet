@@ -1,8 +1,7 @@
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '@clerk/clerk-react';
-import { CourseService } from '@/services/courseService';
-import { Testimonials } from '@/components/home';
+import { useCourseDetail } from '@/hooks/useCourseDetail';
 import CourseSyllabus from '@/components/courses/CourseSyllabus';
 import CourseInstructor from '@/components/courses/CourseInstructor';
 import '@/components/courses/styles/CourseDetail.css';
@@ -24,25 +23,7 @@ const CourseDetail = () => {
   const { isSignedIn } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const [loading, setLoading] = useState(true);
-
-  const [course, setCourse] = useState(null);
-
-  useEffect(() => {
-    const fetchCourse = async () => {
-      try {
-        setLoading(true);
-        const data = await CourseService.getCourseById(id);
-        setCourse(data.data);
-      } catch (error) {
-        console.error("Failed to fetch course details", error);
-        setCourse(null);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchCourse();
-  }, [id]);
+  const { course, loading } = useCourseDetail(id);
 
   const [activeTab, setActiveTab] = useState('About');
   const [isEnrollSheetOpen, setIsEnrollSheetOpen] = useState(false);
@@ -53,7 +34,6 @@ const CourseDetail = () => {
   const aboutRef = useRef(null);
   const syllabusRef = useRef(null);
   const instructorRef = useRef(null);
-  const reviewsRef = useRef(null);
 
   useEffect(() => {
     // Handle ?enroll=true auto-trigger from CourseCard button
@@ -89,9 +69,8 @@ const CourseDetail = () => {
   const tabs = useMemo(() => [
     { name: 'About', ref: aboutRef },
     { name: 'Syllabus', ref: syllabusRef },
-    { name: 'Instructor', ref: instructorRef },
-    { name: 'Reviews', ref: reviewsRef }
-  ], [aboutRef, syllabusRef, instructorRef, reviewsRef]);
+    { name: 'Instructor', ref: instructorRef }
+  ], [aboutRef, syllabusRef, instructorRef]);
 
   const shortDescription = useMemo(() => {
     return course?.description?.split('.')[0] || '';
@@ -167,23 +146,22 @@ const CourseDetail = () => {
           <div ref={syllabusRef} className="scroll-mt-40">
             <CourseSyllabus syllabus={course.syllabus} />
           </div>
+        </div>
 
+        {/* Sticky Sidebar (Right) */}
+        <div className="space-y-8 lg:sticky lg:top-[140px] self-start w-full">
+          <CourseSidebar
+            course={course}
+            formattedPrice={formattedPrice}
+            handleEnrollClick={handleEnrollClick}
+          />
           <div ref={instructorRef} className="scroll-mt-40">
             <CourseInstructor instructor={course.instructor} />
           </div>
         </div>
-
-        {/* Sticky Sidebar (Right) */}
-        <CourseSidebar
-          formattedPrice={formattedPrice}
-          handleEnrollClick={handleEnrollClick}
-        />
       </div>
 
-      {/* Reviews Section */}
-      <div ref={reviewsRef} className="w-full border-t border-border py-12 md:py-20 mt-8 md:mt-10 scroll-mt-20 overflow-hidden relative reviews-gradient-mask">
-        <Testimonials />
-      </div>
+
 
       {/* Mobile CTA Bar */}
       <CourseMobileCTA

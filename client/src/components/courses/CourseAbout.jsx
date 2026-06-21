@@ -9,6 +9,20 @@ const CourseAbout = ({ course, aboutRef }) => {
         {course.description}
       </p>
 
+      {course.objectives && course.objectives.length > 0 && (
+        <div className="mb-8 sm:mb-10">
+          <h4 className="text-xl sm:text-2xl font-bold text-foreground mb-4">Course Objectives</h4>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {course.objectives.map((obj, i) => (
+              <div key={i} className="flex items-start gap-3 bg-muted/30 border border-border p-3.5 rounded-2xl">
+                <div className="w-2 h-2 rounded-full bg-primary mt-2 shrink-0" />
+                <span className="text-foreground font-medium text-[14px] sm:text-[15px] leading-relaxed">{obj}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
       <div className="bg-muted/50 border border-border p-5 sm:p-8 rounded-2xl sm:rounded-3xl">
         <h4 className="text-xl sm:text-2xl font-bold text-foreground mb-5 sm:mb-6">What you'll learn</h4>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-y-3 sm:gap-y-4 gap-x-6">
