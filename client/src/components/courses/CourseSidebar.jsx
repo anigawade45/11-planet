@@ -1,8 +1,16 @@
 import React, { memo } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 
-const CourseSidebar = memo(({ course, formattedPrice, handleEnrollClick }) => {
+const CourseSidebar = memo(({ course, formattedPrice, handleEnrollClick, enrollmentStatus }) => {
   if (!course) return null;
+
+  const isButtonDisabled = enrollmentStatus === 'Pending' || enrollmentStatus === 'Approved';
+
+  const getButtonText = () => {
+    if (enrollmentStatus === 'Pending') return 'Pending Approval';
+    if (enrollmentStatus === 'Approved') return 'Enrolled';
+    return 'Enroll Now';
+  };
 
   return (
     <div className="hidden lg:block w-full">
@@ -23,9 +31,10 @@ const CourseSidebar = memo(({ course, formattedPrice, handleEnrollClick }) => {
 
         <button
           onClick={handleEnrollClick}
-          className="w-full py-4 bg-primary hover:bg-primary/90 text-primary-foreground font-bold rounded-2xl shadow-xl hover:shadow-primary/30 dark:bg-white dark:hover:bg-gray-100 dark:text-black active:scale-95 transition-all text-xl"
+          disabled={isButtonDisabled}
+          className="w-full py-4 bg-primary hover:bg-primary/90 text-primary-foreground font-bold rounded-2xl shadow-xl hover:shadow-primary/30 dark:bg-white dark:hover:bg-gray-100 dark:text-black active:scale-95 transition-all text-xl disabled:opacity-75 disabled:cursor-not-allowed"
         >
-          Enroll Now
+          {getButtonText()}
         </button>
         <p className="text-center text-sm font-semibold text-muted-foreground">14-day money-back guarantee</p>
 

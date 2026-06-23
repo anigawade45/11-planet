@@ -7,13 +7,11 @@ import { useInternships } from '@/hooks/useInternships';
 import { Search, Filter, Menu, X } from 'lucide-react';
 import '@/components/internships/styles/Internships.css';
 
-const parseStipend = (stipendStr) => {
-  if (!stipendStr || stipendStr === "Unpaid") return 0;
-  // Remove non-digit characters and parse as integer
-  const numericValue = parseInt(stipendStr.replace(/[^\d]/g, ''), 10);
-  // Handle cases like "₹10,000 - ₹15,000" by taking the lower bound
-  if (stipendStr.includes('-')) {
-    const parts = stipendStr.split('-');
+const parseFee = (feeStr) => {
+  if (!feeStr || feeStr === "Free" || feeStr === "Unpaid") return 0;
+  const numericValue = parseInt(feeStr.replace(/[^\d]/g, ''), 10);
+  if (feeStr.includes('-')) {
+    const parts = feeStr.split('-');
     return parseInt(parts[0].replace(/[^\d]/g, ''), 10);
   }
   return numericValue;
@@ -24,7 +22,7 @@ export default function Internships() {
     domain: null,
     type: null,
     duration: null,
-    minStipend: 0
+    maxFee: 10000
   });
   const { internships, loading } = useInternships({ status: 'Active' });
   const [search, setSearch] = useState('');
@@ -47,7 +45,7 @@ export default function Internships() {
       const matchDomain = !filter.domain || i.domain === filter.domain;
       const matchType = !filter.type || i.type?.toLowerCase() === filter.type?.toLowerCase();
       const matchDuration = !filter.duration || i.duration === filter.duration;
-      const matchStipend = parseStipend(i.stipend) >= (filter.minStipend || 0);
+      const matchStipend = parseFee(i.stipend) <= (filter.maxFee !== undefined ? filter.maxFee : 10000);
       const matchSearch = i.role?.toLowerCase().includes(debouncedSearch.toLowerCase()) ||
         i.company?.toLowerCase().includes(debouncedSearch.toLowerCase());
 
@@ -56,7 +54,7 @@ export default function Internships() {
   }, [filter, debouncedSearch, allInternships]);
 
   const resetFilters = () => {
-    setFilter({ domain: null, type: null, duration: null, minStipend: 0 });
+    setFilter({ domain: null, type: null, duration: null, maxFee: 10000 });
     setSearch('');
   };
 
@@ -145,7 +143,7 @@ export default function Internships() {
                     <FilterBar
                       filter={filter}
                       onFilterChange={setFilter}
-                      onReset={() => setFilter({ domain: null, type: null, duration: null, minStipend: 0 })}
+                      onReset={() => setFilter({ domain: null, type: null, duration: null, maxFee: 10000 })}
                       internships={internships}
                     />
                    </div>
@@ -169,7 +167,7 @@ export default function Internships() {
                     <FilterBar
                       filter={filter}
                       onFilterChange={setFilter}
-                      onReset={() => setFilter({ domain: null, type: null, duration: null, minStipend: 0 })}
+                      onReset={() => setFilter({ domain: null, type: null, duration: null, maxFee: 10000 })}
                       internships={internships}
                     />
                   </div>

@@ -9,7 +9,7 @@ export default function InternshipDetailApplyCard({ internship, handleApply }) {
       <div className="hidden lg:block sticky top-[130px] w-full lg:w-[400px] shrink-0">
         <div className="bg-card border-2 border-border rounded-[2.5rem] p-10 shadow-[0_22px_60px_rgba(139,92,246,0.08)] space-y-8 animate-in fade-in slide-in-from-bottom-8 duration-700">
           <div className="space-y-2">
-            <p className="text-muted-foreground font-black uppercase tracking-[0.2em] text-[10px]">Stipend Package</p>
+            <p className="text-muted-foreground font-black uppercase tracking-[0.2em] text-[10px]">Program Fee</p>
             <h3 className="text-4xl font-bold text-foreground">
               {internship.stipend}
             </h3>
@@ -55,7 +55,7 @@ export default function InternshipDetailApplyCard({ internship, handleApply }) {
       {/* Mobile Fixed CTA Bar */}
       <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-background/90 backdrop-blur-xl border-t border-border p-5 z-[50] flex items-center justify-between shadow-[0_-10px_40px_rgba(0,0,0,0.1)]">
         <div className="flex flex-col">
-          <span className="text-[10px] font-black text-muted-foreground uppercase tracking-wider">Stipend</span>
+          <span className="text-[10px] font-black text-muted-foreground uppercase tracking-wider">Program Fee</span>
           <span className="text-xl font-black text-foreground">{internship.stipend}</span>
         </div>
         <Button

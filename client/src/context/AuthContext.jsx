@@ -82,8 +82,6 @@ export function AuthProvider({ children }) {
     }, [clerkSignOut])
 
     const profileComplete = !!profile?.contactNo
-    const isStudent = profile?.profession === 'student'
-    const isResearcher = profile?.profession === 'researcher'
     const isAdmin = profile?.role === 'admin'
 
     const updateProfile = async (updates) => {
@@ -116,8 +114,6 @@ export function AuthProvider({ children }) {
         profile,
         profileLoading,
         profileComplete,
-        isStudent,
-        isResearcher,
         isAdmin,
         needsMobileNumber,
         updateProfile,

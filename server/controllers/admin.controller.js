@@ -49,25 +49,95 @@ export const loginAdmin = async (req, res, next) => {
     }
 };
 
-import StudentProject from "../models/StudentProject.model.js";
+import Course from "../models/Course.model.js";
+import CourseEnrollment from "../models/CourseEnrollment.model.js";
+import InternshipEnrollment from "../models/InternshipEnrollment.model.js";
+import CustomProject from "../models/CustomProject.model.js";
 
 export const getDashboardStats = async (req, res, next) => {
     try {
         const totalUsers = await User.countDocuments();
-        const activeInternships = await Internship.countDocuments({ status: 'open' });
-        const totalProjects = await StudentProject.countDocuments();
+        const activeInternships = await Internship.countDocuments({ status: 'Active' });
+        const totalCourses = await Course.countDocuments();
         
-        // Mock revenue for now as we don't have a payments model yet
-        const totalRevenue = "₹4.2L"; 
+        const courseEnrollmentsCount = await CourseEnrollment.countDocuments();
+        const internshipEnrollmentsCount = await InternshipEnrollment.countDocuments();
+        const totalEnrollments = courseEnrollmentsCount + internshipEnrollmentsCount;
+
+        // Compile real daily telemetry for the last 7 days (UTC based)
+        const activityData = [];
+        const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        
+        for (let i = 6; i >= 0; i--) {
+            const d = new Date();
+            d.setUTCDate(d.getUTCDate() - i);
+            const dateStr = d.toISOString().slice(0, 10);
+            activityData.push({
+                day: dayNames[d.getUTCDay()],
+                dateStr: dateStr,
+                Users: 0,
+                Projects: 0
+            });
+        }
+
+        const sevenDaysAgo = new Date();
+        sevenDaysAgo.setUTCDate(sevenDaysAgo.getUTCDate() - 7);
+        sevenDaysAgo.setUTCHours(0, 0, 0, 0);
+
+        // Aggregate user registrations by day (UTC)
+        const usersTelemetry = await User.aggregate([
+            {
+                $match: {
+                    createdAt: { $gte: sevenDaysAgo }
+                }
+            },
+            {
+                $group: {
+                    _id: { $dateToString: { format: "%Y-%m-%d", date: "$createdAt" } },
+                    count: { $sum: 1 }
+                }
+            }
+        ]);
+
+        // Aggregate custom projects requests by day (UTC)
+        const projectsTelemetry = await CustomProject.aggregate([
+            {
+                $match: {
+                    createdAt: { $gte: sevenDaysAgo }
+                }
+            },
+            {
+                $group: {
+                    _id: { $dateToString: { format: "%Y-%m-%d", date: "$createdAt" } },
+                    count: { $sum: 1 }
+                }
+            }
+        ]);
+
+        // Populate telemetry counts
+        usersTelemetry.forEach(item => {
+            const entry = activityData.find(d => d.dateStr === item._id);
+            if (entry) {
+                entry.Users = item.count;
+            }
+        });
+
+        projectsTelemetry.forEach(item => {
+            const entry = activityData.find(d => d.dateStr === item._id);
+            if (entry) {
+                entry.Projects = item.count;
+            }
+        });
 
         res.status(200).json({
             success: true,
             stats: {
                 totalUsers,
                 activeInternships,
-                totalProjects,
-                totalRevenue
-            }
+                totalCourses,
+                totalEnrollments
+            },
+            activityData
         });
     } catch (error) {
         next(error);

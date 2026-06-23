@@ -9,5 +9,15 @@ export const InternshipService = {
   async getInternshipById(id) {
     const response = await internshipApi.getInternshipById(id);
     return response.data;
+  },
+
+  async applyForInternship(formData) {
+    const response = await internshipApi.applyForInternship(formData);
+    return response.data;
+  },
+
+  async getMyApplications() {
+    const response = await internshipApi.getMyApplications();
+    return response.data;
   }
 };

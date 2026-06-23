@@ -2,7 +2,7 @@ import mongoose from "mongoose";
 import dotenv from "dotenv";
 import User from "../models/User.model.js";
 import Internship from "../models/Internship.model.js";
-import Application from "../models/Application.model.js";
+import InternshipEnrollment from "../models/InternshipEnrollment.model.js";
 
 dotenv.config({ path: './.env' });
 
@@ -20,20 +20,19 @@ const seedData = async () => {
 
         // Seed some users (mock clerk IDs)
         const users = await User.insertMany([
-            { clerkUserId: "user_1", profession: "student", degreeLevel: "ug", stream: "CS" },
-            { clerkUserId: "user_2", profession: "researcher", degreeLevel: "phd", stream: "Physics" }
+            { clerkUserId: "user_1", fullName: "Atharva Patil", email: "atharva@example.com" },
+            { clerkUserId: "user_2", fullName: "Sonal Verma", email: "sonal@example.com" }
         ]);
 
         // Seed some applications
-        await Application.insertMany([
+        await InternshipEnrollment.insertMany([
             { 
                 userId: "user_1", 
                 internshipId: internships[0]._id, 
                 fullName: "Atharva Patil", 
                 email: "atharva@example.com", 
                 phone: "9876543210", 
-                status: "Pending",
-                motivationLetter: "I love coding!"
+                status: "Pending"
             },
             { 
                 userId: "user_2", 
@@ -41,8 +40,7 @@ const seedData = async () => {
                 fullName: "Sonal Verma", 
                 email: "sonal@example.com", 
                 phone: "9876543211", 
-                status: "Approved",
-                motivationLetter: "Design is my passion."
+                status: "Approved"
             }
         ]);
 

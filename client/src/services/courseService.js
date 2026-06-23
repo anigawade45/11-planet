@@ -29,5 +29,22 @@ export const CourseService = {
       data.data = normalizeCourse(data.data);
     }
     return data;
+  },
+
+  async enrollInCourse(courseId, userData) {
+    const response = await courseApi.enrollInCourse(courseId, userData);
+    return response.data;
+  },
+
+  async getMyEnrollments() {
+    const response = await courseApi.getMyEnrollments();
+    const data = response.data;
+    if (data && Array.isArray(data.data)) {
+      data.data = data.data.map(item => ({
+        ...item,
+        courseId: normalizeCourse(item.courseId)
+      }));
+    }
+    return data;
   }
 };

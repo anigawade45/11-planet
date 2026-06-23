@@ -20,4 +20,7 @@ export const API_ENDPOINTS = {
 
   // Service Inquiries
   SERVICE_INQUIRIES: '/service-inquiries',
+
+  // Internship Enrollments
+  APPLICATIONS: '/internship-enrollments',
 };

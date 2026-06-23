@@ -28,6 +28,8 @@ import {
 } from "../controllers/serviceInquiry.controller.js";
 import { verifyAdmin } from "../middleware/adminJwt.middleware.js";
 import courseRouter from "./course.routes.js";
+import { getAllEnrollments, updateEnrollmentStatus } from "../controllers/courseEnrollment.controller.js";
+
 
 const router = express.Router();
 
@@ -66,7 +68,21 @@ router.get("/service-inquiries", verifyAdmin, getAllServiceInquiries);
 router.get("/service-inquiries/:id", verifyAdmin, getServiceInquiryById);
 router.patch("/service-inquiries/:id/status", verifyAdmin, updateServiceInquiryStatus);
 
+// Course Enrollments
+router.get("/course-enrollments", verifyAdmin, getAllEnrollments);
+router.patch("/course-enrollments/:id/status", verifyAdmin, updateEnrollmentStatus);
+router.get("/enrollments", verifyAdmin, getAllEnrollments);
+router.patch("/enrollments/:id/status", verifyAdmin, updateEnrollmentStatus);
+
+// Internship Enrollments
+import { getAllApplications, updateApplicationStatus } from "../controllers/internshipEnrollment.controller.js";
+router.get("/internship-enrollments", verifyAdmin, getAllApplications);
+router.patch("/internship-enrollments/:id/status", verifyAdmin, updateApplicationStatus);
+router.get("/applications", verifyAdmin, getAllApplications);
+router.patch("/applications/:id/status", verifyAdmin, updateApplicationStatus);
+
 export default router;
+
 
 
 

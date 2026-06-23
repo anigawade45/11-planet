@@ -1,3 +1,4 @@
+import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion"; // eslint-disable-line no-unused-vars
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
@@ -13,9 +14,12 @@ import {
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { LoaderOverlay } from "@/components/layout/PageLoader";
+import { CourseService } from "@/services/courseService";
+import { InternshipService } from "@/services/internshipService";
+
 
 // ─── Custom Platform Overview ────────────────────────────────────
-function PlatformOverview() {
+function PlatformOverview({ enrollments, applications }) {
   const { email, user } = useAuth();
   const navigate = useNavigate();
 
@@ -25,6 +29,10 @@ function PlatformOverview() {
       year: "numeric",
     })
     : null;
+
+  const enrolledCount = enrollments?.filter(e => e.status === 'Approved').length || 0;
+  const appliedCount = enrollments?.filter(e => e.status === 'Pending').length || 0;
+  const appliedInternshipsCount = applications?.length || 0;
 
   return (
     <div className="space-y-6 animate-in fade-in slide-in-from-bottom-2 duration-500">
@@ -58,20 +66,21 @@ function PlatformOverview() {
           </h2>
           <div className="grid grid-cols-3 gap-2">
             <div className="profile-stat-minimal border-none!">
-              <span className="profile-stat-value-minimal text-afb">0</span>
+              <span className="profile-stat-value-minimal text-afb">{enrolledCount}</span>
               <span className="profile-stat-label-minimal">Enrolled</span>
             </div>
             <div className="profile-stat-minimal border-none!">
-              <span className="profile-stat-value-minimal text-blue-500">0</span>
-              <span className="profile-stat-label-minimal">Applied</span>
+              <span className="profile-stat-value-minimal text-blue-500">{appliedCount}</span>
+              <span className="profile-stat-label-minimal">Pending</span>
             </div>
             <div className="profile-stat-minimal border-none!">
-              <span className="profile-stat-value-minimal text-green-500">0</span>
-              <span className="profile-stat-label-minimal">Done</span>
+              <span className="profile-stat-value-minimal text-green-500">{appliedInternshipsCount}</span>
+              <span className="profile-stat-label-minimal">Applied</span>
             </div>
           </div>
         </div>
       </div>
+
 
       {/* Recommended Actions */}
       <div className="profile-minimal-card border-none! bg-muted/10!">
@@ -97,11 +106,253 @@ function PlatformOverview() {
   );
 }
 
+// ─── Course Enrollments List ──────────────────────────────────────
+function MyCoursesList({ enrollments, loading }) {
+  const navigate = useNavigate();
+
+  if (loading) {
+    return (
+      <div className="py-20 text-center">
+        <span className="text-muted-foreground text-sm font-semibold animate-pulse">Loading your courses...</span>
+      </div>
+    );
+  }
+
+  if (!enrollments || enrollments.length === 0) {
+    return (
+      <div className="py-20 text-center animate-in fade-in slide-in-from-bottom-2 duration-500">
+        <div className="w-16 h-16 bg-muted/10 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-border/5">
+          <BookOpen size={24} className="text-muted-foreground/30" />
+        </div>
+        <h2 className="text-xl font-bold mb-1 text-foreground">No Course Enrollments</h2>
+        <p className="text-muted-foreground text-xs mb-8">You haven't requested to enroll in any courses yet.</p>
+        <Button onClick={() => navigate('/courses')} className="rounded-lg px-8 bg-afb font-bold h-10 text-white hover:bg-afb/90">Browse Courses</Button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-6 animate-in fade-in slide-in-from-bottom-2 duration-500">
+      <div className="pb-4 border-b border-border/10">
+        <h1 className="text-2xl font-bold tracking-tight mb-1 text-foreground font-black">My Courses</h1>
+        <p className="text-muted-foreground text-xs font-semibold">Track your course enrollments and status updates here.</p>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {enrollments.map((enrollment) => {
+          const course = enrollment.courseId;
+          if (!course) return null;
+
+          const isApproved = enrollment.status === 'Approved';
+          const isPending = enrollment.status === 'Pending';
+
+          return (
+            <div
+              key={enrollment._id}
+              className="bg-muted/5 border border-border/50 rounded-2xl p-5 flex flex-col justify-between shadow-xs hover:border-[#6c96a2]/30 transition-all duration-300 relative group"
+            >
+              <div className="flex gap-4 items-start mb-4">
+                <img
+                  src={course.posterUrl || "https://via.placeholder.com/150"}
+                  alt={course.title}
+                  className="w-20 h-20 rounded-xl object-cover border border-border/45 shrink-0 bg-muted/20"
+                />
+                <div className="flex-1 min-w-0">
+                  <h3 className="font-bold text-sm text-foreground leading-snug line-clamp-2 mb-1 group-hover:text-afb transition-colors">
+                    {course.title}
+                  </h3>
+                  <p className="text-[10px] text-muted-foreground font-black uppercase tracking-wider mb-2">
+                    {course.domain} • {course.duration || 'Flexible'}
+                  </p>
+                  <div className="flex gap-2 items-center">
+                    {isApproved ? (
+                      <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
+                        Approved
+                      </span>
+                    ) : isPending ? (
+                      <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-amber-500/10 text-amber-500 border border-amber-500/20 animate-pulse">
+                        Pending
+                      </span>
+                    ) : (
+                      <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-rose-500/10 text-rose-500 border border-rose-500/20">
+                        Rejected
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {enrollment.adminMessage && (
+                <div className="mt-2 p-3 bg-primary/5 rounded-xl border border-primary/10 text-xs text-muted-foreground font-semibold animate-in fade-in slide-in-from-top-1 duration-300">
+                  <p className="font-black text-[10px] text-primary uppercase tracking-wider mb-1">Message from Admin Team:</p>
+                  {enrollment.adminMessage}
+                </div>
+              )}
+
+              <div className="mt-4 pt-3 border-t border-border/40 flex justify-between items-center">
+                <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">
+                  Requested {new Date(enrollment.createdAt).toLocaleDateString()}
+                </span>
+                <Button
+                  onClick={() => navigate(`/courses/${course._id}`)}
+                  variant="ghost"
+                  className="h-8 text-xs font-black uppercase text-afb hover:text-afb hover:bg-afb/5 gap-1 p-0"
+                >
+                  View Course →
+                </Button>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+// ─── Internship Applications List ──────────────────────────────────
+function MyInternshipsList({ applications, loading }) {
+  const navigate = useNavigate();
+
+  if (loading) {
+    return (
+      <div className="py-20 text-center">
+        <span className="text-muted-foreground text-sm font-semibold animate-pulse">Loading your applications...</span>
+      </div>
+    );
+  }
+
+  if (!applications || applications.length === 0) {
+    return (
+      <div className="py-20 text-center animate-in fade-in slide-in-from-bottom-2 duration-500">
+        <div className="w-16 h-16 bg-muted/10 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-border/5">
+          <Briefcase size={24} className="text-muted-foreground/30" />
+        </div>
+        <h2 className="text-xl font-bold mb-1 text-foreground">No Current Applications</h2>
+        <p className="text-muted-foreground text-xs mb-8">You haven't applied to any internships via 11-Planet yet.</p>
+        <Button onClick={() => navigate('/internships')} className="rounded-lg px-8 bg-afb font-bold h-10 text-white hover:bg-afb/90">Browse Programs</Button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-6 animate-in fade-in slide-in-from-bottom-2 duration-500">
+      <div className="pb-4 border-b border-border/10">
+        <h1 className="text-2xl font-bold tracking-tight mb-1 text-foreground font-black">My Applications</h1>
+        <p className="text-muted-foreground text-xs font-semibold">Track your internship applications and feedback here.</p>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {applications.map((app) => {
+          const internship = app.internshipId;
+          if (!internship) return null;
+
+          const isApproved = app.status === 'Approved';
+          const isPending = app.status === 'Pending';
+
+          return (
+            <div
+              key={app._id}
+              className="bg-muted/5 border border-border/50 rounded-2xl p-5 flex flex-col justify-between shadow-xs hover:border-[#6c96a2]/30 transition-all duration-300 relative group"
+            >
+              <div className="flex gap-4 items-start mb-4">
+                <img
+                  src={internship.posterUrl || "https://via.placeholder.com/150"}
+                  alt={internship.role}
+                  className="w-20 h-20 rounded-xl object-cover border border-border/45 shrink-0 bg-muted/20"
+                />
+                <div className="flex-1 min-w-0">
+                  <h3 className="font-bold text-sm text-foreground leading-snug line-clamp-2 mb-1 group-hover:text-afb transition-colors">
+                    {internship.role}
+                  </h3>
+                  <p className="text-[10px] text-muted-foreground font-black uppercase tracking-wider mb-2">
+                    {internship.domain} • {internship.duration || 'Flexible'}
+                  </p>
+                  <div className="flex gap-2 items-center">
+                    {isApproved ? (
+                      <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
+                        Approved
+                      </span>
+                    ) : isPending ? (
+                      <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-amber-500/10 text-amber-500 border border-amber-500/20 animate-pulse">
+                        Pending
+                      </span>
+                    ) : (
+                      <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-rose-500/10 text-rose-500 border border-rose-500/20">
+                        Rejected
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {app.adminNotes && (
+                <div className="mt-2 p-3 bg-primary/5 rounded-xl border border-primary/10 text-xs text-muted-foreground font-semibold animate-in fade-in slide-in-from-top-1 duration-300">
+                  <p className="font-black text-[10px] text-primary uppercase tracking-wider mb-1">Message from Admin Team:</p>
+                  {app.adminNotes}
+                </div>
+              )}
+
+              <div className="mt-4 pt-3 border-t border-border/40 flex justify-between items-center">
+                <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">
+                  Applied {new Date(app.createdAt).toLocaleDateString()}
+                </span>
+                <Button
+                  onClick={() => navigate(`/internships/${internship._id}`)}
+                  variant="ghost"
+                  className="h-8 text-xs font-black uppercase text-afb hover:text-afb hover:bg-afb/5 gap-1 p-0"
+                >
+                  View Details →
+                </Button>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 // ─── Profile Page Main ────────────────────────────────────────────
 export default function ProfilePage() {
   const { isLoaded, isSignedIn, avatarUrl, displayName, email } = useAuth();
   const { theme } = useTheme();
   const navigate = useNavigate();
+
+  const [enrollments, setEnrollments] = useState([]);
+  const [loadingEnrollments, setLoadingEnrollments] = useState(true);
+  const [applications, setApplications] = useState([]);
+  const [loadingApplications, setLoadingApplications] = useState(true);
+
+  useEffect(() => {
+    const fetchMyEnrollments = async () => {
+      if (isSignedIn) {
+        try {
+          const res = await CourseService.getMyEnrollments();
+          setEnrollments(res.data || []);
+        } catch (error) {
+          console.error("Failed to load user enrollments in Profile", error);
+        } finally {
+          setLoadingEnrollments(false);
+        }
+      }
+    };
+
+    const fetchMyApplications = async () => {
+      if (isSignedIn) {
+        try {
+          const res = await InternshipService.getMyApplications();
+          setApplications(res.data || []);
+        } catch (error) {
+          console.error("Failed to load user applications in Profile", error);
+        } finally {
+          setLoadingApplications(false);
+        }
+      }
+    };
+
+    fetchMyEnrollments();
+    fetchMyApplications();
+  }, [isSignedIn]);
 
   if (isLoaded && !isSignedIn) {
     navigate("/sign-in?redirect=/profile");
@@ -182,17 +433,13 @@ export default function ProfilePage() {
         <div className="profile-minimal-card p-0! overflow-hidden border border-border/40 shadow-xl bg-background!">
            <UserProfile appearance={clerkAppearance}>
               <UserProfile.Page label="Status" url="overview" labelIcon={<Layers size={14} />} >
-                <PlatformOverview />
+                <PlatformOverview enrollments={enrollments} applications={applications} />
+              </UserProfile.Page>
+              <UserProfile.Page label="Courses" url="courses" labelIcon={<BookOpen size={14} />} >
+                <MyCoursesList enrollments={enrollments} loading={loadingEnrollments} />
               </UserProfile.Page>
               <UserProfile.Page label="Internships" url="internships" labelIcon={<Briefcase size={14} />} >
-                <div className="py-20 text-center animate-in fade-in slide-in-from-bottom-2 duration-500">
-                  <div className="w-16 h-16 bg-muted/10 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-border/5">
-                    <Briefcase size={24} className="text-muted-foreground/30" />
-                  </div>
-                  <h2 className="text-xl font-bold mb-1 text-foreground">No Current Applications</h2>
-                  <p className="text-muted-foreground text-xs mb-8">You haven't applied to any internships via 11-Planet yet.</p>
-                  <Button onClick={() => navigate('/internships')} className="rounded-lg px-8 bg-afb font-bold h-10">Browse Programs</Button>
-                </div>
+                <MyInternshipsList applications={applications} loading={loadingApplications} />
               </UserProfile.Page>
            </UserProfile>
         </div>

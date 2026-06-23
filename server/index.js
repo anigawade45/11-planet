@@ -15,6 +15,10 @@ import studentProjectRouter from './routes/studentProject.routes.js';
 import courseRouter from './routes/course.routes.js';
 import internshipRouter from './routes/internship.routes.js';
 import adminRouter from './routes/admin.routes.js';
+import courseEnrollmentRouter from './routes/courseEnrollment.routes.js';
+import internshipEnrollmentRouter from './routes/internshipEnrollment.routes.js';
+
+
 
 const app = express();
 
@@ -82,6 +86,12 @@ app.use('/api/service-inquiries', serviceInquiryRouter);
 app.use('/api/projects', studentProjectRouter);
 app.use('/api/courses', courseRouter);
 app.use('/api/internships', internshipRouter);
+app.use('/api/course-enrollments', courseEnrollmentRouter);
+app.use('/api/enrollments', courseEnrollmentRouter);
+app.use('/api/internship-enrollments', internshipEnrollmentRouter);
+app.use('/api/applications', internshipEnrollmentRouter);
+
+
 
 /* ---------------------------------
    404 Route Handler

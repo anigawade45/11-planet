@@ -91,24 +91,28 @@ export default function FilterBar({ filter, onFilterChange, onReset, internships
       </div>
 
       <div className="space-y-6 pt-4 border-t border-border">
-        <label className="text-sm font-bold text-foreground">Desired minimum monthly stipend (₹)</label>
+        <div className="flex justify-between items-center">
+          <label className="text-sm font-bold text-foreground">Maximum Program Fee (₹)</label>
+          <span className="text-xs font-extrabold text-blue-500">
+            {filter.maxFee === 0 ? 'Free' : `₹${(filter.maxFee || 10000).toLocaleString()}`}
+          </span>
+        </div>
         <div className="space-y-4">
           <input
             type="range"
             min="0"
             max="10000"
-            step="1000"
-            value={filter.minStipend || 0}
-            onChange={(e) => onFilterChange({ ...filter, minStipend: parseInt(e.target.value) })}
+            step="500"
+            value={filter.maxFee !== undefined ? filter.maxFee : 10000}
+            onChange={(e) => onFilterChange({ ...filter, maxFee: parseInt(e.target.value) })}
             className="w-full h-2 bg-secondary rounded-lg appearance-none cursor-pointer accent-blue-500"
           />
           <div className="flex justify-between text-[10px] font-bold text-muted-foreground">
-            <span>0</span>
-            <span>2K</span>
-            <span>4K</span>
-            <span>6K</span>
-            <span>8K</span>
-            <span>10K</span>
+            <span>Free</span>
+            <span>2.5K</span>
+            <span>5K</span>
+            <span>7.5K</span>
+            <span>10K+</span>
           </div>
         </div>
       </div>

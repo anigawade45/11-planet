@@ -1,11 +1,13 @@
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
-import { useAuth } from '@clerk/clerk-react';
+import { useAuth } from '@/context/AuthContext';
 import { useCourseDetail } from '@/hooks/useCourseDetail';
 import CourseSyllabus from '@/components/courses/CourseSyllabus';
 import CourseInstructor from '@/components/courses/CourseInstructor';
 import '@/components/courses/styles/CourseDetail.css';
 import { ArrowLeft } from 'lucide-react';
+import { toast } from 'sonner';
+import { CourseService } from '@/services/courseService';
 
 import CourseHero from '@/components/courses/CourseHero';
 import CourseTabs from '@/components/courses/CourseTabs';
@@ -15,12 +17,14 @@ import CourseMobileCTA from '@/components/courses/CourseMobileCTA';
 import EnrollSheet from '@/components/courses/EnrollSheet';
 import CourseDetailLoading from '@/components/courses/CourseDetailLoading';
 
+
 const HEADER_OFFSET = 130;
 
 const CourseDetail = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { isSignedIn } = useAuth();
+  const auth = useAuth();
+  const { isSignedIn } = auth;
   const [searchParams, setSearchParams] = useSearchParams();
 
   const { course, loading } = useCourseDetail(id);
@@ -29,11 +33,30 @@ const CourseDetail = () => {
   const [isEnrollSheetOpen, setIsEnrollSheetOpen] = useState(false);
   const [isEnrolled, setIsEnrolled] = useState(false);
   const [enrollLoading, setEnrollLoading] = useState(false);
+  const [enrollmentStatus, setEnrollmentStatus] = useState(null);
 
   // Refs for scrolling to sections
   const aboutRef = useRef(null);
   const syllabusRef = useRef(null);
   const instructorRef = useRef(null);
+
+  useEffect(() => {
+    const fetchStatus = async () => {
+      if (isSignedIn) {
+        try {
+          const res = await CourseService.getMyEnrollments();
+          const match = res.data?.find(item => item.courseId._id === id);
+          if (match) {
+            setEnrollmentStatus(match.status);
+            setIsEnrolled(match.status === 'Approved' || match.status === 'Pending');
+          }
+        } catch (error) {
+          console.error("Failed to check enrollment status", error);
+        }
+      }
+    };
+    fetchStatus();
+  }, [isSignedIn, id]);
 
   useEffect(() => {
     // Handle ?enroll=true auto-trigger from CourseCard button
@@ -90,12 +113,20 @@ const CourseDetail = () => {
     }
   }, [isSignedIn, navigate, id]);
 
-  const handleConfirmEnrollment = useCallback(async () => {
+  const handleConfirmEnrollment = useCallback(async (userData) => {
     setEnrollLoading(true);
-    await new Promise(resolve => setTimeout(resolve, 1200));
-    setEnrollLoading(false);
-    setIsEnrolled(true);
-  }, []);
+    try {
+      await CourseService.enrollInCourse(id, userData);
+      setEnrollmentStatus('Pending');
+      setIsEnrolled(true);
+      toast.success("Enrollment request submitted successfully!");
+    } catch (error) {
+      console.error("Enrollment failed", error);
+      toast.error(error.response?.data?.message || "Failed to submit enrollment request");
+    } finally {
+      setEnrollLoading(false);
+    }
+  }, [id]);
 
   const handleTabClick = useCallback((tab) => {
     scrollToSection(tab.ref, tab.name);
@@ -154,6 +185,7 @@ const CourseDetail = () => {
             course={course}
             formattedPrice={formattedPrice}
             handleEnrollClick={handleEnrollClick}
+            enrollmentStatus={enrollmentStatus}
           />
           <div ref={instructorRef} className="scroll-mt-40">
             <CourseInstructor instructor={course.instructor} />
@@ -168,6 +200,7 @@ const CourseDetail = () => {
         course={course}
         formattedPrice={formattedPrice}
         handleEnrollClick={handleEnrollClick}
+        enrollmentStatus={enrollmentStatus}
       />
 
       {/* Enrollment Popup */}
@@ -179,7 +212,9 @@ const CourseDetail = () => {
         enrollLoading={enrollLoading}
         formattedPrice={formattedPrice}
         handleConfirmEnrollment={handleConfirmEnrollment}
+        userProfile={auth}
       />
+
 
     </div>
   );

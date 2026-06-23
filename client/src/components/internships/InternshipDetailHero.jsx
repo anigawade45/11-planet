@@ -61,7 +61,7 @@ export default function InternshipDetailHero({ internship, Icon }) { // eslint-d
                 <Wallet size={20} />
               </div>
               <div className="text-center lg:text-left">
-                <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest leading-none mb-1">Stipend</p>
+                <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest leading-none mb-1">Program Fee</p>
                 <p className="text-sm font-bold text-foreground">{internship.stipend}</p>
               </div>
             </div>
