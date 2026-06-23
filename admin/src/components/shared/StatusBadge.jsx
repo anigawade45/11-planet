@@ -7,7 +7,7 @@ export default function StatusBadge({ status, variant = 'table' }) {
   const normStatus = status?.toLowerCase() || '';
 
   // Positive state (green)
-  if (normStatus === 'published' || normStatus === 'active' || normStatus === 'open') {
+  if (normStatus === 'published' || normStatus === 'active' || normStatus === 'open' || normStatus === 'approved') {
     return (
       <Badge className={cn(
         "bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400 border-none font-black",

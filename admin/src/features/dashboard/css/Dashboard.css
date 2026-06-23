@@ -1,0 +1,23 @@
+/* Custom Telemetry Glow Animations */
+@keyframes telemetry-pulse-glow {
+  0%, 100% {
+    opacity: 0.05;
+    transform: scale(1) translate(0, 0);
+  }
+  50% {
+    opacity: 0.12;
+    transform: scale(1.08) translate(10px, -10px);
+  }
+}
+
+.telemetry-pulse-bg {
+  animation: telemetry-pulse-glow 10s ease-in-out infinite;
+}
+
+/* Gradient text styles for high-fidelity header */
+.text-gradient-white {
+  background: linear-gradient(135deg, #ffffff 0%, #a1a1aa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}

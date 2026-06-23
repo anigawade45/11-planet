@@ -24,7 +24,7 @@ const DataTable = ({
   columns, 
   data = [], 
   loading = false, 
-  searchable = true, 
+  searchable = false, 
   onSearch, 
   pagination = true,
   currentPage = 1,
@@ -73,7 +73,7 @@ const DataTable = ({
       )}
 
       {/* Table Container */}
-      <div className="rounded-3xl border border-border dark:border-white/5 bg-card/60 dark:bg-card/20 backdrop-blur-3xl overflow-hidden shadow-2xl">
+      <div className="w-full overflow-x-auto">
         <Table>
           <TableHeader className="bg-muted/50 dark:bg-white/5">
             <TableRow className="hover:bg-transparent border-border dark:border-white/5">

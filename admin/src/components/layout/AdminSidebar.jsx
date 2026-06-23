@@ -11,11 +11,12 @@ import {
   BookOpen,
   FlaskConical,
   Layers,
-  Settings,
   ChevronLeft,
   ChevronRight,
   Rocket,
-  MessageSquare
+  MessageSquare,
+  UserCheck,
+  ClipboardCheck
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useAdminAuth } from '@/context/AdminAuthContext';
@@ -23,15 +24,14 @@ import { useLayout } from '@/context/LayoutContext';
 
 const navItems = [
   { label: 'Dashboard', href: '/', icon: LayoutDashboard },
-  { label: 'Users', href: '/users', icon: Users },
+  { label: 'Courses', href: '/courses', icon: BookOpen },
   { label: 'Internships', href: '/internships', icon: Briefcase },
   { label: 'Student Projects', href: '/projects', icon: FileText },
-  { label: 'Courses', href: '/courses', icon: BookOpen },
   { label: 'Research', href: '/research', icon: FlaskConical },
   { label: 'Service Inquiries', href: '/service-inquiries', icon: MessageSquare },
   { label: 'Custom Projects', href: '/custom-projects', icon: Layers },
-  { label: 'Settings', href: '/settings', icon: Settings },
 ];
+
 
 const AdminSidebar = () => {
   const { isSidebarCollapsed, toggleSidebar, isMobileMenuOpen, toggleMobileMenu } = useLayout();

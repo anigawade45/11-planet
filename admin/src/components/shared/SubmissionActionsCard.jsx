@@ -4,7 +4,7 @@ import { Ban, CheckCircle } from 'lucide-react';
 
 export default function SubmissionActionsCard({ contactStatus, onStatusChange }) {
   return (
-    <div className="bg-card border border-border rounded-2xl p-6 space-y-4 shadow-sm">
+    <div className="unified-card p-6 space-y-4 shadow-sm">
       <h3 className="text-base font-black tracking-tight text-slate-900 dark:text-slate-50 border-b border-border pb-3">
         Admin Actions
       </h3>
