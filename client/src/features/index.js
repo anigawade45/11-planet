@@ -8,6 +8,7 @@ import { researchRoutes } from './research';
 import { customProjectsRoutes } from './custom-projects';
 import { servicesRoutes } from './services';
 import { profileRoutes } from './profile';
+import { apiSandboxRoutes } from './api-sandbox';
 
 export const featureRoutes = {
   public: [
@@ -20,6 +21,7 @@ export const featureRoutes = {
     ...researchRoutes,
     ...customProjectsRoutes,
     ...servicesRoutes,
+    ...(import.meta.env.DEV ? apiSandboxRoutes : []),
   ],
   protected: [
     ...profileRoutes,

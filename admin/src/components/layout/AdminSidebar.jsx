@@ -43,7 +43,7 @@ const AdminSidebar = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={toggleMobileMenu}
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[60] md:hidden"
+            className="fixed inset-0 bg-black/60 backdrop-blur-sm z-60 md:hidden"
           />
         )}
       </AnimatePresence>
@@ -55,7 +55,7 @@ const AdminSidebar = () => {
         }}
         transition={{ type: 'spring', stiffness: 300, damping: 35 }}
         className={cn(
-          "fixed top-0 bottom-0 left-0 z-[70] flex flex-col bg-slate-50 dark:bg-[#080c14] border-r border-slate-200 dark:border-white/5 overflow-hidden rounded-none shadow-[4px_0_24px_rgba(0,0,0,0.02)] h-full transition-all duration-500 md:translate-x-0",
+          "fixed top-0 bottom-0 left-0 z-70 flex flex-col bg-slate-50 dark:bg-[#080c14] border-r border-slate-200 dark:border-white/5 overflow-hidden rounded-none shadow-[4px_0_24px_rgba(0,0,0,0.02)] h-full transition-all duration-500 md:translate-x-0",
           isMobileMenuOpen ? "translate-x-0 w-[280px]" : "-translate-x-full"
         )}
       >

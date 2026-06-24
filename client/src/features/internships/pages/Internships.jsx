@@ -129,14 +129,14 @@ export default function Internships() {
                    animate={{ opacity: 1 }}
                    exit={{ opacity: 0 }}
                    onClick={() => setIsSidebarOpen(false)}
-                   className="lg:hidden fixed inset-0 bg-black/40 z-[60]"
+                   className="lg:hidden fixed inset-0 bg-black/40 z-60"
                  />
                  <motion.div
                    initial={{ x: "-100%" }}
                    animate={{ x: 0 }}
                    exit={{ x: "-100%" }}
                    transition={{ type: "spring", damping: 30, stiffness: 300 }}
-                   className="lg:hidden fixed left-0 top-0 bottom-0 w-[75%] max-w-[300px] bg-background z-[70] p-6 shadow-2xl overflow-y-auto border-r border-border"
+                   className="lg:hidden fixed left-0 top-0 bottom-0 w-[75%] max-w-[300px] bg-background z-70 p-6 shadow-2xl overflow-y-auto border-r border-border"
                  >
                    <div className="flex items-center justify-between mb-8 sticky top-0 bg-background/95 py-2 z-10">
                       <h2 className="text-2xl font-bold flex items-center gap-2 text-foreground uppercase tracking-tight">

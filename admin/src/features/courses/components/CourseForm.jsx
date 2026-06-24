@@ -468,7 +468,7 @@ const CourseForm = ({ open, onClose, course = null, onSuccess }) => {
           {/* STEP 3 */}
           {currentStep === 3 && (
             <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-              <div className="flex justify-between items-center bg-muted/40 p-4 rounded-xl border border-border bg-gradient-to-r from-primary/5 to-transparent">
+              <div className="flex justify-between items-center bg-muted/40 p-4 rounded-xl border border-border bg-linear-to-r from-primary/5 to-transparent">
                 <div>
                   <h3 className="text-lg font-bold text-slate-900 dark:text-slate-50">Topic & Subtopic Builder</h3>
                   <p className="text-sm text-muted-foreground">Add main topics and their subtopics.</p>

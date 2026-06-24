@@ -48,7 +48,7 @@ export default function InternshipCard({ id, title, domain, type, duration, stip
       className={`group relative flex ${isVertical ? 'flex-col min-h-[460px]' : 'flex-col md:flex-row'} bg-card border border-border/50 rounded-3xl overflow-hidden transition-all shadow-sm`}
     >
       {/* Thumbnail / Gradient */}
-      <div className={`${isVertical ? 'w-full h-52 md:h-72' : 'h-48 md:h-64 md:w-96 md:self-stretch'} relative overflow-hidden shrink-0 bg-gradient-to-br ${domainGradients[domain] || "from-slate-800 to-slate-900"}`}>
+      <div className={`${isVertical ? 'w-full h-52 md:h-72' : 'h-48 md:h-64 md:w-96 md:self-stretch'} relative overflow-hidden shrink-0 bg-linear-to-br ${domainGradients[domain] || "from-slate-800 to-slate-900"}`}>
         {poster ? (
           <img src={poster} alt={title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
         ) : (
@@ -56,7 +56,7 @@ export default function InternshipCard({ id, title, domain, type, duration, stip
             <Icon size={isVertical ? 64 : 48} className="text-foreground" />
           </div>
         )}
-        <div className={`absolute inset-0 bg-gradient-to-t ${isVertical ? 'from-slate-950/40' : 'md:bg-gradient-to-r from-slate-950/60'} to-transparent`} />
+        <div className={`absolute inset-0 bg-linear-to-t ${isVertical ? 'from-slate-950/40' : 'md:bg-linear-to-r from-slate-950/60'} to-transparent`} />
 
         {/* Domain Badge on Image for Vertical */}
         {isVertical && (
@@ -70,7 +70,7 @@ export default function InternshipCard({ id, title, domain, type, duration, stip
       </div>
 
       {/* Content */}
-      <div className={`flex flex-col flex-grow ${isVertical ? 'p-5 md:p-8' : 'p-5 md:p-10 lg:p-10'}`}>
+      <div className={`flex flex-col grow ${isVertical ? 'p-5 md:p-8' : 'p-5 md:p-10 lg:p-10'}`}>
         {!isVertical && (
           <div className="flex flex-wrap items-center gap-2 mb-3">
             <div className="flex items-center space-x-2 px-3 py-1 bg-secondary rounded-full border border-border">

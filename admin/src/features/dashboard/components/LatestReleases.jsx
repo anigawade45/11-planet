@@ -28,7 +28,7 @@ const LatestReleases = ({ recentItems, itemVariants }) => {
             <div className="flex flex-col flex-1 min-w-0 py-1">
               <div className="flex justify-between items-start mb-1">
                 <div className="flex items-center gap-2">
-                  <span className="text-sm md:text-base font-black text-foreground line-clamp-1 leading-tight break-words pr-2">{item.name}</span>
+                  <span className="text-sm md:text-base font-black text-foreground line-clamp-1 leading-tight wrap-break-word pr-2">{item.name}</span>
                   <Badge className="bg-primary/10 text-primary border-none font-bold px-2 py-0.5 text-[8px] uppercase tracking-widest rounded-md shrink-0">
                     {item.type}
                   </Badge>

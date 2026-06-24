@@ -86,8 +86,8 @@ const ProjectGrid = ({
 
               <div className="absolute bottom-2 left-2 right-2 sm:bottom-4 sm:left-4 sm:right-4 flex justify-between items-end">
                 <div className="w-full">
-                  <p className="text-[8px] sm:text-[10px] text-primary font-black uppercase tracking-[0.2em] mb-0.5 sm:mb-1 drop-shadow-md break-words">{project.domain || "Project"}</p>
-                  <h3 className="text-sm sm:text-lg font-black text-white leading-tight drop-shadow-lg break-words line-clamp-3">{project.name}</h3>
+                  <p className="text-[8px] sm:text-[10px] text-primary font-black uppercase tracking-[0.2em] mb-0.5 sm:mb-1 drop-shadow-md wrap-break-word">{project.domain || "Project"}</p>
+                  <h3 className="text-sm sm:text-lg font-black text-white leading-tight drop-shadow-lg wrap-break-word line-clamp-3">{project.name}</h3>
                 </div>
               </div>
             </div>

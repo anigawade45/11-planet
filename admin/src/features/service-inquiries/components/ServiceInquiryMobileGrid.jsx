@@ -12,11 +12,11 @@ const ServiceInquiryMobileGrid = ({ data, handleViewDetails }) => {
         <div key={item._id} className="bg-background border border-border/50 rounded-2xl p-3 shadow-sm flex flex-col justify-between hover:shadow-xl hover:border-primary/30 transition-all">
           <div>
             <div className="flex flex-col items-start gap-2 mb-2">
-              <span className="font-black text-foreground text-xs leading-tight break-words">{item.clientName}</span>
+              <span className="font-black text-foreground text-xs leading-tight wrap-break-word">{item.clientName}</span>
               <ContactStatusBadge status={item.contactStatus} variant="mobile" />
             </div>
 
-            <Badge variant="outline" className="bg-primary/5 text-primary border-primary/20 rounded-md font-bold text-[8px] uppercase tracking-widest mb-2 block w-fit break-words max-w-full">
+            <Badge variant="outline" className="bg-primary/5 text-primary border-primary/20 rounded-md font-bold text-[8px] uppercase tracking-widest mb-2 block w-fit wrap-break-word max-w-full">
               {item.serviceTitle}
             </Badge>
             

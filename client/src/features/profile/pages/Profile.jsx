@@ -135,7 +135,7 @@ function MyCoursesList({ enrollments, loading }) {
   return (
     <div className="space-y-6 animate-in fade-in slide-in-from-bottom-2 duration-500">
       <div className="pb-4 border-b border-border/10">
-        <h1 className="text-2xl font-bold tracking-tight mb-1 text-foreground font-black">My Courses</h1>
+        <h1 className="text-2xl font-bold tracking-tight mb-1 text-foreground">My Courses</h1>
         <p className="text-muted-foreground text-xs font-semibold">Track your course enrollments and status updates here.</p>
       </div>
 
@@ -238,7 +238,7 @@ function MyInternshipsList({ applications, loading }) {
   return (
     <div className="space-y-6 animate-in fade-in slide-in-from-bottom-2 duration-500">
       <div className="pb-4 border-b border-border/10">
-        <h1 className="text-2xl font-bold tracking-tight mb-1 text-foreground font-black">My Applications</h1>
+        <h1 className="text-2xl font-bold tracking-tight mb-1 text-foreground">My Applications</h1>
         <p className="text-muted-foreground text-xs font-semibold">Track your internship applications and feedback here.</p>
       </div>
 
