@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Terminal, Send, Key, Info } from 'lucide-react';
+import { Terminal, Send, Key, Info, Upload, Trash2, FileText } from 'lucide-react';
 import { useAuth } from '@clerk/clerk-react';
 import api from '@/lib/api';
 import CLIENT_ENDPOINTS_DATA from '../data/endpointsData';
@@ -17,6 +17,7 @@ const ApiSandbox = () => {
   const [selectedEndpoint, setSelectedEndpoint] = useState(CLIENT_ENDPOINTS_DATA[0].endpoints[0]);
   const [pathParams, setPathParams] = useState({});
   const [requestBody, setRequestBody] = useState('');
+  const [selectedFile, setSelectedFile] = useState(null);
   const [loading, setLoading] = useState(false);
   const [responseState, setResponseState] = useState({
     status: null,
@@ -31,6 +32,7 @@ const ApiSandbox = () => {
 
   useEffect(() => {
     setResponseState({ status: null, statusText: '', response: null, headers: null });
+    setSelectedFile(null);
 
     // Extract route params like :id
     const paramMatches = selectedEndpoint.path.match(/:[a-zA-Z0-9]+/g);
@@ -75,8 +77,47 @@ const ApiSandbox = () => {
       }
     }
 
+    if (selectedEndpoint.requiresFileUpload && selectedEndpoint.fileRequired && !selectedFile) {
+      setResponseState({
+        status: 400,
+        statusText: 'Bad Request',
+        response: { error: `File upload is required for this request. Please select a file for key '${selectedEndpoint.fileField}'.` },
+        headers: null,
+      });
+      setLoading(false);
+      return;
+    }
+
+    let requestData;
+    const headers = {};
+
+    if (selectedEndpoint.requiresFileUpload) {
+      const formData = new FormData();
+      if (parsedBody) {
+        Object.entries(parsedBody).forEach(([key, value]) => {
+          if (typeof value === 'object' && value !== null) {
+            formData.append(key, JSON.stringify(value));
+          } else {
+            formData.append(key, value);
+          }
+        });
+      }
+      if (selectedFile) {
+        formData.append(selectedEndpoint.fileField, selectedFile);
+      }
+      requestData = formData;
+      headers['Content-Type'] = 'multipart/form-data';
+    } else {
+      requestData = parsedBody;
+    }
+
     try {
-      const res = await api({ method: selectedEndpoint.method, url: resolvedPath, data: parsedBody });
+      const res = await api({
+        method: selectedEndpoint.method,
+        url: resolvedPath,
+        data: requestData,
+        headers,
+      });
       setResponseState({
         status: res.status,
         statusText: res.statusText,
@@ -134,7 +175,7 @@ const ApiSandbox = () => {
         </p>
         <div className="mt-3 flex items-center gap-2 text-xs text-muted-foreground bg-muted/30 border border-border/40 rounded-xl px-4 py-2.5 w-fit">
           <Info className="w-3.5 h-3.5 shrink-0" />
-          <span>Endpoints requiring file uploads (research, custom projects) must be tested via Postman — browsers can't send multipart forms here.</span>
+          <span>File upload endpoints are fully supported in-browser. Select an endpoint requiring files and attach a document directly.</span>
         </div>
       </header>
 
@@ -213,6 +254,63 @@ const ApiSandbox = () => {
                     </div>
                   ))}
                 </div>
+              </div>
+            )}
+
+            {/* File Upload Section */}
+            {selectedEndpoint.requiresFileUpload && (
+              <div className="space-y-2">
+                <div className="flex justify-between items-center">
+                  <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest flex items-center gap-1.5">
+                    File Upload
+                    {selectedEndpoint.fileRequired ? (
+                      <span className="px-1.5 py-0.5 rounded bg-rose-500/10 text-rose-500 text-[8px] font-extrabold uppercase tracking-wide border border-rose-500/20">Required</span>
+                    ) : (
+                      <span className="px-1.5 py-0.5 rounded bg-muted text-muted-foreground text-[8px] font-extrabold uppercase tracking-wide border border-border">Optional</span>
+                    )}
+                  </span>
+                  <span className="text-[9px] text-muted-foreground">
+                    Parameter name: <code className="bg-muted px-1.5 py-0.5 rounded font-mono text-[9px]">{selectedEndpoint.fileField}</code>
+                  </span>
+                </div>
+                
+                {selectedFile ? (
+                  <div className="flex flex-col items-center justify-center border border-border rounded-2xl p-6 bg-muted/10 text-center space-y-2">
+                    <div className="p-3 bg-primary/10 rounded-full border border-primary/20 text-primary">
+                      <FileText className="w-6 h-6" />
+                    </div>
+                    <div className="space-y-0.5">
+                      <p className="text-xs font-bold text-foreground max-w-[260px] truncate">{selectedFile.name}</p>
+                      <p className="text-[10px] text-muted-foreground">{(selectedFile.size / 1024 / 1024).toFixed(2)} MB</p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedFile(null)}
+                      className="flex items-center gap-1.5 px-3 py-1.5 mt-2 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-500 text-[10px] font-bold hover:bg-rose-500 hover:text-white transition-all cursor-pointer"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                      Remove File
+                    </button>
+                  </div>
+                ) : (
+                  <div className="relative group/upload flex flex-col items-center justify-center border border-dashed border-border hover:border-primary/50 transition-all rounded-2xl p-6 bg-muted/5 hover:bg-muted/10">
+                    <input
+                      type="file"
+                      accept=".pdf,.doc,.docx"
+                      onChange={(e) => setSelectedFile(e.target.files[0] || null)}
+                      className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
+                    />
+                    <div className="flex flex-col items-center text-center space-y-2 pointer-events-none">
+                      <div className="p-3 bg-muted border border-border/60 rounded-full text-muted-foreground group-hover/upload:text-primary group-hover/upload:bg-primary/10 group-hover/upload:border-primary/20 transition-all">
+                        <Upload className="w-6 h-6" />
+                      </div>
+                      <div className="space-y-0.5">
+                        <p className="text-xs font-bold text-foreground">Click to upload or drag &amp; drop</p>
+                        <p className="text-[10px] text-muted-foreground">Accepts PDF, DOC, DOCX up to 5MB</p>
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
             )}
 

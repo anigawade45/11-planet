@@ -11,6 +11,8 @@ import { getAllServiceInquiries, getServiceInquiryById, updateServiceInquiryStat
 
 // Course router (handles CRUD with file upload)
 import courseRouter from '../courses/course.routes.js';
+// Internship router (handles CRUD with file upload)
+import internshipRouter from '../internships/internship.routes.js';
 
 const router = express.Router();
 
@@ -24,6 +26,9 @@ router.get('/users', verifyAdmin, getAllUsers);
 
 // Courses (full CRUD via sub-router)
 router.use('/courses', verifyAdmin, courseRouter);
+
+// Internships (full CRUD via sub-router)
+router.use('/internships', verifyAdmin, internshipRouter);
 
 // Course Enrollments
 router.get('/course-enrollments', verifyAdmin, getAllEnrollments);

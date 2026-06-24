@@ -21,14 +21,15 @@ export const useResearch = () => {
     try {
       const response = await getResearchSubmissions();
       if (response.data.success) {
-        const mapped = response.data.research.map(r => ({
+        const rawList = response.data.research || response.data.data || [];
+        const mapped = rawList.map(r => ({
           id: r._id,
-          studentName: "Student",
+          studentName: r.fullName || "Student",
           documentType: r.domain || "Research Paper",
-          title: r.title,
-          submittedDate: new Date(r.createdAt).toLocaleDateString(),
-          guideName: r.guide,
-          status: r.status,
+          title: r.researchTopic || r.title || "No Title",
+          submittedDate: r.createdAt ? new Date(r.createdAt).toLocaleDateString() : new Date().toLocaleDateString(),
+          guideName: r.guide || "N/A",
+          status: r.contactStatus || r.status || "not contacted",
           ...r
         }));
         setData(mapped);
