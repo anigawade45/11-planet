@@ -7,6 +7,7 @@ import { ThemeProvider } from './context/ThemeContext';
 import { LayoutProvider } from './context/LayoutContext';
 import { AdminAuthProvider } from './context/AdminAuthContext';
 import { Toaster } from './components/ui/sonner';
+import { ErrorBoundary } from './errors';
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>
@@ -14,8 +15,10 @@ createRoot(document.getElementById('root')).render(
       <LayoutProvider>
         <ThemeProvider>
           <AdminAuthProvider>
-            <App />
-            <Toaster position="top-right" richColors />
+            <ErrorBoundary>
+              <App />
+              <Toaster position="top-right" richColors />
+            </ErrorBoundary>
           </AdminAuthProvider>
         </ThemeProvider>
       </LayoutProvider>

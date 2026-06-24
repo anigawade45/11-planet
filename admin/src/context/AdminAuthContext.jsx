@@ -1,24 +1,23 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { authService } from '@/services/authService';
 
 const AdminAuthContext = createContext();
 
 export const AdminAuthProvider = ({ children }) => {
-  const [token, setToken] = useState(localStorage.getItem('adminToken'));
-  const [adminUser, setAdminUser] = useState(JSON.parse(localStorage.getItem('adminUser')));
+  const [token, setToken] = useState(authService.getToken());
+  const [adminUser, setAdminUser] = useState(authService.getUser());
   const navigate = useNavigate();
 
   const login = (newToken, user) => {
-    localStorage.setItem('adminToken', newToken);
-    localStorage.setItem('adminUser', JSON.stringify(user));
+    authService.setSession(newToken, user);
     setToken(newToken);
     setAdminUser(user);
     navigate('/');
   };
 
   const logout = () => {
-    localStorage.removeItem('adminToken');
-    localStorage.removeItem('adminUser');
+    authService.clearSession();
     setToken(null);
     setAdminUser(null);
     navigate('/login');

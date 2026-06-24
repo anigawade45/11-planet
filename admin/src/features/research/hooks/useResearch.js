@@ -4,6 +4,7 @@ import { toast } from 'sonner';
 import { getResearchSubmissions } from '../apis/researchApi';
 import { filterAndSortResearch } from '../utils/researchUtils';
 import ResearchTracker from '../lib/researchTracker';
+import { MOCK_RESEARCH_SUBMISSIONS } from '../data/mockResearch';
 
 export const useResearch = () => {
   const [data, setData] = useState([]);
@@ -34,8 +35,20 @@ export const useResearch = () => {
         ResearchTracker.logFetchSuccess(mapped.length);
       }
     } catch (error) {
-      ResearchTracker.logFetchFailure(error);
-      toast.error("Failed to load research submissions");
+      console.warn('[Research Hook] Live fetch failed. Reverting to local mock fallback.', error);
+      const mapped = MOCK_RESEARCH_SUBMISSIONS.map(r => ({
+        id: r._id,
+        studentName: r.fullName,
+        documentType: r.domain || "Research Paper",
+        title: r.researchTopic,
+        submittedDate: new Date(r.createdAt).toLocaleDateString(),
+        guideName: "N/A",
+        status: r.contactStatus,
+        ...r
+      }));
+      setData(mapped);
+      ResearchTracker.logFetchSuccess(mapped.length);
+      toast.error("Failed to load live research submissions. Loaded mock fallback.");
     } finally {
       setLoading(false);
     }

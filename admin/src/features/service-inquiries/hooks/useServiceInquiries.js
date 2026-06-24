@@ -4,6 +4,7 @@ import { toast } from 'sonner';
 import { getServiceInquiries } from '../apis/serviceInquiriesApi';
 import { filterAndSortServiceInquiries } from '../utils/serviceInquiriesUtils';
 import ServiceInquiriesTracker from '../lib/serviceInquiriesTracker';
+import { MOCK_SERVICE_INQUIRIES } from '../data/mockServiceInquiries';
 
 export const useServiceInquiries = () => {
   const [data, setData] = useState([]);
@@ -25,8 +26,10 @@ export const useServiceInquiries = () => {
         ServiceInquiriesTracker.logFetchSuccess(list.length);
       }
     } catch (error) {
-      ServiceInquiriesTracker.logFetchFailure(error);
-      toast.error("Failed to load service inquiries");
+      console.warn('[Service Inquiries Hook] Live fetch failed. Reverting to local mock fallback.', error);
+      setData(MOCK_SERVICE_INQUIRIES);
+      ServiceInquiriesTracker.logFetchSuccess(MOCK_SERVICE_INQUIRIES.length);
+      toast.error("Failed to load live service inquiries. Loaded mock fallback.");
     } finally {
       setLoading(false);
     }

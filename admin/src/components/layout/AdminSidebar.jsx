@@ -4,33 +4,16 @@ import './AdminSidebar.css';
 import { NavLink } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  LayoutDashboard,
-  Users,
-  Briefcase,
-  FileText,
-  BookOpen,
-  FlaskConical,
-  Layers,
   ChevronLeft,
   ChevronRight,
-  Rocket,
-  MessageSquare,
-  UserCheck,
-  ClipboardCheck
+  Rocket
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useAdminAuth } from '@/context/AdminAuthContext';
 import { useLayout } from '@/context/LayoutContext';
+import sidebarConfig from '@/config/sidebarConfig';
 
-const navItems = [
-  { label: 'Dashboard', href: '/', icon: LayoutDashboard },
-  { label: 'Courses', href: '/courses', icon: BookOpen },
-  { label: 'Internships', href: '/internships', icon: Briefcase },
-  { label: 'Student Projects', href: '/projects', icon: FileText },
-  { label: 'Research', href: '/research', icon: FlaskConical },
-  { label: 'Service Inquiries', href: '/service-inquiries', icon: MessageSquare },
-  { label: 'Custom Projects', href: '/custom-projects', icon: Layers },
-];
+const navItems = sidebarConfig;
 
 
 const AdminSidebar = () => {

@@ -2,7 +2,11 @@ import React from 'react';
 import { Navigate, Outlet } from 'react-router-dom';
 import { useAdminAuth } from '@/context/AdminAuthContext';
 
-const AdminProtectedRoute = () => {
+/**
+ * Route guard checking if a session token is active.
+ * Redirects to /login if unauthenticated.
+ */
+const AuthGuard = () => {
   const { isAuthenticated } = useAdminAuth();
 
   if (!isAuthenticated) {
@@ -12,4 +16,4 @@ const AdminProtectedRoute = () => {
   return <Outlet />;
 };
 
-export default AdminProtectedRoute;
+export default AuthGuard;

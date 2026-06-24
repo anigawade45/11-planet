@@ -1,0 +1,12 @@
+export { default as ServiceInquiries } from './pages/ServiceInquiries';
+export { default as ServiceInquiryDetails } from './pages/ServiceInquiryDetails';
+export { default as ServiceClientInfoCard } from './components/ServiceClientInfoCard';
+export { default as ServiceDocumentCard } from './components/ServiceDocumentCard';
+export { default as ServiceInquiryFilters } from './components/ServiceInquiryFilters';
+export { default as ServiceInquiryMobileGrid } from './components/ServiceInquiryMobileGrid';
+export { default as ServiceInquiryTable } from './components/ServiceInquiryTable';
+export { default as ServiceProjectBriefCard } from './components/ServiceProjectBriefCard';
+export { default as ServiceSpecificationsCard } from './components/ServiceSpecificationsCard';
+export { MOCK_SERVICE_INQUIRIES } from './data/mockServiceInquiries';
+export { default as useServiceInquiries } from './hooks/useServiceInquiries';
+export { default as serviceInquiriesRoutes } from './routes/serviceInquiriesRoutes';

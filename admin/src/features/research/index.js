@@ -1,0 +1,12 @@
+export { default as Research } from './pages/Research';
+export { default as ResearchDetails } from './pages/ResearchDetails';
+export { default as ResearchDescriptionCard } from './components/ResearchDescriptionCard';
+export { default as ResearchDocCard } from './components/ResearchDocCard';
+export { default as ResearchFilters } from './components/ResearchFilters';
+export { default as ResearchMobileGrid } from './components/ResearchMobileGrid';
+export { default as ResearchStudentInfoCard } from './components/ResearchStudentInfoCard';
+export { default as ResearchTable } from './components/ResearchTable';
+export { default as ResearchTopicCard } from './components/ResearchTopicCard';
+export { MOCK_RESEARCH_SUBMISSIONS } from './data/mockResearch';
+export { default as useResearch } from './hooks/useResearch';
+export { default as researchRoutes } from './routes/researchRoutes';
