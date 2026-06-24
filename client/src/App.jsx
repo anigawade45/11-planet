@@ -8,7 +8,7 @@ import Footer from "./components/layout/Footer";
 import PageLoader from "./components/layout/PageLoader";
 import { useAuth } from "./hooks/useAuth";
 import MobileNumberModal from "./components/layout/MobileNumberModal";
-import { ErrorBoundary } from "./components/shared/ErrorBoundary";
+import { ErrorBoundary } from "./errors/ErrorBoundary";
 import AppRoutes from "./routes/AppRoutes";
 
 const App = () => {

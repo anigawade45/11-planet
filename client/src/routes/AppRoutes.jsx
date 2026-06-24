@@ -1,14 +1,13 @@
 import React, { Suspense } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import { AuthenticateWithRedirectCallback } from '@clerk/clerk-react';
-import { routeConfig } from './routeConfig';
+import { featureRoutes, NotFound } from '@/features';
 import ProtectedRoutes from './ProtectedRoutes';
 import LoadingSpinner from '../components/shared/LoadingSpinner';
-import NotFound from '../pages/general/NotFound';
 
 export function AppRoutes() {
-  const publicRoutes = routeConfig.filter(route => !route.protected);
-  const protectedRoutes = routeConfig.filter(route => route.protected);
+  const publicRoutes = featureRoutes.public;
+  const protectedRoutes = featureRoutes.protected;
 
   return (
     <Suspense fallback={<LoadingSpinner fullPage label="Materializing page..." />}>

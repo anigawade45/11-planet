@@ -2,12 +2,12 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "./pages/auth/auth.css";
-@import "./pages/for-students/research/Research.css";
-@import "./pages/general/Profile.css";
+@import "./features/auth/css/auth.css";
+@import "./features/research/css/Research.css";
+@import "./features/profile/css/Profile.css";
 @import "./components/layout/navbar.css";
-@import "./pages/general/NotFound.css";
-@import "./components/home/counter/counter.css";
+@import "./features/general/css/NotFound.css";
+@import "./features/home/css/counter.css";
 
 @custom-variant dark (&:is(.dark *));
 

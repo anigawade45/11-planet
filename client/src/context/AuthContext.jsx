@@ -1,7 +1,7 @@
 /* eslint-disable react-refresh/only-export-components */
 import { createContext, useContext, useCallback, useState, useEffect } from 'react'
 import { useUser, useAuth as useClerkAuth } from '@clerk/clerk-react'
-import { AuthService } from '../services/authService'
+import { AuthService } from '@/features/auth/services/authService'
 
 const AuthContext = createContext(null)
 
