@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import ThemeToggle from "../ui/ThemeToggle";
 import { SignedIn, SignedOut, UserButton } from "@clerk/clerk-react";
 import {
@@ -16,7 +16,6 @@ import {
   BarChart,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { gsap } from "gsap";
 import { motion, AnimatePresence } from "framer-motion"; // eslint-disable-line no-unused-vars
 import { cn } from "@/lib/utils";
 import { useTheme } from "../../context/ThemeContext";
@@ -25,15 +24,42 @@ import { StaggeredMenu } from "../StaggeredMenu";
 const Navbar = () => {
   const { theme } = useTheme();
   const navigate = useNavigate();
+  const location = useLocation();
   const [scrolled, setScrolled] = useState(false);
-  const [activeTab, setActiveTab] = useState("#home");
+  
+  const isLinkActive = (link) => {
+    if (location.pathname === "/") return false;
+
+    const isActiveMatch = (path, basePath) => {
+      return path === basePath || path.startsWith(basePath + "/");
+    };
+
+    if (link.href.startsWith("/") && isActiveMatch(location.pathname, link.href.split("?")[0])) {
+      return true;
+    }
+
+    if (link.subItems) {
+      const hasActiveSubItem = (items) => {
+        return items.some((item) => {
+          const basePath = item.href.split("?")[0];
+          if (basePath.startsWith("/") && isActiveMatch(location.pathname, basePath)) {
+            return true;
+          }
+          if (item.subItems) {
+            return hasActiveSubItem(item.subItems);
+          }
+          return false;
+        });
+      };
+      if (hasActiveSubItem(link.subItems)) return true;
+    }
+
+    return false;
+  };
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [hoveredIndex, setHoveredIndex] = useState(null);
   const menuRef = useRef(null);
 
-  const circleRefs = useRef([]);
-  const tlRefs = useRef([]);
-  const activeTweenRefs = useRef([]);
   const timeoutRef = useRef(null);
 
   const studentProjectLink = (subcategory) =>
@@ -160,67 +186,11 @@ const Navbar = () => {
   ];
 
   useEffect(() => {
-    const currentTlRefs = tlRefs.current;
     const onScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", onScroll);
 
-    const layout = () => {
-      circleRefs.current.forEach((circle, i) => {
-        if (!circle?.parentElement) return;
-
-        const pill = circle.parentElement;
-        const rect = pill.getBoundingClientRect();
-        const { width: w, height: h } = rect;
-        const R = ((w * w) / 4 + h * h) / (2 * h);
-        const D = Math.ceil(2 * R) + 2;
-        const delta =
-          Math.ceil(R - Math.sqrt(Math.max(0, R * R - (w * w) / 4))) + 1;
-        const originY = D - delta;
-
-        circle.style.width = `${D}px`;
-        circle.style.height = `${D}px`;
-        circle.style.bottom = `-${delta}px`;
-
-        gsap.set(circle, {
-          xPercent: -50,
-          scale: 0,
-          transformOrigin: `50% ${originY}px`,
-        });
-
-        const label = pill.querySelector(".pill-label");
-        const hoverLabel = pill.querySelector(".pill-label-hover");
-
-        if (label) gsap.set(label, { y: 0 });
-        if (hoverLabel) gsap.set(hoverLabel, { y: h + 12, opacity: 0 });
-
-        tlRefs.current[i]?.kill();
-        const tl = gsap.timeline({ paused: true });
-
-        tl.to(
-          circle,
-          { scale: 1.2, xPercent: -50, duration: 0.4, ease: "power2.out" },
-          0,
-        );
-        if (label)
-          tl.to(label, { y: -(h + 8), duration: 0.4, ease: "power2.out" }, 0);
-        if (hoverLabel)
-          tl.to(
-            hoverLabel,
-            { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" },
-            0,
-          );
-
-        tlRefs.current[i] = tl;
-      });
-    };
-
-    layout();
-    window.addEventListener("resize", layout);
-
     return () => {
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", layout);
-      currentTlRefs.forEach((tl) => tl?.kill());
       if (timeoutRef.current) clearTimeout(timeoutRef.current);
     };
   }, []);
@@ -230,30 +200,13 @@ const Navbar = () => {
       clearTimeout(timeoutRef.current);
       timeoutRef.current = null;
     }
-    
-    // Clean up animation on other elements
-    tlRefs.current.forEach((tl, idx) => {
-      if (idx !== i) {
-        activeTweenRefs.current[idx]?.kill();
-        activeTweenRefs.current[idx] = tl?.reverse();
-      }
-    });
-
     setHoveredIndex(i);
-    const tl = tlRefs.current[i];
-    if (!tl) return;
-    activeTweenRefs.current[i]?.kill();
-    activeTweenRefs.current[i] = tl.play();
   };
 
-  const handleLeave = (i) => {
+  const handleLeave = () => {
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
     timeoutRef.current = setTimeout(() => {
       setHoveredIndex(null);
-      const tl = tlRefs.current[i];
-      if (!tl) return;
-      activeTweenRefs.current[i]?.kill();
-      activeTweenRefs.current[i] = tl.reverse();
     }, 200);
   };
 
@@ -328,8 +281,7 @@ const Navbar = () => {
                       <a
                         href={link.href}
                         role="menuitem"
-                        aria-current={activeTab === link.href ? "page" : undefined}
-                        onClick={() => setActiveTab(link.href)}
+                        aria-current={isLinkActive(link) ? "page" : undefined}
                         className={cn(
                           "nav-link-internship",
                           scrolled ? "h-9 text-xs" : "h-12 text-sm",
@@ -352,18 +304,17 @@ const Navbar = () => {
                       <a
                         href={link.href}
                         role="menuitem"
-                        aria-current={activeTab === link.href ? "page" : undefined}
+                        aria-current={isLinkActive(link) ? "page" : undefined}
                         onClick={(e) => {
                           if (link.href.startsWith("/")) {
                             e.preventDefault();
                             navigate(link.href);
                           }
-                          setActiveTab(link.href);
                         }}
                         className={cn(
                           "nav-link-base",
                           scrolled ? "h-9" : "h-12",
-                          activeTab === link.href
+                          isLinkActive(link)
                             ? scrolled
                               ? theme === "dark"
                                 ? "text-white"
@@ -376,18 +327,8 @@ const Navbar = () => {
                               : "text-muted-foreground hover:text-foreground",
                         )}
                       >
-                        <span
-                          ref={(el) => (circleRefs.current[i] = el)}
-                          className="absolute left-1/2 bottom-0 rounded-full z-1 block pointer-events-none bg-primary"
-                          style={{ willChange: "transform" }}
-                        />
-                        <span className="relative z-2 h-full flex items-center">
-                          <span className="pill-label block transition-all duration-300">
-                            {link.label}
-                          </span>
-                          <span className="pill-label-hover absolute inset-0 flex items-center justify-center text-primary-foreground opacity-0 transition-all duration-300">
-                            {link.label}
-                          </span>
+                        <span className="relative z-2 h-full flex items-center transition-all duration-300">
+                          {link.label}
                         </span>
                       </a>
                     )}
@@ -615,6 +556,8 @@ const Navbar = () => {
                   label: link.title,
                   link: link.href,
                   ariaLabel: link.label,
+                  subItems: link.subItems,
+                  icon: link.icon,
                 }))}
                 colors={
                   theme === "dark"
