@@ -6,7 +6,8 @@ import {
   FlaskConical,
   Layers,
   MessageSquare,
-  Users
+  Users,
+  UserCheck
 } from 'lucide-react';
 
 /**
@@ -20,7 +21,8 @@ export const sidebarConfig = [
   { label: 'Research', href: '/research', icon: FlaskConical },
   { label: 'Service Inquiries', href: '/service-inquiries', icon: MessageSquare },
   { label: 'Custom Projects', href: '/custom-projects', icon: Layers },
-  { label: 'Users', href: '/users', icon: Users }
+  { label: 'Users', href: '/users', icon: Users },
+  { label: 'Employees', href: '/employees', icon: UserCheck }
 ];
 
 export default sidebarConfig;

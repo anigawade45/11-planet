@@ -115,3 +115,26 @@
 **Responsive Portal Pages (`client/src/pages/services/`)**
 - **Responsive Layout Breakpoints**: Integrated adaptive grid structures (`grid-cols-1 md:grid-cols-2 lg:grid-cols-3` and responsive flex flow) inside category landing pages (`SoftwareServices.jsx`, `HardwareServices.jsx`, `BusinessServices.jsx`) and detail components to ensure layout integrity down to `320px` width.
 - **Main Services List Readability**: Enhanced category cards inside `Services.jsx` by swapping low-contrast typography classes to highly legible alternatives.
+
+---
+### Date : 28/06/2026
+
+#### 7. EMPLOYEE MANAGEMENT MODULE (FRONTEND & BACKEND)
+
+**Admin Dashboard Frontend (`admin/src/features/employee-management/`)**
+- **Architecture & Codebase Organization**: Implemented the Employee Management feature matching the isolated folder structure, routes, and custom hooks architecture of the existing `internships` feature.
+- **Form Controls & Validations**: Created a slide dialog form `EmployeeForm.jsx` supporting:
+  - Auto-generated, read-only unique Employee ID (e.g. `EMP-XXXX`).
+  - Validation rules for employee name (required), 10-digit mobile number, valid email regex, domain select, DOB, and joining date.
+- **Glassmorphic Avatar Generator**: Replaced optional profile photo upload with a dynamic initials-based avatar badge that deterministic-randomly renders a glassmorphic gradient ring based on the employee's name initials.
+- **Table Listings & Actions**: Integrated the shared `DataTable` component inside `EmployeeTable.jsx` supporting sorting (on ID, Name, Email, Domain, and Date of Joining), searching, and pagination.
+- **Mobile Card Feed Grid**: Developed `EmployeeMobileGrid.jsx` rendering compact card layouts on mobile viewports.
+- **Read-Only Profile Viewer**: Created `EmployeeDetailsModal.jsx` displaying all employee fields in a detailed visual layout.
+- **State Management custom Hook**: Implemented `useEmployees.js` which falls back to high-fidelity mock data if the backend API is disconnected, allowing complete offline CRUD simulation.
+
+**Node/Express Backend Server (`server/src/modules/employees/`)**
+- **Isolated Module & Mongoose Database Schema**: Created the `employees` backend module under `server/src/modules/employees/` defining the `Employee` Mongoose schema in `employee.model.js`.
+- **Database Services**: Developed `employee.service.js` querying Mongoose with Regex filters (wildcard case-insensitive searches) and email/ID uniqueness constraints.
+- **Admin JWT Verification Security**: Mounted controllers in `employee.routes.js` and secured all methods (GET, POST, PUT, DELETE) using the `verifyAdmin` JWT authentication middleware.
+- **Server Initialization**: Registered routes under `/api/employees` inside `server/src/modules/index.js` and fixed `package.json` scripts to refer to `server.js` (enabling Nodemon auto-reloads).
+- **Admin Database Seeding**: Developed the missing `seedAdmin.js` script to seed the default admin account `admin@11planet.com` / `admin123` into the local MongoDB database.

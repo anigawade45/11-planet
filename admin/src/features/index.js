@@ -8,6 +8,7 @@ import { researchRoutes } from './research';
 import { serviceInquiriesRoutes } from './service-inquiries';
 import { usersRoutes } from './users';
 import { apiSandboxRoutes } from './api-sandbox';
+import { employeeRoutes } from './employee-management';
 
 /**
  * Aggregated routing definition from all modular feature domains
@@ -24,6 +25,7 @@ export const featureRoutes = {
     ...serviceInquiriesRoutes,
     ...usersRoutes,
     ...apiSandboxRoutes,
+    ...employeeRoutes,
   ]
 };
 

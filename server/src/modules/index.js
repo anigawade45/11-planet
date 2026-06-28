@@ -8,6 +8,7 @@ import serviceInquiryRouter from './services/serviceInquiry.routes.js';
 import customProjectRouter from './custom-projects/customProject.routes.js';
 import courseEnrollmentRouter from './courses/enrollments/courseEnrollment.routes.js';
 import internshipEnrollmentRouter from './internships/enrollments/internshipEnrollment.routes.js';
+import employeeRouter from './employees/employee.routes.js';
 
 /**
  * registerRoutes — central API registration layer.
@@ -26,4 +27,5 @@ export default function registerRoutes(app) {
     app.use('/api/enrollments', courseEnrollmentRouter);
     app.use('/api/internship-enrollments', internshipEnrollmentRouter);
     app.use('/api/applications', internshipEnrollmentRouter);
+    app.use('/api/employees', employeeRouter);
 }
