@@ -1,6 +1,99 @@
 import React, { useCallback, useLayoutEffect, useRef, useState, useImperativeHandle, forwardRef } from 'react';
 import { createPortal } from 'react-dom';
 import { gsap } from 'gsap';
+import { motion, AnimatePresence } from 'framer-motion';
+
+const RecursiveMenuItem = ({ item, index, depth = 0, accentColor, onClose }) => {
+  const [expanded, setExpanded] = useState(false);
+  const hasSubItems = item.subItems && item.subItems.length > 0;
+
+  const toggleExpand = (e) => {
+    if (hasSubItems) {
+      e.preventDefault();
+      setExpanded(!expanded);
+    }
+  };
+
+  const isTopLevel = depth === 0;
+
+  const getFontSize = () => {
+    if (depth === 0) return ''; // Handled by .sm-panel-item CSS
+    if (depth === 1) return 'text-[1.3rem] sm:text-[1.5rem] font-bold pt-3 pb-1';
+    if (depth === 2) return 'text-[1rem] sm:text-[1.1rem] font-semibold py-2';
+    return 'text-sm sm:text-[1rem] font-medium py-1';
+  };
+
+  return (
+    <div className={`relative flex flex-col leading-none w-full ${isTopLevel ? 'sm-panel-itemWrap overflow-hidden' : 'mt-1'}`}>
+      <div className="flex items-center w-full">
+        <a
+          className={`${isTopLevel ? 'sm-panel-item ' : ''}relative cursor-pointer leading-[1.2] transition-[background,color] duration-150 ease-linear inline-flex items-center no-underline pr-[0.5em] w-full ${item.label === 'Internships' ? 'sm-internship-target' : 'text-foreground dark:text-gray-200 hover:text-var(--sm-accent) dark:hover:text-[#00E0FF]'} ${getFontSize()}`}
+          href={item.link || '#'}
+          aria-label={item.ariaLabel || item.label}
+          data-index={isTopLevel ? index + 1 : undefined}
+          onClick={(e) => {
+            if (hasSubItems) {
+              toggleExpand(e);
+            } else {
+              if (onClose) onClose();
+            }
+          }}
+        >
+          <span className={`${isTopLevel ? 'sm-panel-itemLabel transform-origin:50%_100% will-change-transform ' : ''}flex items-center gap-2`}>
+            {item.label === 'Internships' && isTopLevel && (
+              <span className="relative inline-flex h-6 w-6 mr-3 align-middle shrink-0">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00E0FF] opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-6 w-6 bg-[#00E0FF]"></span>
+              </span>
+            )}
+            {item.icon && depth > 0 && <item.icon className="w-5 h-5 opacity-70 shrink-0" />}
+            <span className="break-words whitespace-normal">{item.label}</span>
+          </span>
+        </a>
+        
+        {hasSubItems && (
+          <button 
+            onClick={toggleExpand}
+            className={`ml-auto p-2 bg-transparent border-0 flex items-center justify-center transition-colors cursor-pointer ${isTopLevel ? 'text-foreground dark:text-gray-200' : 'text-foreground/70 dark:text-gray-400'}`}
+            style={{ color: expanded ? 'var(--sm-accent)' : undefined }}
+            aria-label={expanded ? `Collapse ${item.label}` : `Expand ${item.label}`}
+          >
+            <motion.div
+              animate={{ rotate: expanded ? 90 : 0 }}
+              transition={{ duration: 0.3 }}
+              className={`font-light leading-none ${isTopLevel ? 'text-[2rem] sm:text-[2.5rem]' : depth === 1 ? 'text-[1.5rem]' : 'text-[1.2rem]'}`}
+            >
+              {'>'}
+            </motion.div>
+          </button>
+        )}
+      </div>
+
+      <AnimatePresence>
+        {hasSubItems && expanded && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.3, ease: 'easeInOut' }}
+            className="overflow-hidden w-full flex flex-col border-l-2 border-border/50 ml-[0.5rem] pl-[0.5rem] mt-2 pb-1"
+          >
+            {item.subItems.map((sub, idx) => (
+              <RecursiveMenuItem 
+                key={sub.label + idx} 
+                item={sub} 
+                index={idx} 
+                depth={depth + 1} 
+                accentColor={accentColor} 
+                onClose={onClose}
+              />
+            ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+};
 
 const StaggeredMenu = forwardRef(({
   position = 'right',
@@ -460,35 +553,18 @@ const StaggeredMenu = forwardRef(({
         <aside
           id="staggered-menu-panel"
           ref={panelRef}
-          className="staggered-menu-panel absolute top-0 right-0 h-full bg-white flex flex-col p-[6em_2em_2em_2em] overflow-y-auto z-10 backdrop-blur-[12px] pointer-events-auto"
+          className="staggered-menu-panel absolute top-0 right-0 h-full bg-background dark:bg-dsb-1 text-foreground dark:text-gray-200 flex flex-col p-[6em_2em_2em_2em] overflow-y-auto z-10 backdrop-blur-[12px] pointer-events-auto"
           style={{ WebkitBackdropFilter: 'blur(12px)' }}
           aria-hidden={!open}>
           <div className="sm-panel-inner flex-1 flex flex-col gap-5">
             <ul
-              className="sm-panel-list list-none m-0 p-0 flex flex-col gap-2"
+              className="sm-panel-list list-none m-0 p-0 flex flex-col gap-2 w-full"
               role="list"
               data-numbering={displayItemNumbering || undefined}>
               {items && items.length ? (
                 items.map((it, idx) => (
-                  <li
-                    className="sm-panel-itemWrap relative overflow-hidden leading-none"
-                    key={it.label + idx}>
-                    <a
-                      className={`sm-panel-item relative font-semibold text-[4rem] cursor-pointer leading-none tracking-[-2px] uppercase transition-[background,color] duration-150 ease-linear inline-block no-underline pr-[1.4em] ${it.label === 'Internships' ? 'sm-internship-target' : 'text-black'}`}
-                      href={it.link}
-                      aria-label={it.ariaLabel}
-                      data-index={idx + 1}>
-                      <span
-                        className="sm-panel-itemLabel inline-block[transform-origin:50%_100% will-change-transform">
-                        {it.label === 'Internships' && (
-                          <span className="relative inline-flex h-6 w-6 mr-3 align-middle">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00E0FF] opacity-75"></span>
-                            <span className="relative inline-flex rounded-full h-6 w-6 bg-[#00E0FF]"></span>
-                          </span>
-                        )}
-                        {it.label}
-                      </span>
-                    </a>
+                  <li key={it.label + idx} className="w-full">
+                    <RecursiveMenuItem item={it} index={idx} accentColor={accentColor} onClose={closeMenu} />
                   </li>
                 ))
               ) : (
@@ -496,7 +572,7 @@ const StaggeredMenu = forwardRef(({
                   className="sm-panel-itemWrap relative overflow-hidden leading-none"
                   aria-hidden="true">
                   <span
-                    className="sm-panel-item relative text-black font-semibold text-[4rem] cursor-pointer leading-none tracking-[-2px] uppercase transition-[background,color] duration-150 ease-linear inline-block no-underline pr-[1.4em]">
+                    className="sm-panel-item relative font-semibold text-[2.2rem] cursor-pointer leading-none tracking-[-2px] uppercase transition-[background,color] duration-150 ease-linear inline-block no-underline pr-[1.4em]">
                     <span
                       className="sm-panel-itemLabel inline-block transform-origin:50%_100% will-change-transform">
                       No items
@@ -554,7 +630,7 @@ const StaggeredMenu = forwardRef(({
 .sm-scope .sm-panel-itemWrap { position: relative; overflow: hidden; line-height: 1; }
 .sm-scope .sm-icon-line { position: absolute; left: 50%; top: 50%; width: 100%; height: 2px; background: currentColor; border-radius: 2px; transform: translate(-50%, -50%); will-change: transform; }
 .sm-scope .sm-line { display: none !important; }
-.sm-scope .staggered-menu-panel { position: absolute; top: 0; right: 0; width: clamp(260px, 38vw, 420px); height: 100%; background: white; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); display: flex; flex-direction: column; padding: 5rem 2rem 2rem 2rem; overflow-y: auto; z-index: 10; border: none; box-shadow: -10px 0 30px rgba(0,0,0,0.1); }
+.sm-scope .staggered-menu-panel { position: absolute; top: 0; right: 0; width: clamp(260px, 38vw, 420px); height: 100%; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); display: flex; flex-direction: column; padding: 5rem 2rem 2rem 2rem; overflow-y: auto; z-index: 10; border: none; box-shadow: -10px 0 30px rgba(0,0,0,0.1); }
 .sm-scope [data-position='left'] .staggered-menu-panel { right: auto; left: 0; box-shadow: 10px 0 30px rgba(0,0,0,0.1); }
 .sm-scope .sm-prelayers { position: absolute; top: 0; right: 0; bottom: 0; width: clamp(260px, 38vw, 420px); pointer-events: none; z-index: 5; }
 .sm-scope [data-position='left'] .sm-prelayers { right: auto; left: 0; }
@@ -571,11 +647,11 @@ const StaggeredMenu = forwardRef(({
 .sm-scope .sm-socials-list .sm-socials-link:hover,
 .sm-scope .sm-socials-list .sm-socials-link:focus-visible { opacity: 1; }
 .sm-scope .sm-socials-link:focus-visible { outline: 2px solid var(--sm-accent, #ff0000); outline-offset: 3px; }
-.sm-scope .sm-socials-link { font-size: 1.1rem; font-weight: 500; color: #111; text-decoration: none; position: relative; padding: 2px 0; display: inline-block; transition: color 0.3s ease, opacity 0.3s ease; }
+.sm-scope .sm-socials-link { font-size: 1.1rem; font-weight: 500; color: inherit; text-decoration: none; position: relative; padding: 2px 0; display: inline-block; transition: color 0.3s ease, opacity 0.3s ease; }
 .sm-scope .sm-socials-link:hover { color: var(--sm-accent, #ff0000); }
 .sm-scope .sm-panel-title { margin: 0; font-size: 1rem; font-weight: 600; color: #fff; text-transform: uppercase; }
 .sm-scope .sm-panel-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.25rem; }
-.sm-scope .sm-panel-item { position: relative; color: #03314C; font-weight: 700; font-size: 3.5rem; cursor: pointer; line-height: 1.1; letter-spacing: -0.02em; text-transform: uppercase; transition: color 0.25s; display: inline-block; text-decoration: none; padding-right: 1em; }
+.sm-scope .sm-panel-item { position: relative; font-weight: 700; font-size: 2.2rem; cursor: pointer; line-height: 1.2; letter-spacing: -0.02em; text-transform: uppercase; transition: color 0.25s; display: inline-block; text-decoration: none; padding-right: 1em; }
 .sm-scope .sm-panel-itemLabel { display: inline-block; will-change: transform; transform-origin: 50% 100%; }
 .sm-scope .sm-panel-item:hover { color: var(--sm-accent, #ff0000); }
 .sm-scope .sm-internship-target { color: #00E0FF !important; animation: sm-target-pulse 2s infinite ease-in-out; }
@@ -592,7 +668,7 @@ const StaggeredMenu = forwardRef(({
   .sm-scope [data-position='left'] .staggered-menu-panel,
   .sm-scope [data-position='left'] .sm-prelayers { left: 0; right: auto; }
   .sm-scope .staggered-menu-wrapper[data-open] .sm-logo-img { filter: invert(100%); } 
-  .sm-scope .sm-panel-item { font-size: 2.8rem; }
+  .sm-scope .sm-panel-item { font-size: 1.8rem; }
 }
 @media (max-width: 640px) { 
   .sm-scope .staggered-menu-panel, 
@@ -600,7 +676,7 @@ const StaggeredMenu = forwardRef(({
   .sm-scope [data-position='left'] .staggered-menu-panel,
   .sm-scope [data-position='left'] .sm-prelayers { left: 0; right: auto; }
   .sm-scope .staggered-menu-wrapper[data-open] .sm-logo-img { filter: invert(100%); } 
-  .sm-scope .sm-panel-item { font-size: 2.2rem; }
+  .sm-scope .sm-panel-item { font-size: 1.5rem; }
   .sm-scope .staggered-menu-panel { padding-top: 4.5rem; }
 }
       `}</style>
