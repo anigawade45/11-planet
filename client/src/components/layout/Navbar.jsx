@@ -232,33 +232,18 @@ const Navbar = () => {
       >
         <div className="w-full px-4 sm:px-6 md:px-12 flex items-center justify-between">
           <div
-            className="flex items-center gap-2 flex-1 group cursor-pointer"
+            className="flex items-center flex-1 group cursor-pointer"
             onClick={() => navigate("/")}
           >
-            <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-linear-to-br from-dsb-2 to-bs flex items-center justify-center shadow-lg shadow-neon-cyan/20 group-hover:scale-110 transition-all duration-500">
-              <Rocket className="text-neon-cyan w-5 h-5 sm:w-6 sm:h-6" />
-            </div>
-            <div className="flex flex-col">
-              <span
-                className={cn(
-                  "font-bold tracking-tight text-xl sm:text-2xl leading-none transition-colors",
-                  scrolled
-                    ? theme === "dark"
-                      ? "text-white"
-                      : "text-dsb-1"
-                    : "text-foreground",
-                )}
-              >
-                11planets
-              </span>
-              <span
-                className={cn(
-                  "text-[9px] sm:text-[10px] font-bold tracking-widest uppercase leading-none mt-1 transition-colors",
-                  scrolled ? "hidden" : "text-muted-foreground",
-                )}
-              >
-                Innovation & Solutions
-              </span>
+            <div className={cn(
+              "flex items-center justify-start group-hover:scale-105 transition-all duration-500",
+              scrolled ? "h-[46px] sm:h-[54px]" : "h-[60px] sm:h-[76px]"
+            )}>
+              <img 
+                src={theme === "dark" ? "/images/Dark_logo.png" : "/images/Light_logo.png"} 
+                alt="11planets Logo" 
+                className="h-full w-auto object-contain transition-all duration-500"
+              />
             </div>
           </div>
 

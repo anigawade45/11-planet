@@ -61,8 +61,8 @@ const AdminSidebar = () => {
       >
       {/* Logo Section */}
       <div className="px-6 flex items-center gap-4 h-16 shrink-0">
-        <div className="w-10 h-10 rounded-xl bg-linear-to-br from-dsb-2 to-bs flex items-center justify-center shrink-0 shadow-[0_0_20px_rgba(0,224,255,0.2)] border border-neon-cyan/30">
-          <Rocket className="text-neon-cyan w-6 h-6 animate-pulse" />
+        <div className="w-10 h-10 flex items-center justify-center shrink-0">
+          <img src="/images/11-planets.png" alt="11-Planet Logo" className="w-10 h-10 object-contain rounded-full" />
         </div>
         <AnimatePresence>
           {!collapsed && (

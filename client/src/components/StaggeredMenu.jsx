@@ -103,7 +103,7 @@ const StaggeredMenu = forwardRef(({
   displaySocials = true,
   displayItemNumbering = true,
   className,
-  logoUrl = '/src/assets/logos/reactbits-gh-white.svg',
+  logoUrl = '/images/11-planets.png',
   logo,
   showLogo = true,
   hideInternalToggle = false,

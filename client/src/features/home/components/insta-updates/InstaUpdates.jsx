@@ -3,50 +3,79 @@ import './instaupdates.css';
 import { motion, useTransform, useMotionValue, useAnimation } from "framer-motion"; // eslint-disable-line no-unused-vars
 import { FaInstagram, FaHeart, FaComment } from "react-icons/fa6";
 import ShinyText from "@/components/ShinyText";
+import api from '@/lib/api';
 
 const posts = [
   {
     id: 1,
-    image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=400&fit=crop&auto=format&q=80",
-    likes: 428,
-    comments: 35,
-    title: "Dark mode coding spree"
+    image: "https://images.unsplash.com/photo-1593508512255-86ab42a8e620?w=600&auto=format&fit=crop&q=80",
+    likes: 28,
+    comments: 0,
+    title: "✨️ Experience History Like Never Before! ✨️ VR Masterpiece by 11 Planets"
   },
   {
     id: 2,
-    image: "https://images.unsplash.com/photo-1587620962725-abab7fe55159?w=400&fit=crop&auto=format&q=80",
-    likes: 312,
-    comments: 21,
-    title: "Optimizing the core engine"
+    image: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&auto=format&fit=crop&q=80",
+    likes: 12,
+    comments: 0,
+    title: "Control IoT Devices using AR Technology #HomeIQ by 11 Planets"
   },
   {
     id: 3,
-    image: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400&fit=crop&auto=format&q=80",
-    likes: 500,
-    comments: 48,
-    title: "AI/ML project success story"
+    image: "https://images.unsplash.com/photo-1581092335397-9583fe92d232?w=600&auto=format&fit=crop&q=80",
+    likes: 19,
+    comments: 0,
+    title: "Project Available: Custom Engineering Models & Prototypes"
   },
   {
     id: 4,
-    image: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=400&fit=crop&auto=format&q=80",
-    likes: 290,
-    comments: 19,
-    title: "Hardware acceleration in progress"
+    image: "https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?w=600&auto=format&fit=crop&q=80",
+    likes: 27,
+    comments: 0,
+    title: "#ImagineX virtual reality engineering showcase by 11 Planets"
   },
   {
     id: 5,
-    image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=400&fit=crop&auto=format&q=80",
-    likes: 210,
-    comments: 15,
-    title: "Testing on the go"
+    image: "https://images.unsplash.com/photo-1553406830-ef2513450d76?w=600&auto=format&fit=crop&q=80",
+    likes: 20,
+    comments: 0,
+    title: "Arduino Uno Embedded Systems Design & Solutions"
   },
   {
     id: 6,
-    image: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=400&fit=crop&auto=format&q=80",
-    likes: 345,
-    comments: 28,
-    title: "Late night refinements"
+    image: "https://images.unsplash.com/photo-1592478411213-6153e4ebc07d?w=600&auto=format&fit=crop&q=80",
+    likes: 12,
+    comments: 0,
+    title: "Step into the Future With Virtual Reality! Engineering VR Solutions"
   },
+  {
+    id: 7,
+    image: "https://images.unsplash.com/photo-1608564697071-ddf911d81370?w=600&auto=format&fit=crop&q=80",
+    likes: 21,
+    comments: 0,
+    title: "What is an Arduino Uno? Educational electronics models and tutorials"
+  },
+  {
+    id: 8,
+    image: "https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=600&auto=format&fit=crop&q=80",
+    likes: 9,
+    comments: 0,
+    title: "11 Planets Innovation & Solutions: Advanced Technological Prototypes"
+  },
+  {
+    id: 9,
+    image: "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=600&auto=format&fit=crop&q=80",
+    likes: 15,
+    comments: 0,
+    title: "Smart Agriculture: IoT Crop Monitoring & Automated Irrigation Systems"
+  },
+  {
+    id: 10,
+    image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&auto=format&fit=crop&q=80",
+    likes: 31,
+    comments: 0,
+    title: "Launching Planet 11: Multi-Planet Interconnected Technological Ecosystem"
+  }
 ];
 
 const PostCard = ({ post, scrollX }) => {
@@ -108,12 +137,29 @@ const PostCard = ({ post, scrollX }) => {
 };
 
 const InstaUpdates = () => {
+  const [livePosts, setLivePosts] = useState(posts);
   const x = useMotionValue(-3500);
   const controls = useAnimation();
   const [isDragging, setIsDragging] = useState(false);
 
+  useEffect(() => {
+    const loadPosts = async () => {
+      try {
+        const response = await api.get('/instagram/posts');
+        if (response.data && response.data.success && response.data.posts && response.data.posts.length > 0) {
+          setLivePosts(response.data.posts);
+        }
+      } catch (err) {
+        console.warn('Failed to fetch live Instagram posts, using default mock list.');
+      }
+    };
+    loadPosts();
+  }, []);
+
   // High-inertia infinite scroll logic
-  const extendedPosts = [...posts, ...posts, ...posts];
+  const extendedPosts = livePosts.length > 0 
+    ? [...livePosts, ...livePosts, ...livePosts] 
+    : [];
 
   const startAnimation = useCallback(async (currentX = x.get()) => {
     // Left to Right movement: move x from negative offset towards 0
@@ -181,10 +227,10 @@ const InstaUpdates = () => {
         {/* 🌌 Instagram Button */}
         <div className="mt-16 md:mt-3">
           <motion.a
-            href="https://instagram.com/11planet"
+            href="https://www.instagram.com/11.planets/"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Join our journey on Instagram @11planet"
+            aria-label="Join our journey on Instagram @11.planets"
             whileHover={{ scale: 1.05, rotate: [-1, 1, -1] }}
             whileTap={{ scale: 0.95 }}
             className="px-12 py-6 rounded-full
@@ -194,7 +240,7 @@ const InstaUpdates = () => {
                        flex items-center gap-3 mx-auto transition-all duration-300 w-fit"
           >
             <FaInstagram className="text-2xl" aria-hidden="true" />
-            JOIN THE JOURNEY @11PLANET
+            JOIN THE JOURNEY @11.PLANETS
           </motion.a>
         </div>
       </div>

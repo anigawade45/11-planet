@@ -43,11 +43,9 @@ const Login = () => {
             <motion.div 
               whileHover={{ rotate: 10, scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="w-20 h-20 bg-linear-to-br from-dsb-2 via-primary to-neon-cyan rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-2xl shadow-primary/30 border border-white/20 p-[2px]"
+              className="w-20 h-20 flex items-center justify-center mx-auto mb-6"
             >
-              <div className="w-full h-full rounded-[22px] bg-white/10 dark:bg-dsb-1 backdrop-blur-md flex items-center justify-center">
-                <Rocket className="text-white dark:text-neon-cyan w-9 h-9" />
-              </div>
+              <img src="/images/11-planets.png" alt="11-Planet Logo" className="w-20 h-20 object-contain rounded-full" />
             </motion.div>
             <h1 className="text-4xl md:text-5xl font-black tracking-tighter mb-2 uppercase leading-none text-foreground dark:text-white">
               <span className="text-gradient-primary">Admin</span> Access

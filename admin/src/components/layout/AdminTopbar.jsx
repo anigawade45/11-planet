@@ -68,9 +68,7 @@ const AdminTopbar = () => {
               <div className="relative">
                 <div className="w-10 h-10 rounded-full bg-linear-to-br from-dsb-2 via-primary to-neon-cyan p-[2px] shadow-[0_0_15px_rgba(0,224,255,0.2)] group-hover:shadow-[0_0_20px_rgba(0,224,255,0.4)] transition-all">
                   <div className="w-full h-full rounded-full bg-background flex items-center justify-center overflow-hidden">
-                    <span className="text-xs font-black text-foreground uppercase tracking-widest text-gradient-white">
-                      {getUserInitials(adminUser?.name)}
-                    </span>
+                    <img src="/images/11-planets.png" alt="Admin" className="w-full h-full object-cover p-[2px]" />
                   </div>
                 </div>
                 {/* Active Indicator */}
@@ -91,10 +89,8 @@ const AdminTopbar = () => {
             {/* Header/Info Section */}
             <div className="px-2 py-4 flex flex-col items-center justify-center text-center relative overflow-hidden rounded-2xl bg-muted/30 dark:bg-white/5 border border-white/5 mb-2">
               <div className="absolute inset-0 bg-grid opacity-10 pointer-events-none" />
-              <div className="w-14 h-14 rounded-full bg-linear-to-br from-dsb-2 to-primary flex items-center justify-center shadow-lg mb-3">
-                 <span className="text-lg font-black text-white uppercase tracking-widest">
-                  {getUserInitials(adminUser?.name)}
-                </span>
+              <div className="w-14 h-14 rounded-full bg-linear-to-br from-dsb-2 to-primary flex items-center justify-center overflow-hidden shadow-lg mb-3">
+                <img src="/images/11-planets.png" alt="Admin Avatar" className="w-full h-full object-cover p-[2px] bg-background" />
               </div>
               <p className="text-base font-black text-foreground uppercase tracking-tight relative z-10">{adminUser?.name || 'System Admin'}</p>
               <p className="text-[10px] text-muted-foreground uppercase tracking-widest mt-1 relative z-10">{adminUser?.email || 'admin@11-planet.com'}</p>

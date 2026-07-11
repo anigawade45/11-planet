@@ -219,14 +219,11 @@ const Hero = () => {
                         paused={!isReady}
                         centerContent={
                             <motion.div
-                                className="relative z-50 w-24 h-24 sm:w-32 sm:h-32 rounded-full bg-linear-to-br from-dsb-1 to-black border border-primary/30 flex items-center justify-center shadow-[0_0_50px_rgba(55,128,246,0.3)]"
+                                className="relative z-50 w-36 h-36 sm:w-48 sm:h-48 rounded-full flex items-center justify-center overflow-hidden shadow-[0_0_60px_rgba(0,224,255,0.25)]"
                                 animate={{ scale: [1, 1.05, 1] }}
                                 transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
                             >
-                                <span className="text-2xl sm:text-4xl font-bold tracking-widest bg-clip-text text-transparent bg-linear-to-r from-white to-slate-400">
-                                    11P
-                                </span>
-                                <div className="absolute inset-0 rounded-full bg-primary/5 blur-xl animate-pulse"></div>
+                                <img src="/images/11-planets.png" alt="11 Planets Logo" className="w-36 h-36 sm:w-48 sm:h-48 object-contain rounded-full" />
                             </motion.div>
                         }
                     />
