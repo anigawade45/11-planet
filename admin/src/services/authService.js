@@ -3,22 +3,33 @@
  */
 export const authService = {
   getToken() {
-    return localStorage.getItem('adminToken');
+    return sessionStorage.getItem('adminToken');
   },
 
   getUser() {
-    const user = localStorage.getItem('adminUser');
+    const user = sessionStorage.getItem('adminUser');
     return user ? JSON.parse(user) : null;
   },
 
   setSession(token, user) {
-    localStorage.setItem('adminToken', token);
-    localStorage.setItem('adminUser', JSON.stringify(user));
+    sessionStorage.setItem('adminToken', token);
+    sessionStorage.setItem('adminUser', JSON.stringify(user));
   },
 
   clearSession() {
-    localStorage.removeItem('adminToken');
-    localStorage.removeItem('adminUser');
+    sessionStorage.removeItem('adminToken');
+    sessionStorage.removeItem('adminUser');
+  },
+
+  async logout() {
+    try {
+      const { default: api } = await import('@/lib/adminApi');
+      await api.post('/admin/logout');
+    } catch (err) {
+      console.warn('Backend logout failed or session already expired, proceeding to clear session storage.');
+    } finally {
+      this.clearSession();
+    }
   },
 
   isAuthenticated() {

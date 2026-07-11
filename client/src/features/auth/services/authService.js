@@ -14,5 +14,10 @@ export const AuthService = {
   async updateProfile(updates) {
     const response = await authApi.updateProfile(updates);
     return response.data;
+  },
+
+  async deleteProfile() {
+    const response = await authApi.deleteProfile();
+    return response.data;
   }
 };

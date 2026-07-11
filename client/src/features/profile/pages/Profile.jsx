@@ -21,8 +21,9 @@ import { InternshipService } from "@/features/internships/services/internshipSer
 
 // ─── Custom Platform Overview ────────────────────────────────────
 function PlatformOverview({ enrollments, applications }) {
-  const { email, user } = useAuth();
+  const { email, user, deleteProfile } = useAuth();
   const navigate = useNavigate();
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const joinedDate = user?.createdAt
     ? new Date(user.createdAt).toLocaleDateString("en-US", {
@@ -35,8 +36,31 @@ function PlatformOverview({ enrollments, applications }) {
   const appliedCount = enrollments?.filter(e => e.status === 'Pending').length || 0;
   const appliedInternshipsCount = applications?.length || 0;
 
+  const handleDeleteAccount = async () => {
+    const confirmDelete = window.confirm(
+      "Are you absolutely sure you want to delete your profile and wipe all personal data? This will permanently delete your account, course enrollments, internship applications, and other inquiries. This action cannot be undone."
+    );
+    if (!confirmDelete) return;
+
+    try {
+      setIsDeleting(true);
+      const res = await deleteProfile();
+      if (res.success) {
+        alert("Your profile and personal data have been completely deleted.");
+        navigate("/");
+      } else {
+        alert("Failed to delete profile: " + res.error);
+      }
+    } catch (err) {
+      alert("An unexpected error occurred during profile deletion.");
+    } finally {
+      setIsDeleting(false);
+    }
+  };
+
   return (
     <div className="space-y-6 animate-in fade-in slide-in-from-bottom-2 duration-500">
+      {isDeleting && <LoaderOverlay />}
       <div className="pb-4 border-b border-border/10">
         <h1 className="text-2xl font-bold tracking-tight mb-1 text-foreground">Account Status</h1>
         <p className="text-muted-foreground text-xs">Summary of your activity on the platform.</p>
@@ -84,23 +108,41 @@ function PlatformOverview({ enrollments, applications }) {
 
 
       {/* Recommended Actions */}
-      <div className="profile-minimal-card border-none! bg-muted/10!">
-        <h2 className="text-sm font-bold opacity-60 uppercase tracking-widest mb-4">Quick Navigation</h2>
-        <div className="grid sm:grid-cols-2 gap-2">
-          {[
-            { label: 'Browse Internships', href: '/internships', icon: Briefcase },
-            { label: 'Explore Courses', href: '/courses', icon: BookOpen },
-          ].map((item) => (
-            <button
-              key={item.label}
-              onClick={() => navigate(item.href)}
-              className="flex items-center gap-3 p-3 rounded-lg hover:bg-muted/30 transition-all text-xs font-bold border border-border/5 text-left group"
-            >
-              <item.icon size={14} className="text-muted-foreground group-hover:text-afb" />
-              <span>{item.label}</span>
-              <ChevronRight size={12} className="ml-auto opacity-20" />
-            </button>
-          ))}
+      <div className="profile-grid-minimal">
+        <div className="profile-minimal-card border-none! bg-muted/10!">
+          <h2 className="text-sm font-bold opacity-60 uppercase tracking-widest mb-4">Quick Navigation</h2>
+          <div className="grid sm:grid-cols-2 gap-2">
+            {[
+              { label: 'Browse Internships', href: '/internships', icon: Briefcase },
+              { label: 'Explore Courses', href: '/courses', icon: BookOpen },
+            ].map((item) => (
+              <button
+                key={item.label}
+                onClick={() => navigate(item.href)}
+                className="flex items-center gap-3 p-3 rounded-lg hover:bg-muted/30 transition-all text-xs font-bold border border-border/5 text-left group"
+              >
+                <item.icon size={14} className="text-muted-foreground group-hover:text-afb" />
+                <span>{item.label}</span>
+                <ChevronRight size={12} className="ml-auto opacity-20" />
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* GDPR Privacy Card */}
+        <div className="profile-minimal-card border border-destructive/20! bg-destructive/5! p-6 rounded-xl">
+          <h2 className="text-sm font-bold text-destructive uppercase tracking-widest mb-2">Privacy & Personal Data</h2>
+          <p className="text-muted-foreground text-[10px] leading-relaxed mb-4">
+            Under GDPR and privacy regulations, you can wipe your profile and delete all associated registrations (course enrollments, internship applications, and inquiries) permanently from our database.
+          </p>
+          <Button 
+            id="delete-account-button"
+            onClick={handleDeleteAccount}
+            variant="destructive"
+            className="rounded-lg text-xs font-bold px-4 h-9 bg-destructive hover:bg-destructive/90 text-white"
+          >
+            Delete My Profile & Data
+          </Button>
         </div>
       </div>
     </div>

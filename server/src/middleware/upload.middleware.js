@@ -22,7 +22,17 @@ const storage = multer.diskStorage({
     },
 });
 
+const fileFilter = (req, file, cb) => {
+    const allowedExtensions = ['.pdf', '.doc', '.docx', '.jpg', '.jpeg', '.png'];
+    const ext = path.extname(file.originalname).toLowerCase();
+    if (!allowedExtensions.includes(ext)) {
+        return cb(new Error('Only document files (.pdf, .doc, .docx) and images (.jpg, .jpeg, .png) are allowed'), false);
+    }
+    cb(null, true);
+};
+
 export const upload = multer({
     storage,
+    fileFilter,
     limits: { fileSize: 5 * 1024 * 1024 }, // 5MB limit
 });

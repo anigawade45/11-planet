@@ -1,6 +1,18 @@
 import express from 'express';
-import { loginAdmin, getDashboardStats, getAllUsers, seedAdmin } from './admin.controller.js';
+import rateLimit from 'express-rate-limit';
+import { loginAdmin, logoutAdmin, getDashboardStats, getAllUsers, seedAdmin } from './admin.controller.js';
 import { verifyAdmin } from '../../middleware/adminJwt.middleware.js';
+
+const loginLimiter = rateLimit({
+    windowMs: 1 * 60 * 1000, // 1 minute
+    max: 5, // Limit each IP to 5 requests per minute
+    message: {
+        success: false,
+        message: 'Too many login attempts from this IP, please try again after a minute.',
+    },
+    standardHeaders: true,
+    legacyHeaders: false,
+});
 
 // Sub-module controllers for admin-scoped operations
 import { getAllEnrollments, updateEnrollmentStatus } from '../courses/enrollments/courseEnrollment.controller.js';
@@ -17,10 +29,11 @@ import internshipRouter from '../internships/internship.routes.js';
 const router = express.Router();
 
 // ─── Public ──────────────────────────────────────────────────────────────────
-router.post('/login', loginAdmin);
+router.post('/login', loginLimiter, loginAdmin);
 router.post('/seed', seedAdmin); // Dev only
 
 // ─── Protected ───────────────────────────────────────────────────────────────
+router.post('/logout', verifyAdmin, logoutAdmin);
 router.get('/stats', verifyAdmin, getDashboardStats);
 router.get('/users', verifyAdmin, getAllUsers);
 

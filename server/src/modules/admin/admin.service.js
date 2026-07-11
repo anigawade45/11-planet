@@ -1,4 +1,5 @@
 import { Admin } from './admin.model.js';
+import { BlacklistedToken } from './blacklistedToken.model.js';
 import User from '../users/user.model.js';
 import Internship from '../internships/internship.model.js';
 import Course from '../courses/course.model.js';
@@ -22,7 +23,7 @@ const generateToken = (admin) => {
 export const loginAdmin = async ({ email, password }) => {
     if (!email || !password) throw new ApiError(400, 'Email and password are required');
 
-    const admin = await Admin.findOne({ email });
+    const admin = await Admin.findOne({ email }).select('+password');
     if (!admin) throw new ApiError(404, 'Admin not found');
 
     const isMatch = await bcrypt.compare(password, admin.password);
@@ -96,16 +97,28 @@ export const getAllUsers = async () => {
 // ─── Seed ─────────────────────────────────────────────────────────────────────
 
 export const seedAdmin = async () => {
-    const existing = await Admin.findOne({ email: 'admin@11planet.com' });
-    if (existing) return { alreadyExists: true };
+    const defaultEmail = process.env.ADMIN_DEFAULT_EMAIL || 'admin@11planet.com';
+    const defaultPassword = process.env.ADMIN_DEFAULT_PASSWORD || 'admin123';
 
-    const hashedPassword = await bcrypt.hash('admin123', 10);
+    // Delete the old default admin if they exist under the old hardcoded email
+    if (defaultEmail !== 'admin@11planet.com') {
+        await Admin.deleteOne({ email: 'admin@11planet.com' });
+    }
+
+    // Delete any existing admin under the new email to ensure we update/overwrite with the new config password
+    await Admin.deleteOne({ email: defaultEmail });
+
+    const hashedPassword = await bcrypt.hash(defaultPassword, 10);
     const newAdmin = await Admin.create({
         username: 'admin',
-        email: 'admin@11planet.com',
+        email: defaultEmail,
         password: hashedPassword,
         role: 'admin',
     });
 
     return { alreadyExists: false, admin: { username: newAdmin.username, email: newAdmin.email } };
+};
+
+export const blacklistToken = async (token, expiresAt) => {
+    return BlacklistedToken.create({ token, expiresAt });
 };

@@ -2,6 +2,7 @@ import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
+import helmet from 'helmet';
 
 import connectDB from './src/config/db.js';
 import { configureCloudinary } from './src/config/cloudinary.js';
@@ -15,6 +16,9 @@ configureCloudinary();
 
 const app = express();
 
+// Enforce standard security headers
+app.use(helmet());
+
 /* ---------------------------------
    CORS Configuration
 ---------------------------------- */
@@ -23,15 +27,17 @@ const allowedOrigins = [
     process.env.CLIENT_URL,
     process.env.ADMIN_URL,
     process.env.ADMIN_FRONTEND_URL,
-    'http://localhost:5173',
-    'http://localhost:5174',
-    'http://localhost:5175',
+    ...(process.env.NODE_ENV === 'development' ? [
+        'http://localhost:5173',
+        'http://localhost:5174',
+        'http://localhost:5175'
+    ] : [])
 ].filter(Boolean);
 
 app.use(
     cors({
         origin: (origin, callback) => {
-            if (!origin || allowedOrigins.includes(origin) || process.env.NODE_ENV === 'development') {
+            if (!origin || allowedOrigins.includes(origin)) {
                 return callback(null, true);
             }
             return callback(new Error(`CORS policy does not allow access from ${origin}`));

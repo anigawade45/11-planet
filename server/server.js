@@ -1,4 +1,7 @@
 import 'dotenv/config';
+import { validateEnv } from './src/config/envValidator.js';
+validateEnv();
+
 import app from './app.js';
 import connectDB from './src/config/db.js';
 

@@ -81,6 +81,17 @@ export function AuthProvider({ children }) {
         setNeedsMobileNumber(false)
     }, [clerkSignOut])
 
+    const deleteProfile = async () => {
+        try {
+            await AuthService.deleteProfile()
+            await signOut()
+            return { success: true }
+        } catch (err) {
+            console.error('Failed to delete profile:', err)
+            return { success: false, error: err.response?.data?.message || err.message }
+        }
+    }
+
     const profileComplete = !!profile?.contactNo
     const isAdmin = profile?.role === 'admin'
 
@@ -109,6 +120,7 @@ export function AuthProvider({ children }) {
         avatarUrl,
         initials,
         signOut,
+        deleteProfile,
 
         // Server profile
         profile,

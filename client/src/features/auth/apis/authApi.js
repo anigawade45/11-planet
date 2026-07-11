@@ -8,3 +8,6 @@ export const createProfile = (payload, config = {}) =>
 
 export const updateProfile = (updates) => 
   api.patch(API_ENDPOINTS.USERS_ME, updates);
+
+export const deleteProfile = () =>
+  api.delete(API_ENDPOINTS.USERS_ME);

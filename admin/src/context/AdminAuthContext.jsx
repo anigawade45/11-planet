@@ -16,8 +16,8 @@ export const AdminAuthProvider = ({ children }) => {
     navigate('/');
   };
 
-  const logout = () => {
-    authService.clearSession();
+  const logout = async () => {
+    await authService.logout();
     setToken(null);
     setAdminUser(null);
     navigate('/login');

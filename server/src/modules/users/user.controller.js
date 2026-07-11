@@ -30,3 +30,14 @@ export const updateCurrentUser = asyncHandler(async (req, res) => {
     const user = await userService.updateUserProfile(userId, req.body);
     return res.status(200).json({ success: true, user });
 });
+
+// @desc    Delete current user's profile and all PII records
+// @route   DELETE /api/users/me
+// @access  Private
+export const deleteCurrentUser = asyncHandler(async (req, res) => {
+    const { userId } = req;
+    if (!userId) throw new ApiError(401, 'Unauthorized: No Clerk User ID found');
+
+    const user = await userService.deleteUserProfile(userId);
+    return res.status(200).json({ success: true, message: 'User profile and all associated data deleted successfully', user });
+});

@@ -39,6 +39,7 @@ const LoginForm = ({
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="••••••••••••"
+            autoComplete="current-password"
             className="pl-14 pr-14 h-14 bg-black/5 dark:bg-white/5 border-transparent focus:border-primary/50 focus:ring-4 focus:ring-primary/10 rounded-2xl text-foreground dark:text-white placeholder:text-muted-foreground/40 transition-all text-sm font-bold shadow-inner"
             required
           />
